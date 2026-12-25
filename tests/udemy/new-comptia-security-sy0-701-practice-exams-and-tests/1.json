@@ -1,0 +1,293 @@
+{
+  "titulo": "New CompTIA Security+ SY0-701 Practice Exams and Tests — Test 1",
+  "procedencia": "Udemy — New CompTIA Security+ SY0-701 Practice Exams and Tests",
+  "descripcion": "Batería de práctica 1 para la preparación del examen CompTIA Security+ SY0-701.",
+  "preguntas": [
+    {
+      "pregunta": "Krista has just installed a new firewall at the perimeter of her company's network. Which of the following categories of controls does this fall under?",
+      "opciones": [
+        "Deterrent",
+        "Physical",
+        "Administrative",
+        "Technical"
+      ],
+      "respuesta": 3,
+      "explicacion": "A firewall is considered a technical control. We are using technology to be able to permit or deny traffic."
+    },
+    {
+      "pregunta": "George wants to send Izzie an e-mail using encryption so that nobody else can read the contents of the message except for her. Which of the following should he use to encrypt the contents of the message?",
+      "opciones": [
+        "George's Public Key",
+        "George's Private Key",
+        "Izzie's Public Key",
+        "Izzie's Private Key"
+      ],
+      "respuesta": 2,
+      "explicacion": "In order to send Izzie a message that only she will be able to decrypt, George must encrypt the message using her public key. Remember that private keys should never be shared with anyone else. If he was to encrypt the message using his private key, anyone with his public key would be able to view the contents of the message. Thus, he needs to use the receiver's public key, as the only key that will be able to decrypt the message is the corresponding private key, which only the receiver should have."
+    },
+    {
+      "pregunta": "George wants to send Izzie an e-mail that has been digitally signed. Which of the following keys should George use to digitally sign the e-mail?",
+      "opciones": [
+        "George's Public Key",
+        "George's Private Key",
+        "Izzie's Public Key",
+        "Izzie's Private Key"
+      ],
+      "respuesta": 1,
+      "explicacion": "The first thing you need to remember here is that digitally signing an e-mail is not the same thing as sending an encrypted e-mail. When digitally signing an e-mail, the system takes a hash of the message and encrypts it with the sender's private key. Thus, anyone can decrypt that hash using the sender's public key and verify that the message contents have not changed in transit. The receiver's public and private keys do not come into play at all here."
+    },
+    {
+      "pregunta": "Jon wants to use certificates for a Java application that he is developing, but wants to ensure that they are not human readable. Which of the following certificate types should he choose?",
+      "opciones": [
+        "DER",
+        "PEM",
+        "P7B",
+        "CRL"
+      ],
+      "respuesta": 0,
+      "explicacion": "The distinguished encoding rules, or DER, format is the only certificate type listed that uses a binary format for the file. PEM and P7B certificates are both stored in an ASCII format, which is human readable. A certificate revocation list is not a type of certificate."
+    },
+    {
+      "pregunta": "Which of the following is a simple substitution cipher?",
+      "opciones": [
+        "XOR",
+        "CBC",
+        "Twofish",
+        "ROT-13"
+      ],
+      "respuesta": 3,
+      "explicacion": "ROT-13 is a simple substitution cipher whereby one letter can be substituted for another in a string of text. Specifically, you would rotate 13 characters through the alphabet to find the letter that is being substituted. XOR is an additive cipher. Cipher block chaining is not a substitution cipher, and twofish is a much more complicated symetric encryption algorithm."
+    },
+    {
+      "pregunta": "Which of the following hashing algorithms will provide a hash with the longest bit length?",
+      "opciones": [
+        "SHA",
+        "MD5",
+        "AES",
+        "3DES"
+      ],
+      "respuesta": 0,
+      "explicacion": "SHA will provide the longest hash. MD5 is a weaker hashing algorithm that uses smaller hashes. AES and 3DES are not hashing algorithms."
+    },
+    {
+      "pregunta": "Which of the following cipher modes does WPA2 make use of?",
+      "opciones": [
+        "CBC",
+        "GCM",
+        "ECB",
+        "AES"
+      ],
+      "respuesta": 0,
+      "explicacion": "WPA2 uses CCMP to protect the communications being sent over RF between a client and the wireless access point. While it is a derivation of AES, AES is not a cipher mode, which is what the question specifically asked. CCMP is the Counter Mode (CM) Cipher Block Chaining (CBC) Message Authentication Code (MAC) Protocol."
+    },
+    {
+      "pregunta": "Meredith has been tasked with implementing a method by which encryption keys can be shared over a public network for her organization. Which of the following options might she choose?",
+      "opciones": [
+        "CBC",
+        "3DES",
+        "ECDHE",
+        "RSA"
+      ],
+      "respuesta": 2,
+      "explicacion": "The eliptic curve diffie-hellman ephemeral, or ECDHE, option is the only method that is used for sharing encryption keys over a public network. Cipher Block Chaining is a mode of operation for a block cipher. Triple DES (3DES) is a symmetric encryption algorithm. RSA is an asymmetric encryption algorithm. Try to remember the diffie hellman key exchange when seeing DH as part of this one."
+    },
+    {
+      "pregunta": "Theo needs to choose a symmetric encryption algorithm for a new application that he is developing. Which of the following might be an acceptable option?",
+      "opciones": [
+        "SHA",
+        "RSA",
+        "PGP",
+        "AES"
+      ],
+      "respuesta": 3,
+      "explicacion": "AES is the only symmetric encryption algorithm listed. SHA is a hashing algorithm and RSA and PGP are asymmetric."
+    },
+    {
+      "pregunta": "Which of the following is one of the benefits of using session keys and ephemeral keys?",
+      "opciones": [
+        "security through obscurity",
+        "perfect forward secrecy",
+        "key stretching",
+        "non-repudiation"
+      ],
+      "respuesta": 1,
+      "explicacion": "Perfect forward secrecy is the idea that if one session or small subset of the data is compromised, the rest of the data (or sessions) cannot also be compromised because a different encryption key was used to encrypt the data. Security through obscurity is the idea that a system should be secure so long as proprietary information about the system is not made available outside of a small working group. Key stretching is the idea that you can make the resulting message digest or hash more difficult to crack by complicating the process by which you're creating the hash such as salting, peppering, or running the password or passphrase through the algorithm multiple times. Non-repudiation is the idea that someone cannot deny that they have performed a particular action."
+    },
+    {
+      "pregunta": "Nikki wants to implement remote access for employees at her organization to be able to work from home during a pandemic. Which of the following should she ensure that the remote access solution use that she chooses?",
+      "opciones": [
+        "hashing",
+        "digital signatures",
+        "pepper",
+        "session key"
+      ],
+      "respuesta": 3,
+      "explicacion": "A session key should be used by the remote access software that changes each time a user establishes a new connection. This will ensure that even if a session key is cracked, that previous or future session data cannot be compromised."
+    },
+    {
+      "pregunta": "Christina is trying to decide how best to store hashes of user passwords for an application. She feels that just using the standard SHA1 algorithm may not be strong enough. Which of the following might she add to the password being hashed?",
+      "opciones": [
+        "ephemeral key",
+        "MD5",
+        "collision",
+        "salt"
+      ],
+      "respuesta": 3,
+      "explicacion": "A salt is a unique string or set of characters that can be added to a password before the combined string is run through a one-way hashing algorithm. An ephemeral key is a temporary key used for encryption. MD5 is another hashing algorithm. A collision is when more than one set of data will result in the same message digest, or hash, when run through a hashing algorithm."
+    },
+    {
+      "pregunta": "Preston has noticed a user sending quite a few pictures by e-mail to his personal account. He suspects the user is hiding malicious or private information inside of the images, but he cannot decipher what that information may be. Which of the following might the user be using?",
+      "opciones": [
+        "digital signatures",
+        "hashing",
+        "steganography",
+        "key exchange"
+      ],
+      "respuesta": 2,
+      "explicacion": "Steganography is a method of hiding and encrypting information inside of a media file that is extremely difficult to detect or decipher when using the appropriate methods and technologies."
+    },
+    {
+      "pregunta": "Dylan wants to ensure that users in his organization can verify that an e-mail was sent by another user in the organization and that the contents of the e-mails have not been modified or compromised in transit. Which of the following might he choose to implement?",
+      "opciones": [
+        "e-mail encryption",
+        "digital signatures",
+        "steganography",
+        "collisions"
+      ],
+      "respuesta": 1,
+      "explicacion": "If an e-mail is digitally signed, the recipients of the message can verify the sender of the e-mail as well as that the contents of the message have not changed in transit. Encrypting the e-mail will not provide these functions. Steganography is used to hide information in other files to avoid detection. Collisions happen when more than one set of data can be hashed out to the same hash, or message digest."
+    },
+    {
+      "pregunta": "Philip is making plans to upgrade an application server used by multiple teams worldwide. As part of the upgrade, there will be a small amount of downtime that he needs to advertise to certain teams. Which of the following does he need to incorporate into his communication plan?",
+      "opciones": [
+        "a maintenance window",
+        "dependencies involved in the upgrade",
+        "backout plan",
+        "diagrams of system interconnection"
+      ],
+      "respuesta": 0,
+      "explicacion": "Philip should communicate the timeframe of the maintenance window and that the application will potentially be unavailable during part or all of that time."
+    },
+    {
+      "pregunta": "Jake wants to make some modifications to the payroll system. However, he knows that doing so will affect a number of people within the organization and he should get their input before proceeding forward with any changes. Which of the following describes the people who he needs to collect input from?",
+      "opciones": [
+        "stakeholders",
+        "owners",
+        "dependencies",
+        "validators"
+      ],
+      "respuesta": 0,
+      "explicacion": "Anyone who is affected by the changes that may be made to the system would be called stakeholders, a common term used by the project management world."
+    },
+    {
+      "pregunta": "Ben has just made a minor change to the code for one of the company's applications. It tested fine on his machine and in the development environment but when he copied it over to production something wasn't working correctly and there were errors all over the pages. He quickly went back and changed the code manually to undo the changes he made and copied the file back to production. Which of the following, had it been in place, could have saved him a lot of extra effort?",
+      "opciones": [
+        "allow list for who is allowed to copy to production",
+        "unknown environment testing",
+        "deny list to prevent certain people from copying to production",
+        "version control"
+      ],
+      "respuesta": 3,
+      "explicacion": "Version control means you can keep multiple copies of individual files so that in the case of any errors or if something goes wrong, you can easily revert back to the last known good version of that file."
+    },
+    {
+      "pregunta": "Which of the following are the three components of AAA?",
+      "opciones": [
+        "accounting, aggregation, auditing",
+        "aggregation, authentication, authorization",
+        "authorization, auditing, accounting",
+        "authentication, authorization, accounting"
+      ],
+      "respuesta": 3,
+      "explicacion": "AAA is composed of authentication, authorization, and accounting."
+    },
+    {
+      "pregunta": "Fictional Corp wants to install a lighting system in the hallways that will automatically turn out when nobody is present. Which of the following might be used in conjunction with the lighting system to provide this capability?",
+      "opciones": [
+        "asset tracking tags",
+        "Diameter",
+        "motion detection",
+        "RADIUS"
+      ],
+      "respuesta": 2,
+      "explicacion": "Motion detection can be used to trigger lights to turn on with a timer that will automatically cut them off after there has been no motion for a set period of time. Asset tracking tags can be used for inventory tracking of equipment. RADIUS and Diameter are both protocols that are related to AAA."
+    },
+    {
+      "pregunta": "James has just returned from a security conference where he learned about a technique that some companies use in order to distract attackers. It consists of a small group of servers that contain fake information and are used to lure the attacker to spend their time trying to exploit those servers rather than the actual servers containing confidenial and proprietary information. Which of the following best describes the technique that James learned about?",
+      "opciones": [
+        "DMZ",
+        "rogue access point",
+        "evil twin",
+        "honeynet"
+      ],
+      "respuesta": 3,
+      "explicacion": "A honeynet is a group of honeypots on a network and is used to lure an attacker towards them instead of the real infrastructure within an organization. They may also be used to watch the methods that the attackers are using as part of research into new attack vectors and techniques."
+    },
+    {
+      "pregunta": "Javier has just installed a new server on his company's network that is meant to act as a decoy. In the event that an attacker is able to gain access to his company's network, the decoy should attract the attacker and alert administrators that there is activity so that they can watch the methods that the attacker is using to try to gain access. They may also want to keep the attacker busy with that system so the attacker doesn't try and compromise or exploit other systems while they work on blocking the traffic from the attacker's IP address. Which of the following has Javier installed?",
+      "opciones": [
+        "DMZ",
+        "rogue access point",
+        "evil twin",
+        "honeypot"
+      ],
+      "respuesta": 3,
+      "explicacion": "A honeypot is a device or system that is installed on a network as a decoy. It should have real functionality, but fake data so that if the attacker is able to gain access to it, real confidential data is not compromised."
+    },
+    {
+      "pregunta": "Peter has just returned from a cybersecurity conference where he was learning about an IPS that would automatically enact new firewall rules when suspicious traffic was discovered. Which of the following describes the type of control he learned about?",
+      "opciones": [
+        "Detective",
+        "Corrective",
+        "Compensating",
+        "Physical"
+      ],
+      "respuesta": 1,
+      "explicacion": "A corrective control is one which is able to mitigate an incident as soon as it occurs."
+    },
+    {
+      "pregunta": "Kayla has just received the designs for the new building that her company is moving into. She requested that several technology storage areas have deadbolt locks installed to prevent unauthorized access but still make it easy enough to hand off a key to someone in the case that someone legitimately needs access. Which of the following describes the control type she chose for the storage areas?",
+      "opciones": [
+        "Operational",
+        "Physical",
+        "Managerial",
+        "Technical"
+      ],
+      "respuesta": 1,
+      "explicacion": "A physical control includes door locks and other tangible types of access control."
+    },
+    {
+      "pregunta": "Sanjay has just posted signage at the driveway to the company's offices that tresspassing is prohibited and that unauthorized persons will be prosecuted to the fullest extent of the law. Which of the following types of controls has he put into place?",
+      "opciones": [
+        "Deterrent",
+        "Detective",
+        "Corrective",
+        "Technical"
+      ],
+      "respuesta": 0,
+      "explicacion": "Signage is considered a deterrent control. While it may stop some people, it obviously won't stop everyone. Thus, other forms of controls should be put into place as well."
+    },
+    {
+      "pregunta": "Addison wants to implement a method of interactively checking the status of a certificate rather than downloading the entire list from a certificate authority. Which of the following might she choose to deploy?",
+      "opciones": [
+        "CRL",
+        "CA",
+        "CSR",
+        "OCSP"
+      ],
+      "respuesta": 3,
+      "explicacion": "The online certificate status protocol allows for interactively checking the status of a certificate. The other method used to validate the status of a certificate is a certificate revocation list, or CRL, which downloads the list of revoked certificates from the certificate authority. While she would be deploying a certificate authority, the question is really asking about which method she is going to be using for certificate status checking."
+    },
+    {
+      "pregunta": "Adele wants to deploy a certificate to cover her company's top level domain name as well as any subdomains. Which of the following types of certificates might she choose to deploy?",
+      "opciones": [
+        "stapled",
+        "pinned",
+        "extended validation",
+        "wildcard"
+      ],
+      "respuesta": 3,
+      "explicacion": "A wildcard certificate can be used to cover a domain name as well as any subdomains as well. An asterisk is typically used as a wildcard, so you might see it listed as *.domain.com. These are common for sites that have many domain names which may change or be added to frequently, so you don't have to issue a certificate for each one individually."
+    }
+  ]
+}
