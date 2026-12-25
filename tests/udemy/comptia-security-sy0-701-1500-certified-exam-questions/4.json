@@ -1,0 +1,2757 @@
+{
+  "titulo": "CompTIA Security+ SY0-701 1500 Certified Exam Questions — Test 4",
+  "procedencia": "Udemy — CompTIA Security+ SY0-701 1500 Certified Exam Questions",
+  "descripcion": "Batería de práctica 4 para la preparación del examen CompTIA Security+ SY0-701.",
+  "preguntas": [
+    {
+      "pregunta": "An analyst observes a high volume of outbound network traffic to a known command-and-control server from a single internal host. Which phase of the incident response lifecycle is the analyst currently supporting?",
+      "opciones": [
+        "Preparation",
+        "Detection and analysis",
+        "Containment, eradication, and recovery",
+        "Post-incident activity"
+      ],
+      "respuesta": 1,
+      "explicacion": "Identifying and correlating observed traffic with threat intelligence to confirm a potential incident falls within the detection and analysis phase. This phase focuses on validating alerts and determining the scope of an event. The other phases occur before or after this analytical work."
+    },
+    {
+      "pregunta": "During an investigation, an analyst needs to preserve the contents of a running Windows system's memory without altering the state of the system. Which tool or technique is most appropriate?",
+      "opciones": [
+        "Full disk encryption",
+        "Memory dump utility",
+        "Antivirus scan",
+        "File system check"
+      ],
+      "respuesta": 1,
+      "explicacion": "A memory dump utility captures volatile memory contents from a live system. This action preserves ephemeral data such as running processes and network connections for later analysis. Encryption and scanning do not preserve memory contents."
+    },
+    {
+      "pregunta": "A security team receives an alert for a user account that failed authentication 50 times in one minute. Which type of analysis focuses on correlating this event with other logs from the same source IP?",
+      "opciones": [
+        "Protocol analysis",
+        "Log aggregation and correlation",
+        "Reverse engineering",
+        "Risk assessment"
+      ],
+      "respuesta": 1,
+      "explicacion": "Log aggregation and correlation combines events from multiple sources to identify patterns, such as repeated authentication failures from one IP. This helps confirm brute-force activity. The other options do not describe cross-source event pattern detection."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of a SIEM system in security operations?",
+      "opciones": [
+        "Replacing the network firewall",
+        "Centralizing log data for analysis and alerting",
+        "Encrypting all outbound email",
+        "Managing endpoint patch installations"
+      ],
+      "respuesta": 1,
+      "explicacion": "A SIEM aggregates and normalizes logs from many sources to enable centralized monitoring, correlation, and alerting. It does not replace security controls like firewalls or patch management tools. Its core value is visibility and analysis."
+    },
+    {
+      "pregunta": "An organization wants to proactively search for indicators of compromise that have not triggered existing alerts. Which activity best describes this effort?",
+      "opciones": [
+        "Vulnerability scanning",
+        "Threat hunting",
+        "Penetration testing",
+        "Tabletop exercise"
+      ],
+      "respuesta": 1,
+      "explicacion": "Threat hunting involves proactively querying systems and logs to find hidden threats that evade automated detection. It is an analyst-driven activity, unlike scanning or testing. Tabletop exercises are training activities, not active searches."
+    },
+    {
+      "pregunta": "Which type of digital evidence is most volatile and should typically be collected first from a live system?",
+      "opciones": [
+        "Archived log files",
+        "Hard drive backup",
+        "Contents of RAM",
+        "Configuration files on disk"
+      ],
+      "respuesta": 2,
+      "explicacion": "RAM contents are highly volatile and can be lost when a system is powered off or rebooted. The order of volatility principle prioritizes capturing memory before less volatile data such as disk files. Logs and configs on disk persist longer."
+    },
+    {
+      "pregunta": "During containment of a compromised web server, an analyst needs to prevent the server from communicating externally while still allowing local investigation. Which action best achieves this?",
+      "opciones": [
+        "Wiping the server disk",
+        "Disconnecting the network cable",
+        "Implementing a network isolation rule",
+        "Disabling all user accounts"
+      ],
+      "respuesta": 2,
+      "explicacion": "A network isolation rule, such as a firewall or network segment change, blocks external traffic but permits controlled internal access for investigation. Disconnecting the cable fully stops all network access, which may hinder analysis. Wiping destroys evidence."
+    },
+    {
+      "pregunta": "Which document typically outlines the step-by-step technical procedures for responding to a ransomware outbreak?",
+      "opciones": [
+        "Acceptable use policy",
+        "Business continuity plan",
+        "Incident response playbook",
+        "Service level agreement"
+      ],
+      "respuesta": 2,
+      "explicacion": "An incident response playbook contains detailed, scenario-specific technical steps for handling types of incidents such as ransomware. Policies and agreements define rules or expectations, not operational procedures. Business continuity plans address broader recovery."
+    },
+    {
+      "pregunta": "When analyzing a potentially malicious email attachment, an analyst runs the file in an isolated environment to observe its behavior. What is this technique called?",
+      "opciones": [
+        "Static analysis",
+        "Dynamic analysis",
+        "Fuzzing",
+        "Code signing"
+      ],
+      "respuesta": 1,
+      "explicacion": "Running a file in a sandbox to observe system changes, network calls, and process behavior is dynamic analysis. Static analysis examines code without executing it. Fuzzing and code signing are unrelated to observing runtime behavior."
+    },
+    {
+      "pregunta": "An incident responder must remove a persistent backdoor from a compromised Linux server and apply the missing patch that allowed initial access. Which phase of response includes applying the patch?",
+      "opciones": [
+        "Detection",
+        "Eradication",
+        "Preparation",
+        "Identification"
+      ],
+      "respuesta": 1,
+      "explicacion": "Eradication involves removing malicious artifacts and addressing the root cause of compromise, such as applying missing security patches. Detection and identification confirm the incident. Preparation occurs before an incident."
+    },
+    {
+      "pregunta": "Which term describes a documented, approved method for handling a security event that occurs repeatedly in an organization?",
+      "opciones": [
+        "Runbook",
+        "Audit report",
+        "Risk register",
+        "Penetration test"
+      ],
+      "respuesta": 0,
+      "explicacion": "A runbook is a collection of documented, repeatable procedures for routine operational tasks or recurring security events. It provides consistent technical guidance for responders. The other options do not describe operational procedure documents."
+    },
+    {
+      "pregunta": "During log review, an analyst sees a large number of DNS queries for randomly generated subdomains of a single domain. Which technique does this behavior most likely indicate?",
+      "opciones": [
+        "DNS tunneling",
+        "ARP spoofing",
+        "SQL injection",
+        "Cross-site scripting"
+      ],
+      "respuesta": 0,
+      "explicacion": "Random subdomain queries to one domain are a strong indicator of DNS tunneling, where data is encoded in DNS requests. ARP spoofing and web attacks do not generate this DNS pattern. DNS tunneling often bypasses basic egress filters."
+    },
+    {
+      "pregunta": "Which of the following is the best example of a preventive control in an incident response context?",
+      "opciones": [
+        "Reviewing weekly firewall logs",
+        "Segmenting the network to limit lateral movement",
+        "Restoring files from backup after a malware infection",
+        "Creating a forensic image of a disk"
+      ],
+      "respuesta": 1,
+      "explicacion": "Network segmentation prevents or limits the spread of an incident before it occurs. Reviewing logs is a detective control. Restoring backups and imaging a disk are recovery and investigative actions."
+    },
+    {
+      "pregunta": "A vulnerability scan reports a missing security update on a database server. According to standard remediation workflow, what should be the first step?",
+      "opciones": [
+        "Immediately deploy the patch to production",
+        "Validate the finding and assess operational risk",
+        "Shut down the database server",
+        "Reimage the server from scratch"
+      ],
+      "respuesta": 1,
+      "explicacion": "Validating scan results and assessing risk helps avoid false positives and unintended downtime. Directly patching or shutting down systems without validation is operationally risky. Reimaging is excessive for a single missing patch."
+    },
+    {
+      "pregunta": "Which phase of the incident response lifecycle focuses on identifying improvements in processes, controls, and response procedures after an incident?",
+      "opciones": [
+        "Preparation",
+        "Detection and analysis",
+        "Containment",
+        "Post-incident activity"
+      ],
+      "respuesta": 3,
+      "explicacion": "Post-incident activity, including lessons learned reviews, identifies process and control improvements. Preparation builds readiness before an incident. Detection and containment address active response steps."
+    },
+    {
+      "pregunta": "An analyst needs to collect evidence from a Linux server in a forensically sound manner. Which command line action helps document the order in which evidence operations occurred?",
+      "opciones": [
+        "Running a port scan",
+        "Using a write blocker",
+        "Maintaining a chain of custody",
+        "Calculating a hash before and after copying"
+      ],
+      "respuesta": 2,
+      "explicacion": "Chain of custody documentation records who handled evidence, when, and what operations were performed, preserving integrity and order. Write blockers and hashing preserve integrity but do not document the sequence of actions. Port scanning is not an evidence handling activity."
+    },
+    {
+      "pregunta": "Which of the following best describes a false negative in security monitoring?",
+      "opciones": [
+        "A benign event is classified as malicious",
+        "A malicious event is not detected",
+        "An alert is generated correctly",
+        "A duplicate alert is suppressed"
+      ],
+      "respuesta": 1,
+      "explicacion": "A false negative occurs when security controls fail to identify actual malicious activity. A false positive is a benign event classified as malicious. Correct alerts and suppressed duplicates are not false negatives."
+    },
+    {
+      "pregunta": "An organization wants to identify known vulnerabilities in its externally facing web applications without exploiting them. Which activity is most appropriate?",
+      "opciones": [
+        "Red team exercise",
+        "Vulnerability scanning",
+        "Digital forensics",
+        "Threat hunting"
+      ],
+      "respuesta": 1,
+      "explicacion": "Vulnerability scanning identifies known flaws such as outdated software or misconfigurations without exploiting them. Red team exercises simulate attacks by exploiting weaknesses. Forensics and threat hunting are investigative activities."
+    },
+    {
+      "pregunta": "What is the primary reason for preserving the order of volatility during evidence collection?",
+      "opciones": [
+        "To minimize cost of tools",
+        "To capture data that is most likely to change or disappear first",
+        "To satisfy firewall logging requirements",
+        "To reduce the amount of storage needed"
+      ],
+      "respuesta": 1,
+      "explicacion": "Volatile data such as memory and network state changes quickly and can be lost, so it must be collected before more stable data. This ensures the most fragile evidence is preserved. Cost and storage are not primary reasons."
+    },
+    {
+      "pregunta": "During alert triage, an analyst determines that an alert for malware was triggered by a known safe internal application. What should the analyst do?",
+      "opciones": [
+        "Escalate to the incident response team",
+        "Classify the alert as a false positive",
+        "Immediately isolate the host",
+        "Reimage the workstation"
+      ],
+      "respuesta": 1,
+      "explicacion": "When a benign application matches a detection signature, the alert is a false positive and should be documented as such. Escalation and isolation are appropriate only for true positive incidents. Reimaging is unnecessary for a safe application."
+    },
+    {
+      "pregunta": "Which log source records authentication attempts to a Microsoft Windows server?",
+      "opciones": [
+        "Web server access log",
+        "DNS query log",
+        "Security event log",
+        "NetFlow export"
+      ],
+      "respuesta": 2,
+      "explicacion": "The Windows Security event log records logon and authentication events, including successes and failures. Web, DNS, and NetFlow logs capture different types of activity. Security logs are the primary source for authentication events."
+    },
+    {
+      "pregunta": "A user reports that their workstation is displaying a message demanding payment to unlock files. Which type of incident is this?",
+      "opciones": [
+        "Phishing",
+        "Ransomware",
+        "DDoS",
+        "Insider threat"
+      ],
+      "respuesta": 1,
+      "explicacion": "A ransom demand to unlock files is the defining characteristic of ransomware. Phishing is a delivery method, not the payload outcome. DDoS and insider threats do not create ransom messages for file decryption."
+    },
+    {
+      "pregunta": "Which of the following is the most reliable method to confirm the integrity of a forensic image?",
+      "opciones": [
+        "File size comparison",
+        "Timestamp comparison",
+        "Cryptographic hash comparison",
+        "Manual file count"
+      ],
+      "respuesta": 2,
+      "explicacion": "Comparing a cryptographic hash of the original and copied image verifies that the copy is bit-for-bit identical. File size and timestamps can change or be manipulated. Hash comparison is the standard forensic integrity check."
+    },
+    {
+      "pregunta": "An analyst reviews network flows and sees an internal host making thousands of connection attempts to many ports on a single server. Which technique is this host most likely using?",
+      "opciones": [
+        "Web scraping",
+        "Port scanning",
+        "DNS spoofing",
+        "Load balancing"
+      ],
+      "respuesta": 1,
+      "explicacion": "Multiple connection attempts across many ports is the classic signature of port scanning activity. Web scraping targets HTTP pages. DNS spoofing and load balancing do not generate connection sweeps across ports."
+    },
+    {
+      "pregunta": "What is the primary objective of the containment phase?",
+      "opciones": [
+        "Identify the root cause",
+        "Limit the damage of an incident",
+        "Restore normal business operations",
+        "Document lessons learned"
+      ],
+      "respuesta": 1,
+      "explicacion": "Containment focuses on stopping the spread or impact of an incident while preserving evidence. Root cause identification occurs during detection and eradication. Restoration and lessons learned come later."
+    },
+    {
+      "pregunta": "Which type of analysis uses previously observed attacker behavior and tools to recognize a specific known malicious pattern?",
+      "opciones": [
+        "Signature-based detection",
+        "Anomaly-based detection",
+        "Behavioral analytics",
+        "Protocol decoding"
+      ],
+      "respuesta": 0,
+      "explicacion": "Signature-based detection matches known patterns such as file hashes or byte sequences of malware. Anomaly detection identifies deviations from a baseline. Behavioral analytics focuses on user and entity behavior over time."
+    },
+    {
+      "pregunta": "An organization wants to reduce the time between an attacker gaining access and the organization becoming aware of it. Which metric best reflects this goal?",
+      "opciones": [
+        "Mean time to recover",
+        "Mean time to detect",
+        "Mean time between failures",
+        "Mean time to patch"
+      ],
+      "respuesta": 1,
+      "explicacion": "Mean time to detect measures how long it takes to discover an incident after it begins. Reducing this metric directly supports earlier awareness. The other metrics measure different operational outcomes."
+    },
+    {
+      "pregunta": "During evidence handling, an analyst labels a hard drive with the date, time, and their initials after creating a forensic image. Which principle does this support?",
+      "opciones": [
+        "Least privilege",
+        "Chain of custody",
+        "Separation of duties",
+        "Defense in depth"
+      ],
+      "respuesta": 1,
+      "explicacion": "Labeling and documenting who handles evidence and when supports chain of custody, which proves evidence integrity. Least privilege and separation of duties are access control principles. Defense in depth is a layered security strategy."
+    },
+    {
+      "pregunta": "Which command can be used on a Linux system to display currently running processes during a live forensic investigation?",
+      "opciones": [
+        "ls",
+        "ps",
+        "df",
+        "cat"
+      ],
+      "respuesta": 1,
+      "explicacion": "The ps command lists currently running processes, which is critical volatile evidence on a Linux system. ls lists files, df shows disk usage, and cat displays file contents. Process information helps identify malicious activity."
+    },
+    {
+      "pregunta": "A security team wants to verify that a newly configured IDS is generating alerts for a known malicious payload. Which type of test is most appropriate?",
+      "opciones": [
+        "Stress test",
+        "Failover test",
+        "Detection validation",
+        "Load balancing test"
+      ],
+      "respuesta": 2,
+      "explicacion": "Detection validation confirms that monitoring controls correctly trigger alerts for known malicious activity. Stress and failover tests measure performance and availability, not detection accuracy. Load balancing tests are unrelated to intrusion detection."
+    },
+    {
+      "pregunta": "Which of the following is the most appropriate way to handle a suspected compromised mobile device during an incident?",
+      "opciones": [
+        "Turn it off and store it in a drawer",
+        "Isolate it from the network and preserve its state",
+        "Perform a factory reset",
+        "Copy all personal files to cloud storage"
+      ],
+      "respuesta": 1,
+      "explicacion": "Isolating the device from the network prevents remote wiping or further attacker access while preserving evidence. Turning it off may trigger encryption or lose volatile data. Factory reset destroys evidence."
+    },
+    {
+      "pregunta": "An analyst identifies a suspicious IP address in multiple logs. To determine whether this IP is a known malicious indicator, the analyst should use which resource?",
+      "opciones": [
+        "Vulnerability database",
+        "Threat intelligence feed",
+        "Asset inventory",
+        "Patch management system"
+      ],
+      "respuesta": 1,
+      "explicacion": "Threat intelligence feeds provide known malicious indicators such as IP addresses, domains, and file hashes. Vulnerability databases list software flaws. Asset inventories and patch systems do not map reputations of external IPs."
+    },
+    {
+      "pregunta": "Which type of scan is least likely to disrupt a production server while checking for known vulnerabilities?",
+      "opciones": [
+        "Credentialed vulnerability scan",
+        "Denial-of-service test",
+        "Network stress test",
+        "Port knocking sequence"
+      ],
+      "respuesta": 0,
+      "explicacion": "A credentialed vulnerability scan uses authenticated access to enumerate configuration and patch levels with minimal disruptive traffic. Denial-of-service and stress tests intentionally generate disruptive loads. Port knocking is an access technique, not a scan."
+    },
+    {
+      "pregunta": "What is the purpose of a playbook in an incident response program?",
+      "opciones": [
+        "Define roles for the board of directors",
+        "Provide structured technical response steps for specific scenarios",
+        "Replace all security monitoring tools",
+        "Audit financial transactions"
+      ],
+      "respuesta": 1,
+      "explicacion": "Incident response playbooks provide repeatable, scenario-specific technical steps to guide responders. They improve consistency and speed during incidents. They do not replace monitoring tools or serve governance functions."
+    },
+    {
+      "pregunta": "When an analyst suspects that an endpoint is infected with a rootkit, which type of analysis is most likely to reveal hidden processes and hooks?",
+      "opciones": [
+        "Memory analysis",
+        "Port scan of the endpoint",
+        "Review of web proxy logs",
+        "Vulnerability scanning of the endpoint"
+      ],
+      "respuesta": 0,
+      "explicacion": "Rootkits often hide processes and hooks from the operating system, but memory analysis can reveal these artifacts. Port scanning and proxy logs do not expose rootkit behavior. Vulnerability scanning identifies weaknesses, not active infections."
+    },
+    {
+      "pregunta": "Which of the following is the most appropriate initial action after identifying a compromised user account?",
+      "opciones": [
+        "Reimage the user's workstation",
+        "Disable the account",
+        "Block all network traffic",
+        "Delete all shared drives"
+      ],
+      "respuesta": 1,
+      "explicacion": "Disabling the compromised account prevents further attacker use while preserving the account and related logs for investigation. Reimaging a workstation may not stop account abuse if credentials are known. Blocking all network traffic is overly broad."
+    },
+    {
+      "pregunta": "During a post-incident review, the team identifies that the SIEM did not have a correlation rule for the attack path. Which phase of the incident response lifecycle does this feedback improve?",
+      "opciones": [
+        "Preparation",
+        "Detection and analysis",
+        "Containment",
+        "Eradication"
+      ],
+      "respuesta": 0,
+      "explicacion": "Updating detection capabilities and playbooks based on lessons learned improves readiness for future incidents, which is part of preparation. Detection and analysis uses existing rules. The other phases focus on active response and recovery."
+    },
+    {
+      "pregunta": "Which of the following is a primary purpose of network flow analysis in security monitoring?",
+      "opciones": [
+        "Decrypting HTTPS payloads",
+        "Summarizing traffic patterns between hosts",
+        "Storing full packet payloads indefinitely",
+        "Enforcing user access policies"
+      ],
+      "respuesta": 1,
+      "explicacion": "Network flow analysis summarizes metadata such as source, destination, ports, and byte counts to reveal traffic patterns. It does not decrypt payloads or enforce access policies. Full packet capture stores payloads, but flows summarize metadata."
+    },
+    {
+      "pregunta": "A security analyst receives a subpoena for digital records related to an incident. What should be the analyst's primary concern when responding?",
+      "opciones": [
+        "Deleting unrelated files",
+        "Preserving evidence integrity",
+        "Contacting the attacker",
+        "Updating the firewall rules"
+      ],
+      "respuesta": 1,
+      "explicacion": "Legal requests require that evidence remains intact, unaltered, and properly documented. Preserving integrity ensures admissibility. Deleting files or contacting attackers could compromise evidence and violate legal obligations."
+    },
+    {
+      "pregunta": "Which of the following best describes the purpose of a tabletop exercise in an incident response program?",
+      "opciones": [
+        "Test technical exploit code",
+        "Simulate a scenario through discussion to validate response procedures",
+        "Restore systems from backup",
+        "Generate network traffic for stress testing"
+      ],
+      "respuesta": 1,
+      "explicacion": "Tabletop exercises are discussion-based simulations that walk through a scenario to validate plans and roles. They do not involve live systems or exploit code. Restoration and stress testing are operational activities."
+    },
+    {
+      "pregunta": "An endpoint detection and response tool flags a process that injected code into another running process. Which type of malicious behavior is most consistent with this finding?",
+      "opciones": [
+        "SQL injection",
+        "Process injection",
+        "Buffer overflow",
+        "Cross-site scripting"
+      ],
+      "respuesta": 1,
+      "explicacion": "Process injection is a technique where malware inserts code into a running process to evade detection or gain privileges. SQL injection and cross-site scripting target web applications. Buffer overflow is a memory corruption technique, not process injection."
+    },
+    {
+      "pregunta": "Which of the following is the most important reason to synchronize clocks across all systems in an enterprise?",
+      "opciones": [
+        "Reduce CPU usage",
+        "Enable accurate timeline correlation of events",
+        "Eliminate the need for backups",
+        "Prevent password reuse"
+      ],
+      "respuesta": 1,
+      "explicacion": "Consistent timestamps allow analysts to correlate events across systems into a single timeline. Without clock synchronization, event ordering may be unreliable. The other options are unrelated to time synchronization."
+    },
+    {
+      "pregunta": "During an investigation, an analyst must preserve the contents of a hard drive from a suspect system. Which device should be used when connecting the drive to a forensic workstation?",
+      "opciones": [
+        "USB hub",
+        "Write blocker",
+        "KVM switch",
+        "Network tap"
+      ],
+      "respuesta": 1,
+      "explicacion": "A write blocker prevents the forensic workstation from modifying the source drive during imaging or analysis. This preserves evidence integrity. Hubs, KVM switches, and taps do not block write operations."
+    },
+    {
+      "pregunta": "Which of the following is a common indicator of a phishing email?",
+      "opciones": [
+        "Message is digitally signed",
+        "Domain name closely resembles a legitimate domain",
+        "Email includes the recipient's full name",
+        "Message arrives during business hours"
+      ],
+      "respuesta": 1,
+      "explicacion": "Look-alike domains are frequently used in phishing to imitate trusted organizations. Digital signatures and personalization are not common phishing indicators by themselves. Timing of delivery does not indicate phishing."
+    },
+    {
+      "pregunta": "What is the primary function of endpoint detection and response tools?",
+      "opciones": [
+        "Providing network firewall services",
+        "Monitoring endpoints for malicious activity and supporting investigation",
+        "Managing user identities",
+        "Encrypting files at rest"
+      ],
+      "respuesta": 1,
+      "explicacion": "EDR tools continuously monitor endpoint activity, detect malicious behavior, and provide investigation and response capabilities. They complement network and identity controls but do not replace them. Encryption is a separate endpoint control."
+    },
+    {
+      "pregunta": "After confirming a ransomware infection on several servers, the response team decides to disconnect all affected systems from the network. Which phase does this action represent?",
+      "opciones": [
+        "Preparation",
+        "Detection",
+        "Containment",
+        "Recovery"
+      ],
+      "respuesta": 2,
+      "explicacion": "Disconnecting infected systems limits the spread of ransomware and protects other assets, which is containment. Detection confirmed the infection. Recovery restores services after the threat is neutralized."
+    },
+    {
+      "pregunta": "Which log source is most useful for identifying a user's attempts to access files they are not authorized to view?",
+      "opciones": [
+        "DHCP logs",
+        "File access audit logs",
+        "Firewall traffic logs",
+        "DNS query logs"
+      ],
+      "respuesta": 1,
+      "explicacion": "File access audit logs record attempts to read, write, or modify files, including denied attempts. DHCP, firewall, and DNS logs do not capture file-level authorization outcomes. These logs support insider threat investigations."
+    },
+    {
+      "pregunta": "During a forensic investigation, an analyst creates a duplicate of a suspect drive and then calculates a hash of both the original and the duplicate. What is the purpose of this step?",
+      "opciones": [
+        "Encrypt the evidence",
+        "Verify the duplicate is an exact copy",
+        "Identify the owner of the drive",
+        "Recover deleted files"
+      ],
+      "respuesta": 1,
+      "explicacion": "If the hash values match, the duplicate is a bit-for-bit exact copy of the original. This step establishes forensic integrity before analysis. Hashing does not encrypt, identify ownership, or recover files."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of a security information and event management correlation rule?",
+      "opciones": [
+        "Block malicious IP addresses automatically",
+        "Detect patterns across multiple events that indicate a threat",
+        "Encrypt log data in transit",
+        "Assign IP addresses to endpoints"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correlation rules link multiple events, often from different sources, to identify a pattern that individual events might not reveal. This enables detection of complex attacks. SIEMs may trigger responses, but correlation itself is analytical."
+    },
+    {
+      "pregunta": "An organization experiences repeated failed authentication attempts for many user accounts from a single external IP. Which type of attack is most likely occurring?",
+      "opciones": [
+        "Brute-force attack",
+        "DDoS attack",
+        "SQL injection",
+        "Man-in-the-middle attack"
+      ],
+      "respuesta": 0,
+      "explicacion": "Repeated failed attempts for many usernames from one source is a classic brute-force or password-spray pattern. DDoS attacks overwhelm resources. SQL injection and man-in-the-middle attacks do not create mass login failures."
+    },
+    {
+      "pregunta": "Which action is most appropriate during the preparation phase of incident response?",
+      "opciones": [
+        "Restoring affected files",
+        "Conducting regular tabletop exercises",
+        "Isolating a compromised host",
+        "Removing malware from a server"
+      ],
+      "respuesta": 1,
+      "explicacion": "Preparation includes developing plans, building tools, and training staff through exercises. Restoration, isolation, and malware removal occur during active incident response phases. Preparation happens before incidents occur."
+    },
+    {
+      "pregunta": "An analyst needs to determine which process on a Windows endpoint established a suspicious outbound connection. Which data source is most directly useful?",
+      "opciones": [
+        "System event log",
+        "Endpoint network connection log",
+        "DNS resolver cache",
+        "File access audit log"
+      ],
+      "respuesta": 1,
+      "explicacion": "Endpoint network connection logs record process-to-network mappings, such as which process initiated a connection. System event logs and DNS caches do not directly map processes to connections. File access logs track file activity."
+    },
+    {
+      "pregunta": "Which of the following is a key characteristic of an advanced persistent threat compared to conventional malware?",
+      "opciones": [
+        "Requires user interaction for every action",
+        "Operates over a long period with stealthy, targeted objectives",
+        "Always uses a worm to spread",
+        "Only targets consumer devices"
+      ],
+      "respuesta": 1,
+      "explicacion": "Advanced persistent threats are known for long-term presence, stealth, and targeted goals, often against specific organizations. Conventional malware may be opportunistic and less targeted. They do not always use worms or target consumers."
+    },
+    {
+      "pregunta": "During incident triage, an analyst sees an alert for a known malicious file hash on a workstation. The host is critical and cannot be taken offline. Which containment action is most appropriate?",
+      "opciones": [
+        "Reimage the host",
+        "Disable the host's network adapter",
+        "Block outbound traffic from the host except to required services",
+        "Format the hard drive"
+      ],
+      "respuesta": 2,
+      "explicacion": "Restricting outbound traffic limits attacker command and control while allowing essential functions. Reimaging and formatting destroy evidence and availability. Disabling the network adapter fully may disrupt critical services."
+    },
+    {
+      "pregunta": "What is the primary reason to retain log data for an extended period?",
+      "opciones": [
+        "Increase network throughput",
+        "Support investigations and compliance requirements",
+        "Reduce storage costs",
+        "Eliminate the need for security alerts"
+      ],
+      "respuesta": 1,
+      "explicacion": "Retained logs provide historical data for investigations, audits, and regulatory compliance. Longer retention increases storage needs and does not improve throughput or replace alerting. Compliance often mandates retention periods."
+    },
+    {
+      "pregunta": "Which type of malware is designed to provide an attacker with ongoing remote access to a compromised system?",
+      "opciones": [
+        "Ransomware",
+        "Adware",
+        "Remote access trojan",
+        "Wiper"
+      ],
+      "respuesta": 2,
+      "explicacion": "A remote access trojan opens a backdoor for continued remote control. Ransomware encrypts files, adware displays ads, and a wiper destroys data. Backdoor persistence is the defining purpose of a remote access trojan."
+    },
+    {
+      "pregunta": "A vulnerability scan reports a finding that cannot be confirmed by manual review and does not affect the scanned system. How should this be classified?",
+      "opciones": [
+        "True positive",
+        "False positive",
+        "False negative",
+        "True negative"
+      ],
+      "respuesta": 1,
+      "explicacion": "A finding that is reported by a scan but not actually present is a false positive. A true positive is a real vulnerability. A false negative is a real vulnerability not reported."
+    },
+    {
+      "pregunta": "Which of the following is an example of a detection control in a security operations center?",
+      "opciones": [
+        "Network segmentation",
+        "SIEM correlation rule",
+        "Disk encryption",
+        "Security awareness training"
+      ],
+      "respuesta": 1,
+      "explicacion": "SIEM correlation rules analyze logs to detect potential security incidents. Network segmentation and disk encryption are preventive controls. Security awareness training is a preventive administrative control."
+    },
+    {
+      "pregunta": "During a live Linux investigation, an analyst wants to capture a copy of physical memory. Which approach is most appropriate?",
+      "opciones": [
+        "Copy the /etc/passwd file",
+        "Use a memory acquisition tool",
+        "Run a vulnerability scan",
+        "Review shell history"
+      ],
+      "respuesta": 1,
+      "explicacion": "A memory acquisition tool captures physical memory contents for analysis of volatile data. Copying files or reviewing history does not preserve RAM. A vulnerability scan is unrelated to evidence collection."
+    },
+    {
+      "pregunta": "Which phase of incident response involves restoring affected systems to normal operation and verifying they function properly?",
+      "opciones": [
+        "Containment",
+        "Eradication",
+        "Recovery",
+        "Preparation"
+      ],
+      "respuesta": 2,
+      "explicacion": "Recovery returns systems to business as usual after threats are removed and vulnerabilities addressed. Containment limits damage, while eradication removes the threat. Preparation occurs before incidents."
+    },
+    {
+      "pregunta": "An analyst wants to identify every occurrence of a specific suspicious IP address across all stored logs. Which SIEM capability is most helpful?",
+      "opciones": [
+        "Dashboard customization",
+        "Search and query",
+        "User role mapping",
+        "Data source plugin"
+      ],
+      "respuesta": 1,
+      "explicacion": "SIEM search and query capabilities allow analysts to search across indexed logs for a specific value such as an IP address. Dashboards display summaries but do not perform detailed searches. Role mapping and plugins are configuration features."
+    },
+    {
+      "pregunta": "Which of the following best describes an indicator of compromise?",
+      "opciones": [
+        "A patch that has been applied successfully",
+        "A forensic artifact that indicates a security breach",
+        "A policy that prohibits unauthorized access",
+        "A backup file that has been verified"
+      ],
+      "respuesta": 1,
+      "explicacion": "An indicator of compromise is a piece of evidence, such as a malicious file hash or suspicious registry key, that points to a security breach. Patches, policies, and backups are not evidence of compromise. IOCs support detection and investigation."
+    },
+    {
+      "pregunta": "During evidence collection, an analyst mishandles a hard drive and corrupts its data. Which principle has been violated?",
+      "opciones": [
+        "Least privilege",
+        "Evidence integrity",
+        "Defense in depth",
+        "Separation of duties"
+      ],
+      "respuesta": 1,
+      "explicacion": "Evidence integrity means evidence must remain unaltered and intact. Corruption from mishandling violates that principle. Least privilege and separation of duties are access control concepts. Defense in depth is a layered security approach."
+    },
+    {
+      "pregunta": "Which of the following is the primary benefit of using a centralized log management solution?",
+      "opciones": [
+        "Eliminates the need for endpoint security",
+        "Provides a single location for collecting, storing, and analyzing logs",
+        "Automatically patches all vulnerabilities",
+        "Encrypts all network traffic"
+      ],
+      "respuesta": 1,
+      "explicacion": "Centralized log management aggregates logs into one location, making analysis, retention, and correlation easier. It does not replace endpoint security or patch management. Encryption of network traffic is a separate function."
+    },
+    {
+      "pregunta": "An incident response team is handling a confirmed data exfiltration. Which action should be taken first?",
+      "opciones": [
+        "Recover the lost data",
+        "Contain the active exfiltration",
+        "Conduct a lessons learned review",
+        "Notify the media"
+      ],
+      "respuesta": 1,
+      "explicacion": "Containing active exfiltration stops further data loss before recovery or reporting activities. Lessons learned occur after the incident. Media notification follows organizational and legal procedures, not as the first technical step."
+    },
+    {
+      "pregunta": "Which type of scan can provide authenticated access to systems to produce more accurate vulnerability results?",
+      "opciones": [
+        "Network port scan",
+        "Credentialed scan",
+        "Banner grabbing",
+        "Web content scan"
+      ],
+      "respuesta": 1,
+      "explicacion": "Credentialed scans log into systems to assess configuration and patch levels from inside the host, reducing false positives. Port scans and banner grabbing do not authenticate. Web content scans focus on web applications."
+    },
+    {
+      "pregunta": "An analyst notices a scheduled task on a Windows server that launches a PowerShell script daily. No administrator created the task. Which phase of the attack lifecycle likely created this artifact?",
+      "opciones": [
+        "Reconnaissance",
+        "Persistence",
+        "Delivery",
+        "Impact"
+      ],
+      "respuesta": 1,
+      "explicacion": "Attackers create scheduled tasks to maintain access after reboot or over time, which is persistence. Reconnaissance gathers information. Delivery introduces the malware. Impact is the final effect such as encryption or destruction."
+    },
+    {
+      "pregunta": "Which of the following is a key benefit of integrating threat intelligence into a SIEM?",
+      "opciones": [
+        "Reduces storage needs for logs",
+        "Enables alert enrichment with known malicious indicators",
+        "Replaces the need for incident response staff",
+        "Automatically removes all vulnerabilities"
+      ],
+      "respuesta": 1,
+      "explicacion": "Threat intelligence feeds provide known-bad indicators that can enrich alerts and improve detection accuracy. Integration does not reduce storage or replace staff. It also does not remove vulnerabilities."
+    },
+    {
+      "pregunta": "During a forensic examination, an analyst needs to extract browser history from a Windows user profile. Which type of evidence is this?",
+      "opciones": [
+        "Network flow data",
+        "Application-level data",
+        "Physical hardware log",
+        "BIOS configuration"
+      ],
+      "respuesta": 1,
+      "explicacion": "Browser history is application-level data generated by a specific program. Network flow data summarizes traffic. Hardware logs and BIOS configurations are not browser artifacts."
+    },
+    {
+      "pregunta": "Which of the following best describes the purpose of eradicating an incident?",
+      "opciones": [
+        "Restoring normal business operations",
+        "Removing the cause and artifacts of the incident",
+        "Limiting the spread of an attack",
+        "Detecting future incidents"
+      ],
+      "respuesta": 1,
+      "explicacion": "Eradication removes malware, backdoors, and the root cause such as vulnerabilities or compromised accounts. Containment limits spread. Recovery restores operations. Detection identifies incidents."
+    },
+    {
+      "pregunta": "An analyst receives an alert that a workstation communicated with a domain known for malware distribution. The workstation was also seen making unusual DNS queries. Which term best describes the combination of these observations?",
+      "opciones": [
+        "False positive",
+        "Indicator of compromise",
+        "Patch compliance gap",
+        "Baseline deviation"
+      ],
+      "respuesta": 1,
+      "explicacion": "Multiple suspicious observations together form an indicator of compromise that suggests an active breach. A false positive is benign. Patch gaps and baseline deviations are not breach evidence."
+    },
+    {
+      "pregunta": "Which of the following is the most appropriate way to document the handling of a forensic evidence item?",
+      "opciones": [
+        "Send an email to the team",
+        "Update the chain of custody form",
+        "Post a message in a chat channel",
+        "Add a note to the server log"
+      ],
+      "respuesta": 1,
+      "explicacion": "The chain of custody form is the formal record of evidence handling, including who, when, and why evidence was accessed. Informal communications do not meet legal documentation standards. Server logs are not chain of custody records."
+    },
+    {
+      "pregunta": "During a ransomware incident, backups are found to be encrypted as well. Which control could have prevented this outcome?",
+      "opciones": [
+        "More frequent password changes",
+        "Offline or immutable backups",
+        "Larger backup storage capacity",
+        "Longer backup retention"
+      ],
+      "respuesta": 1,
+      "explicacion": "Offline or immutable backups cannot be modified or encrypted by ransomware. Frequency, capacity, and retention do not protect backups from encryption if they remain accessible to the attacker."
+    },
+    {
+      "pregunta": "An analyst sees a large number of outbound ICMP packets with unusual payload sizes from an internal host. Which type of exfiltration technique might this indicate?",
+      "opciones": [
+        "ICMP tunneling",
+        "ARP spoofing",
+        "VLAN hopping",
+        "Session hijacking"
+      ],
+      "respuesta": 0,
+      "explicacion": "ICMP tunneling encodes data inside ICMP packets, often creating unusual payload sizes or frequency. ARP spoofing and VLAN hopping target network layer trust. Session hijacking targets authenticated sessions."
+    },
+    {
+      "pregunta": "Which of the following is the first step when creating a forensic image of a hard drive?",
+      "opciones": [
+        "Boot the target system normally",
+        "Attach the drive through a write blocker",
+        "Delete system restore points",
+        "Run antivirus on the drive"
+      ],
+      "respuesta": 1,
+      "explicacion": "A write blocker prevents modifications to the source drive before imaging. Booting normally or running antivirus could alter evidence. Deleting restore points destroys data."
+    },
+    {
+      "pregunta": "What is the primary purpose of a jump kit in incident response?",
+      "opciones": [
+        "Provide an attacker containment sandbox",
+        "Store essential tools and supplies for rapid response",
+        "Automate SIEM correlation rules",
+        "Test wireless network coverage"
+      ],
+      "respuesta": 1,
+      "explicacion": "A jump kit contains preconfigured tools, cables, storage, and documentation needed by responders to act quickly. It does not automate detection or test networks. It supports rapid, prepared response."
+    },
+    {
+      "pregunta": "During log analysis, an analyst observes that a user account was used to log in at 2 a.m. from a foreign country, and the user has no travel history. Which type of detection is this?",
+      "opciones": [
+        "Signature-based",
+        "Anomaly-based",
+        "Protocol-based",
+        "Hash-based"
+      ],
+      "respuesta": 1,
+      "explicacion": "Anomaly-based detection identifies behavior that deviates from established norms, such as unusual login time and location. Signature-based detection matches known patterns. Protocol and hash methods do not assess user behavior norms."
+    },
+    {
+      "pregunta": "Which phase of incident response should include validating that backups are functional and accessible?",
+      "opciones": [
+        "Detection",
+        "Preparation",
+        "Containment",
+        "Eradication"
+      ],
+      "respuesta": 1,
+      "explicacion": "Preparation includes establishing and testing backups so they are ready when needed for recovery. Detection and containment occur after an incident begins. Eradication removes the cause, not verifies backups."
+    },
+    {
+      "pregunta": "An analyst is investigating possible data exfiltration. Which log source is most useful for identifying the volume of data transferred to an external IP?",
+      "opciones": [
+        "DNS query logs",
+        "Network flow logs",
+        "Authentication logs",
+        "System boot logs"
+      ],
+      "respuesta": 1,
+      "explicacion": "Network flow logs record source, destination, and byte counts, allowing analysis of data volume. DNS logs show queries, not transfer volume. Authentication and boot logs do not capture network byte counts."
+    },
+    {
+      "pregunta": "What is the primary function of a network tap in security monitoring?",
+      "opciones": [
+        "Encrypt all traffic",
+        "Provide a copy of traffic for analysis without disrupting the link",
+        "Block malicious packets",
+        "Assign IP addresses"
+      ],
+      "respuesta": 1,
+      "explicacion": "A network tap passively copies traffic passing through a link, enabling monitoring without affecting network operation. Taps do not encrypt, block, or assign addresses. They support out-of-band analysis."
+    },
+    {
+      "pregunta": "A security analyst wants to determine which vulnerabilities are present inside an internal application without providing credentials. Which type of scan is most appropriate?",
+      "opciones": [
+        "Credentialed vulnerability scan",
+        "Unauthenticated vulnerability scan",
+        "Agent-based scan",
+        "Cloud configuration scan"
+      ],
+      "respuesta": 1,
+      "explicacion": "An unauthenticated scan assesses what can be seen without logging in, simulating an external attacker perspective. Credentialed scans require accounts. Agent-based scans require installed agents. Cloud configuration scans target cloud settings."
+    },
+    {
+      "pregunta": "During a forensic investigation, an analyst finds a file that was deleted from a Windows system. Which type of analysis may allow recovery of the file?",
+      "opciones": [
+        "File system analysis",
+        "DNS log analysis",
+        "Firewall rule review",
+        "Vulnerability scanning"
+      ],
+      "respuesta": 0,
+      "explicacion": "File system analysis examines structures such as the master file table and unallocated space to recover deleted files. DNS and firewall logs do not contain file contents. Vulnerability scanning does not recover files."
+    },
+    {
+      "pregunta": "Which of the following is a common artifact used to prove that a specific user account performed an action on a Windows system?",
+      "opciones": [
+        "Security event log with the account name and event ID",
+        "DHCP lease record",
+        "Switch MAC address table",
+        "Load balancer session table"
+      ],
+      "respuesta": 0,
+      "explicacion": "Windows security event logs include account names and event IDs that record user actions such as logon and file access. DHCP records and network device tables do not record user actions. Security logs are the authoritative user action source."
+    },
+    {
+      "pregunta": "What is the primary purpose of an after-action report?",
+      "opciones": [
+        "Detect new malware",
+        "Document what occurred and recommend improvements",
+        "Isolate compromised hosts",
+        "Remove malicious files"
+      ],
+      "respuesta": 1,
+      "explicacion": "An after-action report summarizes the incident, response actions, and lessons learned to improve future response. It is produced after containment and eradication. It does not perform active response functions."
+    },
+    {
+      "pregunta": "An analyst reviews endpoint logs and sees a process spawning a command shell with elevated privileges. The process is located in a temporary folder. Which type of malicious activity is most likely?",
+      "opciones": [
+        "Credential stuffing",
+        "Privilege escalation",
+        "DNS amplification",
+        "BGP hijacking"
+      ],
+      "respuesta": 1,
+      "explicacion": "A process in a temporary folder spawning an elevated shell indicates an attempt to gain higher privileges. Credential stuffing targets account logins. DNS amplification and BGP hijacking are network attacks."
+    },
+    {
+      "pregunta": "Which type of vulnerability scan is least likely to generate false positives for missing patches?",
+      "opciones": [
+        "Unauthenticated network scan",
+        "Credentialed scan",
+        "Port scan",
+        "DNS zone transfer"
+      ],
+      "respuesta": 1,
+      "explicacion": "Credentialed scans directly query the operating system and installed software, reducing guesswork and false positives. Unauthenticated scans infer patch status from banners and services. Port scans and zone transfers do not evaluate patches."
+    },
+    {
+      "pregunta": "During a live response, an analyst wants to document the current network connections on a Linux system. Which command is most appropriate?",
+      "opciones": [
+        "netstat -an",
+        "ipconfig",
+        "dir",
+        "top"
+      ],
+      "respuesta": 0,
+      "explicacion": "netstat -an displays current network connections and listening ports, which is valuable volatile evidence. ipconfig is a Windows command. dir lists files. top shows processes but not network connections."
+    },
+    {
+      "pregunta": "Which of the following best describes a zero-day vulnerability?",
+      "opciones": [
+        "A vulnerability that has a patch available for 30 days",
+        "A vulnerability unknown to the vendor with no patch available",
+        "A vulnerability that only affects cloud services",
+        "A vulnerability that requires no authentication"
+      ],
+      "respuesta": 1,
+      "explicacion": "A zero-day vulnerability is unknown to the vendor or has no available patch, leaving systems exposed. It is defined by patch availability, not platform or authentication requirements. Zero-day exploits target such flaws."
+    },
+    {
+      "pregunta": "An organization's security policy requires that all evidence be stored in a locked, access-controlled location. Which principle does this support?",
+      "opciones": [
+        "Availability",
+        "Evidence preservation",
+        "Data minimization",
+        "Non-repudiation"
+      ],
+      "respuesta": 1,
+      "explicacion": "Storing evidence securely protects it from tampering, loss, or unauthorized access. This preserves its integrity for legal and investigative use. The other principles address different aspects of security."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of an IDS compared to an IPS?",
+      "opciones": [
+        "IDS blocks attacks before they reach targets",
+        "IDS monitors and alerts but does not block traffic",
+        "IDS encrypts all network traffic",
+        "IDS replaces firewalls"
+      ],
+      "respuesta": 1,
+      "explicacion": "An intrusion detection system monitors traffic and generates alerts without blocking. An intrusion prevention system can block. IDS neither encrypts nor replaces firewalls."
+    },
+    {
+      "pregunta": "An analyst is using a SIEM to investigate a suspected compromise. They need to see all events from a specific host for the last 24 hours. Which SIEM function is most appropriate?",
+      "opciones": [
+        "Filtering by host and time range",
+        "Changing user permissions",
+        "Configuring a new log source",
+        "Editing a dashboard widget"
+      ],
+      "respuesta": 0,
+      "explicacion": "Filtering and querying by host and time range allows an analyst to narrow events to relevant data. Permissions, log source configuration, and dashboard changes do not retrieve specific event data for investigation."
+    },
+    {
+      "pregunta": "During the eradication phase, an incident responder removes malicious registry entries from a Windows system. Which other action should be performed to prevent the same compromise from recurring?",
+      "opciones": [
+        "Install a new web browser",
+        "Apply the missing patch that enabled the compromise",
+        "Reboot the system",
+        "Change the desktop wallpaper"
+      ],
+      "respuesta": 1,
+      "explicacion": "Applying the missing patch addresses the vulnerability that allowed the compromise. Removing registry entries alone removes artifacts but not the root cause. Rebooting or installing software does not close the vulnerability."
+    },
+    {
+      "pregunta": "Which of the following is the strongest evidence that a malware sample has not been altered during analysis?",
+      "opciones": [
+        "The analyst recognizes the file name",
+        "The file has a valid digital signature",
+        "The hash matches the original collection hash",
+        "The file size is the same as a similar malware sample"
+      ],
+      "respuesta": 2,
+      "explicacion": "A matching cryptographic hash before and after analysis proves the sample is bit-for-bit unchanged. File names and sizes are weak indicators. A valid signature does not prove the sample was not altered."
+    },
+    {
+      "pregunta": "An analyst notices an internal host resolving a large number of external domain names in a short period. This activity resembles a known malware behavior. What is this technique called?",
+      "opciones": [
+        "DNS fast flux",
+        "DNS beaconing",
+        "DNS poisoning",
+        "DNS spoofing"
+      ],
+      "respuesta": 1,
+      "explicacion": "DNS beaconing occurs when malware periodically queries domains to reach command-and-control infrastructure. Fast flux involves rapidly changing IP addresses. Poisoning and spoofing are attacks on DNS resolution integrity."
+    },
+    {
+      "pregunta": "Which of the following is the primary advantage of an agent-based endpoint detection solution over agentless monitoring?",
+      "opciones": [
+        "Lower deployment cost",
+        "Deeper visibility into endpoint processes and behavior",
+        "No software installation required",
+        "Only monitors network traffic"
+      ],
+      "respuesta": 1,
+      "explicacion": "Agents collect detailed endpoint telemetry such as process execution, file changes, and user activity. Agentless monitoring has less endpoint visibility. Lower deployment cost is not a primary advantage of agents."
+    },
+    {
+      "pregunta": "During an incident, an analyst needs to identify which systems contain a specific malicious file hash. Which tool is most efficient for this task?",
+      "opciones": [
+        "DNS resolver",
+        "Endpoint detection and response search",
+        "Network tap",
+        "Web proxy"
+      ],
+      "respuesta": 1,
+      "explicacion": "EDR platforms allow searching across all endpoints for file hashes, quickly locating affected systems. DNS resolvers and web proxies do not index endpoint files. A network tap only copies traffic."
+    },
+    {
+      "pregunta": "What is the primary goal of recovery in incident response?",
+      "opciones": [
+        "Identify the attacker",
+        "Restore business functions with appropriate safeguards",
+        "Collect evidence for law enforcement",
+        "Install new network hardware"
+      ],
+      "respuesta": 1,
+      "explicacion": "Recovery brings affected systems and services back online with confidence that the threat has been removed. Identifying the attacker is part of investigation. Evidence collection occurs earlier. Hardware installation is not a goal."
+    },
+    {
+      "pregunta": "Which of the following is an example of a host-based intrusion prevention system action?",
+      "opciones": [
+        "Generating a firewall log",
+        "Blocking a malicious process from executing",
+        "Forwarding DNS queries",
+        "Storing network flows"
+      ],
+      "respuesta": 1,
+      "explicacion": "A host-based intrusion prevention system can block malicious actions on the endpoint, such as process execution. Generating logs is detection, not prevention. DNS forwarding and flow storage are unrelated."
+    },
+    {
+      "pregunta": "An analyst needs to preserve volatile data from a Windows system in order of volatility. Which data should be collected first?",
+      "opciones": [
+        "Registry hives",
+        "System memory",
+        "Windows event logs",
+        "Files in the user profile"
+      ],
+      "respuesta": 1,
+      "explicacion": "System memory is the most volatile of the listed items and should be collected first. Registry hives, event logs, and user files persist longer on disk. Collecting memory first prevents loss of running state."
+    },
+    {
+      "pregunta": "Which of the following is a primary benefit of conducting a lessons learned session after an incident?",
+      "opciones": [
+        "Increase system performance",
+        "Improve future incident response processes",
+        "Eliminate all security risks",
+        "Replace the need for monitoring"
+      ],
+      "respuesta": 1,
+      "explicacion": "Lessons learned sessions review response effectiveness and identify improvements for future incidents. They do not affect system performance or eliminate all risks. Monitoring remains necessary for detection."
+    },
+    {
+      "pregunta": "An analyst observes that a Windows service was created with a randomly generated name and is set to start automatically. No known software vendor is associated with the service. Which phase of the attack lifecycle does this artifact most likely represent?",
+      "opciones": [
+        "Reconnaissance",
+        "Persistence",
+        "Delivery",
+        "Impact"
+      ],
+      "respuesta": 1,
+      "explicacion": "Creating an auto-start service allows malware to survive reboots and maintain access to the compromised system. This is a classic persistence mechanism. Reconnaissance, delivery, and impact do not involve establishing long-term access."
+    },
+    {
+      "pregunta": "Which of the following is the most appropriate action when an analyst confirms that an alert is a true positive?",
+      "opciones": [
+        "Suppress the alert",
+        "Escalate according to the incident response plan",
+        "Delete the related logs",
+        "Reboot the SIEM server"
+      ],
+      "respuesta": 1,
+      "explicacion": "A true positive indicates an actual security incident and must be escalated through defined response procedures. Suppressing or deleting logs destroys evidence and hides the incident. Rebooting the SIEM does not address the threat."
+    },
+    {
+      "pregunta": "During a forensic investigation of a Linux system, an analyst wants to view the kernel ring buffer messages. Which command should be used?",
+      "opciones": [
+        "dmesg",
+        "ifconfig",
+        "whoami",
+        "lsmod"
+      ],
+      "respuesta": 0,
+      "explicacion": "The dmesg command displays kernel ring buffer messages, which may contain hardware and boot-time information relevant to an investigation. ifconfig shows network interfaces, whoami shows the current user, and lsmod lists loaded kernel modules."
+    },
+    {
+      "pregunta": "A security operations center receives an alert for malware on a workstation. The analyst reviews the endpoint data and determines that a legitimate administrative tool triggered the alert. What is the best classification for this alert?",
+      "opciones": [
+        "True positive",
+        "False positive",
+        "True negative",
+        "False negative"
+      ],
+      "respuesta": 1,
+      "explicacion": "A false positive occurs when benign activity is incorrectly flagged as malicious. A legitimate administrative tool matching a detection rule is a common example. True positives indicate real incidents."
+    },
+    {
+      "pregunta": "Which type of data source provides full packet payloads for deep inspection during incident investigation?",
+      "opciones": [
+        "NetFlow",
+        "Full packet capture",
+        "DNS logs",
+        "Authentication logs"
+      ],
+      "respuesta": 1,
+      "explicacion": "Full packet capture stores the actual contents of network traffic, enabling deep inspection and reconstruction of sessions. NetFlow only stores metadata. DNS and authentication logs record specific event types, not full packets."
+    },
+    {
+      "pregunta": "An analyst needs to verify that a file has not changed since it was first collected as evidence. Which of the following should be compared?",
+      "opciones": [
+        "File permissions",
+        "File creation date",
+        "Cryptographic hash values",
+        "File owner"
+      ],
+      "respuesta": 2,
+      "explicacion": "Comparing cryptographic hash values before and after analysis confirms whether a file has been altered. Permissions, dates, and ownership can be modified without changing hash comparisons being the authoritative integrity check."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of a honeypot in security operations?",
+      "opciones": [
+        "Replacing the production firewall",
+        "Attracting attackers to observe their behavior",
+        "Encrypting sensitive files",
+        "Patching vulnerabilities automatically"
+      ],
+      "respuesta": 1,
+      "explicacion": "Honeypots are decoy systems designed to lure attackers and collect information about their tactics. They support detection and research. They do not replace firewalls, encrypt data, or patch systems."
+    },
+    {
+      "pregunta": "During a ransomware response, the incident response team successfully removes the malware and begins restoring data. Which phase begins after restoration is complete?",
+      "opciones": [
+        "Preparation",
+        "Detection",
+        "Post-incident activity",
+        "Containment"
+      ],
+      "respuesta": 2,
+      "explicacion": "After recovery, the team moves to post-incident activity, including lessons learned and reporting. Preparation occurs before incidents. Detection and containment happen earlier in the response."
+    },
+    {
+      "pregunta": "An analyst is reviewing Windows event logs for evidence of a user logging on. Which event ID is commonly associated with successful logon events?",
+      "opciones": [
+        "4624",
+        "4688",
+        "5156",
+        "7045"
+      ],
+      "respuesta": 0,
+      "explicacion": "Windows Security event ID 4624 records successful logon events. Event ID 4688 records process creation. Event ID 5156 relates to Windows Filtering Platform, and 7045 records service installation."
+    },
+    {
+      "pregunta": "Which of the following best describes the purpose of a security operations center?",
+      "opciones": [
+        "Developing marketing strategies",
+        "Monitoring, detecting, and responding to security events",
+        "Managing employee payroll",
+        "Designing office layouts"
+      ],
+      "respuesta": 1,
+      "explicacion": "A security operations center centralizes monitoring, detection, analysis, and response activities. It is staffed by analysts who use tools such as SIEM and EDR. The other options are outside security operations."
+    },
+    {
+      "pregunta": "An incident responder captures a forensic image of a laptop hard drive. To ensure the image is admissible in court, the responder must be able to prove the image is identical to the original. Which process provides this proof?",
+      "opciones": [
+        "Running antivirus on the image",
+        "Calculating and documenting hash values",
+        "Booting the image in a virtual machine",
+        "Compressing the image file"
+      ],
+      "respuesta": 1,
+      "explicacion": "Documenting that the original and image have matching cryptographic hash values proves the copy is exact. This is a foundational forensic practice for admissibility. Antivirus, booting, and compression do not prove identity."
+    },
+    {
+      "pregunta": "Which of the following is a key feature of security orchestration, automation, and response platforms?",
+      "opciones": [
+        "Replacing all network switches",
+        "Automating repetitive incident response tasks",
+        "Managing employee benefits",
+        "Designing physical security barriers"
+      ],
+      "respuesta": 1,
+      "explicacion": "SOAR platforms integrate security tools and automate workflows such as alert enrichment and response actions. They reduce manual effort and speed up incident handling. They do not replace network hardware or manage human resources."
+    },
+    {
+      "pregunta": "During an investigation, an analyst finds a suspicious PowerShell command executed on a Windows workstation. Which Windows event log category should be reviewed to see command line arguments?",
+      "opciones": [
+        "System log",
+        "Application log",
+        "PowerShell operational log",
+        "DHCP client log"
+      ],
+      "respuesta": 2,
+      "explicacion": "PowerShell operational logs can include script block and module logging that record executed commands and parameters. System and application logs do not focus on PowerShell activity. DHCP client logs record network configuration events."
+    },
+    {
+      "pregunta": "Which of the following is the best example of an eradication action?",
+      "opciones": [
+        "Blocking a malicious IP at the firewall",
+        "Removing a malicious scheduled task from an endpoint",
+        "Restoring a server from backup",
+        "Documenting lessons learned"
+      ],
+      "respuesta": 1,
+      "explicacion": "Removing malicious artifacts such as scheduled tasks, files, or registry keys is eradication. Blocking an IP is containment. Restoring from backup is recovery. Lessons learned is post-incident activity."
+    },
+    {
+      "pregunta": "An analyst needs to identify which systems on the network are running a vulnerable version of a web server. Which activity is most appropriate?",
+      "opciones": [
+        "Password spraying",
+        "Vulnerability scanning",
+        "Social engineering",
+        "Phishing simulation"
+      ],
+      "respuesta": 1,
+      "explicacion": "Vulnerability scanning identifies outdated software versions across systems without exploiting them. Password spraying and phishing are attack activities. Social engineering is a human-focused attack technique."
+    },
+    {
+      "pregunta": "What is the purpose of preserving the chain of custody?",
+      "opciones": [
+        "Reduce storage costs",
+        "Maintain evidence integrity and admissibility",
+        "Increase network speed",
+        "Automate alert triage"
+      ],
+      "respuesta": 1,
+      "explicacion": "Chain of custody documents every interaction with evidence to prevent tampering allegations and support legal proceedings. It does not affect storage or network performance. Automation is unrelated."
+    },
+    {
+      "pregunta": "During log analysis, an analyst sees that a single internal IP attempted to log in to many different servers using the same credentials. Which type of movement does this indicate?",
+      "opciones": [
+        "Lateral movement",
+        "Privilege escalation",
+        "Port knocking",
+        "DNS exfiltration"
+      ],
+      "respuesta": 0,
+      "explicacion": "Attempting to move from one internal system to another using captured credentials is lateral movement. Privilege escalation increases access level on a single system. Port knocking and DNS exfiltration are unrelated."
+    },
+    {
+      "pregunta": "Which of the following is a common reason for implementing log retention policies?",
+      "opciones": [
+        "Increase internet bandwidth",
+        "Meet regulatory compliance requirements",
+        "Reduce the number of user accounts",
+        "Eliminate false positives"
+      ],
+      "respuesta": 1,
+      "explicacion": "Many regulations require organizations to retain logs for defined periods. Retention policies ensure compliance and support investigations. They do not affect bandwidth, account counts, or false positives."
+    },
+    {
+      "pregunta": "An analyst is conducting threat hunting and hypothesizes that an attacker may be using PowerShell to download additional tools. Which data source would best support this hypothesis?",
+      "opciones": [
+        "DNS zone transfer logs",
+        "Endpoint process and command line logs",
+        "DHCP lease history",
+        "Physical access badge records"
+      ],
+      "respuesta": 1,
+      "explicacion": "Endpoint logs that record process creation and command line arguments can reveal PowerShell execution with download commands. DNS and DHCP logs do not record command activity. Physical access records are unrelated."
+    },
+    {
+      "pregunta": "During the containment phase, an incident responder disables a compromised user account. Which additional action would provide defense in depth for containment?",
+      "opciones": [
+        "Reformatting the domain controller",
+        "Blocking the source IP at the perimeter firewall",
+        "Deleting all logs from the SIEM",
+        "Disabling the organization's internet connection"
+      ],
+      "respuesta": 1,
+      "explicacion": "Blocking the source IP at the perimeter prevents external access while account disablement stops internal access. Reformatting and deleting logs are destructive. Disabling all internet access is overly broad."
+    },
+    {
+      "pregunta": "Which of the following best describes a security baseline?",
+      "opciones": [
+        "A temporary workaround for an incident",
+        "A documented set of minimum security configurations",
+        "A list of all user passwords",
+        "A backup of firewall rules"
+      ],
+      "respuesta": 1,
+      "explicacion": "A baseline defines the approved minimum security settings for systems and devices. Deviations from baseline can indicate misconfigurations or compromise. Baselines are not workarounds, password lists, or backups."
+    },
+    {
+      "pregunta": "An analyst notices a workstation connecting to an external IP on port 4444 every 15 minutes. The pattern is consistent and automated. What is this behavior most likely?",
+      "opciones": [
+        "Web browsing",
+        "Beaconing",
+        "Software update check",
+        "DNS resolution"
+      ],
+      "respuesta": 1,
+      "explicacion": "Regular, automated outbound connections to a fixed port are characteristic of malware beaconing to command-and-control infrastructure. Web browsing and updates are irregular and use standard ports. DNS resolution uses port 53."
+    },
+    {
+      "pregunta": "Which type of analysis involves reviewing a suspicious executable without running it?",
+      "opciones": [
+        "Dynamic analysis",
+        "Static analysis",
+        "Fuzzing",
+        "Stress testing"
+      ],
+      "respuesta": 1,
+      "explicacion": "Static analysis examines a file's code, strings, headers, and structure without executing it. Dynamic analysis runs the file. Fuzzing and stress testing are unrelated testing techniques."
+    },
+    {
+      "pregunta": "During a post-incident review, the team realizes that alerts were not acted upon because the SIEM console was not monitored during night shifts. Which phase of incident response should be updated to address this gap?",
+      "opciones": [
+        "Preparation",
+        "Detection and analysis",
+        "Recovery",
+        "Containment"
+      ],
+      "respuesta": 0,
+      "explicacion": "Preparation includes staffing, monitoring schedules, and resource readiness. Updating shift coverage ensures future alerts are reviewed. The other phases occur during or after active response."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of a write blocker in digital forensics?",
+      "opciones": [
+        "Prevent unauthorized network access",
+        "Ensure that source evidence is not modified during acquisition",
+        "Encrypt the evidence files",
+        "Speed up the imaging process"
+      ],
+      "respuesta": 1,
+      "explicacion": "A write blocker sits between the source drive and the forensic workstation, preventing write commands from altering the evidence. It does not provide network access control, encryption, or speed improvements."
+    },
+    {
+      "pregunta": "An analyst is reviewing a SIEM alert that shows a user account was added to the domain admins group. The change occurred outside of a maintenance window. Which type of event is this?",
+      "opciones": [
+        "Normal administrative activity",
+        "Suspicious privilege modification",
+        "Failed authentication",
+        "Network traffic anomaly"
+      ],
+      "respuesta": 1,
+      "explicacion": "Adding a user to a high-privilege group outside of normal change windows is a strong indicator of suspicious privilege escalation or insider activity. Normal administration follows change procedures. The event is not about authentication or network traffic."
+    },
+    {
+      "pregunta": "Which of the following is a primary advantage of using a SIEM with user and entity behavior analytics?",
+      "opciones": [
+        "Detect subtle deviations from normal user activity",
+        "Replace all endpoint agents",
+        "Encrypt all stored data",
+        "Eliminate the need for firewall rules"
+      ],
+      "respuesta": 0,
+      "explicacion": "User and entity behavior analytics establishes baselines and alerts when users or systems deviate, such as unusual login locations or data access. It complements SIEM correlation. It does not replace agents, encryption, or firewalls."
+    },
+    {
+      "pregunta": "During evidence collection, an analyst creates a forensic image of a server's storage. Which format is commonly used because it supports compression and metadata?",
+      "opciones": [
+        "ISO",
+        "E01",
+        "CSV",
+        "PNG"
+      ],
+      "respuesta": 1,
+      "explicacion": "The E01 format is a widely accepted forensic image format that supports compression and embedded metadata. ISO is a disk image format for optical media. CSV and PNG are data and image formats not designed for forensics."
+    },
+    {
+      "pregunta": "An organization experiences a security incident in which an employee intentionally leaks sensitive data. Which type of threat actor is involved?",
+      "opciones": [
+        "Script kiddie",
+        "Insider",
+        "Hacktivist",
+        "Nation-state"
+      ],
+      "respuesta": 1,
+      "explicacion": "An insider is a current or former employee or trusted partner who misuses legitimate access. The scenario describes intentional data leakage by an employee. Other threat actors are external or have different motivations."
+    },
+    {
+      "pregunta": "Which of the following is the primary goal of vulnerability scanning?",
+      "opciones": [
+        "Exploit known vulnerabilities",
+        "Identify security weaknesses",
+        "Intercept network traffic",
+        "Recover deleted files"
+      ],
+      "respuesta": 1,
+      "explicacion": "Vulnerability scanning identifies weaknesses such as missing patches, misconfigurations, and outdated software. It does not exploit weaknesses or intercept traffic. File recovery is a forensic activity."
+    },
+    {
+      "pregunta": "An analyst receives a SIEM alert for multiple failed logon attempts followed by a successful logon for the same account. Which type of attack is most likely?",
+      "opciones": [
+        "Brute force",
+        "SQL injection",
+        "Cross-site scripting",
+        "Buffer overflow"
+      ],
+      "respuesta": 0,
+      "explicacion": "Multiple failures followed by success is the classic signature of a successful brute-force credential attack. SQL injection, cross-site scripting, and buffer overflow target applications or memory, not authentication sequences."
+    },
+    {
+      "pregunta": "During a live forensic response, an analyst wants to capture the current ARP table from a Windows system. Which command should be used?",
+      "opciones": [
+        "arp -a",
+        "ipconfig /all",
+        "netstat -r",
+        "nslookup"
+      ],
+      "respuesta": 0,
+      "explicacion": "The arp -a command displays the current ARP cache, which maps IP addresses to MAC addresses. This is useful volatile evidence. ipconfig shows IP configuration, netstat -r shows routing, and nslookup queries DNS."
+    },
+    {
+      "pregunta": "Which of the following is the best indicator that a phishing email is part of a targeted spear phishing campaign?",
+      "opciones": [
+        "It is sent to thousands of random recipients",
+        "It includes the recipient's name and references an internal project",
+        "It contains grammar errors",
+        "It offers a prize for clicking a link"
+      ],
+      "respuesta": 1,
+      "explicacion": "Spear phishing is highly targeted and uses personal details to build credibility. Random mass emails, grammar errors, and prize offers are more typical of generic phishing. Targeting information is the key differentiator."
+    },
+    {
+      "pregunta": "An incident response team must isolate a compromised server without shutting it down to preserve volatile data. Which technique best meets this requirement?",
+      "opciones": [
+        "Pull the power cable",
+        "Use host-based firewall rules to block traffic",
+        "Reboot the server",
+        "Format the disk"
+      ],
+      "respuesta": 1,
+      "explicacion": "Host-based firewall rules can block unwanted traffic while keeping the system running, preserving memory and other volatile evidence. Pulling power or rebooting loses volatile data. Formatting destroys evidence."
+    },
+    {
+      "pregunta": "Which of the following is a key difference between a vulnerability scan and a penetration test?",
+      "opciones": [
+        "Vulnerability scans exploit weaknesses",
+        "Penetration tests attempt to exploit weaknesses to demonstrate impact",
+        "Vulnerability scans require physical access",
+        "Penetration tests do not use tools"
+      ],
+      "respuesta": 1,
+      "explicacion": "Penetration tests simulate attacks and may exploit vulnerabilities to demonstrate real-world impact. Vulnerability scans identify weaknesses without exploiting them. Both use tools and can be performed remotely."
+    },
+    {
+      "pregunta": "During an investigation, an analyst finds evidence that an attacker used a legitimate remote administration tool already installed on the network. Which technique is this?",
+      "opciones": [
+        "Living off the land",
+        "Zero-day exploitation",
+        "Buffer overflow",
+        "SQL injection"
+      ],
+      "respuesta": 0,
+      "explicacion": "Living off the land refers to using legitimate tools and processes already on the system to avoid detection. Remote administration tools are commonly abused this way. The other techniques involve exploits or injection attacks."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of an incident response communication plan?",
+      "opciones": [
+        "Replace technical controls",
+        "Ensure timely and appropriate information sharing during an incident",
+        "Increase firewall performance",
+        "Remove the need for post-incident review"
+      ],
+      "respuesta": 1,
+      "explicacion": "A communication plan defines who must be informed, when, and how during an incident. It prevents confusion and meets legal or regulatory requirements. It does not replace controls or eliminate reviews."
+    },
+    {
+      "pregunta": "An analyst is reviewing endpoint logs and finds that a workstation made a connection to a known Tor entry node. Which phase of an attack might this indicate?",
+      "opciones": [
+        "Reconnaissance",
+        "Command and control",
+        "Delivery",
+        "Impact"
+      ],
+      "respuesta": 1,
+      "explicacion": "Connecting to anonymity networks such as Tor is frequently associated with command and control communication to hide attacker infrastructure. Reconnaissance and delivery occur earlier. Impact is the final action on objectives."
+    },
+    {
+      "pregunta": "During a tabletop exercise, the facilitator presents a scenario in which ransomware has encrypted critical file shares. The team must decide their first actions. What is the primary purpose of this activity?",
+      "opciones": [
+        "Test exploit code on production systems",
+        "Validate response procedures and decision-making",
+        "Restore encrypted files",
+        "Install new monitoring tools"
+      ],
+      "respuesta": 1,
+      "explicacion": "Tabletop exercises validate plans, roles, and decision-making in a discussion format without live systems. They reveal gaps in readiness. They do not involve exploits, restoration, or tool installation."
+    },
+    {
+      "pregunta": "Which of the following is an example of a technical control used to prevent data loss through removable media?",
+      "opciones": [
+        "Acceptable use policy",
+        "Data loss prevention software",
+        "Employee training",
+        "Exit interviews"
+      ],
+      "respuesta": 1,
+      "explicacion": "DLP software is a technical control that can block or monitor copying data to removable media. Policies, training, and interviews are administrative controls. Technical controls use hardware or software."
+    },
+    {
+      "pregunta": "An analyst needs to correlate authentication events from Windows and Linux systems in a single view. Which solution is most appropriate?",
+      "opciones": [
+        "SIEM",
+        "DHCP server",
+        "DNS server",
+        "Load balancer"
+      ],
+      "respuesta": 0,
+      "explicacion": "A SIEM aggregates logs from heterogeneous sources such as Windows and Linux systems and normalizes them for unified analysis. DHCP, DNS, and load balancers do not provide cross-platform log correlation."
+    },
+    {
+      "pregunta": "During a forensic examination, an analyst finds a hidden file in an NTFS alternate data stream. Which type of evidence has been discovered?",
+      "opciones": [
+        "Network flow anomaly",
+        "File system artifact",
+        "Memory dump artifact",
+        "Firewall log entry"
+      ],
+      "respuesta": 1,
+      "explicacion": "Alternate data streams are a feature of the NTFS file system that can hide data. Finding hidden content in an ADS is a file system artifact. It is not related to network flows, memory, or firewall logs."
+    },
+    {
+      "pregunta": "Which of the following best describes the purpose of security monitoring?",
+      "opciones": [
+        "Replacing all administrative controls",
+        "Detecting and responding to security events",
+        "Increasing employee productivity",
+        "Designing office network cabling"
+      ],
+      "respuesta": 1,
+      "explicacion": "Security monitoring uses logs, alerts, and telemetry to identify potential security incidents and support response. It does not replace controls or perform non-security functions. Monitoring is a detective capability."
+    },
+    {
+      "pregunta": "An analyst receives an alert that a USB storage device was inserted into a workstation that is restricted from using removable media. Which control would have prevented this event?",
+      "opciones": [
+        "Data loss prevention rule",
+        "File integrity monitoring",
+        "Vulnerability scanning",
+        "Port security"
+      ],
+      "respuesta": 0,
+      "explicacion": "A DLP rule can block the use of removable media or prevent data from being copied to it. File integrity monitoring detects file changes. Vulnerability scanning and port security do not control USB use."
+    },
+    {
+      "pregunta": "During an investigation, an analyst identifies that an attacker has been using a compromised service account to access multiple systems. Which phase of response should include disabling that account?",
+      "opciones": [
+        "Detection",
+        "Containment",
+        "Recovery",
+        "Preparation"
+      ],
+      "respuesta": 1,
+      "explicacion": "Disabling a compromised account limits the attacker's ability to continue moving laterally, which is containment. Detection confirms the account is compromised. Recovery restores normal operation after the threat is removed."
+    },
+    {
+      "pregunta": "Which of the following is a primary responsibility of a first responder to a security incident?",
+      "opciones": [
+        "Informing the media",
+        "Preserving evidence",
+        "Patching all systems immediately",
+        "Deleting attacker tools"
+      ],
+      "respuesta": 1,
+      "explicacion": "First responders must secure the scene and preserve evidence to support investigation. Patching and deleting artifacts may alter evidence. Media communication is handled by designated personnel, not first responders."
+    },
+    {
+      "pregunta": "An analyst reviews a network alert showing that an internal host sent an unusually large number of DNS TXT queries to a single external domain. Which technique is most likely in use?",
+      "opciones": [
+        "DNS tunneling",
+        "ARP cache poisoning",
+        "VLAN hopping",
+        "MAC flooding"
+      ],
+      "respuesta": 0,
+      "explicacion": "DNS TXT queries can carry data in DNS requests and responses, making them a common channel for DNS tunneling. ARP, VLAN, and MAC attacks occur at lower network layers and do not generate large DNS query volumes."
+    },
+    {
+      "pregunta": "What is the primary purpose of a forensic image compared to a standard backup?",
+      "opciones": [
+        "Faster restore time",
+        "Exact bit-for-bit copy for evidence preservation",
+        "Lower storage cost",
+        "Automatic malware removal"
+      ],
+      "respuesta": 1,
+      "explicacion": "A forensic image captures every bit of the source media, including deleted and unallocated space, to preserve evidence. Backups focus on active files for recovery. Forensic images prioritize integrity over speed or cost."
+    },
+    {
+      "pregunta": "During a vulnerability management program, an analyst must prioritize a critical vulnerability affecting an internet-facing server. Which factor is most important?",
+      "opciones": [
+        "System hostname",
+        "Exploitability and exposure",
+        "User password length",
+        "Vendor support contract"
+      ],
+      "respuesta": 1,
+      "explicacion": "Critical vulnerabilities on internet-facing systems are prioritized based on how easily they can be exploited and how exposed the system is. Hostname, password length, and support contracts are not primary risk factors."
+    },
+    {
+      "pregunta": "Which of the following is a common artifact used to identify a phishing email?",
+      "opciones": [
+        "Valid digital signature from the sender",
+        "Mismatched display name and email address",
+        "Delivery during business hours",
+        "Presence of a phone number in the signature"
+      ],
+      "respuesta": 1,
+      "explicacion": "A display name that does not match the actual email address is a common phishing indicator. Valid signatures and business hours are not suspicious. Phone numbers can appear in both legitimate and phishing emails."
+    },
+    {
+      "pregunta": "During an investigation, an analyst needs to determine which process on a Linux system opened a specific network port. Which command is most appropriate?",
+      "opciones": [
+        "lsof -i",
+        "ls -la",
+        "cat /etc/hosts",
+        "df -h"
+      ],
+      "respuesta": 0,
+      "explicacion": "The lsof -i command lists open network connections and the processes that own them. ls lists files, cat displays host mappings, and df shows disk usage. lsof directly maps ports to processes."
+    },
+    {
+      "pregunta": "Which phase of incident response includes validating that systems are functioning normally after restoration?",
+      "opciones": [
+        "Containment",
+        "Eradication",
+        "Recovery",
+        "Preparation"
+      ],
+      "respuesta": 2,
+      "explicacion": "Recovery includes restoring systems and verifying they operate correctly before returning them to production. Containment limits damage. Eradication removes the threat. Preparation occurs before incidents."
+    },
+    {
+      "pregunta": "An analyst is reviewing SIEM logs and observes a user downloading an unusually large amount of data from a file server at 3 a.m. Which type of analysis is best suited to detect this behavior?",
+      "opciones": [
+        "Signature-based detection",
+        "Anomaly-based detection",
+        "Vulnerability scanning",
+        "Penetration testing"
+      ],
+      "respuesta": 1,
+      "explicacion": "Anomaly-based detection identifies deviations from normal baselines such as off-hours bulk data access. Signature-based detection matches known threats. Vulnerability scanning and penetration testing do not analyze user behavior."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of a forensic write blocker?",
+      "opciones": [
+        "Prevent malware execution",
+        "Allow read-only access to evidence media",
+        "Encrypt collected evidence",
+        "Recover deleted partitions"
+      ],
+      "respuesta": 1,
+      "explicacion": "A write blocker allows forensic tools to read evidence media while blocking write commands that could alter data. It does not execute or encrypt anything. File recovery is a separate process."
+    },
+    {
+      "pregunta": "During an incident, the response team identifies that a web shell was placed on a public-facing server. Which action is an eradication step?",
+      "opciones": [
+        "Blocking the attacker's IP",
+        "Removing the web shell file",
+        "Capturing a forensic image",
+        "Notifying affected customers"
+      ],
+      "respuesta": 1,
+      "explicacion": "Removing the malicious web shell file eliminates the attacker's access mechanism, which is eradication. Blocking the IP is containment. Imaging and notification are separate activities."
+    },
+    {
+      "pregunta": "Which of the following is a key feature of full packet capture that NetFlow does not provide?",
+      "opciones": [
+        "Source and destination IP addresses",
+        "Port numbers",
+        "Full application payloads",
+        "Byte counts"
+      ],
+      "respuesta": 2,
+      "explicacion": "NetFlow summarizes metadata such as IPs, ports, and byte counts. Full packet capture stores the actual payload content, enabling deep reconstruction and inspection. The other options are available in NetFlow."
+    },
+    {
+      "pregunta": "An analyst receives a SIEM alert about a user logging in from two geographically distant locations within minutes. Which type of detection is this?",
+      "opciones": [
+        "Signature-based",
+        "Anomaly-based",
+        "Protocol-based",
+        "Hash-based"
+      ],
+      "respuesta": 1,
+      "explicacion": "Impossible travel or rapid geographic changes are anomalies compared to normal user behavior. Anomaly detection flags such deviations. Signature, protocol, and hash detection do not evaluate geographic behavior."
+    },
+    {
+      "pregunta": "Which of the following is the primary reason to document recovery steps during an incident?",
+      "opciones": [
+        "Increase network speed",
+        "Ensure consistent and repeatable restoration",
+        "Eliminate the need for backups",
+        "Remove the need for monitoring"
+      ],
+      "respuesta": 1,
+      "explicacion": "Documenting recovery steps helps responders restore systems consistently and supports post-incident review. It does not affect network speed, replace backups, or remove monitoring needs. Documentation improves operational maturity."
+    },
+    {
+      "pregunta": "During a forensic investigation, an analyst finds that a suspect's browser cache contains an image of a stolen document. Which type of evidence is this?",
+      "opciones": [
+        "Volatile network data",
+        "Application artifact",
+        "Hardware configuration",
+        "BIOS setting"
+      ],
+      "respuesta": 1,
+      "explicacion": "Browser cache files are artifacts generated by the web browser application and can be used as evidence. They are stored on disk, not volatile network data. Hardware and BIOS settings are unrelated."
+    },
+    {
+      "pregunta": "An analyst is hunting for evidence of an attacker using WMI to execute commands remotely on Windows systems. Which log source is most useful?",
+      "opciones": [
+        "Windows event logs for WMI activity",
+        "DHCP server logs",
+        "Firewall connection logs only",
+        "Physical access badge logs"
+      ],
+      "respuesta": 0,
+      "explicacion": "Windows event logs can record WMI activity and remote execution events. DHCP, firewall, and badge logs do not capture WMI command execution. WMI-specific logs are essential for detecting this technique."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of evidence tagging and sealing?",
+      "opciones": [
+        "Increase evidence storage capacity",
+        "Prevent unauthorized access and maintain integrity",
+        "Reduce the size of evidence files",
+        "Speed up forensic imaging"
+      ],
+      "respuesta": 1,
+      "explicacion": "Tagging and sealing evidence in tamper-evident packaging prevents unauthorized access and preserves integrity. It also supports chain of custody documentation. It does not affect capacity, size, or speed."
+    },
+    {
+      "pregunta": "An incident response team is creating a plan for handling a data breach involving customer information. Which role is responsible for ensuring regulatory notifications are made?",
+      "opciones": [
+        "Network engineer",
+        "Legal or privacy officer",
+        "Database administrator",
+        "Help desk technician"
+      ],
+      "respuesta": 1,
+      "explicacion": "Legal or privacy officers ensure that breach notifications meet regulatory and contractual requirements. Technical staff focus on containment and recovery. Notification is a compliance responsibility."
+    },
+    {
+      "pregunta": "An analyst observes that a workstation has a hidden user account with administrative privileges. The account was created after the initial infection. Which phase of the attack lifecycle does this represent?",
+      "opciones": [
+        "Persistence",
+        "Reconnaissance",
+        "Delivery",
+        "Impact"
+      ],
+      "respuesta": 0,
+      "explicacion": "Creating hidden administrative accounts allows attackers to maintain access over time, which is persistence. Reconnaissance and delivery happen earlier. Impact is the final destructive or disruptive action."
+    },
+    {
+      "pregunta": "Which of the following is a best practice for configuring SIEM alert thresholds to reduce false positives?",
+      "opciones": [
+        "Set thresholds arbitrarily low",
+        "Tune thresholds based on normal baseline behavior",
+        "Disable all correlation rules",
+        "Alert only on critical server reboots"
+      ],
+      "respuesta": 1,
+      "explicacion": "Tuning thresholds against observed baselines helps reduce false positives while retaining true detections. Arbitrary or disabled rules either generate noise or miss threats. Alerting only on reboots ignores most security events."
+    },
+    {
+      "pregunta": "During a live Windows investigation, an analyst wants to list currently running services. Which command is most appropriate?",
+      "opciones": [
+        "sc query",
+        "net use",
+        "tracert",
+        "nbtstat"
+      ],
+      "respuesta": 0,
+      "explicacion": "The sc query command displays the status of running services. net use shows network shares, tracert traces routes, and nbtstat is a NetBIOS tool. Service status is critical volatile evidence."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of an incident response policy?",
+      "opciones": [
+        "Define technical exploit procedures",
+        "Establish organizational authority and response principles",
+        "Automate threat hunting queries",
+        "Remove the need for incident response teams"
+      ],
+      "respuesta": 1,
+      "explicacion": "The incident response policy provides governance by defining roles, authority, and principles for responding to incidents. Playbooks and procedures provide technical steps. The policy does not automate or replace teams."
+    },
+    {
+      "pregunta": "An analyst receives a threat intelligence report indicating that a specific domain is used for malware command and control. Which action should be taken first to protect the organization?",
+      "opciones": [
+        "Block the domain at the proxy or firewall",
+        "Delete the threat report",
+        "Ignore the report until an incident occurs",
+        "Reimage all workstations"
+      ],
+      "respuesta": 0,
+      "explicacion": "Blocking a known malicious domain prevents systems from connecting to it, reducing risk. Deleting or ignoring the report leaves the organization exposed. Reimaging all workstations is disproportionate and disruptive."
+    },
+    {
+      "pregunta": "During a post-incident review, the team determines that containment took too long because of unclear procedures. Which document should be updated?",
+      "opciones": [
+        "Incident response playbook",
+        "Employee handbook",
+        "Marketing plan",
+        "Server configuration guide"
+      ],
+      "respuesta": 0,
+      "explicacion": "Playbooks contain operational steps for specific incident types. Updating them improves future response speed and clarity. Employee handbooks and marketing plans are not incident response documents. Server configs do not define response procedures."
+    },
+    {
+      "pregunta": "Which of the following is an example of file integrity monitoring?",
+      "opciones": [
+        "Alerting when critical system files change unexpectedly",
+        "Encrypting all backup files",
+        "Scanning for open ports",
+        "Testing user passwords"
+      ],
+      "respuesta": 0,
+      "explicacion": "File integrity monitoring tracks changes to critical files and alerts on unauthorized modifications. It helps detect tampering and malware. The other options do not monitor file changes."
+    },
+    {
+      "pregunta": "An analyst is reviewing a malicious document that uses macros to download a payload. Which technique is the document using?",
+      "opciones": [
+        "SQL injection",
+        "Macro-based malware",
+        "DNS spoofing",
+        "ARP poisoning"
+      ],
+      "respuesta": 1,
+      "explicacion": "Malicious macros in documents are a common malware delivery mechanism. When enabled, the macro executes commands to download or run a payload. The other techniques target networks or databases, not document macros."
+    },
+    {
+      "pregunta": "During a forensic investigation, an analyst needs to create a timeline of file modifications on a Windows system. Which artifact is most useful?",
+      "opciones": [
+        "Master File Table records",
+        "DNS cache entries",
+        "ARP table",
+        "Routing table"
+      ],
+      "respuesta": 0,
+      "explicacion": "The Master File Table contains timestamps and metadata for files on NTFS volumes, making it essential for timeline creation. DNS, ARP, and routing tables do not track file modification times."
+    },
+    {
+      "pregunta": "Which of the following best describes a distributed denial-of-service attack?",
+      "opciones": [
+        "A single host scans multiple ports",
+        "Multiple compromised hosts overwhelm a target with traffic",
+        "An attacker steals user credentials",
+        "Malware encrypts local files"
+      ],
+      "respuesta": 1,
+      "explicacion": "A DDoS attack uses many distributed systems, often a botnet, to flood a target and disrupt service. Single-host scanning, credential theft, and encryption are different attack types."
+    },
+    {
+      "pregunta": "An analyst notices that a server is sending large amounts of data to an external IP during non-business hours. Which type of monitoring would detect this pattern?",
+      "opciones": [
+        "Network flow analysis",
+        "Physical access control",
+        "Password policy review",
+        "Patch compliance scan"
+      ],
+      "respuesta": 0,
+      "explicacion": "Network flow analysis examines traffic volume, timing, and endpoints, making it suitable for detecting suspicious bulk transfers. Physical access and password reviews do not monitor data flows. Patch scans do not evaluate traffic."
+    },
+    {
+      "pregunta": "What is the primary purpose of preserving digital evidence in its original state?",
+      "opciones": [
+        "Reduce storage costs",
+        "Maintain admissibility and forensic integrity",
+        "Increase network performance",
+        "Automate incident reports"
+      ],
+      "respuesta": 1,
+      "explicacion": "Original, unaltered evidence is necessary for legal proceedings and accurate analysis. Integrity ensures trust in findings. The other options are not relevant to evidence preservation."
+    },
+    {
+      "pregunta": "During a security incident, an analyst identifies that a user's email account was compromised and used to send phishing messages internally. Which action should be taken first?",
+      "opciones": [
+        "Delete the user's mailbox",
+        "Disable the compromised account and force a password reset",
+        "Shut down the email server",
+        "Ignore the issue"
+      ],
+      "respuesta": 1,
+      "explicacion": "Disabling the account and resetting the password stops further abuse while preserving the mailbox for investigation. Deleting the mailbox destroys evidence. Shutting down the server affects all users unnecessarily."
+    },
+    {
+      "pregunta": "Which of the following is a common method for identifying a potentially malicious domain in a SIEM alert?",
+      "opciones": [
+        "Comparing against a threat intelligence feed",
+        "Checking the domain's font size",
+        "Reviewing the domain owner's social media",
+        "Counting the number of subdomains"
+      ],
+      "respuesta": 0,
+      "explicacion": "Threat intelligence feeds contain known malicious domains and can be used to enrich alerts. Font, social media, and subdomain count are not reliable indicators. Intelligence matching is a standard SOC practice."
+    },
+    {
+      "pregunta": "During a forensic investigation of a Linux system, an analyst wants to view the contents of the /var/log/auth.log file. Which command is appropriate?",
+      "opciones": [
+        "cat /var/log/auth.log",
+        "ip route show",
+        "fdisk -l",
+        "mount"
+      ],
+      "respuesta": 0,
+      "explicacion": "The cat command displays file contents, and /var/log/auth.log records authentication events on many Linux distributions. ip, fdisk, and mount show network, disk, and filesystem information respectively."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of a security operations center ticketing system?",
+      "opciones": [
+        "Track and manage security alerts and incidents",
+        "Replace the SIEM",
+        "Encrypt log files",
+        "Monitor physical doors"
+      ],
+      "respuesta": 0,
+      "explicacion": "A ticketing system tracks security events from creation to resolution, ensuring accountability and workflow management. It does not replace SIEM or encrypt logs. Physical monitoring is a separate function."
+    },
+    {
+      "pregunta": "An analyst is investigating a potential data exfiltration via email. Which log source is most likely to contain evidence of the email content and recipients?",
+      "opciones": [
+        "Email server logs",
+        "DHCP logs",
+        "NetFlow records",
+        "NTP logs"
+      ],
+      "respuesta": 0,
+      "explicacion": "Email server logs record message metadata, sender, recipients, and sometimes content or attachments. DHCP, NetFlow, and NTP logs do not capture email details. Email logs are the authoritative source for mail activity."
+    },
+    {
+      "pregunta": "Which of the following is a primary indicator of a drive-by download attack?",
+      "opciones": [
+        "User installs software from a CD",
+        "Malware is downloaded when visiting a compromised website without user interaction",
+        "Attacker uses physical access to install a keylogger",
+        "Employee forwards a file through an approved file share"
+      ],
+      "respuesta": 1,
+      "explicacion": "Drive-by downloads occur when a user visits a malicious or compromised site and malware is automatically downloaded and executed, often exploiting browser vulnerabilities. User-initiated installs and physical attacks are different vectors."
+    },
+    {
+      "pregunta": "During an incident, the response team needs to block a malicious IP across multiple firewalls quickly. Which type of platform can automate this action?",
+      "opciones": [
+        "SOAR",
+        "DNS server",
+        "DHCP server",
+        "Web proxy only"
+      ],
+      "respuesta": 0,
+      "explicacion": "SOAR platforms can orchestrate actions across multiple security tools, such as pushing a block rule to all firewalls. DNS and DHCP servers do not manage firewall rules. A web proxy alone cannot block across all firewalls."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of hashing during forensic acquisition?",
+      "opciones": [
+        "Compress the evidence file",
+        "Prove the integrity of the copied data",
+        "Encrypt the evidence for transport",
+        "Delete unwanted files"
+      ],
+      "respuesta": 1,
+      "explicacion": "Hashing before and after acquisition proves that the copy is identical and has not been altered. It does not compress, encrypt, or delete data. Integrity verification is the core purpose."
+    },
+    {
+      "pregunta": "An analyst is reviewing alert data and notices that a detection rule has triggered hundreds of alerts in one day, all for the same benign activity. What should the analyst do?",
+      "opciones": [
+        "Ignore the alerts",
+        "Tune the rule to reduce false positives",
+        "Delete the SIEM index",
+        "Disable all detection rules"
+      ],
+      "respuesta": 1,
+      "explicacion": "Tuning the rule adjusts its logic or thresholds to match the environment and reduce false positives. Ignoring or deleting alerts destroys visibility. Disabling all rules eliminates detection entirely."
+    },
+    {
+      "pregunta": "During a forensic investigation, an analyst needs to verify the time zone setting of a suspect Windows system. Which registry hive contains this information?",
+      "opciones": [
+        "SYSTEM",
+        "SAM",
+        "SECURITY",
+        "DEFAULT"
+      ],
+      "respuesta": 0,
+      "explicacion": "The SYSTEM hive contains current control set and time zone information. The SAM hive stores local account data. SECURITY stores security policy. DEFAULT contains default user profile settings."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of a security awareness training program?",
+      "opciones": [
+        "Replace technical security controls",
+        "Reduce user-driven incidents such as phishing",
+        "Monitor network traffic",
+        "Encrypt data at rest"
+      ],
+      "respuesta": 1,
+      "explicacion": "Security awareness training educates users to recognize and report threats such as phishing, reducing human error. It does not replace technical controls or perform monitoring. Encryption is a technical control."
+    },
+    {
+      "pregunta": "An analyst observes that a Linux system has a new user account with UID 0. What does this indicate?",
+      "opciones": [
+        "The user is a standard user",
+        "The account has root-level privileges",
+        "The account is disabled",
+        "The account is for remote access only"
+      ],
+      "respuesta": 1,
+      "explicacion": "UID 0 is the root user identifier on Linux systems, granting full administrative control. Any account with UID 0 has root privileges. This is a strong indicator of unauthorized privilege creation."
+    },
+    {
+      "pregunta": "During a tabletop exercise, participants discuss how to respond to a stolen laptop containing sensitive data. Which phase of the exercise focuses on evaluating the adequacy of the current response plan?",
+      "opciones": [
+        "Scenario injection",
+        "Debrief and lessons learned",
+        "Network configuration",
+        "Malware analysis"
+      ],
+      "respuesta": 1,
+      "explicacion": "The debrief and lessons learned phase evaluates how well the plan worked and identifies gaps. Scenario injection drives the exercise forward. Network configuration and malware analysis are technical tasks, not exercise phases."
+    },
+    {
+      "pregunta": "Which of the following best describes an attack surface reduction measure?",
+      "opciones": [
+        "Installing more software",
+        "Disabling unused network services",
+        "Logging all failed passwords",
+        "Creating additional user accounts"
+      ],
+      "respuesta": 1,
+      "explicacion": "Disabling unused services reduces the number of entry points attackers can target, shrinking the attack surface. Installing software and creating accounts increase exposure. Logging is detection, not reduction."
+    },
+    {
+      "pregunta": "An analyst is reviewing a Windows event log entry with event ID 4688. What type of activity does this event record?",
+      "opciones": [
+        "File deletion",
+        "Process creation",
+        "User logoff",
+        "Network interface change"
+      ],
+      "respuesta": 1,
+      "explicacion": "Windows Security event ID 4688 records new process creation, including the executable and command line. This is valuable for detecting malicious execution. The other activities have different event IDs."
+    },
+    {
+      "pregunta": "During an incident, an analyst captures network traffic using a packet analyzer. Which type of evidence is this?",
+      "opciones": [
+        "Volatile network data",
+        "Stored file artifact",
+        "Registry hive",
+        "Physical evidence"
+      ],
+      "respuesta": 0,
+      "explicacion": "Live network traffic is volatile and changes constantly, so capturing it preserves a snapshot for analysis. Stored files and registry hives are disk-based. Physical evidence refers to hardware."
+    },
+    {
+      "pregunta": "Which of the following is a primary benefit of automated alert enrichment?",
+      "opciones": [
+        "Reduces the number of manual lookups for the analyst",
+        "Eliminates the need for incident response",
+        "Replaces all security tools",
+        "Guarantees zero false positives"
+      ],
+      "respuesta": 0,
+      "explicacion": "Automated enrichment gathers related data such as threat intelligence, geolocation, and asset details, saving analyst time. It does not eliminate response needs or false positives. Tools remain necessary."
+    },
+    {
+      "pregunta": "During a forensic investigation, an analyst finds that a suspect's USB drive contains files with timestamps that predate the drive's manufacturing date. What does this indicate?",
+      "opciones": [
+        "The files are definitely legitimate",
+        "Timestamp manipulation or tampering",
+        "The drive was imaged incorrectly",
+        "The filesystem is corrupted beyond use"
+      ],
+      "respuesta": 1,
+      "explicacion": "Files cannot have legitimate timestamps before the storage device was manufactured. Such an anomaly indicates timestamp manipulation or evidence tampering. It is an important forensic finding."
+    },
+    {
+      "pregunta": "Which phase of the incident response lifecycle focuses on implementing safeguards to prevent future incidents?",
+      "opciones": [
+        "Detection",
+        "Preparation",
+        "Containment",
+        "Eradication"
+      ],
+      "respuesta": 1,
+      "explicacion": "Preparation includes proactive measures such as training, tooling, and controls to reduce the likelihood and impact of incidents. Detection and containment occur after an incident starts. Eradication removes the cause of a specific incident."
+    },
+    {
+      "pregunta": "An analyst is monitoring a network and sees repeated HTTP requests to a suspicious domain with a user-agent string that resembles malware. Which type of detection is this?",
+      "opciones": [
+        "Signature-based",
+        "Anomaly-based",
+        "Physical security",
+        "Social engineering"
+      ],
+      "respuesta": 0,
+      "explicacion": "Matching a known malicious user-agent string or domain pattern is signature-based detection. It relies on known indicators. Anomaly detection flags deviations from normal. The other options are unrelated."
+    },
+    {
+      "pregunta": "During a vulnerability scan, an analyst discovers that a server has an outdated TLS version enabled. Which remediation is most appropriate?",
+      "opciones": [
+        "Disable the outdated protocol and enable a current version",
+        "Reinstall the operating system",
+        "Enable all ciphers",
+        "Disable firewalls"
+      ],
+      "respuesta": 0,
+      "explicacion": "Disabling outdated TLS and enabling a secure, current version remediates the cryptographic weakness. Reinstalling is excessive. Enabling all ciphers or disabling firewalls increases risk."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of an incident response retainer with a third-party vendor?",
+      "opciones": [
+        "Ensure rapid access to specialized expertise during an incident",
+        "Replace the internal security team",
+        "Automate patch management",
+        "Monitor physical access"
+      ],
+      "respuesta": 0,
+      "explicacion": "An incident response retainer provides pre-arranged access to external experts who can assist during major incidents. It supplements, not replaces, internal teams. It does not automate patching or monitor physical access."
+    },
+    {
+      "pregunta": "During an investigation, an analyst needs to determine which DNS queries a specific workstation made over the past week. Which log source is most appropriate?",
+      "opciones": [
+        "DNS server logs",
+        "Firewall logs",
+        "DHCP logs",
+        "NTP logs"
+      ],
+      "respuesta": 0,
+      "explicacion": "DNS server logs record the domain names queried by clients, along with timestamps and client IPs. Firewall logs show connections but not specific DNS queries. DHCP and NTP logs serve different purposes."
+    },
+    {
+      "pregunta": "Which of the following is an example of a corrective control in incident response?",
+      "opciones": [
+        "Applying a patch after discovering a vulnerability",
+        "Conducting a risk assessment",
+        "Monitoring network traffic",
+        "Documenting an incident"
+      ],
+      "respuesta": 0,
+      "explicacion": "Corrective controls fix discovered weaknesses or issues. Applying a patch corrects a vulnerability. Risk assessment is preventive. Monitoring is detective. Documentation supports response but does not correct the issue."
+    },
+    {
+      "pregunta": "An analyst is reviewing a suspicious email header and notices that the return path differs from the from address. What does this indicate?",
+      "opciones": [
+        "The email is definitely legitimate",
+        "Possible email spoofing",
+        "The email was encrypted",
+        "The email server was restarted"
+      ],
+      "respuesta": 1,
+      "explicacion": "A mismatch between return path and from address can indicate spoofing or malicious email routing. Legitimate emails usually have aligned headers. Encryption and restarts do not cause this mismatch."
+    },
+    {
+      "pregunta": "During a forensic investigation, an analyst wants to recover deleted files from unallocated space on a Windows drive. Which technique is most appropriate?",
+      "opciones": [
+        "File carving",
+        "Port scanning",
+        "Network sniffing",
+        "Password cracking"
+      ],
+      "respuesta": 0,
+      "explicacion": "File carving recovers files from unallocated space by searching for known file signatures. It does not rely on file system metadata. Port scanning, sniffing, and password cracking are unrelated to file recovery."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of an incident response plan?",
+      "opciones": [
+        "Define technical exploit code",
+        "Provide a structured approach for responding to security incidents",
+        "Replace the need for security awareness",
+        "Automate all recovery actions"
+      ],
+      "respuesta": 1,
+      "explicacion": "An incident response plan outlines roles, responsibilities, and procedures for handling incidents in a structured manner. It is a governance and operational document. It does not contain exploits or replace training."
+    },
+    {
+      "pregunta": "An analyst observes that a server's CPU usage is at 100% and outbound network traffic is unusually high. Which type of incident may be occurring?",
+      "opciones": [
+        "Cryptojacking",
+        "File deletion",
+        "Password change",
+        "User logoff"
+      ],
+      "respuesta": 0,
+      "explicacion": "Cryptojacking malware uses system resources to mine cryptocurrency, causing high CPU and increased network activity. The other options do not produce sustained high CPU and network load."
+    },
+    {
+      "pregunta": "During a forensic examination, an analyst finds that a Windows system has a prefetch file for a known malicious executable. What information can this artifact provide?",
+      "opciones": [
+        "Proof of DNS tunneling",
+        "Evidence that the executable was run on the system",
+        "The user's password",
+        "Network routing tables"
+      ],
+      "respuesta": 1,
+      "explicacion": "Prefetch files are created when programs run on Windows. Finding a prefetch file for a malicious executable indicates it was executed. It does not prove DNS tunneling, passwords, or routing information."
+    },
+    {
+      "pregunta": "Which of the following is a primary function of a SOAR platform in a security operations center?",
+      "opciones": [
+        "Replace all analysts",
+        "Orchestrate workflows across security tools",
+        "Manage physical door locks",
+        "Design network cabling"
+      ],
+      "respuesta": 1,
+      "explicacion": "SOAR platforms connect disparate security tools and automate workflows such as enrichment, containment, and notification. They support analysts, not replace them. Physical security and cabling are outside SOAR scope."
+    },
+    {
+      "pregunta": "An analyst is reviewing logs and sees that a privileged account was used to export a large volume of records from a customer database. The user does not normally access this system. Which type of threat is most likely?",
+      "opciones": [
+        "Insider threat",
+        "Natural disaster",
+        "Hardware failure",
+        "DDoS attack"
+      ],
+      "respuesta": 0,
+      "explicacion": "Unusual privileged access to sensitive data by an internal user is a hallmark of insider threat. Natural disasters, hardware failures, and DDoS attacks do not involve user-driven data export."
+    },
+    {
+      "pregunta": "During a forensic investigation, an analyst needs to create a forensic image of a remote server without shutting it down. Which method is most appropriate?",
+      "opciones": [
+        "Live remote imaging",
+        "Pulling the power",
+        "Running a defragmenter",
+        "Deleting swap files"
+      ],
+      "respuesta": 0,
+      "explicacion": "Live remote imaging captures the server's storage while it remains running, preserving uptime and volatile data. Pulling power loses volatile data. Defragmenting or deleting files alters evidence."
+    },
+    {
+      "pregunta": "Which of the following is the primary benefit of integrating endpoint detection and response with SIEM?",
+      "opciones": [
+        "Reduced need for analysts",
+        "Richer endpoint context in correlated alerts",
+        "Elimination of all vulnerabilities",
+        "Guaranteed zero incident impact"
+      ],
+      "respuesta": 1,
+      "explicacion": "EDR integration adds endpoint telemetry such as process and file activity to SIEM alerts, improving investigation accuracy. It does not reduce staffing needs, eliminate vulnerabilities, or guarantee zero impact."
+    },
+    {
+      "pregunta": "During a security incident, an analyst discovers that an attacker has been using a legitimate Windows tool to extract credentials from memory. Which technique is the attacker using?",
+      "opciones": [
+        "Credential dumping",
+        "VLAN hopping",
+        "DNS amplification",
+        "IP spoofing"
+      ],
+      "respuesta": 0,
+      "explicacion": "Credential dumping extracts authentication material such as passwords or hashes from system memory. Tools like Mimikatz perform this function. The other techniques target network infrastructure."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of a vulnerability management program?",
+      "opciones": [
+        "Continuously identify, prioritize, and remediate security weaknesses",
+        "Replace all intrusion detection systems",
+        "Eliminate the need for patch management",
+        "Automate phishing simulations"
+      ],
+      "respuesta": 0,
+      "explicacion": "Vulnerability management is a continuous process of finding, assessing, and fixing weaknesses. It works alongside patch management and other controls. It does not replace detection systems or automate phishing."
+    },
+    {
+      "pregunta": "During a forensic investigation, an analyst wants to preserve the contents of a Windows registry. Which approach is most appropriate?",
+      "opciones": [
+        "Export the registry hives using a forensic tool",
+        "Take a screenshot of the desktop",
+        "Run a disk defragmenter",
+        "Delete temporary files"
+      ],
+      "respuesta": 0,
+      "explicacion": "Exporting registry hives with a forensic tool preserves their structure and data for analysis. Screenshots do not capture registry contents. Defragmenting or deleting files alters evidence."
+    },
+    {
+      "pregunta": "Which of the following is a key indicator of a phishing website?",
+      "opciones": [
+        "Domain name that closely resembles a legitimate brand",
+        "Valid SSL certificate from a trusted authority",
+        "Website has a privacy policy",
+        "Website loads quickly"
+      ],
+      "respuesta": 0,
+      "explicacion": "Look-alike domains imitate legitimate brands to trick users. Valid certificates, privacy policies, and load speed are not reliable indicators of legitimacy. Typosquatting domains are common in phishing."
+    },
+    {
+      "pregunta": "During a security incident, the response team needs to determine whether an attacker moved from one workstation to another. Which data source is most useful?",
+      "opciones": [
+        "Authentication logs on multiple systems",
+        "Physical access badge records only",
+        "Marketing email logs",
+        "External weather reports"
+      ],
+      "respuesta": 0,
+      "explicacion": "Authentication logs across systems show when and how credentials were used, revealing lateral movement paths. Badge records alone do not show network movement. Email and weather data are irrelevant."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of a network intrusion prevention system?",
+      "opciones": [
+        "Detect and block malicious traffic in real time",
+        "Only store log files",
+        "Replace endpoint antivirus",
+        "Manage user passwords"
+      ],
+      "respuesta": 0,
+      "explicacion": "A network intrusion prevention system actively blocks malicious traffic after detection. It does not merely store logs. It complements, not replaces, endpoint controls and does not manage passwords."
+    },
+    {
+      "pregunta": "During a forensic investigation, an analyst needs to determine which user last modified a specific file on a Windows system. Which artifact is most useful?",
+      "opciones": [
+        "File metadata",
+        "DHCP lease",
+        "ARP cache",
+        "Routing table"
+      ],
+      "respuesta": 0,
+      "explicacion": "File metadata includes the last modified timestamp and owner information, helping identify user activity. DHCP, ARP, and routing data do not track file changes. Metadata is essential for attribution."
+    },
+    {
+      "pregunta": "Which of the following is an example of a detective control in a security operations center?",
+      "opciones": [
+        "Network segmentation",
+        "Intrusion detection system",
+        "Disk encryption",
+        "Security badge"
+      ],
+      "respuesta": 1,
+      "explicacion": "An intrusion detection system monitors traffic and alerts on suspicious activity, which is detection. Segmentation and encryption are preventive controls. A badge is a physical access control."
+    },
+    {
+      "pregunta": "An analyst is reviewing a suspicious executable and finds that it attempts to modify the Windows registry to disable security features. Which type of behavior is this?",
+      "opciones": [
+        "Reconnaissance",
+        "Defense evasion",
+        "Delivery",
+        "Impact"
+      ],
+      "respuesta": 1,
+      "explicacion": "Disabling security features is a defense evasion technique that allows malware to operate undetected. Reconnaissance gathers information. Delivery introduces malware. Impact affects system availability or data."
+    },
+    {
+      "pregunta": "During a forensic investigation, an analyst needs to prove that a specific user sent an email. Which technique supports non-repudiation?",
+      "opciones": [
+        "Digital signature",
+        "MAC address filtering",
+        "Port forwarding",
+        "Load balancing"
+      ],
+      "respuesta": 0,
+      "explicacion": "A digital signature mathematically binds an email to the sender's identity, supporting non-repudiation. MAC filtering, port forwarding, and load balancing do not prove message origin. Digital signatures are cryptographic proof."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of a security information and event management rule?",
+      "opciones": [
+        "Detect patterns across multiple log sources",
+        "Replace network firewalls",
+        "Encrypt endpoint hard drives",
+        "Manage user identities"
+      ],
+      "respuesta": 0,
+      "explicacion": "SIEM rules correlate events from different sources to identify patterns that indicate threats. They are detection logic, not network, encryption, or identity controls. Correlation is the core SIEM function."
+    },
+    {
+      "pregunta": "During a ransomware incident, the response team determines that the attacker gained access through a phishing email. Which phase of the attack lifecycle is phishing?",
+      "opciones": [
+        "Delivery",
+        "Impact",
+        "Containment",
+        "Recovery"
+      ],
+      "respuesta": 0,
+      "explicacion": "Phishing delivers the malicious payload or link to the victim, making it the delivery phase. Impact occurs after execution. Containment and recovery are response phases, not attack phases."
+    },
+    {
+      "pregunta": "An analyst is reviewing a SIEM dashboard and sees a spike in failed authentication attempts across many accounts from one IP. Which type of attack is this?",
+      "opciones": [
+        "Password spraying",
+        "DDoS",
+        "SQL injection",
+        "Cross-site scripting"
+      ],
+      "respuesta": 0,
+      "explicacion": "Password spraying attempts a small number of common passwords against many accounts to avoid lockout. A spike in failures from one IP fits this pattern. DDoS and injection attacks do not cause mass authentication failures."
+    },
+    {
+      "pregunta": "During a forensic investigation, an analyst needs to examine the contents of a memory dump. Which type of artifact can be found in memory?",
+      "opciones": [
+        "Running processes",
+        "Archived files",
+        "Firewall rules",
+        "Patch management logs"
+      ],
+      "respuesta": 0,
+      "explicacion": "Memory dumps contain volatile data such as running processes, network connections, and loaded modules. Archived files and firewall rules are stored on disk. Patch logs are not in memory."
+    },
+    {
+      "pregunta": "Which of the following is a primary purpose of a security operations center analyst?",
+      "opciones": [
+        "Analyze alerts and determine appropriate response actions",
+        "Replace network hardware",
+        "Design marketing campaigns",
+        "Manage employee benefits"
+      ],
+      "respuesta": 0,
+      "explicacion": "SOC analysts triage alerts, investigate potential incidents, and escalate or respond as needed. They are the frontline of security monitoring. The other options are not security operations functions."
+    },
+    {
+      "pregunta": "During a security incident, an analyst needs to collect evidence from a cloud-based virtual machine. Which approach is most appropriate?",
+      "opciones": [
+        "Use the cloud provider's forensic snapshot capabilities",
+        "Physically remove the hard drive",
+        "Shut down the entire cloud region",
+        "Delete all cloud logs"
+      ],
+      "respuesta": 0,
+      "explicacion": "Cloud providers offer APIs and tools to create forensic snapshots of virtual machines without physical access. Physical removal is not possible in public cloud. Shutting down regions or deleting logs is destructive."
+    },
+    {
+      "pregunta": "Which of the following is a common characteristic of an advanced persistent threat actor?",
+      "opciones": [
+        "Uses only publicly available exploit code",
+        "Maintains long-term access to achieve strategic goals",
+        "Targets only random individuals",
+        "Avoids all forms of malware"
+      ],
+      "respuesta": 1,
+      "explicacion": "Advanced persistent threat actors are characterized by long-term presence and strategic objectives, often sponsored by nation-states. They may use custom tools and target specific organizations. Random targeting is not typical."
+    },
+    {
+      "pregunta": "During a forensic investigation, an analyst finds that a Windows system has an entry in the Run registry key pointing to a suspicious executable. What does this indicate?",
+      "opciones": [
+        "The system has a malware persistence mechanism",
+        "The executable is a legitimate driver",
+        "The registry is corrupted",
+        "The user has a strong password"
+      ],
+      "respuesta": 0,
+      "explicacion": "The Run key executes programs automatically at user logon. A suspicious executable there indicates persistence. It is a common malware technique. Legitimate drivers use other locations. Registry corruption is not indicated."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of network segmentation in incident response?",
+      "opciones": [
+        "Limit lateral movement during an incident",
+        "Increase internet bandwidth",
+        "Eliminate the need for monitoring",
+        "Replace firewalls"
+      ],
+      "respuesta": 0,
+      "explicacion": "Network segmentation separates systems into zones, restricting an attacker's ability to move laterally after initial compromise. It is a preventive and containment supporting control. It does not increase bandwidth or replace firewalls."
+    },
+    {
+      "pregunta": "During an investigation, an analyst needs to view the command history of a Linux user account. Which file is most likely to contain this information?",
+      "opciones": [
+        ".bash_history",
+        "/etc/passwd",
+        "/var/log/dmesg",
+        "/etc/shadow"
+      ],
+      "respuesta": 0,
+      "explicacion": "The .bash_history file in a user's home directory records commands typed in Bash sessions. /etc/passwd stores account info, dmesg holds kernel logs, and /etc/shadow stores password hashes. Command history is key evidence."
+    },
+    {
+      "pregunta": "Which of the following is a primary benefit of using threat intelligence in security monitoring?",
+      "opciones": [
+        "Identify known malicious indicators in logs and alerts",
+        "Replace all security analysts",
+        "Automatically patch all systems",
+        "Eliminate all false positives"
+      ],
+      "respuesta": 0,
+      "explicacion": "Threat intelligence supplies known-bad indicators such as IPs, domains, and hashes, enabling detection of known threats. It supports analysts, not replaces them. It does not patch systems or eliminate false positives."
+    },
+    {
+      "pregunta": "During a forensic investigation, an analyst needs to create a forensic image of a Linux server's storage while minimizing downtime. Which method is most appropriate?",
+      "opciones": [
+        "Live imaging with a forensically sound tool",
+        "Reboot and use a boot disk",
+        "Shut down and remove the drive",
+        "Run a file system check"
+      ],
+      "respuesta": 0,
+      "explicacion": "Live imaging captures storage while the server remains operational, reducing downtime and preserving volatile data. Rebooting or shutting down changes state and loses volatile evidence. File system checks may alter data."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of a host-based firewall in incident containment?",
+      "opciones": [
+        "Block all physical access",
+        "Restrict inbound and outbound traffic on a specific host",
+        "Replace network segmentation",
+        "Encrypt all hard drives"
+      ],
+      "respuesta": 1,
+      "explicacion": "A host-based firewall can quickly restrict traffic to and from a compromised host, supporting containment. It does not address physical access, replace segmentation, or encrypt data. Host-level control is the key capability."
+    },
+    {
+      "pregunta": "During a security incident, an analyst identifies that an attacker has created a rogue wireless access point near the office. Which type of attack is this?",
+      "opciones": [
+        "Evil twin",
+        "SQL injection",
+        "Buffer overflow",
+        "DDoS"
+      ],
+      "respuesta": 0,
+      "explicacion": "An evil twin is a rogue access point that impersonates a legitimate wireless network to intercept traffic or capture credentials. SQL injection, buffer overflow, and DDoS target applications or availability."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of a forensic timeline?",
+      "opciones": [
+        "Correlate events across systems in chronological order",
+        "Replace the chain of custody",
+        "Encrypt forensic images",
+        "Reduce the number of logs"
+      ],
+      "respuesta": 0,
+      "explicacion": "A forensic timeline organizes events by timestamp to reveal sequences and relationships across systems. It supports analysis and reporting. It does not replace chain of custody, encrypt data, or reduce logs."
+    },
+    {
+      "pregunta": "During a vulnerability scan, an analyst discovers that a web application has an SQL injection flaw. Which remediation is most appropriate?",
+      "opciones": [
+        "Implement input validation and parameterized queries",
+        "Disable the web server",
+        "Enable all database ports",
+        "Remove all authentication"
+      ],
+      "respuesta": 0,
+      "explicacion": "Input validation and parameterized queries prevent SQL injection by separating code from data. Disabling the server stops service. Opening ports or removing authentication increases risk."
+    },
+    {
+      "pregunta": "During a forensic investigation, an analyst needs to determine which websites a user visited. Which artifact is most likely to contain this information?",
+      "opciones": [
+        "Browser history database",
+        "DHCP lease file",
+        "ARP cache",
+        "Routing table"
+      ],
+      "respuesta": 0,
+      "explicacion": "Browser history databases record URLs, visit times, and navigation patterns. DHCP, ARP, and routing data are network artifacts that do not contain browsing history. Browser artifacts are standard evidence."
+    },
+    {
+      "pregunta": "Which of the following is a primary goal of threat hunting?",
+      "opciones": [
+        "Find adversaries before they trigger automated alerts",
+        "Replace vulnerability scanning",
+        "Encrypt sensitive data",
+        "Manage user accounts"
+      ],
+      "respuesta": 0,
+      "explicacion": "Threat hunting proactively searches for hidden or unknown threats that evade detection rules. It complements, not replaces, scanning. Encryption and account management are unrelated."
+    },
+    {
+      "pregunta": "During an incident, an analyst discovers that malware has modified the hosts file on a workstation to redirect traffic from a banking site. Which type of attack is this?",
+      "opciones": [
+        "DNS poisoning on the local host",
+        "SQL injection",
+        "Denial of service",
+        "Physical theft"
+      ],
+      "respuesta": 0,
+      "explicacion": "Modifying the local hosts file redirects traffic by mapping domain names to malicious IPs, which is local DNS poisoning. SQL injection targets databases. Denial of service and physical theft are different attack types."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of a forensic copy of a mobile device?",
+      "opciones": [
+        "Preserve all device data for analysis without altering the original",
+        "Install new applications",
+        "Improve device performance",
+        "Unlock the device for the user"
+      ],
+      "respuesta": 0,
+      "explicacion": "A forensic copy creates a bit-for-bit or logical image of the device's storage for analysis, preserving the original evidence. It does not alter the device for user benefit. Integrity is the priority."
+    },
+    {
+      "pregunta": "During a security incident, an analyst needs to quickly identify all systems that communicated with a known malicious IP. Which tool is most efficient?",
+      "opciones": [
+        "SIEM query across network logs",
+        "Word processor search",
+        "Physical file cabinet review",
+        "Manual email search"
+      ],
+      "respuesta": 0,
+      "explicacion": "A SIEM can search all indexed network logs for a specific IP address, providing fast and comprehensive results. Manual methods are slow and incomplete. SIEM query is the standard approach."
+    },
+    {
+      "pregunta": "Which of the following is a common indicator of a business email compromise attack?",
+      "opciones": [
+        "Request to change payment details using a spoofed executive email",
+        "Failed login attempts from a system administrator",
+        "Large file downloads from a known vendor",
+        "Scheduled patching activity"
+      ],
+      "respuesta": 0,
+      "explicacion": "Business email compromise often involves spoofed or compromised executive accounts requesting fraudulent payment or data changes. The other options are not typical BEC indicators. BEC focuses on social engineering and financial fraud."
+    },
+    {
+      "pregunta": "During a forensic investigation, an analyst needs to examine the content of a Windows event log file. Which tool is most appropriate?",
+      "opciones": [
+        "Event Viewer or forensic log parser",
+        "Web browser",
+        "Spreadsheet application only",
+        "Text editor for binary files"
+      ],
+      "respuesta": 0,
+      "explicacion": "Event Viewer or forensic log parsers can open and interpret Windows event log files properly. A web browser or spreadsheet may not parse the binary format correctly. Specialized tools preserve and present event data accurately."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of an incident response retainer?",
+      "opciones": [
+        "Guarantee zero incidents",
+        "Provide pre-arranged expert support during a major incident",
+        "Replace all internal security controls",
+        "Automate patch management"
+      ],
+      "respuesta": 1,
+      "explicacion": "A retainer ensures that external incident response experts are available quickly when needed. It does not guarantee zero incidents or replace internal controls. Patch management automation is a separate function."
+    },
+    {
+      "pregunta": "During a security incident, an analyst discovers that an attacker has been using scheduled tasks on multiple systems to maintain access. Which phase of the attack lifecycle does this represent?",
+      "opciones": [
+        "Persistence",
+        "Reconnaissance",
+        "Delivery",
+        "Impact"
+      ],
+      "respuesta": 0,
+      "explicacion": "Scheduled tasks allow malware to execute automatically, maintaining access over time. This is persistence. Reconnaissance and delivery occur earlier. Impact is the final effect."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of a vulnerability scan report?",
+      "opciones": [
+        "Document identified weaknesses and remediation recommendations",
+        "Replace the incident response plan",
+        "Provide evidence of user misconduct",
+        "Encrypt all network traffic"
+      ],
+      "respuesta": 0,
+      "explicacion": "Vulnerability scan reports list discovered weaknesses, severity ratings, and recommended fixes. They guide remediation efforts. They do not replace response plans or document misconduct."
+    },
+    {
+      "pregunta": "During a forensic investigation, an analyst finds that a suspect used a cloud storage service to upload files. Which type of evidence should be requested from the service provider?",
+      "opciones": [
+        "Cloud access logs and stored file metadata",
+        "Physical server hardware",
+        "Office badge records",
+        "Network switch configuration"
+      ],
+      "respuesta": 0,
+      "explicacion": "Cloud providers can supply access logs and file metadata that show user activity and stored objects. Physical hardware is not available to customers. Badge and switch data are unrelated to cloud activity."
+    },
+    {
+      "pregunta": "Which of the following is the primary purpose of an incident response communication policy?",
+      "opciones": [
+        "Define who can speak to the media during an incident",
+        "Replace technical remediation steps",
+        "Eliminate the need for documentation",
+        "Automate malware removal"
+      ],
+      "respuesta": 0,
+      "explicacion": "A communication policy defines roles and processes for internal and external communications, including media contact. It prevents unauthorized disclosures. It does not replace technical steps or automation."
+    },
+    {
+      "pregunta": "During a security incident, an analyst identifies that a server has been sending data to an external IP using HTTPS over a non-standard port. Which technique is most likely in use?",
+      "opciones": [
+        "Command and control communication",
+        "Port scanning",
+        "ARP spoofing",
+        "VLAN hopping"
+      ],
+      "respuesta": 0,
+      "explicacion": "HTTPS over a non-standard port is a common command-and-control technique to evade egress filtering. Port scanning and ARP or VLAN attacks do not involve sustained data transfer to an external IP over odd ports."
+    },
+    {
+      "pregunta": "Which of the following is a primary benefit of using a centralized SIEM in a multi-site organization?",
+      "opciones": [
+        "Unified visibility across geographically distributed environments",
+        "Increased internet speed",
+        "Reduced need for firewalls",
+        "Elimination of all security risks"
+      ],
+      "respuesta": 0,
+      "explicacion": "A centralized SIEM aggregates logs from all sites into one platform, providing unified monitoring and correlation. It does not increase internet speed, reduce firewall needs, or eliminate risks. Visibility is the core benefit."
+    },
+    {
+      "pregunta": "During a forensic investigation, an analyst needs to determine the exact time a file was created on a Linux system. Which command is most appropriate?",
+      "opciones": [
+        "stat",
+        "ping",
+        "traceroute",
+        "df"
+      ],
+      "respuesta": 0,
+      "explicacion": "The stat command displays detailed file metadata including birth, access, and modify timestamps. ping and traceroute test network connectivity. df shows disk usage. Stat is the correct file timestamp tool."
+    },
+    {
+      "pregunta": "Which of the following is a common indicator of a SQL injection attack?",
+      "opciones": [
+        "Malformed database queries in web application logs",
+        "Repeated failed physical door access attempts",
+        "High CPU usage from a graphics application",
+        "Large email attachments"
+      ],
+      "respuesta": 0,
+      "explicacion": "SQL injection attacks often appear in web logs as malformed or unusual database queries, including SQL keywords and syntax errors. Physical access, graphics CPU usage, and email attachments are unrelated."
+    },
+    {
+      "pregunta": "During a security incident, the response team determines that all malicious artifacts have been removed and systems are patched. They then restore services and validate normal operation. Which phase of the incident response lifecycle are they in?",
+      "opciones": [
+        "Preparation",
+        "Detection and analysis",
+        "Containment",
+        "Recovery"
+      ],
+      "respuesta": 3,
+      "explicacion": "Recovery involves restoring systems to normal operation and validating that they function correctly after eradication. Preparation occurs before incidents. Detection and containment happen earlier in the response."
+    }
+  ]
+}
