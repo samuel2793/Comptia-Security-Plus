@@ -1,0 +1,273 @@
+{
+  "titulo": "CompTIA Security+ Practice Test — 6 Days from Zero to Hero — Test 3",
+  "procedencia": "Udemy — CompTIA Security+ Practice Test: 6 Days from Zero to Hero",
+  "descripcion": "Batería de práctica 3 para la preparación del examen CompTIA Security+.",
+  "preguntas": [
+    {
+      "pregunta": "What is the PRIMARY security risk of \"misconfigured cloud storage\" (e.g., publicly accessible S3 buckets)?",
+      "opciones": [
+        "Performance degradation due to excessive public traffic to the storage buckets",
+        "Unauthorized public access to sensitive data stored in the bucket — any internet user can read, download, or potentially modify files without authentication",
+        "Increased storage costs due to public traffic charges",
+        "The cloud provider automatically deletes publicly accessible data after 30 days"
+      ],
+      "respuesta": 1,
+      "explicacion": "Public S3 bucket breach examples: Capital One (2019) — misconfigured WAF role enabled SSRF to access metadata service, then S3 data; Twitch (2021) — 125GB of source code exposed via misconfigured internal Git server (similar to public storage); GovTech Singapore — sensitive government data exposed via misconfigured AWS S3 (2021). AWS S3 security controls: Block Public Access (BPA) at account level — the primary control (prevents any bucket in the account from becoming public, overrides bucket-level ACLs); Bucket policies restricting access to specific IAM principals; Access logging + CloudTrail for audit. CSPM tools (AWS Security Hub, Wiz, Prisma Cloud) continuously monitor for public access misconfigurations."
+    },
+    {
+      "pregunta": "Which of the following encryption algorithms is considered MOST secure for protecting data at rest in 2024?",
+      "opciones": [
+        "DES (Data Encryption Standard)",
+        "3DES (Triple DES)",
+        "AES-256 (Advanced Encryption Standard with 256-bit key)",
+        "RC4"
+      ],
+      "respuesta": 2,
+      "explicacion": "AES (Advanced Encryption Standard) with a 256-bit key is the NIST-approved symmetric encryption standard for protecting sensitive and classified data. It replaces DES/3DES. AES-256 is used in: BitLocker (disk encryption), TLS 1.3 (bulk data encryption), WPA3 (Wi-Fi encryption), and file encryption tools. For data at rest, use AES-256 with a strong key management solution (HSM, KMS). Note: AES-128 is also secure for most applications; AES-256 is required for Top Secret classified data (NSA Suite B)."
+    },
+    {
+      "pregunta": "Which attack technique involves sending specially crafted packets to a switch in order to make the attacker's port receive traffic intended for other ports by overwhelming the CAM table?",
+      "opciones": [
+        "ARP Poisoning",
+        "MAC Flooding",
+        "VLAN Hopping",
+        "STP Attack (Spanning Tree Protocol)"
+      ],
+      "respuesta": 1,
+      "explicacion": "MAC Flooding attacks target network switches. By flooding the switch with thousands of fake MAC address/port mappings, the CAM table overflows and the switch enters \"fail-open\" mode (behaves like a hub — broadcasts all traffic to all ports). This allows the attacker to sniff all LAN traffic. Mitigations: Port security (limit the number of MAC addresses per port), DHCP snooping, Dynamic ARP Inspection (DAI), and 802.1X port-based authentication."
+    },
+    {
+      "pregunta": "What is the PRIMARY difference between \"data masking\" and \"data tokenization\"?",
+      "opciones": [
+        "Data masking replaces data with random characters; data tokenization deletes the original data",
+        "Data masking replaces sensitive data with realistic but fictitious values for non-production use; data tokenization replaces sensitive values with non-sensitive tokens that map back to the original data via a secure token vault",
+        "Data masking is used only for images; data tokenization is used only for text",
+        "Data masking is reversible; data tokenization is not reversible"
+      ],
+      "respuesta": 1,
+      "explicacion": "Data masking types: Static masking (permanent, one-way transformation of data in non-production databases — test/dev environments); Dynamic masking (real-time masking for certain users viewing production data — original unchanged). Tokenization: Production use — replaces PAN (credit card number) with token; token used throughout business systems; only the Payment Card processor/vault holds the actual PAN. PCI DSS encourages tokenization to reduce CDE scope. Format-Preserving Encryption (FPE) is a third option: encrypts data while preserving format (16-digit encrypted number looks like a 16-digit PAN)."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of \"security metrics\" in a security program?",
+      "opciones": [
+        "To satisfy auditors during annual compliance assessments",
+        "To provide quantitative and qualitative measurements of security program performance, enabling data-driven decisions about security investments, identifying trends, and demonstrating security posture improvement over time",
+        "To document all security incidents for legal purposes",
+        "To train new employees about security policies and acceptable use"
+      ],
+      "respuesta": 1,
+      "explicacion": "Security metrics categories: Operational metrics: MTTD, MTTR, false positive rate, incident volume by severity, patch SLA adherence rates, vulnerability count trends. Program metrics: % of employees completing security training, phishing simulation click rates, number of security assessments completed, third-party vendor assessment completion rate. Risk metrics: Top 10 risk exposure trends, regulatory compliance score, penetration test finding closure rate. Executive/board metrics: Business risk posture (financial exposure from top risks), security investment ROI, peer benchmark comparison. Key principle: Metrics must be actionable (they should drive decisions) and meaningful (vanity metrics like \"number of firewall rules\" are not useful). NIST CSF measurement and ISO 27001 performance evaluation both require metrics programs."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a \"privacy program\" compared to a \"security program\" in an organization?",
+      "opciones": [
+        "Privacy programs and security programs are identical — both focus exclusively on preventing unauthorized access to data",
+        "Security programs primarily protect the CIA (Confidentiality, Integrity, Availability) of information assets; privacy programs specifically govern the collection, use, sharing, and retention of personal data in compliance with privacy laws and in respect of individuals' rights and expectations",
+        "Privacy programs are a legal team function with no connection to the security program",
+        "Privacy programs only apply to companies with more than 1,000 employees"
+      ],
+      "respuesta": 1,
+      "explicacion": "Security vs. Privacy program comparison: Security program: Focus: Protect information from unauthorized access, disruption, modification. Primary question: \"Is the data safe?\" Controls: Firewalls, encryption, access controls, incident response. Frameworks: NIST CSF, ISO 27001, CIS Controls. Privacy program: Focus: Govern personal data lifecycle — collection, use, retention, sharing, deletion. Primary question: \"Should we have this data? Are we using it lawfully and fairly?\" Controls: DPIAs, consent management, data minimization, DSAR fulfillment, privacy notices. Frameworks: GDPR, CCPA, PIPL, ISO 27701 (Privacy Information Management System). Intersection: Data breaches affect both (security failure + privacy violation); Privacy by design requires security controls; DLP serves both security and privacy objectives. Modern organizations need both a CISO (security) and a DPO/CPO (privacy)."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a \"penetration testing Rules of Engagement\" (RoE) document?",
+      "opciones": [
+        "To document the vulnerabilities discovered during the penetration test",
+        "To define the boundaries, scope, permitted techniques, targets, timelines, emergency contacts, and legal authorization for the penetration test — protecting both the testing team and the organization",
+        "To outline the career development goals of the penetration testing team",
+        "To describe the organization's risk appetite for accepting cybersecurity risks"
+      ],
+      "respuesta": 1,
+      "explicacion": "Rules of Engagement must specify: Scope (IP ranges, domains, applications, buildings — what IS in scope); Exclusions (out-of-scope systems — critical production systems, third-party systems without consent); Permitted techniques (social engineering allowed? physical testing? DoS testing?); Timing (business hours only? 24/7? notification required before certain tests?); Escalation (what to do if a real breach is discovered during testing?); Emergency contacts (organization's IR team lead phone — if testing causes real damage); Legal authorization (signature from authorized executive confirming permission — protects pentesters from criminal prosecution); Rules for data handling (what to do with discovered sensitive data — no exfiltration of real data beyond proof of access)."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a Security Operations Center (SOC)?",
+      "opciones": [
+        "To develop and enforce security policies and standards across the organization",
+        "To continuously monitor, detect, analyze, and respond to cybersecurity threats and incidents in real time",
+        "To perform quarterly vulnerability assessments and annual penetration tests",
+        "To manage IT infrastructure changes and software deployment pipelines"
+      ],
+      "respuesta": 1,
+      "explicacion": "SOC functions: (1) Security Monitoring — 24/7 SIEM monitoring for security events; (2) Incident Detection — correlating events into security incidents; (3) Incident Response — investigating and containing threats; (4) Threat Hunting — proactively searching for undetected threats; (5) Threat Intelligence — consuming and operationalizing threat feeds; (6) Vulnerability Management — coordinating remediation. SOC tiers: Tier 1 (alert triage), Tier 2 (incident investigation), Tier 3 (threat hunting, complex IR). SOC models: In-house, MSSP (Managed Security Service Provider), Hybrid."
+    },
+    {
+      "pregunta": "Which type of access control model uses LABELS and CLASSIFICATIONS (e.g., Top Secret, Secret, Confidential) to determine access rights, and is most commonly used in government and military environments?",
+      "opciones": [
+        "Discretionary Access Control (DAC)",
+        "Role-Based Access Control (RBAC)",
+        "Mandatory Access Control (MAC)",
+        "Attribute-Based Access Control (ABAC)"
+      ],
+      "respuesta": 2,
+      "explicacion": "Mandatory Access Control (MAC) is the strictest access control model, used in classified environments (NSA, DoD). Data is labeled with sensitivity levels (Unclassified → Confidential → Secret → Top Secret), and users have corresponding clearances. The OS enforces the policy — a cleared user cannot share data to a lower classification (write-up/read-down). SELinux and SEAndroid implement MAC in Linux environments."
+    },
+    {
+      "pregunta": "An organization detects a significant data exfiltration event. The investigation reveals that the attacker used legitimate DNS queries to encode stolen data in the subdomain field (e.g., base64encodeddata.attacker-c2-domain.com). Which attack technique does this represent?",
+      "opciones": [
+        "DNS Amplification attack",
+        "DNS Tunneling (DNS Exfiltration)",
+        "DNS Cache Poisoning (Spoofing)",
+        "DNS Hijacking"
+      ],
+      "respuesta": 1,
+      "explicacion": "DNS Tunneling is an advanced exfiltration and C2 technique that exploits the ubiquity and typical lack of inspection of DNS traffic. Data is encoded in DNS query fields (subdomains) and responses (TXT records). Since most firewalls permit outbound DNS (port 53), this evades many network controls. Detection: DNS anomaly analysis (unusually long subdomain names, high query rates to uncommon domains, TXT record anomalies), DNS RPZ (Response Policy Zones), and DNS security solutions like Cisco Umbrella or Palo Alto DNS Security."
+    },
+    {
+      "pregunta": "A security engineer wants to cryptographically restrict which public Certificate Authorities (CAs) are legally permitted to issue SSL/TLS certificates for the enterprise domain (corp.enterprise.com). Currently, any public CA (like Let's Encrypt or DigiCert) could theoretically issue a certificate for this domain if an attacker successfully compromised the DNS routing. Which specific preventative control must the engineer deploy to automatically force unauthorized CAs to reject fraudulent issuance requests?",
+      "opciones": [
+        "Certificate Revocation Lists (CRLs).",
+        "Certification Authority Authorization (CAA) DNS records.",
+        "HTTP Public Key Pinning (HPKP).",
+        "DANE (DNS-based Authentication of Named Entities).",
+        "Subject Alternative Name (SAN) extension."
+      ],
+      "respuesta": 1,
+      "explicacion": "Certification Authority Authorization (CAA) is a security standard implemented via a specific type of DNS record. It allows a domain owner to declare exactly which public CAs are allowed to issue certificates for their domain. By industry mandate (CA/B Forum), all public CAs must check the CAA record before issuing a certificate. If an attacker requests a certificate from Let's Encrypt, but the CAA record only lists DigiCert, Let's Encrypt's automated systems will actively refuse the request and block the issuance, preventing the attack before it begins."
+    },
+    {
+      "pregunta": "A global manufacturing company is establishing a security governance framework and needs to select a comprehensive cybersecurity framework that maps to multiple regulatory requirements simultaneously (GDPR, PCI DSS, HIPAA, NIST CSF). The CISO wants a framework that provides risk-based guidance, is internationally recognized, and can be used to demonstrate due care to regulators and customers. Given these requirements, which framework BEST meets all the stated criteria, and what is the FIRST step the organization should take in its implementation?",
+      "opciones": [
+        "COBIT 5 — begin by performing a gap analysis against the framework's 37 management objectives",
+        "ISO/IEC 27001 — begin by defining the scope of the Information Security Management System (ISMS) and conducting a formal risk assessment",
+        "NIST CSF only — begin by implementing all five functions simultaneously across the organization",
+        "PCI DSS — begin by completing a Self-Assessment Questionnaire (SAQ)"
+      ],
+      "respuesta": 1,
+      "explicacion": "ISO/IEC 27001 is the premier international cybersecurity governance framework for several reasons: (1) Internationally certifiable — trusted by global customers and regulators; (2) Risk-based — requires formal risk assessment and treatment; (3) Maps to GDPR (Article 32), PCI DSS, HIPAA, and NIST CSF; (4) Demonstrates due care through third-party certification. Implementation starts with: defining ISMS scope → conducting risk assessment (ISO 27005) → selecting controls (Annex A of ISO 27001, now 93 controls in the 2022 edition) → implementing and monitoring → certification audit. This structured approach makes it the best fit for a complex global regulatory environment."
+    },
+    {
+      "pregunta": "A wireless engineer is designing the authentication architecture for a highly secure government facility. The mandate strictly requires the use of WPA3-Enterprise in \"192-bit mode\" to prevent offline dictionary attacks, thwart rogue access points, and ensure Commercial National Security Algorithm (CNSA) Suite compliance. Which specific Extensible Authentication Protocol (EAP) method and cryptographic cipher suite combination MUST the engineer implement to meet this exact standard?",
+      "opciones": [
+        "EAP-PEAP with MSCHAPv2 authentication and AES-CCMP for encryption.",
+        "SAE (Simultaneous Authentication of Equals) combined with AES-128-CMAC for integrity.",
+        "EAP-TLS utilizing an Elliptic Curve Digital Signature Algorithm (ECDSA) with the 384-bit prime curve and SHA-384.",
+        "EAP-TTLS with PAP authentication and AES-GCMP-256 for encryption.",
+        "EAP-FAST utilizing Protected Access Credentials (PACs) with RC4 and SHA-256."
+      ],
+      "respuesta": 2,
+      "explicacion": "WPA3-Enterprise 192-bit mode (sometimes called WPA3-CNSA) is the highest tier of Wi-Fi security, designed for classified networks. It strictly prohibits password-based authentication (like PEAP or TTLS). It mandates the use of EAP-TLS (certificate-based mutual authentication for both the client and the RADIUS server). Furthermore, it requires a minimum 192-bit security strength, which translates to using strong algorithms like AES-256-GCMP, SHA-384, and ECDSA using a 384-bit elliptic curve (or RSA 3072-bit)."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of using \"honeytokens\" in a threat detection strategy?",
+      "opciones": [
+        "To provide decoy network bandwidth to absorb DDoS attacks",
+        "To create fake, monitored credentials, data records, or files that trigger an immediate alert when accessed or used — indicating an attacker is actively operating within the environment",
+        "To simulate a full production environment to train new security analysts",
+        "To store backup copies of encryption keys for disaster recovery purposes"
+      ],
+      "respuesta": 1,
+      "explicacion": "Honeytoken examples: Canary Tokens (canarytokens.org) — URL/email/file that sends an alert when opened; Fake AWS credentials committed to a public GitHub repo — any use of these keys triggers an alert (attacker found creds and used them); Fake Active Directory accounts (e.g., \"svc_backup_admin2024!\") — any login attempt triggers an alert; Fake database records (unique \"canary\" record — any query returning it indicates unauthorized access). Why honeytokens work: Legitimate users never access fake credentials/data; any access = attacker. Near-zero false positive rate. High-confidence alert. Honeytokens complement SIEM/EDR with coverage of threats that evade traditional detection."
+    },
+    {
+      "pregunta": "What is the PRIMARY distinction between a \"false positive\" and a \"false negative\" in the context of intrusion detection?",
+      "opciones": [
+        "A false positive correctly identifies a threat; a false negative misses a legitimate file",
+        "A false positive is a legitimate activity incorrectly flagged as malicious; a false negative is a real threat that is NOT detected",
+        "A false positive only occurs in antivirus systems; a false negative only occurs in IDS systems",
+        "A false positive causes system downtime; a false negative causes data loss"
+      ],
+      "respuesta": 1,
+      "explicacion": "Detection accuracy trade-off: Low sensitivity (high threshold) = fewer false positives BUT more false negatives (miss real threats). High sensitivity (low threshold) = fewer false negatives BUT more false positives (alert fatigue — SOC analysts overwhelmed with noise). Optimal security engineering tunes detection rules to minimize both. Alert fatigue from excessive false positives is a critical SOC challenge — analysts may ignore alerts, leading to missed real incidents. Key metric: False Positive Rate (FPR) and False Negative Rate (FNR); ideal detector minimizes both."
+    },
+    {
+      "pregunta": "What is the PRIMARY difference between \"data privacy\" and \"data security\" regulations in terms of organizational obligations?",
+      "opciones": [
+        "Data privacy regulations focus on technical encryption requirements; data security regulations focus on user consent",
+        "Data privacy regulations (GDPR, CCPA, PIPL) govern HOW personal data is collected, used, shared, and retained — focusing on individual rights, lawful basis, and transparency; data security regulations (PCI DSS, HIPAA Security Rule) mandate SPECIFIC TECHNICAL AND ADMINISTRATIVE CONTROLS to protect specific data types",
+        "Data privacy regulations apply only to Europe; data security regulations apply only to the United States",
+        "Data security regulations are stronger than data privacy regulations — complying with data security regulations automatically satisfies all data privacy obligations"
+      ],
+      "respuesta": 1,
+      "explicacion": "Privacy vs. Security regulation comparison: Privacy (GDPR, CCPA): Who can collect data? (consent, legitimate interest, legal basis); What can it be used for? (purpose limitation); How long can it be kept? (storage limitation); Who can it be shared with? (data transfers, processor agreements); What rights do individuals have? (access, erasure, portability, objection); Who is responsible? (data controller, data processor, DPO); What's the transparency obligation? (privacy notice, ROPA). Security (PCI DSS, HIPAA Security Rule): What technical controls must protect the data? (encryption, access controls, MFA); What administrative processes are required? (risk assessment, training, audit logging); What organizational structures are needed? (security officer, incident response team); What audit evidence is required? (quarterly scans, annual pen test, audit logs). Intersection: GDPR Art. 32 requires \"appropriate technical and organizational measures\" — creating a security obligation within a privacy regulation."
+    },
+    {
+      "pregunta": "What is the MAIN security difference between a \"stateful\" firewall and a \"stateless\" (packet filter) firewall?",
+      "opciones": [
+        "A stateful firewall only inspects inbound traffic; a stateless firewall only inspects outbound traffic",
+        "A stateful firewall tracks the state of active connections and makes decisions based on connection context; a stateless firewall evaluates each packet independently against rules without connection awareness",
+        "A stateful firewall is software-based; a stateless firewall is hardware-based",
+        "A stateful firewall can replace an IDS/IPS; a stateless firewall requires a separate IDS/IPS"
+      ],
+      "respuesta": 1,
+      "explicacion": "Stateless (packet filter) firewalls: Evaluate each packet in isolation (src IP, dst IP, src port, dst port, protocol). Simple, fast, but cannot distinguish legitimate return traffic from spoofed packets — requires explicit allow rules for return traffic. Stateful firewalls: Maintain a connection table (5-tuple: src IP/port, dst IP/port, protocol + state: SYN_SENT, ESTABLISHED, CLOSE_WAIT). Automatically allow return traffic for established sessions. Much more secure — can detect and block out-of-state packets (spoofed ACKs, RST attacks). Modern firewalls are all stateful as a baseline; NGFWs add application-layer inspection (Layer 7) on top."
+    },
+    {
+      "pregunta": "What is the PRIMARY distinction between \"quantitative\" and \"qualitative\" risk assessment methods?",
+      "opciones": [
+        "Quantitative assessment is performed by external auditors; qualitative assessment is performed internally",
+        "Quantitative risk assessment uses numerical values and financial metrics to calculate potential loss (ALE = ARO × SLE); qualitative risk assessment uses descriptive ratings (high/medium/low) based on expert judgment without precise financial quantification",
+        "Quantitative assessment is used only for physical risks; qualitative is used only for cyber risks",
+        "Qualitative assessment is always more accurate than quantitative because it relies on human expertise"
+      ],
+      "respuesta": 1,
+      "explicacion": "Risk assessment method comparison: Quantitative: ALE = ARO × SLE (where SLE = Asset Value × Exposure Factor). Example: Web server (500,000assetvalue,50500,000assetvalue,50250,000 → ALE = $125,000/year. Advantages: Precise, enables cost-benefit analysis (spend < ALE on controls), defensible to executives and auditors. Disadvantages: Requires reliable statistical data (difficult to obtain for rare events), time-consuming. Qualitative: Risk matrix (Likelihood 1-5 × Impact 1-5 = Risk Score 1-25). Advantages: Fast, expert-accessible, useful when data is unavailable. Disadvantages: Subjective, no financial precision, difficult to compare across categories. Best practice: Use qualitative for initial risk prioritization → quantitative for high-priority risks requiring investment justification."
+    },
+    {
+      "pregunta": "What is the purpose of a honeypot in a security architecture?",
+      "opciones": [
+        "To encrypt data at rest to protect it from unauthorized access",
+        "To serve as a decoy system designed to attract and detect attackers, gathering intelligence on their tactics",
+        "To provide redundant backup storage for critical databases",
+        "To manage user authentication tokens across federated identity providers"
+      ],
+      "respuesta": 1,
+      "explicacion": "A honeypot is a deception technology — a deliberately vulnerable or attractive-looking decoy system placed on the network to lure attackers. When an attacker interacts with the honeypot, it triggers alerts, collects forensic data about TTPs (Tactics, Techniques, and Procedures), and diverts attention from real assets. Honeynet refers to a network of honeypots. These are valuable threat intelligence tools."
+    },
+    {
+      "pregunta": "What is the BEST description of a \"Man-in-the-Browser\" (MitB) attack?",
+      "opciones": [
+        "An attacker physically sitting between two computers to intercept communications",
+        "A browser extension or trojan that intercepts and modifies web transactions within the browser process itself, after TLS decryption, allowing manipulation of financial transactions transparently",
+        "A technique where attackers inject malicious code into a web server's HTTP responses",
+        "An attack that hijacks DNS queries to redirect browser traffic to malicious sites"
+      ],
+      "respuesta": 1,
+      "explicacion": "Man-in-the-Browser is the evolution of MitM targeting financial transactions. MitB malware (Zeus, SpyEye, Dridex) hooks into browser APIs (BHO in IE, extensions in Chrome/Firefox) to intercept form submissions AFTER TLS termination. Attack: User logs into banking, sees correct payee and amount → MitB modifies the actual transaction data in memory → Bank receives fraudulent transaction → User's screen shows the original correct data. Defenses: Out-of-band transaction verification (phone callback to known number), browser integrity monitoring, hardware transaction signing (transaction-aware OTP devices)."
+    },
+    {
+      "pregunta": "What does \"OSCP\" stand for in ethical hacking, and what skill does it PRIMARILY certify?",
+      "opciones": [
+        "Open Security Certified Professional — certifying knowledge of security policy writing",
+        "Offensive Security Certified Professional — certifying practical, hands-on penetration testing skills through a real-world exam requiring exploitation of machines in a controlled environment",
+        "Online Security Compliance Program — certifying regulatory compliance knowledge",
+        "Open Source Cybersecurity Platform — certifying use of open-source security tools"
+      ],
+      "respuesta": 1,
+      "explicacion": "OSCP (Offensive Security Certified Professional) is offered by Offensive Security and is widely considered the gold standard for penetration testing practitioners. The exam: 23 hours 45 minutes of a practical penetration test against a lab network of machines, followed by a report submission. Skills tested: enumeration, exploitation, privilege escalation, lateral movement, buffer overflow exploitation, and post-exploitation. It is fully hands-on with no theory questions — making it a credible signal of actual hacking capability."
+    },
+    {
+      "pregunta": "What is \"data sovereignty\" in a multi-national cloud environment, and what architectural control MOST EFFECTIVELY enforces it?",
+      "opciones": [
+        "Data sovereignty means all data must be owned by the cloud provider — enforced by accepting the cloud provider's standard terms of service",
+        "Data sovereignty means data is subject to the laws of the country where it is stored/processed — enforced architecturally by deploying dedicated cloud regions and enforcing data residency policies that prevent data from being replicated outside approved geographic boundaries",
+        "Data sovereignty means employees in any country can access data from any other country — enforced by VPN",
+        "Data sovereignty means all company data is owned by the country's government — enforced by data nationalization laws"
+      ],
+      "respuesta": 1,
+      "explicacion": "Data sovereignty architectural controls: Cloud region selection: Commit to specific regions (AWS eu-central-1 for GDPR, AWS cn-north-1 for China PIPL); Policy enforcement: AWS SCPs — \"Deny any action that replicates data to regions outside {eu-central-1, eu-west-1}\"; Azure Policy — \"Allowed locations\" policy restricting resource creation to approved regions; Monitoring: CSPM tools (Wiz, Prisma Cloud) monitor for out-of-region data replication; Encryption: Sovereign encryption keys (BYOK with on-premises HSM — ensures cloud provider cannot decrypt, addressing concerns about foreign government access via provider); Contractual: Data Processing Agreement (DPA) specifying data residency obligations — legally binding the cloud provider to the agreed locations."
+    },
+    {
+      "pregunta": "A company's vulnerability scanner identifies a critical RCE vulnerability (CVSS 9.8) in a production web application server, but the application owner states that patching would require 2 weeks of testing. The security team needs to assess the ACTUAL exploitability considering environmental factors. Which factor would MOST significantly REDUCE the effective risk score from the CVSS 9.8 base score?",
+      "opciones": [
+        "The vulnerability was discovered by an external researcher rather than an internal scan",
+        "The vulnerable component is only accessible from the organization's internal network, with no direct internet exposure, and the network segment has strict egress filtering",
+        "The application has been in production for more than 5 years without a breach",
+        "The CVSS score was published 6 months ago"
+      ],
+      "respuesta": 1,
+      "explicacion": "The CVSS framework has three metric groups: Base Score (intrinsic severity — 9.8 in this case), Temporal Score (exploit maturity, remediation availability), and Environmental Score (adjustments for specific deployment context). Environmental metrics: Confidentiality/Integrity/Availability Requirement (how critical is this system?), Modified Attack Vector (internal-only reduces from Network to Adjacent/Internal). A CVSS 9.8 base score could reduce to 7.x or 6.x if the attack vector is internal-only with compensating controls. This is why environmental scoring is critical for accurate risk prioritization."
+    },
+    {
+      "pregunta": "A company uses a third-party software component with a critical vulnerability (CVE-2023-XXXX) in their supply chain. The vendor has not yet released a patch. The security team needs to reduce risk immediately. Which is the MOST APPROPRIATE interim mitigation?",
+      "opciones": [
+        "Shut down all systems using the component indefinitely until the patch is released",
+        "Deploy a compensating control such as a Web Application Firewall (WAF) rule or network segmentation to restrict exploitation paths while awaiting the vendor patch",
+        "Accept the risk in writing and take no technical action until the patch is available",
+        "Replace the entire software stack with a competing product immediately"
+      ],
+      "respuesta": 1,
+      "explicacion": "When a critical vulnerability exists without a vendor patch (zero-day or delayed patching), compensating controls are the appropriate interim strategy: (1) WAF virtual patching — deploy a custom WAF rule to block exploitation patterns; (2) Network segmentation — restrict access to the vulnerable component; (3) Disable vulnerable features — if the specific feature can be disabled without operational impact; (4) Enhanced monitoring — increase SIEM/EDR alerting for exploitation indicators. This is documented in the risk register as a \"risk treatment with compensating control\" until the patch is applied."
+    }
+  ]
+}

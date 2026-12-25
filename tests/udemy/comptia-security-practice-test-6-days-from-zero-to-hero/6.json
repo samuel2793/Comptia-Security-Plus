@@ -1,0 +1,668 @@
+{
+  "titulo": "CompTIA Security+ Practice Test — 6 Days from Zero to Hero — Test 6",
+  "procedencia": "Udemy — CompTIA Security+ Practice Test: 6 Days from Zero to Hero",
+  "descripcion": "Batería de práctica 6 para la preparación del examen CompTIA Security+.",
+  "preguntas": [
+    {
+      "pregunta": "What is the PRIMARY purpose of a \"data breach notification law\" such as GDPR Article 33/34 or US state breach notification laws?",
+      "opciones": [
+        "To punish organizations financially for experiencing a data breach",
+        "To require organizations to notify affected individuals and regulatory authorities in a timely manner after a data breach — enabling individuals to take protective actions (credit monitoring, password changes) and enabling regulatory oversight of organizational breach response",
+        "To require organizations to publish the technical details of how the breach occurred on their public website",
+        "To create a registry of all organizations that have experienced data breaches for public reference"
+      ],
+      "respuesta": 1,
+      "explicacion": "Breach notification law comparison: GDPR (EU): Supervisory authority notification within 72 hours; Individual notification \"without undue delay\" when high risk to rights/freedoms; Content: nature of breach, data categories, approx. number of individuals, DPO contact, likely consequences, measures taken. US State Laws (50 different laws): California (CCPA/CPRA): Expedient notification, no specific timeline in most cases; New York SHIELD Act: Expedient notification; Colorado: 30 days for residents; Massachusetts: Most protective — expedient, no specific timeline. HIPAA: 60 days for individuals and HHS; major breaches (>500 affected in a state) — local media notification within 60 days. Key elements: Harm threshold (some laws only require notification if harm is reasonably likely), content requirements, notification method (email, mail, website posting for large-scale breaches)."
+    },
+    {
+      "pregunta": "What is the MAIN purpose of using the MITRE ATT&CK framework in security operations?",
+      "opciones": [
+        "To provide a comprehensive list of all known software vulnerabilities",
+        "To provide a knowledge base of adversary tactics, techniques, and procedures (TTPs) organized by attack lifecycle stages, enabling defenders to map detections and improve coverage",
+        "To automate patch management across enterprise environments",
+        "To generate compliance reports for regulatory frameworks like PCI DSS and HIPAA"
+      ],
+      "respuesta": 1,
+      "explicacion": "MITRE ATT&CK (Adversarial Tactics, Techniques, and Common Knowledge) is the de facto standard adversary behavior model for enterprise security. It organizes adversary behaviors into 14 Tactics (e.g., Initial Access, Execution, Persistence, Privilege Escalation, Defense Evasion, Credential Access, Discovery, Lateral Movement, Collection, C2, Exfiltration, Impact) with hundreds of specific Techniques. Use cases: Detection gap analysis (ATT&CK Navigator), SOC detection rule tuning, threat intelligence reporting, purple team exercises, and vendor product evaluation."
+    },
+    {
+      "pregunta": "What is the MAIN purpose of an \"exploit kit\"?",
+      "opciones": [
+        "A set of open-source development tools for writing security research code",
+        "An automated toolkit that scans visiting browsers for known vulnerabilities and automatically delivers exploits targeting those vulnerabilities, used by cybercriminals to distribute malware at scale",
+        "A collection of defensive security tools used by penetration testers for authorized engagements",
+        "A physical toolkit carried by red teamers for physical security assessments"
+      ],
+      "respuesta": 1,
+      "explicacion": "Exploit kits are crimeware platforms that automate the exploitation of browser-side vulnerabilities at web scale. Famous EKs: Angler, RIG, Magnitude, Neutrino. Workflow: Victim visits compromised website (malvertising redirect) → EK fingerprints browser, OS, plugins → Selects matching exploit (Flash, IE, Java, PDF reader CVE) → Delivers exploit → Silently installs malware payload (ransomware, banking trojan). EKs democratized malware distribution — no technical skill required from operators. Mitigations: Keep browsers and plugins updated, disable Flash/Java, use ad blockers, browser isolation."
+    },
+    {
+      "pregunta": "Which of the following BEST describes a \"Software-Defined Perimeter\" (SDP)?",
+      "opciones": [
+        "A physical network border enforced by hardware firewalls and routers",
+        "A security architecture that makes network infrastructure invisible to unauthorized users, granting access only after identity and device verification, regardless of network location",
+        "A method of distributing software patches across enterprise networks using software-defined networking",
+        "A cloud-based SIEM solution that uses software to define security event monitoring parameters"
+      ],
+      "respuesta": 1,
+      "explicacion": "Software-Defined Perimeter (SDP) implements Zero Trust network access principles: (1) The network infrastructure is invisible to unauthorized users (no open ports, no DNS resolution, no ping response); (2) Users authenticate and are verified before any network resource is made accessible; (3) Access is dynamically provisioned on a per-user, per-application basis using encrypted tunnels. SDP is the technical implementation behind Zero Trust Network Access (ZTNA) products (Cloudflare Access, Zscaler Private Access, Palo Alto Prisma Access)."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a \"security policy\" in an organization's governance framework?",
+      "opciones": [
+        "To provide step-by-step technical instructions for configuring security tools",
+        "To establish high-level management directives that define the organization's security requirements, responsibilities, and intent — providing the foundation for all security standards, procedures, and guidelines",
+        "To record the results of security vulnerability assessments",
+        "To define the organization's network topology and firewall rule sets"
+      ],
+      "respuesta": 1,
+      "explicacion": "Security governance document hierarchy: Policy (WHAT and WHY): \"All sensitive data must be encrypted at rest.\" High-level, management-approved, mandatory. Standard (HOW — specific): \"All sensitive data at rest must be encrypted using AES-256 with NIST-approved implementation.\" Procedure (HOW — step-by-step): \"To enable BitLocker: Step 1 — Open Control Panel → BitLocker Drive Encryption → Turn On BitLocker.\" Guideline (RECOMMENDED, not mandatory): \"Consider using a password manager for storing complex passwords.\" Policies must be: Approved by senior management/board, reviewed annually, communicated to all employees, enforceable (violations have consequences)."
+    },
+    {
+      "pregunta": "A threat actor exploits a configuration flaw in a company's Kubernetes cluster, escaping from a container to the underlying host node and gaining root access to the node. This attack is BEST described as:",
+      "opciones": [
+        "A privilege escalation attack within the container",
+        "A container escape attack leading to host compromise",
+        "A hypervisor escape (VM breakout)",
+        "A supply chain attack targeting the container image registry"
+      ],
+      "respuesta": 1,
+      "explicacion": "Container escapes are a growing concern as containerized workloads proliferate. Attack vectors: Privileged containers (running with --privileged flag gives host root access), host path volume mounts (mounting sensitive host directories like / or /etc), runC vulnerabilities (CVE-2019-5736 runc escape), Kubernetes API server misconfiguration (unauthenticated access). Mitigations: Never run privileged containers, enforce Pod Security Standards (PSS) or OPA/Gatekeeper admission controllers, use container-specific runtimes with stronger isolation (gVisor, Kata Containers), restrict host path mounts, enable Kubernetes RBAC."
+    },
+    {
+      "pregunta": "What is the PRIMARY security purpose of DNSSEC (DNS Security Extensions)?",
+      "opciones": [
+        "To encrypt DNS queries and responses to prevent eavesdropping on DNS lookups",
+        "To digitally sign DNS records, enabling resolvers to verify that responses originated from the authoritative DNS server and have not been modified in transit",
+        "To block malicious domains at the DNS resolver level",
+        "To provide load balancing and geographic routing for DNS queries"
+      ],
+      "respuesta": 1,
+      "explicacion": "DNSSEC protects against DNS cache poisoning (Kaminsky attack) and DNS spoofing by adding a cryptographic chain of trust from the DNS root down to the zone. DNSSEC record types: RRSIG (signature), DNSKEY (public key), DS (delegation signer — links parent and child zone keys), NSEC/NSEC3 (authenticated denial of existence). Limitations: DNSSEC does not encrypt — it only authenticates. DNS traffic is still visible to observers. DNSSEC also increases DNS response size, potentially enabling DNS amplification attacks. Adoption is growing but remains below 40% globally."
+    },
+    {
+      "pregunta": "A cybersecurity architect is designing a disaster recovery solution for a financial application. The organization requires: RTO of 4 hours, RPO of 1 hour. Which architecture MOST EFFICIENTLY meets these specific requirements?",
+      "opciones": [
+        "Active-Active multi-region deployment with synchronous replication",
+        "Warm standby with hourly asynchronous database replication snapshots and pre-provisioned infrastructure in a secondary region, ready to activate via automated failover runbook",
+        "Cold standby with daily backup tapes and manual restore process",
+        "In-place high availability only within a single data center (RAID, redundant power, dual network)"
+      ],
+      "respuesta": 1,
+      "explicacion": "DR architecture tiers matched to RTO/RPO: Cold Standby (backup tapes/snapshots) → RTO: hours-days, RPO: hours-days; Warm Standby (pre-provisioned secondary environment, periodic async replication) → RTO: 1-8 hours, RPO: minutes-hours; Hot Standby (fully running secondary, near-real-time replication) → RTO: minutes, RPO: seconds; Active-Active (both regions live) → RTO: seconds, RPO: near-zero. For 4-hour RTO / 1-hour RPO: Warm Standby with hourly database replication (Azure ASR, AWS Database Migration + Snapshots) is the cost-optimal solution."
+    },
+    {
+      "pregunta": "Your enterprise is evaluating cloud service providers. Provider A offers a native, serverless relational database. However, the Service Level Agreement (SLA) states that while data is encrypted at rest and in transit, the provider requires the decryption keys to perform routine database indexing, backups, and maintenance in memory. Consequently, the provider's database administrators technically have the capability to view the plaintext data. The CISO states this violates the enterprise's risk appetite. Which cloud computing deployment model allows the enterprise to completely mitigate this specific risk by retaining absolute control over the entire operating system, memory space, and application stack?",
+      "opciones": [
+        "Platform as a Service (PaaS).",
+        "Software as a Service (SaaS).",
+        "Infrastructure as a Service (IaaS).",
+        "Function as a Service (FaaS / Serverless).",
+        "Identity as a Service (IDaaS)."
+      ],
+      "respuesta": 2,
+      "explicacion": "Under the Cloud Shared Responsibility Model, the level of control directly correlates to the deployment model. In PaaS and SaaS, the cloud provider manages the underlying infrastructure, operating system, and often the application runtime. This inherently means the provider's systems must access plaintext data in memory to function. To retain absolute, granular control over the memory space, kernel, and application stack (enabling technologies like hyper-visor level memory encryption or total self-management of encryption keys without provider involvement), the enterprise must drop down to Infrastructure as a Service (IaaS). In IaaS, the provider only supplies raw compute (a virtual machine), storage, and networking; the enterprise installs the OS, the database engine, and manages the keys entirely independently."
+    },
+    {
+      "pregunta": "A highly regulated hospital implements a centralized Electronic Health Record (EHR) system. The CISO mandates a context-aware access control model. A physician is only permitted to access a specific patient's medical record if all the following conditions are simultaneously met: 1) The physician is explicitly assigned to the patient's active care team, 2) The access request originates from a hospital-owned, managed endpoint, and 3) The access occurs strictly during the physician's scheduled shift. Which access control model natively supports the evaluation of these complex, multi-variable conditions?",
+      "opciones": [
+        "Attribute-Based Access Control (ABAC)",
+        "Mandatory Access Control (MAC)",
+        "Role-Based Access Control (RBAC)",
+        "Discretionary Access Control (DAC)",
+        "Rule-Based Access Control (RuBAC)"
+      ],
+      "respuesta": 0,
+      "explicacion": "Attribute-Based Access Control (ABAC) is the most granular and dynamic access control model. It uses \"if-then\" policies to evaluate multiple attributes before granting access. These attributes are categorized as Subject Attributes (e.g., User=Physician, CareTeam=PatientX), Object Attributes (e.g., RecordType=EHR), and Environmental Attributes (e.g., Time=08:00, DeviceStatus=Managed). Because the hospital's requirements rely on dynamically checking identity, device state, and time of day simultaneously, ABAC is the only model that natively supports this architecture."
+    },
+    {
+      "pregunta": "What is the PRIMARY distinction between a vulnerability and an exploit?",
+      "opciones": [
+        "A vulnerability is malicious software; an exploit is a security policy",
+        "A vulnerability is a weakness in a system; an exploit is the code or technique that takes advantage of that weakness",
+        "A vulnerability is always exploited; an exploit always causes a data breach",
+        "A vulnerability affects only software; an exploit affects only hardware"
+      ],
+      "respuesta": 1,
+      "explicacion": "Understanding the vulnerability-exploit relationship is foundational to risk management. A vulnerability (e.g., a buffer overflow in Apache) is a weakness. A threat actor creates or acquires an exploit — a specific piece of code or procedure — that weaponizes the vulnerability to achieve unauthorized access or effects. Risk exists where vulnerability + threat (actor with exploit) + asset intersect. Patch management reduces vulnerabilities; network controls reduce exploit delivery."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a \"security awareness program\" component called \"simulated phishing\"?",
+      "opciones": [
+        "To identify employees with malicious intent and report them to HR for disciplinary action",
+        "To measure the current susceptibility of employees to phishing attacks and provide immediate, just-in-time education when employees click on simulated phishing — creating measurable behavior change over time",
+        "To replace email security gateways with human-based phishing detection",
+        "To collect employees' real credentials for password strength assessment purposes"
+      ],
+      "respuesta": 1,
+      "explicacion": "Simulated phishing program best practices: Baseline measurement: Initial phishing simulation reveals current click rate (industry average: 30-35% without training). Campaign progression: Monthly simulations with varying complexity and themes (executive impersonation, vendor invoice, IT security alert). Targeted remediation: Repeat clickers receive additional, targeted training modules — not just generic annual training. Measurement: Track click rate, open rate, report rate (employees who report to security rather than clicking) over time. Success metric: Industry benchmark → organizations with mature simulation programs achieve < 5% click rate within 18 months. Platform tools: KnowBe4, Proofpoint Security Awareness, Cofense, Hoxhunt. Key principle: Blameless — simulations are learning tools, not performance management tools."
+    },
+    {
+      "pregunta": "What is the PRIMARY security benefit of implementing network micro-segmentation compared to traditional VLAN-based segmentation?",
+      "opciones": [
+        "Micro-segmentation is faster to deploy than VLANs and reduces network configuration complexity",
+        "Micro-segmentation enforces security policies at the individual workload level (VM, container, process), limiting lateral movement between workloads even within the same VLAN or subnet",
+        "Micro-segmentation eliminates the need for all other security controls by creating impenetrable network barriers",
+        "Micro-segmentation only works in on-premises environments and cannot be applied to cloud or hybrid architectures"
+      ],
+      "respuesta": 1,
+      "explicacion": "Traditional VLANs create coarse segments (e.g., separate VLANs for HR, Finance, IT), but within a VLAN, all devices can freely communicate — enabling lateral movement. Micro-segmentation (VMware NSX, Illumio, Guardicore/Akamai) applies firewall policies between individual workloads: \"This web server can ONLY communicate with this specific app server on port 8080 — nothing else.\" This limits attacker lateral movement to a single workload even after initial compromise. Required by Zero Trust Architecture."
+    },
+    {
+      "pregunta": "During an internal penetration test, an attacker plugs a rogue laptop into an unoccupied RJ45 wall jack in an empty conference room. The switch port is properly configured with 802.1X (EAP-TLS) port security. The attacker bypasses this by placing a small, dumb network hub between a legitimate corporate VoIP phone and the wall jack. The attacker clones the phone's MAC address onto their laptop. When the VoIP phone successfully authenticates via 802.1X using its client certificate, the switch opens the port. The attacker then sends traffic through the hub using the spoofed MAC. The switch accepts the attacker's traffic. Why did the bypass succeed, and what is the definitive Layer 2 mitigation?",
+      "opciones": [
+        "The switch failed to perform ARP inspection; mitigate by enforcing Dynamic ARP Inspection (DAI) on the access layer switches.",
+        "The VoIP phone utilized a weak EAP-MD5 hash; mitigate by upgrading the phone firmware to support EAP-TLS.",
+        "The hub stripped the 802.1Q VLAN tags; mitigate by enforcing a strict drop policy for all untagged traffic on the access port.",
+        "802.1X only authenticates the connection at the moment of establishment and does not cryptographically encrypt the physical link; mitigate by enforcing MACsec (802.1AE) between the switch and the endpoint.",
+        "The attacker exploited a Spanning Tree Protocol (STP) loop via the hub; mitigate by enabling BPDU Guard on all access ports."
+      ],
+      "respuesta": 3,
+      "explicacion": "802.1X is Port-Based Network Access Control. It acts like a bouncer at a door. When the legitimate VoIP phone presents its certificate, the bouncer (the switch) opens the door (the port). However, 802.1X does not encrypt the data flowing through that door. If an attacker puts a hub inline and spoofs the authenticated MAC address, the switch simply sees authorized packets coming through an open port. To prevent this physical interception and spoofing, modern highly secure networks deploy MACsec (802.1AE) alongside 802.1X. MACsec provides point-to-point, Layer 2 encryption across the physical Ethernet cable. Even if the port is open, the attacker's injected packets will be dropped because they lack the physical MACsec encryption keys negotiated between the switch and the legitimate VoIP phone."
+    },
+    {
+      "pregunta": "An engineering firm manages a municipal water treatment plant. The plant utilizes legacy Programmable Logic Controllers (PLCs) on a flat Operational Technology (OT) network. To improve efficiency, management hires a consultant to stream real-time telemetry data from the PLCs to a cloud-based analytics platform located on the corporate IT network. However, the Chief Engineer refuses to connect the OT network to the IT network, citing the catastrophic risk of a cyber-kinetic attack if a hacker compromises the cloud platform and sends malicious shutdown commands back to the PLCs. Which specialized security hardware MUST be installed to satisfy both the data streaming requirement and the Engineer's strict physical security mandate?",
+      "opciones": [
+        "An Industrial Next-Generation Firewall (NGFW) configured with strict stateful inspection, only allowing outbound TCP port 443 connections from the PLCs to the cloud platform.",
+        "A unidirectional security gateway (Data Diode).",
+        "A dual-homed bastion host acting as a jump server, requiring multi-factor authentication (MFA) to access the OT segment.",
+        "An Intrusion Prevention System (IPS) loaded with SCADA/Modbus specific signature rulesets.",
+        "An IPsec VPN tunnel terminating directly on the PLC hardware."
+      ],
+      "respuesta": 1,
+      "explicacion": "In critical infrastructure (like water treatment, nuclear power, and electrical grids), connecting the Operational Technology (OT) network to the IT network is incredibly dangerous. Even a strictly configured firewall can be breached via zero-days or misconfigurations. To absolutely guarantee that an attacker on the IT network cannot send malicious commands into the OT network, while still allowing the OT network to send telemetry data out, you must use a Data Diode (Unidirectional Gateway). A data diode is a physical, hardware-based control. It typically utilizes a fiber-optic cable where the OT side only has a transmitter (an LED) and the IT side only has a receiver (a photo-detector). Because there is physically no wire or light source to send data back, bidirectional communication is mathematically and physically impossible."
+    },
+    {
+      "pregunta": "A modern web application relies on a robust GraphQL API to serve mobile and web clients. Security testing reveals a severe Denial of Service (DoS) vulnerability. By submitting a carefully crafted HTTP POST request, an unauthenticated attacker can force the backend database to execute thousands of complex, nested relational queries, exhausting CPU and memory within seconds and crashing the service. Which of the following is the specific GraphQL payload the attacker used, and what is the proper API-level mitigation?",
+      "opciones": [
+        "Payload: A massive JSON array containing 10,000 unique id fields. Mitigation: Enforce strict input validation on JSON array lengths.",
+        "Payload: A highly recursive, nested query (e.g., requesting a User, their Posts, the Comments on those Posts, the Authors of those Comments, their Posts, etc.). Mitigation: Implement Query Depth Limiting and Query Cost Analysis on the GraphQL execution engine.",
+        "Payload: An XML External Entity (XXE) injection embedded within a base64 encoded GraphQL mutation. Mitigation: Disable external entity parsing in the XML processor.",
+        "Payload: A Server-Side Request Forgery (SSRF) payload hidden inside a GraphQL resolver argument pointing to 127.0.0.1. Mitigation: Implement an IP blocklist for all outbound resolver connections.",
+        "Payload: A massive HTTP GET request where the URL length exceeds 8192 bytes. Mitigation: Configure the reverse proxy to drop excessively long URIs."
+      ],
+      "respuesta": 1,
+      "explicacion": "GraphQL gives massive power to the client to request exactly the data they want. However, because GraphQL models data as a connected graph, an attacker can craft a maliciously nested (recursive) query. For example: author -> posts -> comments -> author -> posts -> comments. A single small HTTP request can trick the backend GraphQL resolver into executing exponential database queries (the \"N+1 problem\" amplified), instantly causing a Denial of Service. To mitigate this, defenders cannot rely on standard WAF rate limiting (since it's only one request). Instead, they must configure the GraphQL server to enforce Query Depth Limiting (e.g., reject queries nested more than 5 levels deep) and Query Cost Analysis (assigning a \"weight\" to complex fields and rejecting queries that exceed a total computational budget)."
+    },
+    {
+      "pregunta": "What is the PRIMARY function of a \"proxy server\" in a corporate network security architecture?",
+      "opciones": [
+        "To provide additional storage capacity for file sharing between employees",
+        "To act as an intermediary between internal clients and the internet, enabling content filtering, traffic inspection, caching, user authentication, and logging of web activity",
+        "To provide a dedicated pathway for encrypted VPN connections from remote employees",
+        "To manage DNS resolution for internal network clients"
+      ],
+      "respuesta": 1,
+      "explicacion": "Forward proxy (web proxy) functions: (1) URL filtering — block malicious/inappropriate sites; (2) SSL/TLS inspection — decrypt HTTPS to inspect content (requires certificate trust on clients); (3) Malware inspection — scan downloaded files with AV/sandbox; (4) User authentication — require authentication before web access; (5) Caching — improve performance by caching frequently accessed content; (6) Logging — full audit trail of all web activity. Reverse proxy — sits in front of servers (not users) — protects web servers by hiding their true IP, providing load balancing, WAF, and SSL offload."
+    },
+    {
+      "pregunta": "What is the PRIMARY distinction between a \"red team\" exercise and a standard penetration test?",
+      "opciones": [
+        "Red team exercises are shorter and cheaper than penetration tests",
+        "A penetration test has a defined scope and tests specific systems for known vulnerabilities; a red team exercise simulates a full adversary campaign with no pre-defined scope limits, testing the entire organization including people, processes, and technology",
+        "Red team exercises test the blue team's defenses only through automated tools; penetration tests use manual techniques",
+        "Red team exercises are conducted by internal staff only; penetration tests by external consultants"
+      ],
+      "respuesta": 1,
+      "explicacion": "Red team vs. penetration test comparison: Penetration test: Defined scope (specific IP ranges, applications), defined timeline (1-2 weeks), report all vulnerabilities found, awareness of the testing by security team (white-box or gray-box), output: vulnerability report. Red team exercise: Unconstrained scope (\"attack the organization like a real adversary\"), extended timeline (weeks to months), goal is specific objective (exfiltrate \"crown jewels,\" achieve \"domain admin\"), stealth is required (test whether the blue team detects them), output: adversary simulation report including detection gaps. Purple team: Red team and blue team collaborate openly — red shares TTPs in real time while blue tunes detections. CREST, TIBER-EU, CBEST frameworks govern red team exercises for financial institutions."
+    },
+    {
+      "pregunta": "A security engineer is hardening a Linux server. They disable all unnecessary services, close unused ports, remove default accounts, and apply the CIS Benchmark configuration. This process is BEST described as:",
+      "opciones": [
+        "Vulnerability scanning",
+        "System hardening (applying a security baseline)",
+        "Incident response",
+        "Patch management"
+      ],
+      "respuesta": 1,
+      "explicacion": "System hardening is the process of securing a system by reducing its attack surface. Common hardening activities include: disabling unnecessary services and protocols, removing default/shared accounts, applying minimal software installations, configuring access controls, enabling logging, and applying published baselines like CIS Benchmarks or DISA STIGs. Hardened systems significantly reduce the number of viable attack vectors."
+    },
+    {
+      "pregunta": "What is the MOST IMPORTANT principle when preserving volatile evidence on a live, potentially compromised system?",
+      "opciones": [
+        "Power off the system immediately to prevent further attacker access",
+        "Collect evidence in order of volatility — most volatile (RAM, active connections) first, then persistent evidence — using forensically sound tools that do not modify the evidence being collected",
+        "Begin remediation immediately by removing the malware before collecting any evidence",
+        "Notify the attacker that they have been detected to encourage voluntary access termination"
+      ],
+      "respuesta": 1,
+      "explicacion": "Live forensics order of volatility (from most to least volatile): (1) CPU registers, ARP cache, routing tables (seconds); (2) Running processes (tasklist /v, ps aux) (until process terminates); (3) Active network connections (netstat -an) (until connection drops); (4) RAM contents (until power off — use LiME, WinPmem, Magnet RAM Capture); (5) Temp files, /dev/shm, clipboard contents; (6) Disk data — persistent, survives reboot; (7) Remote logs (SIEM — most durable). Tools must minimize footprint — every tool executed on a live system modifies timestamps and potentially contaminates evidence. Forensic tools should run from trusted external media (USB with write-protected hashing tools)."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of \"continuous control monitoring\" (CCM) in a governance, risk, and compliance (GRC) program?",
+      "opciones": [
+        "To automatically detect and block network attacks in real time",
+        "To automatically and continuously assess security controls against defined requirements — detecting control failures or deviations from baseline in near-real-time rather than relying on periodic manual audits",
+        "To document compliance with regulatory requirements for external auditors",
+        "To manage the organization's software license inventory for compliance purposes"
+      ],
+      "respuesta": 1,
+      "explicacion": "CCM implementation: Technology platforms: GRC platforms with CCM capabilities (ServiceNow GRC, Archer, OneTrust, Vanta, Drata); CSPM (continuous cloud configuration monitoring — AWS Security Hub, Microsoft Defender for Cloud); Configuration management tools (Chef InSpec, Puppet — continuous compliance baseline monitoring); SIEM with compliance dashboards. CCM examples: Access control CCM: \"Alert immediately when a privileged user account that should be disabled (per HR deprovisioning workflow) is still active 24 hours post-termination\"; Encryption CCM: \"Alert when any S3 bucket is found without server-side encryption enabled\"; Patch CCM: \"Alert when any critical system is > 30 days without critical patches applied.\" CCM converts point-in-time compliance snapshots (annual audit) into continuous compliance monitoring — reducing the risk of undetected control failures between audit cycles."
+    },
+    {
+      "pregunta": "You are writing detection logic in a SIEM using Sigma rules. You want to detect a specific lateral movement technique where an attacker, having already compromised a domain-joined workstation, attempts to access a remote file share (e.g., IPC$) on a Domain Controller using the NTLM hash of a Domain Admin, without ever knowing the actual plaintext password. Which combination of Windows Event IDs and Logon Types must you correlate to definitively detect the target phase of this attack?",
+      "opciones": [
+        "Event ID 4624 (Successful Logon) with Logon Type 2 (Interactive) and Authentication Package set to Kerberos.",
+        "Event ID 4624 (Successful Logon) with Logon Type 3 (Network) and Authentication Package set to NTLM, combined with a highly privileged target account.",
+        "Event ID 4768 (A Kerberos authentication ticket was requested) where the Ticket Granting Ticket (TGT) contains a forged Privilege Attribute Certificate (PAC).",
+        "Event ID 4648 (A logon was attempted using explicit credentials) combined with Logon Type 10 (RemoteInteractive).",
+        "Event ID 4688 (A new process has been created) showing mimikatz.exe executing sekurlsa::pth."
+      ],
+      "respuesta": 1,
+      "explicacion": "The attacker is executing a Pass-the-Hash (PtH) attack. Windows authentication protocols (specifically NTLM) do not actually transmit the plaintext password over the network; they transmit the cryptographic hash of the password. Therefore, if an attacker steals the hash from memory (using a tool like Mimikatz), they can \"pass\" it directly to the target server to authenticate. When this occurs over the network to access a file share (like IPC"
+    },
+    {
+      "pregunta": "A threat hunting team is analyzing network traffic related to a suspected beaconing malware on a compromised workstation. The malware uses HTTPS for Command and Control (C2) communication. Because the enterprise utilizes TLS 1.3, the entire payload, the server certificate, and the HTTP headers are encrypted in transit. Furthermore, the enterprise does not have TLS decryption/inspection (SSL Break-and-Inspect) enabled due to strict local privacy laws. Despite this, the analyst successfully identifies the exact malicious external hostname the malware is communicating with by analyzing the initial, unencrypted packets of the TLS handshake. Which specific plaintext field provided this information?",
+      "opciones": [
+        "The Subject Alternative Name (SAN) extension.",
+        "The Server Name Indication (SNI) extension.",
+        "The HTTP Host header.",
+        "The Application-Layer Protocol Negotiation (ALPN) extension.",
+        "The Cipher Suite selection list."
+      ],
+      "respuesta": 1,
+      "explicacion": "In a modern TLS 1.3 connection, almost the entire handshake is encrypted to protect privacy. However, the very first packet sent by the client—the Client Hello—must be sent in plaintext to initiate the connection. Because a single IP address can host thousands of different websites (virtual hosting), the client must tell the server which specific website it wants to talk to so the server can present the correct digital certificate. It does this using the Server Name Indication (SNI) extension within the plaintext Client Hello. Therefore, even without TLS decryption, network defenders can passively monitor SNI fields to detect malware reaching out to known malicious domains."
+    },
+    {
+      "pregunta": "An organization runs a hybrid cloud environment. The CISO wants to ensure that all traffic between the on-premises data center and the AWS VPC is encrypted in transit. Which two solutions are MOST APPROPRIATE?",
+      "opciones": [
+        "AWS Direct Connect with MACsec encryption or Site-to-Site VPN with IPSec",
+        "Using public internet routing with no encryption because AWS data centers are \"secure\"",
+        "Enabling HTTPS on all applications deployed in the AWS VPC",
+        "Using AWS KMS to encrypt all data before transmission"
+      ],
+      "respuesta": 0,
+      "explicacion": "Hybrid cloud transit encryption options: (1) AWS Site-to-Site VPN — IPSec tunnel over public internet; two tunnels for redundancy; up to 1.25 Gbps per tunnel; fast to set up; (2) AWS Direct Connect + MACsec — dedicated private connection with Layer 2 MACsec (IEEE 802.1AE) encryption; high bandwidth (up to 100 Gbps); consistent latency; premium cost. Choice depends on bandwidth requirements, latency requirements, and budget. For critical financial/healthcare data: Direct Connect + MACsec provides the highest security and performance. Many large enterprises use both for redundancy."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a \"data protection impact assessment\" (DPIA) under GDPR?",
+      "opciones": [
+        "To assess the financial impact of a potential data breach on the organization's stock price",
+        "To identify and minimize data protection risks BEFORE implementing new processing activities that are \"likely to result in high risk\" to individuals' rights and freedoms — particularly for innovative technologies, large-scale profiling, or processing sensitive data categories",
+        "To audit an existing system's compliance with GDPR after a data breach has occurred",
+        "To generate the annual personal data inventory for GDPR's Record of Processing Activities"
+      ],
+      "respuesta": 1,
+      "explicacion": "DPIA trigger criteria (Art. 35 + WP29 Guidelines): Processing requiring DPIA includes: Systematic and extensive profiling with significant effects, Large-scale processing of special categories (health, biometric, criminal), Systematic monitoring of publicly accessible areas (CCTV), New technologies with unknown risks, Processing preventing data subjects from exercising rights. DPIA contents: Systematic description of processing operations, Assessment of necessity and proportionality, Assessment of risks to rights and freedoms of individuals, Measures to address risks. Consult DPA: If DPIA indicates high residual risk that cannot be mitigated → mandatory consultation with supervisory authority before processing begins."
+    },
+    {
+      "pregunta": "An organization is designing a containerized microservices application deployed on Kubernetes. The security team wants to ensure containers run with the minimum required privileges. Which Kubernetes security mechanism BEST enforces this requirement?",
+      "opciones": [
+        "Kubernetes Namespaces",
+        "Kubernetes NetworkPolicy",
+        "Kubernetes Pod Security Standards (PSS) / Security Contexts",
+        "Kubernetes ConfigMaps"
+      ],
+      "respuesta": 2,
+      "explicacion": "Kubernetes pod-level security controls: Security Context (per-pod/container): runAsNonRoot: true (prevent root), allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: drop: [\"ALL\"]. Pod Security Standards (PSS) — enforced via OPA/Gatekeeper or built-in admission controller: Privileged (no restrictions), Baseline (minimal restrictions), Restricted (heavily restricted). Restricted policy denies privileged containers, host namespaces, and requires non-root execution. For production: enforce Restricted PSS, use OPA/Gatekeeper for custom policies, and regularly audit pod security configurations."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of \"security training\" for IT administrators compared to general employee security awareness training?",
+      "opciones": [
+        "IT administrator training covers the same topics as general awareness training, delivered at a faster pace",
+        "IT administrator training focuses on technical security skills specific to their privileged roles — secure configuration, privilege management, hardening, security tool operation, and secure coding — while general awareness training addresses phishing, password hygiene, and data handling for all employees",
+        "IT administrator training is less important than general awareness training because technical tools protect against administrator errors",
+        "IT administrator training replaces general awareness training for technical staff"
+      ],
+      "respuesta": 1,
+      "explicacion": "Role-based security training taxonomy: All employees: Phishing recognition, password hygiene, data classification, data handling, physical security, incident reporting, AUP compliance. IT administrators: Secure configuration (CIS Benchmark implementation), privilege management (why not to use admin accounts for email), patch management procedures, security tool operation (SIEM, EDR, vulnerability scanners), hardening techniques, credential protection (never share admin passwords), social engineering targeting administrators (fake IT help desk calls). Developers: OWASP Top 10, secure coding practices (input validation, parameterized queries, output encoding), security testing (SAST, DAST, SCA), secrets management (never hardcode credentials). Executives: Social engineering awareness (whaling, BEC), data protection responsibilities, decision-making under pressure (verify before wire transfers)."
+    },
+    {
+      "pregunta": "A company discovers that an attacker has been using a compromised employee account to perform reconnaissance inside the network for 87 days before detection. This period is referred to as:",
+      "opciones": [
+        "Mean Time to Detect (MTTD) — the industry average for detecting breaches",
+        "Attacker \"dwell time\" — the period an attacker remains undetected within a compromised environment",
+        "Recovery Time Objective (RTO) — the time allowed for system recovery after an incident",
+        "Mean Time to Respond (MTTR) — the time taken to respond after an incident is detected"
+      ],
+      "respuesta": 1,
+      "explicacion": "Dwell time (also called breach detection gap) is one of the most critical security metrics — longer dwell time means more data exfiltrated, more lateral movement, more persistence established, and higher remediation cost. Mandiant M-Trends 2023: Global median dwell time ~16-21 days. Organizations with mature threat hunting programs reduce dwell time to days. Reducing dwell time is the primary objective of: SIEM/SOAR (automated detection), Threat Hunting (proactive adversary search), EDR/XDR (behavioral detection), and Network Traffic Analysis."
+    },
+    {
+      "pregunta": "What is the BEST description of \"shoulder surfing\"?",
+      "opciones": [
+        "Installing keylogger software to capture keystrokes remotely",
+        "Physically observing someone's screen, keyboard, or actions to obtain confidential information such as passwords or PINs",
+        "Intercepting wireless signals from nearby keyboard transmissions",
+        "Using social media to gather personal information about a target"
+      ],
+      "respuesta": 1,
+      "explicacion": "Shoulder surfing doesn't require any technology — just proximity and observation. Common locations: Coffee shops, airports, public transportation, open-plan offices. Mitigations: Privacy screens (polarized screen filters that make screen content visible only from directly in front), positioning awareness (sit with back to wall), screen lock policies (auto-lock after 60 seconds), awareness training."
+    },
+    {
+      "pregunta": "A highly sophisticated nation-state Advanced Persistent Threat (APT) has been passively intercepting and archiving encrypted TLS 1.2 traffic between a central bank and its high-net-worth clients for the past three years. Today, the APT successfully breached the bank's hardened Hardware Security Module (HSM) and extracted the web server's static RSA private key. Despite possessing the correct private key, the APT discovers they still cannot decrypt any of the historically captured traffic archives. Which specific cryptographic mechanism prevented the retrospective decryption of this data?",
+      "opciones": [
+        "The web server was configured to utilize AES-256-GCM for symmetric payload encryption.",
+        "The web server prioritized Elliptic Curve Diffie-Hellman Ephemeral (ECDHE) for the key exchange protocol.",
+        "The bank enforced HTTP Strict Transport Security (HSTS) with a max-age of one year.",
+        "The web server utilized SHA-384 for message integrity and digital signatures.",
+        "The bank rotated its RSA private key every 90 days as part of a strict certificate management policy."
+      ],
+      "respuesta": 1,
+      "explicacion": "This scenario illustrates the concept of Perfect Forward Secrecy (PFS). In older TLS implementations, the server's static RSA private key was used to securely exchange the symmetric session key. If an attacker stole the RSA key later, they could retroactively decrypt all past traffic. By prioritizing an ephemeral key exchange protocol like ECDHE (Elliptic Curve Diffie-Hellman Ephemeral), a unique, temporary key pair is generated for every single session, and then immediately destroyed. The server's static RSA private key is only used to authenticate the server's identity, not to encrypt the session key. Therefore, even if the static private key is compromised in the future, past traffic remains cryptographically secure."
+    },
+    {
+      "pregunta": "A threat intelligence analyst is reviewing alerts from an Intrusion Detection System (IPS) regarding suspicious file transfers over the corporate network. The IPS flagged a file named invoice.pdf.exe due to a double extension. However, upon manual inspection of the packet capture, the analyst determines the file is actually a benign PDF document, not an executable, and the IPS generated a false positive. What specific network analysis technique did the analyst use to definitively prove the file's true format regardless of its name?",
+      "opciones": [
+        "The analyst extracted the file from the PCAP and checked the file's cryptographic hash against the VirusTotal database, which returned zero malicious hits.",
+        "The analyst performed entropy analysis on the file payload, determining the high entropy indicated compressed PDF streams rather than compiled x86 machine code.",
+        "The analyst analyzed the Application-Layer Protocol Negotiation (ALPN) fields in the TLS handshake to verify the transfer protocol was HTTP/2.",
+        "The analyst extracted the file from the TCP stream and examined the file's \"magic bytes\" (file signature) at the very beginning of the hexadecimal payload header.",
+        "The analyst used a sandbox to execute the file; because it opened in Adobe Acrobat instead of spawning a command shell, they proved it was a PDF."
+      ],
+      "respuesta": 3,
+      "explicacion": "File extensions (like .pdf or .exe) are arbitrary labels used by the operating system to determine which application to launch; they mean absolutely nothing regarding the actual structural content of the file. Attackers frequently spoof extensions to trick users and simple security tools. To definitively identify a file's true format, analysts must look at the File Signature (also known as Magic Bytes). These are specific hexadecimal values located at the very beginning (offset 0) of the file's binary structure. For example, a true PDF file will always begin with the hex values 25 50 44 46 (which translates to %PDF in ASCII). A Windows executable (PE format) will always begin with 4D 5A (MZ). By extracting the payload from the PCAP and reading the hex header, the analyst can ignore the fake name entirely."
+    },
+    {
+      "pregunta": "Which of the following BEST describes \"credential stuffing\"?",
+      "opciones": [
+        "Guessing common passwords (e.g., \"password123\") against a single account",
+        "Trying all possible character combinations against an account until the correct password is found",
+        "Using large sets of previously breached username/password combinations to attempt login to other services, exploiting password reuse",
+        "Physically extracting passwords from a compromised device's memory"
+      ],
+      "respuesta": 2,
+      "explicacion": "Credential stuffing is highly automated and scalable — attackers purchase breached credential databases (e.g., Collection #1, RockYou2021 with 8.4 billion passwords) and test them against target sites using automated tools. Success rates are low (~1-2%) but with millions of credentials, even 1% yields thousands of compromised accounts. Defenses: MFA (renders stuffed credentials useless), breached password detection (check against HaveIBeenPwned API on login), rate limiting, CAPTCHA, and behavioral bot detection."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a \"security roadmap\" in a security program?",
+      "opciones": [
+        "To provide a day-by-day operational schedule for the security team's activities",
+        "To provide a strategic, multi-year plan that prioritizes security investments, initiatives, and capability improvements aligned to risk reduction goals and business strategy — enabling executive visibility and resource planning",
+        "To document the technical architecture specifications for all security tools in the environment",
+        "To list all known security incidents from the previous year with resolution details"
+      ],
+      "respuesta": 1,
+      "explicacion": "Security roadmap characteristics: Time horizon: 3-year rolling roadmap (Year 1: foundational controls, Year 2: advanced capabilities, Year 3: optimization and automation); Initiative prioritization: Highest-risk gaps addressed first (from risk assessment and gap analysis); Business alignment: Each initiative tied to a business risk reduction or compliance requirement; Resource requirements: Headcount, budget, and technology investments for each initiative; Milestones: Quarterly deliverables for board-level progress reporting; Dependencies: Which initiatives enable subsequent ones (SIEM before threat hunting, asset inventory before vulnerability management). Roadmap communication: Board-level summary (4 strategic themes, 3-year trajectory); CISO-level detail (initiative descriptions, risk reduction value, resource needs); Team-level: Project plans for each initiative."
+    },
+    {
+      "pregunta": "Which of the following BEST describes the concept of \"secure by design\" in software architecture?",
+      "opciones": [
+        "Designing systems that are secure because they use the latest hardware firewalls and perimeter defenses",
+        "Integrating security principles (least privilege, defense in depth, fail secure, separation of duties) into the system architecture from the initial design phase rather than adding security as an afterthought",
+        "Designing systems that automatically update themselves to the latest software versions",
+        "Ensuring that all system components are physically secured in a locked data center"
+      ],
+      "respuesta": 1,
+      "explicacion": "Secure by Design principles (CISA/NSA \"Secure by Design\" initiative 2023): (1) Least Privilege — components run with minimum necessary permissions; (2) Defense in Depth — multiple security layers, no single point of failure; (3) Fail Secure — system defaults to safe state on failure (e.g., firewall blocks all traffic if it fails); (4) Separation of Duties — critical functions require multiple actors; (5) Attack Surface Reduction — disable/remove all unnecessary features; (6) Security defaults — secure configuration out of the box, not requiring customer effort. This philosophy reduces vulnerabilities before deployment."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of \"data backup\" as a security control, and what makes a backup strategy \"resilient\" against ransomware?",
+      "opciones": [
+        "Backups primarily protect against confidentiality breaches — restoring leaked data to its original location",
+        "Backups primarily protect Availability — enabling recovery from data loss events. Resilience against ransomware requires the 3-2-1 rule with IMMUTABLE backup copies (write-once, read-many — cannot be encrypted or deleted by ransomware)",
+        "Backups are primarily used for performance optimization — storing frequently accessed data in faster storage tiers",
+        "Backups are only useful against hardware failure — they provide no protection against ransomware which leaves backup systems intact"
+      ],
+      "respuesta": 1,
+      "explicacion": "Ransomware-resilient backup strategy (3-2-1-1 rule): 3 — Three copies of data; 2 — On two different media types; 1 — One offsite copy; 1 — One IMMUTABLE or offline (air-gapped) copy. Immutability options: WORM (Write Once Read Many) tape — physically cannot be overwritten; AWS S3 Object Lock (Governance or Compliance mode) — objects cannot be deleted/modified for the retention period even by admins; Azure Blob Immutable Storage — similarly immutable; Air-gapped offline backup — physically disconnected, no network access for ransomware to reach. Critical: Test restore procedures regularly (ability to restore from backup, not just write to backup). Veeam, Commvault, Zerto with immutability integration are leading backup platforms."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a vulnerability management program?",
+      "opciones": [
+        "To completely eliminate all vulnerabilities from the organization's systems",
+        "To systematically identify, classify, prioritize, remediate, and verify security vulnerabilities in systems and software to reduce organizational risk",
+        "To respond to active security incidents by containing and eradicating threats",
+        "To manage access permissions for all users across the enterprise"
+      ],
+      "respuesta": 1,
+      "explicacion": "Vulnerability management program lifecycle: (1) Asset Discovery — identify all assets (CMDB, network scanning); (2) Vulnerability Scanning — automated scans (Tenable.io, Qualys, Rapid7) identify CVEs and misconfigs; (3) Risk Scoring — CVSS + environmental factors + threat intelligence to prioritize; (4) Remediation — patching, configuration changes, or compensating controls; (5) Verification — re-scan to confirm remediation; (6) Reporting — metrics for compliance (PCI DSS Req. 11, HIPAA, FedRAMP). Key metric: Mean Time to Remediate (MTTR) critical vulnerabilities."
+    },
+    {
+      "pregunta": "What is the security purpose of \"network egress filtering\"?",
+      "opciones": [
+        "To inspect and filter all inbound traffic from the internet to prevent external attacks",
+        "To inspect and restrict outbound traffic from the internal network to the internet, preventing data exfiltration, C2 communications, and unauthorized internet access",
+        "To scan all files entering the network for malware before delivery to endpoints",
+        "To prevent denial of service attacks from overwhelming network bandwidth"
+      ],
+      "respuesta": 1,
+      "explicacion": "Egress filtering is a critical but often overlooked security control. Without it, any malware on internal systems can reach attacker C2 servers unimpeded. Implementation: Firewall egress rules — allow only necessary outbound protocols (TCP 443 HTTPS, TCP 80 HTTP for proxied traffic); block all other outbound traffic. Outbound proxy — all HTTP/HTTPS goes through web proxy for inspection and logging. DNS egress restriction — only corporate DNS resolvers can make external DNS queries (prevents DNS tunneling). Egress filtering significantly increases the cost and complexity of an attacker's C2 and exfiltration capabilities."
+    },
+    {
+      "pregunta": "What is the PRIMARY benefit of using an \"Intrusion Prevention System\" (IPS) in INLINE mode versus an \"Intrusion Detection System\" (IDS) in OUT-OF-BAND mode for critical network segments?",
+      "opciones": [
+        "An inline IPS is easier to install than an out-of-band IDS",
+        "An inline IPS can actively block or drop malicious traffic in real time before it reaches the target; an out-of-band IDS can only alert after the malicious traffic has already passed through",
+        "An inline IPS provides more detailed traffic logs than an out-of-band IDS",
+        "An inline IPS is only suitable for wireless networks; an out-of-band IDS is for wired networks"
+      ],
+      "respuesta": 1,
+      "explicacion": "IPS (inline) vs. IDS (out-of-band) architectural trade-offs: IPS advantages: Real-time prevention (drops malicious packets BEFORE delivery); IPS disadvantages: Potential single point of failure (must be HA deployed), risk of legitimate traffic blocking (false positives cause outages), adds latency to traffic flow. IDS advantages: No traffic impact (passive tap/SPAN), no false-positive blocking risk; IDS disadvantages: Cannot prevent attacks — only detects and alerts after traffic passes. For critical network segments (protect CDE, industrial control systems): inline IPS with HA failover pair is preferred. For high-bandwidth monitoring where prevention is handled elsewhere: OOB IDS."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of \"security awareness training\" in an organization's security program?",
+      "opciones": [
+        "To replace technical security controls with human vigilance",
+        "To educate employees about security threats, organizational policies, and their individual responsibilities — reducing the likelihood that human error or social engineering will lead to a security incident",
+        "To train employees to perform penetration testing and security assessments",
+        "To automatically detect and respond to phishing emails on behalf of employees"
+      ],
+      "respuesta": 1,
+      "explicacion": "Security awareness training effectiveness: Phishing simulation + training: Organizations that run regular simulated phishing campaigns see click rates drop from 30%+ to < 5% over 12 months. Training frequency: Annual is insufficient — monthly micro-learning (3-5 minutes) outperforms annual 2-hour training sessions for behavior change. Content priorities: Phishing recognition, password hygiene, MFA importance, social engineering (vishing, pretexting), data handling, incident reporting, physical security (tailgating, shoulder surfing). Metrics: Phishing simulation click rates over time, security incident reports from employees (more reports = better awareness), policy quiz scores, training completion rates."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a \"network packet analyzer\" (sniffer) such as Wireshark in a security context?",
+      "opciones": [
+        "To automatically block malicious network traffic based on signatures",
+        "To capture and analyze raw network traffic at the packet level to troubleshoot network issues, investigate security incidents, and detect malicious traffic patterns",
+        "To scan systems for known vulnerabilities and generate remediation reports",
+        "To manage and monitor network device configurations across a large enterprise"
+      ],
+      "respuesta": 1,
+      "explicacion": "Wireshark (and its CLI predecessor tcpdump) captures network packets and decodes protocols (Ethernet, IP, TCP, HTTP, TLS, DNS, etc.) frame by frame. Security uses: (1) Incident forensics — reconstruct attack traffic; (2) Malware C2 analysis — decode beaconing patterns; (3) Protocol analysis — identify cleartext credentials; (4) Intrusion evidence — capture exploit traffic. Note: capturing on networks without authorization is illegal (wiretapping laws). Proper use requires authorization and is conducted on organization-owned networks for security purposes."
+    },
+    {
+      "pregunta": "An attacker successfully compromises a user's account with standard user privileges. They then exploit a local vulnerability in the operating system to gain SYSTEM-level access. This escalation is called:",
+      "opciones": [
+        "Horizontal Privilege Escalation",
+        "Lateral Movement",
+        "Vertical Privilege Escalation",
+        "Credential Stuffing"
+      ],
+      "respuesta": 2,
+      "explicacion": "Vertical privilege escalation is a critical attack step in the \"exploitation\" phase of an attack chain. Methods: Kernel exploits (CVE targeting OS kernel — WannaCry/EternalBlue led to SYSTEM), Misconfigured services (service running as SYSTEM with user-writable binary — DLL hijacking, unquoted service paths), Token Impersonation (Incognito, PrintSpoofer — exploit Windows tokens), SUID bit abuse (Linux). Once SYSTEM/root is achieved, the attacker has full control: credential dumping, persistence installation, disabling security tools."
+    },
+    {
+      "pregunta": "A company wants to implement an architecture where all user traffic, regardless of location (office, home, coffee shop), is routed through the organization's security inspection stack before reaching any resource. This architecture is BEST described as:",
+      "opciones": [
+        "A split-tunnel VPN configuration",
+        "Secure Access Service Edge (SASE)",
+        "A traditional hub-and-spoke network with centralized firewall inspection",
+        "A web application firewall (WAF) deployment"
+      ],
+      "respuesta": 1,
+      "explicacion": "SASE (coined by Gartner, 2019) combines: (1) SD-WAN (dynamic, policy-driven routing); (2) Secure Web Gateway (SWG — URL filtering, malware inspection); (3) Cloud Access Security Broker (CASB — cloud app control); (4) Zero Trust Network Access (ZTNA — replace VPN with per-app access); (5) Firewall as a Service (FWaaS — cloud-delivered firewall). All delivered from cloud PoPs (Points of Presence) close to users. Vendors: Zscaler, Palo Alto Prisma SASE, Cato Networks, Netskope. Ideal for remote workforce and cloud-first organizations."
+    },
+    {
+      "pregunta": "A security analyst is reviewing threat intelligence and identifies a file hash (SHA-256) as an indicator of a known malware sample. This hash is an example of what type of threat intelligence artifact?",
+      "opciones": [
+        "A Tactic, Technique, or Procedure (TTP)",
+        "An Indicator of Compromise (IoC)",
+        "A Common Vulnerability and Exposure (CVE)",
+        "A MITRE ATT&CK technique"
+      ],
+      "respuesta": 1,
+      "explicacion": "Indicators of Compromise (IoCs) are the most common and actionable threat intelligence artifacts for detection and blocking. Types: File-based (MD5/SHA hashes), Network-based (malicious IPs, domains, URLs), Host-based (registry keys, file paths, scheduled task names), Behavioral (unusual process creation, lateral movement patterns). IoCs are consumed by SIEMs, firewalls, EDR, and threat intelligence platforms (TIPs). Limitation: IoCs are \"after the fact\" and easily changed by attackers (hash changes with minor code modification). TTPs are more durable intelligence."
+    },
+    {
+      "pregunta": "Legal counsel informs you that a malicious insider at your defense contracting firm exfiltrated classified schematics from a virtual machine (VM) hosted in the Azure cloud. They intend to prosecute the individual and require a forensically sound image of the VM's disk that will be admissible in court. The VM relies on managed, elastic block storage. What is the most legally defensible and cloud-native method to acquire this evidence without altering the original state?",
+      "opciones": [
+        "Shut down the compromised VM, download the underlying VHD file over the public internet to a local USB drive, and generate a SHA-256 hash.",
+        "Execute an SSH connection into the running VM and use the dd command to stream a bit-by-bit copy of the disk over the network to a forensic workstation.",
+        "Use the cloud provider's API to generate a point-in-time, read-only snapshot of the managed disk, calculate its cryptographic hash, and mount a volume created from this snapshot to a secure, isolated forensic VM within the same cloud region.",
+        "Suspend the VM's compute state to freeze RAM to disk, then apply a restrictive Network Security Group (NSG) to isolate it while investigators log in via the serial console.",
+        "Deploy a forensic agent via the cloud control plane to automatically package all system event logs and ship them to an immutable WORM (Write Once Read Many) storage bucket."
+      ],
+      "respuesta": 2,
+      "explicacion": "In cloud environments, traditional physical disk imaging is impossible. To maintain legal admissibility and non-repudiation, responders must utilize cloud-native snapshotting. Taking a point-in-time snapshot via the cloud API creates an immutable copy without altering the running system. By generating a volume from this snapshot and mounting it as read-only to an isolated forensic workstation in the same cloud environment, the examiner can perform deep analysis rapidly without risking data modification or breaking the chain of custody through risky internet downloads."
+    },
+    {
+      "pregunta": "Which of the following BEST describes a \"watering hole\" attack?",
+      "opciones": [
+        "An attacker poisons a water supply facility's SCADA system to disrupt operations",
+        "An attacker compromises a website frequently visited by the target group, infecting it with malware to attack visitors",
+        "An attacker floods a network pipe with traffic to saturate bandwidth",
+        "An attacker sends malicious email attachments to a specific individual"
+      ],
+      "respuesta": 1,
+      "explicacion": "Watering hole attacks are named after predators waiting at water sources for prey. The attacker profiles the target organization or group, identifies their frequently visited websites (industry portals, news sites, forums), compromises those sites by injecting malicious code (drive-by downloads), and waits for victims. These attacks are difficult to defend against as they exploit trusted websites. APT groups frequently use watering holes against specific industry sectors (energy, defense, finance). Mitigations: browser isolation, web proxy/content filtering, patch browsers and plugins."
+    },
+    {
+      "pregunta": "A SOC analyst receives an alert from an Endpoint Detection and Response (EDR) agent. A standard user opened a benign-looking Microsoft Word document (.docx). Shortly after, the EDR detected that a legitimate Windows system process, svchost.exe, was spawned. However, the EDR flagged the svchost.exe process because its in-memory execution behavior completely deviates from its image on disk, and it is establishing an outbound TCP connection to a known malicious IP address in Russia. What specific evasion technique is the attacker utilizing, and how is it executed?",
+      "opciones": [
+        "DLL Hijacking; The Word document dropped a malicious DLL into the application directory, which the legitimate svchost.exe loaded instead of the Windows system DLL.",
+        "Process Hollowing; The malware spawned a suspended instance of the legitimate svchost.exe, unmapped its original memory, injected malicious shellcode into that memory space, and resumed the thread.",
+        "Process Doppelgänging; The malware utilized NTFS transactions to write a malicious payload to disk, execute it, and then rollback the transaction to hide the file.",
+        "Cross-Site Scripting (XSS); The Word document contained an embedded iframe that executed JavaScript, exploiting the local browser cache.",
+        "Buffer Overflow; The Word document exploited a vulnerability in MS Word to overwrite the instruction pointer and directly execute shellcode."
+      ],
+      "respuesta": 1,
+      "explicacion": "Process Hollowing is a sophisticated evasion technique used by advanced malware to hide within legitimate Windows processes. To evade detection, the malware (often initiated via a macro or exploit in a document) spawns a completely legitimate system process (like svchost.exe or explorer.exe) in a \"suspended\" state. The malware then calls Windows APIs (like NtUnmapViewOfSection) to hollow out (empty) the legitimate code from that process's allocated memory. Finally, it injects its own malicious payload into that empty space and resumes the process. To Task Manager and basic antivirus, it looks like a normal Windows process, but the memory actually contains the attacker's code."
+    },
+    {
+      "pregunta": "What does the term \"attack surface\" refer to in cybersecurity?",
+      "opciones": [
+        "The physical area of a data center exposed to natural disasters",
+        "The total number of CVEs published for a given operating system in a year",
+        "The sum of all different points (entry points, interfaces, network services, APIs, users) where an unauthorized attacker could interact with a system",
+        "The financial damage caused by a successful cyberattack"
+      ],
+      "respuesta": 2,
+      "explicacion": "Attack surface management (ASM) is a growing discipline focused on continuously discovering and reducing the number of exploitable entry points in an organization's environment. The attack surface includes: exposed network ports, APIs, web applications, user credentials, third-party software, shadow IT, and physical access points. Reducing attack surface (hardening, decommissioning unused services, patching) is a fundamental risk-reduction strategy."
+    },
+    {
+      "pregunta": "A SOC analyst receives an alert that an endpoint is communicating with a known botnet C2 server. The analyst confirms this is a true positive. What should be the IMMEDIATE next action per incident response best practices?",
+      "opciones": [
+        "Immediately reimage the endpoint to eliminate the malware",
+        "Notify law enforcement before taking any technical action",
+        "Isolate the compromised endpoint from the network to sever the C2 channel, while simultaneously preserving volatile memory evidence (RAM capture)",
+        "Send an email notification to all employees warning about the potential breach"
+      ],
+      "respuesta": 2,
+      "explicacion": "True positive botnet C2 communication IR workflow: (1) CONTAIN — immediately isolate endpoint (remove from domain/LAN via NAC quarantine or switch port shutdown); (2) PRESERVE — simultaneously capture volatile memory (WinPmem, DumpIt) — captures running processes, C2 connection details, injected shellcode; (3) ANALYZE — identify the malware family (sandbox, AV scan of memory dump), extract IOCs (C2 domains, process names, registry keys); (4) SCOPE — search SIEM for other endpoints communicating with same C2; (5) ERADICATE — confirm all compromised endpoints; (6) RECOVER — clean or reimage; (7) POST-INCIDENT — lessons learned, playbook update."
+    },
+    {
+      "pregunta": "Which type of threat actor is MOST motivated by financial gain and typically operates using ransomware and extortion campaigns?",
+      "opciones": [
+        "Nation-state actors",
+        "Hacktivists",
+        "Cybercriminals",
+        "Insider threats"
+      ],
+      "respuesta": 2,
+      "explicacion": "Cybercriminals are the threat actor group most associated with ransomware, business email compromise, credit card fraud, and other financially-motivated attacks. Unlike nation-states (who seek espionage) or hacktivists (who seek to make political statements), cybercriminals measure success by profit. Groups like REvil, Conti, and LockBit exemplify this category."
+    },
+    {
+      "pregunta": "A CISO is presenting to the board on why the organization should invest in a Security Information and Event Management (SIEM) system. Which capability BEST justifies this investment from a security operations perspective?",
+      "opciones": [
+        "SIEM systems replace the need for a Security Operations Center (SOC)",
+        "SIEM systems automatically patch all identified vulnerabilities",
+        "SIEM systems aggregate, correlate, and analyze log data from multiple sources to enable real-time threat detection, incident response, and compliance reporting",
+        "SIEM systems encrypt all data at rest and in transit across the enterprise"
+      ],
+      "respuesta": 2,
+      "explicacion": "A SIEM (Security Information and Event Management) platform provides three core capabilities: (1) Log aggregation — centralizing logs from disparate sources; (2) Correlation — applying rules and ML to identify threat patterns across sources; (3) Reporting — producing compliance evidence (PCI DSS, HIPAA, SOX). Modern SIEMs integrate with SOAR (Security Orchestration, Automation, and Response) for automated playbook execution. This justifies significant investment for threat detection and compliance."
+    },
+    {
+      "pregunta": "A penetration tester is hired to assess a company's network but is only given the target's IP address range with no other internal information. Which type of penetration test is being conducted?",
+      "opciones": [
+        "White-box test",
+        "Gray-box test",
+        "Black-box test",
+        "Crystal-box test"
+      ],
+      "respuesta": 2,
+      "explicacion": "Penetration testing methodologies are classified by the amount of information provided to the tester. Black-box simulates an outside attacker with zero knowledge. Gray-box simulates an attacker with some insider knowledge (e.g., a contractor). White-box provides full transparency. Black-box tests are the most realistic simulation of external attacks."
+    },
+    {
+      "pregunta": "What is the MOST ACCURATE description of a \"logic bomb\"?",
+      "opciones": [
+        "A physical explosive device disguised as computer hardware",
+        "Malicious code that remains dormant until a specific trigger condition (date, action, event) is met, then executes a destructive payload",
+        "A type of phishing email that bypasses spam filters by using logic-based encoding",
+        "A vulnerability in business logic that allows attackers to bypass authorization checks"
+      ],
+      "respuesta": 1,
+      "explicacion": "Logic bombs are particularly dangerous in insider threat scenarios — a disgruntled IT administrator might embed a logic bomb in a critical script that deletes all database records if they are terminated (the \"fire\" trigger). High-profile cases: the UBS PaineWebber case (2002) where an IT employee planted a logic bomb to crash 2,000 servers. Detection: code reviews, change management controls, application whitelisting, and monitoring for unusual scheduled tasks or script modifications."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a \"Content Delivery Network\" (CDN) from a security perspective?",
+      "opciones": [
+        "To store all organizational data in geographically distributed locations for employee access",
+        "To distribute content across globally distributed edge nodes, absorbing DDoS attacks, caching static content close to users, and providing a protective layer between the internet and the origin server",
+        "To provide a secure private network connection between branch offices and headquarters",
+        "To scan all network traffic for malware signatures before delivery to internal systems"
+      ],
+      "respuesta": 1,
+      "explicacion": "CDN security benefits: (1) DDoS absorption — distribute attack traffic across hundreds of edge nodes globally (Cloudflare's network capacity far exceeds any realistic DDoS attack); (2) Origin IP concealment — the internet sees only CDN IPs, not the origin server's IP, preventing targeted attacks; (3) WAF at edge — inspect and block malicious requests before they reach the origin; (4) TLS termination — CDN handles TLS/HTTPS, enforcing strong cipher suites, DDoS mitigation, and certificate management; (5) Bot management — distinguish legitimate users from bots using behavioral analytics."
+    },
+    {
+      "pregunta": "[There are 2 correct answers] An attacker is targeting a web application and wants to extract sensitive data from the database. The attacker uses a technique where they observe different HTTP response TIMES rather than different response CONTENT to infer whether a condition is true or false. Which two techniques describe this type of attack?",
+      "opciones": [
+        "UNION-based SQL Injection",
+        "Time-based Blind SQL Injection",
+        "Boolean-based Blind SQL Injection",
+        "Out-of-band SQL Injection",
+        "Second-order SQL Injection"
+      ],
+      "respuesta": 1,
+      "explicacion": "Blind SQL Injection occurs when the application doesn't display query results or error messages directly. Two types: (1) Boolean-based Blind — responses differ subtly (page loads vs. error) based on TRUE/FALSE conditions; (2) Time-based Blind — delays (SLEEP, WAITFOR DELAY) create measurable response time differences to confirm TRUE/FALSE conditions. Time-based blind SQLi is stealthier but slower — attackers use tools like sqlmap to automate the character-by-character data extraction process, which can take hours for large datasets."
+    },
+    {
+      "pregunta": "A security analyst discovers that an attacker has installed a web shell on a compromised Apache web server. The web shell is named images.php and is located in the web root directory (/var/www/html/images/images.php). Which IMMEDIATE containment actions should be taken?",
+      "opciones": [
+        "Rename the web shell file to prevent attacker access",
+        "Remove the web shell, isolate the web server from the network, collect forensic evidence (access logs, web shell file, memory dump), and initiate a full IR investigation",
+        "Change the web server's administrator password only",
+        "Disable the Apache web service entirely and inform users of an indefinite outage"
+      ],
+      "respuesta": 1,
+      "explicacion": "Web shell investigation and response: Evidence collection from web shell access logs: grep 'images.php' /var/log/apache2/access.log — reveals: Source IPs used to connect, Commands executed via POST requests (encoded in access log body), Timing of access (establish timeline); File system investigation: When was images.php created? (stat /var/www/html/images/images.php); How was it uploaded? (Look for file upload vulnerability exploitation in access logs — typically multipart/form-data POSTs preceding shell creation); Search for additional shells: find /var/www/html -name \"*.php\" -newer /var/www/html/index.php -exec grep -l \"eval|base64_decode|shell_exec\" {} \\;. Web shells are MITRE ATT&CK T1505.003 (Server Software Component: Web Shell)."
+    },
+    {
+      "pregunta": "Which type of attack exploits the relationship of trust between a user's browser and a web application to submit unauthorized commands from an authenticated user?",
+      "opciones": [
+        "SQL Injection",
+        "Clickjacking",
+        "Cross-Site Request Forgery (CSRF)",
+        "XML External Entity (XXE)"
+      ],
+      "respuesta": 2,
+      "explicacion": "CSRF exploits web application trust in the browser and the browser's automatic credential forwarding (session cookies, HTTP authentication). Unlike XSS (which exploits the user's trust in the site), CSRF exploits the site's trust in the user's browser. Protection: CSRF tokens (unique, random, per-request token in forms), SameSite cookie attribute (Lax/Strict), Double Submit Cookie pattern, and Referer/Origin validation. Modern browsers with SameSite=Strict eliminate most CSRF risks."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of \"security orchestration\" in a modern SOC?",
+      "opciones": [
+        "To physically organize security appliances in the data center rack for optimal performance",
+        "To integrate and coordinate disparate security tools (SIEM, EDR, firewall, threat intel, ticketing) via APIs, enabling automated information exchange and coordinated response actions across the security toolchain",
+        "To generate monthly security metrics for executive dashboard reporting",
+        "To manage security team shift schedules and analyst workload distribution"
+      ],
+      "respuesta": 1,
+      "explicacion": "Security orchestration value: Without orchestration: \"SIEM fires alert → analyst manually logs into threat intel platform → manually logs into EDR → manually fires block command → manually creates ticket → manual enrichment → 45-60 minutes per alert.\" With orchestration (SOAR): \"SIEM API triggers SOAR → SOAR queries threat intel API (10 seconds) → SOAR queries EDR API (5 seconds) → SOAR executes block on firewall API (2 seconds) → SOAR creates Jira ticket with full context (3 seconds) → Alert presented to analyst with all enrichment → 30-60 seconds total.\" Orchestration APIs enable: Bidirectional data exchange, automated action execution, consistent playbook execution (no human error), 24/7 response without analyst involvement for routine actions."
+    },
+    {
+      "pregunta": "Which log source is MOST VALUABLE for detecting successful lateral movement using legitimate Windows admin tools (e.g., PsExec, WMI, PowerShell remoting) between endpoints?",
+      "opciones": [
+        "Web server access logs",
+        "Windows Security Event Log — specifically Event IDs 4624 (successful logon), 4648 (explicit credential logon), and 4672 (special privileges assigned) combined with Sysmon Event ID 3 (network connections)",
+        "DHCP server logs",
+        "DNS query logs"
+      ],
+      "respuesta": 1,
+      "explicacion": "Windows lateral movement detection event correlation: PsExec lateral movement: Remote endpoint logs Event ID 4624 (Type 3 logon) + 4672 (admin privileges) from the source IP → Sysmon Event 3 shows psexesvc.exe network connection from source; WMI lateral movement: Event ID 4624 + Sysmon Event 20 (WMI Activity) on target; PowerShell Remoting: Event ID 4624 + Event 400/403 (PowerShell engine lifecycle). SIEM correlation rule: \"Alert on 4624 (Type 3) + 4672 from workstation-to-workstation (not workstation-to-DC) within 60 seconds of a Sysmon network connection event\" → high-confidence lateral movement indicator."
+    },
+    {
+      "pregunta": "An organization deploys a network scanner and discovers a device at 192.168.1.50 running an administrative web interface on TCP port 8443 with default credentials (admin/admin). An attacker could exploit this to gain full control of the device. This represents which type of vulnerability?",
+      "opciones": [
+        "An unpatched software vulnerability (CVE)",
+        "A misconfiguration vulnerability (default credentials left unchanged)",
+        "A physical security vulnerability",
+        "A zero-day vulnerability"
+      ],
+      "respuesta": 1,
+      "explicacion": "Default credentials are one of the most common and easily exploitable vulnerabilities. Devices shipped with default admin/admin, admin/password, or no password credentials are immediately vulnerable if defaults are not changed before deployment. Attack tools (Shodan, Mirai botnet) specifically target default credentials at internet scale. Mitigations: Asset inventory to identify all networked devices, vulnerability scan for default credentials (tools: Nessus, Tenable.io), enforce mandatory credential change during provisioning, network segmentation for management interfaces."
+    }
+  ]
+}
