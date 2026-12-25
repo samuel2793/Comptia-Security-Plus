@@ -1,0 +1,717 @@
+{
+  "titulo": "New CompTIA Security+ Practice Exam Tests — Test 1",
+  "procedencia": "Udemy — New CompTIA Security+ Practice Exam Tests",
+  "descripcion": "Batería de práctica 1 para la preparación del examen CompTIA Security+.",
+  "preguntas": [
+    {
+      "pregunta": "Which of the following tools is effective in preventing a user from accessing unauthorized removable media?",
+      "opciones": [
+        "USB data blocker",
+        "Faraday cage",
+        "Proximity reader",
+        "Cable lock"
+      ],
+      "respuesta": 0,
+      "explicacion": "A USB data blocker, also known as a USB data isolator or USB condom, is a hardware device that blocks data transfer between a USB port and a USB device while still allowing power to flow through. It is commonly used to protect against potential threats from public charging stations or untrusted USB ports, where unauthorized data transfer or malware infection could occur. By using a USB data blocker, users can charge their devices safely without risking data theft or unauthorized access to their removable media."
+    },
+    {
+      "pregunta": "A Chief Security Officer is looking for a solution that can provide increased scalability and flexibility for back-end infrastructure, allowing it to be updated and modified without disruption to services. The security architect would like the solution selected to reduce the back-end server resources and has highlighted that session persistence is not important for the applications running on the back-end servers. Which of the following would BEST meet the requirements?",
+      "opciones": [
+        "Reverse proxy",
+        "Automated patch management",
+        "Snapshots",
+        "NIC teaming"
+      ],
+      "respuesta": 0,
+      "explicacion": "Based on the requirements provided, a Reverse Proxy would be the best choice to meet the objectives of both the Chief Security Officer and the security architect. Here's a breakdown of why each option may or may not suit your needs: A. Reverse Proxy: Increased Scalability: Reverse proxies can distribute incoming requests to various back-end servers, improving scalability and ensuring high availability. Flexibility for Updates: Since the reverse proxy handles client requests, backend servers can be taken down for maintenance or updates without causing service disruption. Reduced Server Resources: By caching content and offloading SSL termination, reverse proxies can reduce the load on back-end servers. Session Persistence Not Important: A reverse proxy can operate without needing to maintain session persistence, aligning with your requirement."
+    },
+    {
+      "pregunta": "Which of the following describes a social engineering technique that seeks to exploit a person's sense of urgency?",
+      "opciones": [
+        "A phishing email stating a cash settlement has been awarded but will expire soon",
+        "A smishing message stating a package is scheduled for pickup",
+        "A vishing call that requests a donation be made to a local charity",
+        "A SPIM notification claiming to be undercover law enforcement investigating a cybercrime"
+      ],
+      "respuesta": 0,
+      "explicacion": "This technique is designed to create a sense of urgency in the recipient by claiming that they have been awarded a cash settlement. However, the email also warns that the settlement will expire soon, putting pressure on the recipient to act quickly. The attacker hopes that the urgency will override the recipient's normal caution, leading them to click on malicious links or provide sensitive information without carefully verifying the authenticity of the email."
+    },
+    {
+      "pregunta": "A security analyst is reviewing application logs to determine the source of a breach and locates the following log: https://www.tech.com/login.php?id='%20or%20'1'1='1Which of the following has been observed?",
+      "opciones": [
+        "DLL Injection",
+        "API attack",
+        "SQLi",
+        "XSS"
+      ],
+      "respuesta": 2,
+      "explicacion": "SQLi (SQL injection) has been observed. SQL injection is a type of cyber attack that involves injecting malicious code into a database through a vulnerable web application. The malicious code is typically designed to manipulate or extract data from the database, allowing the attacker to gain unauthorized access to sensitive information. The log provided in the question appears to be a URL for a login page, with a string of text appended to the end. This string includes the text \"or '1'1='1\", which is a common syntax used in SQL injection attacks. This indicates that an SQL injection attack may have been attempted or successfully carried out against the website."
+    },
+    {
+      "pregunta": "An audit identified PII being utilized in the development environment of a critical application. The Chief Privacy Officer (CPO) is adamant that this data must be removed; however, the developers are concerned that without real data they cannot perform functionality tests and search for specific data. Which of the following should a security professional implement to BEST satisfy both the CPO's and the development team's requirements?",
+      "opciones": [
+        "Data anonymization",
+        "Data encryption",
+        "Data masking",
+        "Data tokenization"
+      ],
+      "respuesta": 0,
+      "explicacion": "Data anonymization is the alteration process of personally identifiable information (PII) in a dataset, to protect individual identification. This way the data can be used and still be protected."
+    },
+    {
+      "pregunta": "A company is implementing a DLP solution on the file server. The file server has PII, financial information, and health information stored on it. Depending on what type of data that is hosted on the file server, the company wants different DLP rules assigned to the data. Which of the following should the company do to help accomplish this goal?",
+      "opciones": [
+        "Classify the data.",
+        "Mask the data.",
+        "Assign the application owner.",
+        "Perform a risk analysis."
+      ],
+      "respuesta": 0,
+      "explicacion": "Data classification and typing schemas tag data assets so that they can be managed through the information life cycle. A data classification schema is a decision tree for applying one or more tags or labels to each data asset. Many data classification schemas are based on the degree of confidentiality required: Public (unclassified)—there are no restrictions on viewing the data. Public information presents no risk to an organization if it is disclosed but does present a risk if it is modified or not available. Confidential (secret)—the information is highly sensitive, for viewing only by approved persons within the owner organization, and possibly by trusted third parties under NDA. Critical (top secret)—the information is too valuable to allow any risk of its capture. Viewing is severely restricted."
+    },
+    {
+      "pregunta": "A forensics investigator is examining a number of unauthorized payments that were reported on the company's website. Some unusual log entries show users received an email for an unwanted mailing list and clicked on a link to attempt to unsubscribe. One of the users reported the email to the phishing team, and the forwarded email revealed the link to be:\n<a href=\"https://www.company.com/payto.do?routing=00001111&acct=22223334&amount=250\">Click here to unsubscribe</a>\nWhich of the following will the forensics investigator MOST likely determine has occurred?",
+      "opciones": [
+        "SQL injection",
+        "Broken authentication",
+        "XSS",
+        "XSRF"
+      ],
+      "respuesta": 3,
+      "explicacion": "In this scenario, the suspicious link provided in the email leads to a website with parameters that appear to initiate a payment of $250 from the user's account. The user clicked on the link to \"unsubscribe,\" but the action appears to be unintended and potentially malicious.This behavior is consistent with Cross-Site Request Forgery (XSRF), also known as CSRF. XSRF attacks trick users into performing unintended actions on a different website without their knowledge or consent. In this case, the attacker has crafted a link that, when clicked, sends a request to the company's website to initiate an unauthorized payment.Options A, B, and C are less likely explanations for this specific scenario:SQL injection (Option A) involves manipulating a database query, and it's not directly related to the suspicious link in the email.Broken authentication (Option B) typically refers to issues with login and session management, and it doesn't align with the behavior described in the scenario.XSS (Cross-Site Scripting, Option C) typically involves injecting malicious scripts into web pages to steal data or perform other actions but doesn't directly relate to the action of initiating a payment through a crafted link in an email."
+    },
+    {
+      "pregunta": "A report delivered to the Chief Information Security Officer (CISO) shows that some user credentials could be exfiltrated. The report also indicates that users tend to choose the same credentials on different systems and applications. Which of the following policies should the CISO use to prevent someone from using the exfiltrated credentials?",
+      "opciones": [
+        "MFA",
+        "Lockout",
+        "Time-based logins",
+        "Password history"
+      ],
+      "respuesta": 0,
+      "explicacion": "To prevent someone from using the exfiltrated credentials effectively, the CISO should implement: MFA (Multi-Factor Authentication). Multi-Factor Authentication (MFA) is a security mechanism that requires users to provide two or more forms of identification before gaining access to a system or application. It adds an extra layer of security beyond just a username and password combination. The different factors can be something the user knows (like a password), something the user has (like a smartphone or a security token), or something the user is (like a fingerprint or other biometric data). In the given scenario, where user credentials have been exfiltrated, MFA can significantly reduce the risk of unauthorized access even if the passwords are compromised. Even if an attacker gains access to the username and password, they would still need the additional factor (e.g., a one-time code sent to the user's mobile device) to successfully log in. This makes it much more challenging for unauthorized individuals to use the stolen credentials effectively."
+    },
+    {
+      "pregunta": "A company wants to simplify the certificate management process. The company has a single domain with several dozen subdomains, all of which are publicly accessible on the internet. Which of the following BEST describes the type of certificate the company should implement ?",
+      "opciones": [
+        "Subject alternative name",
+        "Wildcard",
+        "Self-signed",
+        "Domain validation"
+      ],
+      "respuesta": 1,
+      "explicacion": "A Wildcard certificate is the best option for the company with a single domain and several dozen subdomains. It simplifies the certificate management process by securing not only the main domain but also all its subdomains with a single certificate. Here's how a Wildcard certificate works: 1. It is issued for a specific domain, such as \".example.com,\" where the asterisk () is a wildcard character that covers all subdomains of \"example.com.\" 2. With a single Wildcard certificate, the company can secure any number of subdomains (e.g., mail.example.com, shop.example.com, blog.example.com, etc.) without needing separate certificates for each subdomain. 3. Wildcard certificates are especially beneficial when there are numerous subdomains to manage, as it significantly reduces the administrative overhead and simplifies the renewal and deployment processes."
+    },
+    {
+      "pregunta": "An organization has developed an application that needs a patch to fix a critical vulnerability. In which of the following environments should the patch be deployed LAST?",
+      "opciones": [
+        "Test",
+        "Staging",
+        "Development",
+        "Production"
+      ],
+      "respuesta": 3,
+      "explicacion": "Explanation:Production: The production environment is the live environment where the application is actively used by end-users. Deploying patches or updates directly to the production environment should be the last step in the software development life cycle (SDLC) after thorough testing and validation in other environments.The other options:Test: The test environment is used for initial testing of the patch to ensure that it does not introduce new issues. Testing in the test environment helps identify and address potential problems before reaching the production environment.Staging: The staging environment is a pre-production environment that closely resembles the production environment. It serves as an intermediate step between testing and production, allowing for additional validation and testing of the patch in an environment that mirrors production conditions.Development: The development environment is where the application is initially created and modified. While developers may test patches in this environment, it is typically not the last step before production."
+    },
+    {
+      "pregunta": "An organization is building backup server rooms in geographically diverse locations. The Chief Information Security Officer implemented a requirement on the project that states the new hardware cannot be susceptible to the same vulnerabilities in the existing server room. Which of the following should the systems engineer consider?",
+      "opciones": [
+        "Purchasing hardware from different vendors",
+        "Migrating workloads to public cloud infrastructure",
+        "Implementing a robust patch management solution",
+        "Designing new detective security controls"
+      ],
+      "respuesta": 0,
+      "explicacion": "Explanation:Purchasing hardware from different vendors: Opting for hardware from different vendors can reduce the risk of common vulnerabilities affecting all the server rooms. Different vendors may have distinct design principles, architectures, and security measures, providing diversity in the infrastructure.The other options:Migrating workloads to public cloud infrastructure: While using a public cloud infrastructure can provide geographical diversity, it may not inherently protect against vulnerabilities if the same cloud provider is used for both locations. Also, the security of the cloud infrastructure would still depend on the measures implemented by the cloud provider.Implementing a robust patch management solution: A robust patch management solution is essential for addressing vulnerabilities, but it might not prevent the same vulnerabilities from existing in geographically diverse locations if the underlying hardware and software are identical.Designing new detective security controls: Detective security controls, such as intrusion detection systems, help identify and respond to security incidents but may not directly address the issue of diverse vulnerabilities in geographically distributed server rooms."
+    },
+    {
+      "pregunta": "Users report access to an application from an internal workstation is still unavailable to a specific server, even after a recent firewall rule implementation that was requested for this access. ICMP traffic is successful between the two devices. Which of the following tools should the security analyst use to help identify if the traffic is being blocked?",
+      "opciones": [
+        "nmap",
+        "tracert",
+        "ping",
+        "ssh"
+      ],
+      "respuesta": 0,
+      "explicacion": "To help identify if the traffic is being blocked between the two devices, the security analyst should use option: nmap.nmap is a network exploration and security auditing tool that can be used to identify open ports and services on a remote host. It can also be used to determine if a particular port is being blocked by a firewall. By using nmap to scan the server that the users are attempting to access, the security analyst can determine if the firewall rule implementation was successful and if the necessary port is open and available. tracert, would not help identify if the traffic is being blocked. Tracert is a tool that helps identify the network path between two devices, but it does not provide information about whether or not traffic is being blocked."
+    },
+    {
+      "pregunta": "As part of annual audit requirements, the security team performed a review of exceptions to the company policy that allows specific users the ability to use USB storage devices on their laptops. The review yielded the following results:-The exception process and policy have been correctly followed by the majority of users.-A small number of users did not create tickets for the requests but were granted access.-All access had been approved by supervisors.-Valid requests for the access sporadically occurred across multiple departments.-Access, in most cases, had not been removed when it was no longer needed.Which of the following should the company do to ensure that appropriate access is not disrupted but unneeded access is removed in a reasonable time frame?",
+      "opciones": [
+        "Create an automated, monthly attestation process that removes access if an employee’s supervisor denies the approval.",
+        "Remove access for all employees and only allow new access to be granted if the employee’s supervisor approves the request.",
+        "Perform a quarterly audit of all user accounts that have been granted access and verify the exceptions with the management team.",
+        "Implement a ticketing system that tracks each request and generates reports listing which employees actively use USB storage devices."
+      ],
+      "respuesta": 2,
+      "explicacion": "Perform a quarterly audit of all user accounts that have been granted access and verify the exceptions with the management team.Explanation:Performing a quarterly audit allows the organization to regularly review user accounts with granted access, ensuring that the exceptions made for USB storage device usage are still valid and align with company policies. This approach helps maintain a balance between providing necessary access and preventing unnecessary exposure. Verifying exceptions with the management team ensures that supervisors are actively involved in the review process, confirming that access is legitimate and should be retained.The other options: Create an automated, monthly attestation process that removes access if an employee’s supervisor denies the approval.This option suggests an automated process for access removal based on supervisor denial. While automation can be helpful, it might be too strict and inflexible. It could potentially lead to access being revoked even in cases where supervisors haven't explicitly denied approval but still intend to keep the access. Remove access for all employees and only allow new access to be granted if the employee’s supervisor approves the request.This option proposes a more restrictive approach by revoking access for all employees. While it ensures a clean slate, it might disrupt legitimate and ongoing work that relies on USB storage device access. It may be too drastic a measure if there are valid use cases that need ongoing access."
+    },
+    {
+      "pregunta": "A user within a company network attempts to visit a website by typing in the URL  - https://www.company.com, on their desktop. Instead of accessing the site, the user receives a certificate mismatch warning from the browser. But when visiting http://www.anothercompany.com, there's no warning. What kind of attack does this scenario suggest?",
+      "opciones": [
+        "On-path",
+        "Domain hijacking",
+        "DNS poisoning",
+        "Evil twin",
+        "Vishing",
+        "DDOS"
+      ],
+      "respuesta": 2,
+      "explicacion": "DNS poisoningExplanation:In DNS poisoning, the attacker manipulates or compromises the Domain Name System (DNS) to redirect users to malicious websites. This can lead to situations where users are presented with a certificate mismatch warning when trying to access a legitimate website.In this case:The user is trying to access a website using HTTPS (https://www.company.com), and they receive a certificate mismatch warning. This could occur if the DNS records have been manipulated to redirect the user to a malicious server with a different SSL/TLS certificate.The lack of a warning when visiting an HTTP site (http://www.anothercompany.com) suggests that the issue is specific to secure (HTTPS) connections and may be related to a manipulation of the DNS resolution for the targeted site."
+    },
+    {
+      "pregunta": "Your organization's management has outlined a use case emphasizing the need to safeguard the confidentiality of data stored in a database. Which of the following options would be the MOST effective in meeting this requirement?",
+      "opciones": [
+        "Hashing",
+        "Implementing disk redundancies",
+        "Encryption",
+        "Applying patches"
+      ],
+      "respuesta": 2,
+      "explicacion": "EncryptionExplanation:Encryption: Encryption is the process of converting data into a code to prevent unauthorized access. It is a widely used method for ensuring the confidentiality of sensitive information, including data stored in databases.Hashing: Hashing is a one-way process that transforms data into a fixed-size string of characters, but it is not suitable for confidentiality as it is not reversible.\nDisk redundancies: Disk redundancies, such as RAID (Redundant Array of Independent Disks), are primarily used for fault tolerance and data availability, not for ensuring the confidentiality of data.\nPatching: Patching is the process of applying updates or fixes to software to address vulnerabilities. While important for overall security, it is not a direct solution for ensuring the confidentiality of data in a database. Patching is more focused on maintaining the security and integrity of the system."
+    },
+    {
+      "pregunta": "Which of the following tools is effective in preventing or stopping the unauthorized transfer of data from a network?",
+      "opciones": [
+        "DLP",
+        "NIDS",
+        "TPM",
+        "FDE"
+      ],
+      "respuesta": 0,
+      "explicacion": "DLP (Data Loss Prevention)Explanation:DLP (Data Loss Prevention): DLP solutions are designed to monitor, detect, and prevent unauthorized access and transfer of sensitive data. They can identify and block attempts to exfiltrate sensitive information, whether it's through email, web uploads, or other communication channels.The other options:NIDS (Network Intrusion Detection System): NIDS is focused on detecting and monitoring network traffic for signs of malicious activities or attacks. While it can be part of a security strategy, its primary focus is not specifically on preventing data exfiltration.TPM (Trusted Platform Module): TPM is a hardware-based security solution that provides a secure foundation for various security functions but is not primarily focused on preventing data exfiltration.FDE (Full Disk Encryption): FDE encrypts the entire contents of a disk to protect data at rest, but it does not directly address data exfiltration concerns over a network."
+    },
+    {
+      "pregunta": "Several attempts have been made to pick the door lock of a secure facility. As a result, the security engineer has been assigned to implement a stronger preventative access control. Which of the following would BEST complete the engineer's assignment?",
+      "opciones": [
+        "Upgrading the traditional key to an RFID key",
+        "Deploying and monitoring a camera directed at the door",
+        "Activating motion-sensing lights to illuminate the door upon activity",
+        "Installing fencing and gates around the property"
+      ],
+      "respuesta": 0,
+      "explicacion": "Replacing the traditional key with an RFID keyExplanation:Replacing the traditional key with an RFID key: This enhances security by implementing a more advanced form of access control. RFID keys are often more difficult to duplicate or manipulate compared to traditional keys.The other options:Installing and monitoring a camera facing the door: While surveillance cameras enhance security, they are more reactive and may not prevent physical access. However, they are valuable for monitoring and recording activities.Setting motion-sensing lights to illuminate the door on activity: This is more of a deterrent and may aid in surveillance but may not directly address the issue of picking the lock.Surrounding the property with fencing and gates: While perimeter security is important, it doesn't specifically address the door lock picking issue. Fencing and gates are part of an overall security strategy but might not prevent someone from attempting to pick a lock on a door."
+    },
+    {
+      "pregunta": "Which of the following can be used by a monitoring tool to compare values and detect password leaks without providing the actual credentials?",
+      "opciones": [
+        "Hashing",
+        "Tokenization",
+        "Masking",
+        "Encryption"
+      ],
+      "respuesta": 0,
+      "explicacion": "HashingExplanation:Hashing: Hashing is a one-way function that converts data (including passwords) into a fixed-length string of characters. The hash value is unique to the input data. Monitoring tools can compare hashed values without revealing the actual password, making it suitable for detecting password leaks without exposing sensitive information.The other options:Tokenization: Tokenization involves replacing sensitive data with a non-sensitive equivalent (token). While it can be used for security, it's not specifically designed for comparing values like hashing.Masking: Masking involves replacing part of the original data with a placeholder character, but it doesn't inherently support comparison for detection purposes.Encryption: Encryption is a reversible process, and the decryption key is required to retrieve the original data. It is not typically used for comparison in the same way as hashing for detecting leaks."
+    },
+    {
+      "pregunta": "In the context of a secure file transfer solution for a business, a security engineer is developing a system where users drop files in a designated directory, and the server securely sends these files to a business partner over the internet. What technology would be most appropriate for ensuring a secure connection in this scenario?",
+      "opciones": [
+        "Implementing S/MIME",
+        "Configuring LDAPS",
+        "Enabling SSH",
+        "Utilizing SRTP"
+      ],
+      "respuesta": 2,
+      "explicacion": "Enabling SSH (Secure Shell)Explanation:SSH (Secure Shell): SSH is a cryptographic network protocol that provides a secure way to access and transfer files over a network. It ensures data confidentiality and integrity during the file transfer process.Use Case: Enabling SSH would allow secure communication between the client (users depositing files) and the server. Users can securely drop files, and the server can transmit them to the partner over the internet with encryption, protecting the confidentiality of the data.The other options:Implementing S/MIME: S/MIME is commonly used for securing email communication with digital signatures and encryption. However, it may not be the optimal choice for a file transfer scenario.Configuring LDAPS: LDAPS (LDAP Secure) is used for securing communication with LDAP directories, not necessarily for secure file transfers.Utilizing SRTP: SRTP (Secure Real-time Transport Protocol) is designed for securing real-time communication, such as voice and video, and might not be the most appropriate for file transfers."
+    },
+    {
+      "pregunta": "You are working as an administrator in a company and to protect users' passwords you have been advised to hash the passwords. Which of the following BEST describes what you are being advised to do?",
+      "opciones": [
+        "Perform a mathematical operation on the passwords that will convert them into unique strings.",
+        "Add extra data to the passwords so their length is increased, making them harder to brute force.",
+        "Store all passwords in the system in a rainbow table that has a centralized location.",
+        "Enforce the use of one-time passwords that are changed for every login session."
+      ],
+      "respuesta": 0,
+      "explicacion": "Perform a mathematical operation on the passwords that will convert them into unique strings.Explanation:Hashing: Hashing involves using a mathematical algorithm to transform passwords into fixed-length strings of characters (hashes). Hash functions are one-way, meaning they cannot be easily reversed to reveal the original password. Storing password hashes instead of plaintext passwords enhances security.The other options:Adding extra data to the passwords: This describes salting, a technique where additional random data is added to each password before hashing. While it enhances security, it is not the primary description of hashing.Storing passwords in a rainbow table: Rainbow tables are precomputed tables used to crack password hashes. Storing passwords in a rainbow table is a security vulnerability, not a recommended practice.Enforcing one-time passwords: One-time passwords that change for each login session are a different security measure, not hashing. They enhance security by reducing the risk of password reuse."
+    },
+    {
+      "pregunta": "Which of the following would be indicative of a hidden audio file found inside of a piece of source code?",
+      "opciones": [
+        "Steganography",
+        "Homomorphic encryption",
+        "Cipher suite",
+        "Blockchain"
+      ],
+      "respuesta": 0,
+      "explicacion": "SteganographyExplanation:Steganography: Steganography is the practice of concealing one piece of information within another. In the context of a hidden audio file inside source code, steganography could be used to embed the audio data within the code, making it less apparent.The other options:Homomorphic encryption: Homomorphic encryption is a cryptographic technique that allows computations to be performed on encrypted data without decrypting it, but it doesn't inherently relate to hiding audio files in source code.Cipher suite: A cipher suite is a set of cryptographic algorithms used to secure network communication. It doesn't directly relate to hiding audio files.Blockchain: Blockchain is a decentralized and distributed ledger technology. It is not related to hiding audio files within source code."
+    },
+    {
+      "pregunta": "Maryam enters a username and a password at the login screen for a web portal. A few seconds later the following message appears on her screen: Please use a combination of numbers, special characters, and letters in the password field. Which of the following concepts does this message describe?",
+      "opciones": [
+        "Password age",
+        "Password history",
+        "Password reuse",
+        "Password complexity",
+        "Password expiration"
+      ],
+      "respuesta": 3,
+      "explicacion": "Password complexityExplanation:Password complexity: Password complexity refers to the use of various character types (numbers, special characters, and letters) to create a stronger and more secure password. This is often encouraged to enhance the security of user passwords.The other options:Password reuse: Password reuse refers to the practice of using the same password across multiple accounts. It is a different security consideration.Password history: Password history typically refers to a policy that prevents users from reusing their most recent passwords.Password age: Password age relates to the duration a password has been in use and may be a factor in password policies that require regular password changes."
+    },
+    {
+      "pregunta": "Dean works as a cyber security analyst in a company. The company recently experienced an inside attack using a corporate machine that resulted in data compromise. Analysis indicated an unauthorized change to the software circumvented technological protection measures. Dean was tasked with determining the best method to ensure the integrity of the systems remains intact and local and remote boot attestation can take place. Which of the following would provide the BEST solution?",
+      "opciones": [
+        "DLP",
+        "HIPS",
+        "TPM",
+        "FIM"
+      ],
+      "respuesta": 2,
+      "explicacion": "TPM (Trusted Platform Module)Explanation:TPM (Trusted Platform Module): TPM is a hardware-based security feature that provides a secure foundation for various security functions, including ensuring the integrity of the system. It can be used for local and remote attestation to verify that the system has not been compromised.The other options:HIPS (Host-based Intrusion Prevention System): HIPS focuses on detecting and preventing malicious activities on a host system but is not primarily designed for attestation or ensuring the integrity of the boot process.FIM (File Integrity Monitoring): FIM monitors changes to files and systems, but it may not directly address the boot process or provide attestation capabilities.DLP (Data Loss Prevention): DLP is designed to prevent unauthorized access and transmission of sensitive data, but it doesn't specifically address the integrity of the system's boot process or provide attestation."
+    },
+    {
+      "pregunta": "Which of the following is a reason to publish files' hashes?",
+      "opciones": [
+        "To validate the integrity of the files",
+        "To verify if the software was digitally signed",
+        "To use the hash as a software activation key",
+        "To use the hash as a decryption passphrase"
+      ],
+      "respuesta": 0,
+      "explicacion": "To validate the integrity of the filesExplanation:To validate the integrity of the files: Publishing file hashes allows users to independently verify the integrity of files by recalculating the hash and comparing it to the published value. If the hashes match, it indicates that the files have not been tampered with.The other options:To verify if the software was digitally signed: Digital signatures are typically used for this purpose, not file hashes.To use the hash as a software activation key: Hashes are not used as activation keys. Activation keys are typically used for licensing and authorization purposes.To use the hash as a decryption passphrase: Hashes are not typically used as decryption passphrases. Encryption keys or passphrases are used for decryption."
+    },
+    {
+      "pregunta": "A security analyst in a company has been tasked with locating all web servers that respond to an unsecure protocol. Which of the following commands could the analyst run to find the requested servers?",
+      "opciones": [
+        "nslookup 10.10.10.0",
+        "nmap -p 80 10.10.10.0/24",
+        "pathping 10.10.10.0 -p 80",
+        "ne -l -p 80"
+      ],
+      "respuesta": 1,
+      "explicacion": "nmap -p 80 10.10.10.0/24Explanation:nmap -p 80 10.10.10.0/24: This command uses Nmap (Network Mapper) to scan the specified IP range (10.10.10.0/24) for open ports, specifically port 80. Port 80 is commonly associated with unsecured HTTP traffic, and identifying servers responding on this port could indicate the presence of web servers using an unsecure protocol.The other options:nslookup 10.10.10.0: nslookup is used for querying domain name system (DNS) servers to obtain domain name or IP address information. It doesn't scan for open ports on servers.pathping 10.10.10.0 -p 80: pathping is a network utility that combines the functionalities of ping and tracert. It doesn't scan for open ports on servers."
+    },
+    {
+      "pregunta": "Which biometric error would allow an unauthorized user to access a system?",
+      "opciones": [
+        "False acceptance",
+        "False entrance",
+        "False rejection",
+        "False denial"
+      ],
+      "respuesta": 0,
+      "explicacion": "False acceptanceExplanation:False acceptance: Also known as a false positive, this occurs when the biometric system incorrectly identifies an unauthorized user as an authorized user, allowing them access to the system.The other options:False entrance: This term is not commonly used in the context of biometrics. The more standard term is false acceptance.False rejection: Also known as a false negative, this occurs when the biometric system incorrectly rejects an authorized user, denying them access even though they should be granted access.False denial: While \"denial\" suggests a refusal of access, the more precise term for this concept in biometrics is false rejection."
+    },
+    {
+      "pregunta": "A company is auditing the manner in which its European customers' personal information is handled. Which of the following should the company consult?",
+      "opciones": [
+        "GDPR",
+        "ISO",
+        "NIST",
+        "PCI DSS"
+      ],
+      "respuesta": 0,
+      "explicacion": "GDPR (General Data Protection Regulation)Explanation:GDPR: The General Data Protection Regulation is a regulation in EU law on data protection and privacy for all individuals within the European Union and the European Economic Area. It is particularly relevant for handling personal information of European customers.The other options:ISO: ISO (International Organization for Standardization) provides various standards, including those related to information security (e.g., ISO/IEC 27001). While ISO standards are valuable, GDPR is more directly focused on data protection and privacy.NIST: NIST (National Institute of Standards and Technology) provides cybersecurity frameworks and standards.PCI DSS: PCI DSS (Payment Card Industry Data Security Standard) is relevant for organizations handling payment card information but does not specifically address the broader scope of personal information and privacy as GDPR does."
+    },
+    {
+      "pregunta": "Which of the following describes the exploitation of an interactive process to gain access to restricted areas?",
+      "opciones": [
+        "Persistence",
+        "Buffer overflow",
+        "Privilege escalation",
+        "Pharming"
+      ],
+      "respuesta": 2,
+      "explicacion": "Privilege escalationExplanation:Privilege escalation: Privilege escalation involves the unauthorized elevation of user privileges, granting an attacker higher-level access than originally assigned. Exploiting an interactive process to gain access to restricted areas often involves escalating privileges within that process.The other options:Persistence: Persistence refers to the ability of malware or attackers to maintain a presence on a system over time.Buffer overflow: Buffer overflow is a type of vulnerability that occurs when a program writes more data to a block of memory, or buffer, than it was allocated for, which can lead to unintended consequences.Pharming: Pharming is a cyber attack that redirects a website's traffic to a fraudulent site, typically for the purpose of collecting sensitive information."
+    },
+    {
+      "pregunta": "An organization is planning to open other data centers to sustain operations in the event of a natural disaster. Which of the following considerations would BEST support the organization's resiliency?",
+      "opciones": [
+        "Geographic dispersal",
+        "Generator power",
+        "Fire suppression",
+        "Facility automation"
+      ],
+      "respuesta": 0,
+      "explicacion": "Geographic dispersalExplanation:Geographic dispersal: Having data centers located in geographically dispersed areas helps ensure business continuity and resiliency in the face of natural disasters. If one location is affected, operations can be sustained in another location.The other options:Generator power: While having generator power is important for maintaining operations during power outages, it is not specifically related to the geographical dispersal of data centers.Fire suppression: Fire suppression systems are crucial for preventing and controlling fires within a data center but do not address the issue of natural disasters or the geographic dispersal of operations.Facility automation: Facility automation can enhance operational efficiency but does not directly address the resiliency concerns related to natural disasters."
+    },
+    {
+      "pregunta": "A security engineer is deploying a new wireless network for a company. The company shares office space with multiple tenants. Which of the following should the engineer configure on the wireless network to ensure that confidential data is not exposed to unauthorized users?",
+      "opciones": [
+        "EAP",
+        "TLS",
+        "HTTPS",
+        "AES"
+      ],
+      "respuesta": 3,
+      "explicacion": "AES (Advanced Encryption Standard)Explanation:AES: AES is a symmetric encryption algorithm commonly used to secure wireless communications. It is often used in conjunction with WPA2 or WPA3 (Wi-Fi Protected Access) to encrypt data transmitted over the wireless network, providing a high level of confidentiality.The other options:EAP: Extensible Authentication Protocol (EAP) is an authentication framework, not an encryption protocol. While it is used in the authentication process, it does not provide encryption itself.TLS: Transport Layer Security (TLS) is a protocol used to secure communications over a computer network. While it is commonly used for securing web communications, it is not directly related to wireless encryption.HTTPS: HTTPS (Hypertext Transfer Protocol Secure) is used for securing web communications, but it is a protocol at the application layer and is not used for securing wireless network traffic directly."
+    },
+    {
+      "pregunta": "The Chief Compliance Officer from a bank has approved a background check policy for all new hires. Which of the following is the policy MOST likely protecting against?",
+      "opciones": [
+        "Preventing any current employees' siblings from working at the bank to prevent nepotism",
+        "Hiring an employee who has been convicted of theft to adhere to industry compliance",
+        "Filtering applicants who have added false information to resumes so they appear better qualified",
+        "Ensuring no new hires have worked at other banks that may be trying to steal customer information"
+      ],
+      "respuesta": 1,
+      "explicacion": "Explanation:Hiring an employee who has been convicted of theft to adhere to industry compliance: Background checks are often conducted to screen potential employees for criminal histories, including convictions for theft or related offenses. This helps ensure that the bank complies with industry standards and regulations, especially in roles where trustworthiness is critical.The other options:Preventing any current employees' siblings from working at the bank to prevent nepotism: While nepotism can be a concern, it is not the primary focus of a background check policy.Filtering applicants who have added false information to resumes so they appear better qualified: While background checks may verify qualifications, the primary focus is often on criminal history and other relevant factors rather than resume accuracy.Ensuring no new hires have worked at other banks that may be trying to steal customer information: This scenario is more related to preventing industrial espionage or information theft, and it might not be the primary focus of a standard background check."
+    },
+    {
+      "pregunta": "An engineer recently deployed a group of 100 web servers in a cloud environment. Per the security policy, all web-server ports except 443 should be disabled.Which of the following can be used to accomplish this task?",
+      "opciones": [
+        "Application allow list",
+        "SWG",
+        "Host-based firewall",
+        "VPN"
+      ],
+      "respuesta": 2,
+      "explicacion": "Explanation:Host-based firewall: A host-based firewall is a software-based firewall that runs on individual servers. It can be configured to allow or block specific network traffic based on defined rules. In this case, the host-based firewall can be configured to allow traffic on port 443 (HTTPS) while blocking traffic on other web server ports.The other options:Application allow list: An application allow list typically refers to allowing specific applications to run and doesn't directly control port-level access.SWG: Secure Web Gateways (SWG) are security solutions that control access to websites and web applications, but they are not typically used for controlling port-level access on individual servers.VPN: Virtual Private Networks (VPNs) are used to establish secure communication channels between networks but do not directly control access to individual ports on servers."
+    },
+    {
+      "pregunta": "A technician was dispatched to complete repairs on a server in a data center. While locating the server, the technician entered a restricted area without authorization. Which of the following security controls would BEST prevent this in the future?",
+      "opciones": [
+        "Use appropriate signage to mark all areas.",
+        "Utilize cameras monitored by guards.",
+        "Implement access control vestibules.",
+        "Enforce escorts to monitor all visitors."
+      ],
+      "respuesta": 2,
+      "explicacion": "Explanation:Access control vestibules: Access control vestibules, also known as mantraps, are physical security measures that consist of a small enclosed space with two sets of interlocking doors. An individual must be authenticated and authorized before the first door opens, and only then will the second door allow access. This prevents unauthorized individuals from entering restricted areas without proper authentication.The other options:Use appropriate signage to mark all areas: While signage is important for indicating restricted areas, it may not physically prevent unauthorized access.Utilize cameras monitored by guards: Surveillance cameras can be a deterrent, but they may not prevent immediate unauthorized access unless actively monitored in real-time.Enforce escorts to monitor all visitors: While escorts can be effective, they may not be practical for every situation, especially in large data centers or facilities with frequent visitor access."
+    },
+    {
+      "pregunta": "Which of the following would BEST provide a systems administrator with the ability to more efficiently identify systems and manage permissions and policies based on location, role, and service level?",
+      "opciones": [
+        "Standard naming conventions",
+        "Domain services",
+        "Baseline configurations",
+        "Diagrams"
+      ],
+      "respuesta": 0,
+      "explicacion": "Explanation:Standard naming conventions: Using consistent and standardized naming conventions for systems allows administrators to quickly identify and classify systems based on their names. This aids in managing permissions and policies based on factors such as location, role, and service level.The other options:Domain services: While domain services play a role in centralized management and authentication, standard naming conventions are more directly related to system identification.Baseline configurations: Baseline configurations help establish a standard for system configurations, but they are not primarily focused on system identification or management based on factors like location, role, and service level.Diagrams: Diagrams can be helpful for visualizing system architectures, but they are not as directly related to the day-to-day management of permissions and policies."
+    },
+    {
+      "pregunta": "Which of the following would detect intrusions at the perimeter of an airport?",
+      "opciones": [
+        "Signage",
+        "Fencing",
+        "Motion sensors",
+        "Lighting",
+        "Bollards"
+      ],
+      "respuesta": 2,
+      "explicacion": "Motion sensorsExplanation:Motion sensors: Motion sensors are designed to detect movement within a specified area. Placing motion sensors along the perimeter of an airport can help detect intrusions by sensing any unauthorized individuals or objects attempting to breach the boundary.The other options:Signage: Signage provides information and warnings but does not actively detect or prevent intrusions.Fencing: Fencing acts as a physical barrier, but it doesn't inherently detect intrusions unless coupled with additional security features such as motion sensors.Lighting: Lighting improves visibility but does not directly detect intrusions. It can complement other security measures.Bollards: Bollards are physical barriers and are not designed for intrusion detection. They provide protection against vehicle attacks."
+    },
+    {
+      "pregunta": "A security analyst is concerned about critical vulnerabilities that have been detected on some applications running inside containers. Which of the following is the BEST remediation strategy?",
+      "opciones": [
+        "Update the base container Image and redeploy the environment.",
+        "Include the containers in the regular patching schedule for servers.",
+        "Patch each running container individually and test the application.",
+        "Update the host in which the containers are running."
+      ],
+      "respuesta": 0,
+      "explicacion": "The BEST remediation strategy for addressing critical vulnerabilities in applications running inside containers is:Update the base container image and redeploy the environment.Explanation:Update the base container image and redeploy the environment: This strategy involves addressing vulnerabilities at the root level by updating the base container image. Once the base image is patched, new containers can be built from the updated image, and the environment can be redeployed. This approach ensures that all new containers are free from the identified vulnerabilities.The other options:Include the containers in the regular patching schedule for servers: While regular patching is important, containerized applications may have specific dependencies and configurations that need to be addressed differently than traditional servers. Directly patching running containers might be more effective.Patch each running container individually and test the application: Patching each running container individually can be time-consuming and may introduce inconsistencies. Testing each individually patched container may also be challenging, and it may not be the most efficient approach.Update the host in which the containers are running: Updating the host is essential for overall security, but it might not address vulnerabilities within the containers themselves. Containers operate in isolation and encapsulate dependencies, so updating the host alone may not resolve vulnerabilities within the containerized applications."
+    },
+    {
+      "pregunta": "An organization has decided to purchase an insurance policy because a risk assessment determined that the cost to remediate the risk is greater than the five- year cost of the insurance policy. The organization is enabling risk:",
+      "opciones": [
+        "avoidance",
+        "acceptance",
+        "mitigation.",
+        "transference"
+      ],
+      "respuesta": 3,
+      "explicacion": "Explanation:Transference: Transference involves shifting the risk to a third party, typically through the use of insurance. In this scenario, the organization is transferring the financial consequences of the risk to an insurance provider.The other options:Avoidance: Avoidance involves taking actions to eliminate or bypass the risk entirely. In this case, the organization is not avoiding the risk but is instead transferring the financial burden to an insurance provider.Acceptance: Acceptance involves acknowledging the risk and its potential consequences without taking active measures to mitigate or transfer it. In this scenario, the organization is not accepting the risk but is transferring it through insurance.Mitigation: Mitigation involves taking actions to reduce the impact or likelihood of a risk. Purchasing insurance is not a form of risk mitigation; it is a form of risk transference."
+    },
+    {
+      "pregunta": "A security analyst receives an alert from the company's SIEM that anomalous activity is coming from a local source IP address of 192.168.34.26. The Chief Information Security Officer asks the analyst to block the originating source. Several days later, another employee opens an internal ticket stating that vulnerability scans are no longer being performed properly. The IP address the employee provides is 192.168.34.26. Which of the following describes this type of alert?",
+      "opciones": [
+        "True negative",
+        "True positive",
+        "False positive",
+        "False negative"
+      ],
+      "respuesta": 2,
+      "explicacion": "False positiveExplanation:False positive: A false positive occurs when a security system incorrectly identifies normal or legitimate activity as malicious or anomalous. In this case, the SIEM alerted the security analyst about anomalous activity from the local source IP address 192.168.34.26, leading to a decision to block it. However, it turns out that the activity was legitimate vulnerability scans, not malicious activity.The other options:True negative: A true negative occurs when a security system correctly identifies normal or legitimate activity as such. In this scenario, blocking the IP address based on a false positive means it was not a true negative.True positive: A true positive occurs when a security system correctly identifies malicious or anomalous activity as such. This did not happen in this case because the identified activity was legitimate vulnerability scanning.False negative: A false negative occurs when a security system fails to detect actual malicious or anomalous activity. This is not the case here, as the issue was a false positive rather than a failure to detect malicious activity."
+    },
+    {
+      "pregunta": "A security analyst wants to reference a standard to develop a risk management program. Which of the following is the BEST source for the analyst to use?",
+      "opciones": [
+        "SSAE SOC 2",
+        "ISO 31000",
+        "NIST CSF",
+        "GDPR"
+      ],
+      "respuesta": 1,
+      "explicacion": "ISO 31000Explanation:ISO 31000: ISO 31000 is an international standard for risk management that provides principles, framework, and a process for managing risk effectively. It is a widely recognized and accepted standard for risk management practices.The other options:SSAE SOC 2: SSAE SOC 2 (Service Organization Control 2) is a framework for managing and securing data. While it is important for service providers, it is more specific to service organizations and may not cover the broader aspects of risk management.NIST CSF: NIST CSF (Cybersecurity Framework) is a framework developed by the National Institute of Standards and Technology (NIST) specifically for managing and improving cybersecurity risk. While valuable, it is more focused on cybersecurity aspects.GDPR: GDPR (General Data Protection Regulation) is a regulation focused on data protection and privacy. While it includes aspects of risk management, it is more specific to personal data protection."
+    },
+    {
+      "pregunta": "The Chief Information Security Officer (CISO) requested a report on potential areas of improvement following a security incident. Which of the following incident response processes is the CISO requesting?",
+      "opciones": [
+        "Lessons learned",
+        "Preparation",
+        "Detection",
+        "Containment",
+        "Root cause analysis"
+      ],
+      "respuesta": 0,
+      "explicacion": "Lessons learned\nLessons learned is the final step in the incident response where the organization reviews their incident response and prepare for a future attack. This is where you understand how/why an incident occurred, identify any weaknesses in your organization's practices, any positive elements or practices that went well, and things that could be done to prepare for a future incident.=========================Incident Response - A set of instructions or procedures an IT staff follows to detect, respond to, recover and recover from a security incident.\nPhases in the Incident Response Plan1. Preparation: The organization plans out how they will respond to attack, this can involve:2. Identification: Detecting and determining whether an incident has occurred.3. Containment: Once a threat has been identified, the organization must limit or prevent any further damage.4. Eradication: The removal of the threat5. Recovery: Restoring systems affected by the incident6. Lessons Learned: Where the organization reviews their incident response and prepare for a future attack"
+    },
+    {
+      "pregunta": "A company is providing security awareness training regarding the importance of not forwarding social media messages from unverified sources. Which of the following risks would this training help to prevent?",
+      "opciones": [
+        "Hoaxes",
+        "SPIMs",
+        "Identity fraud",
+        "Credential harvesting"
+      ],
+      "respuesta": 0,
+      "explicacion": "Explanation:Hoaxes: Hoaxes are false or misleading messages, often spread through social media, email, or other communication channels. Training users not to forward messages from unverified sources helps prevent the spread of hoaxes and misinformation.The other options:SPIMs: SPIM (Spam over Instant Messaging) is spam specifically delivered through instant messaging systems. While training on message forwarding can indirectly help reduce spam, SPIM is more associated with instant messaging platforms.Identity fraud: Identity fraud involves the misuse of someone's identity for fraudulent purposes. The training provided may not directly address identity fraud, which is often more complex and may involve various tactics.Credential harvesting: Credential harvesting involves the unauthorized gathering of login credentials. While caution about forwarding messages can contribute to general security awareness, it may not specifically address the risk of credential harvesting."
+    },
+    {
+      "pregunta": "A security analyst is receiving numerous alerts reporting that the response time of an internet-facing application has been degraded. However, the internal network performance was not degraded. Which of the following MOST likely explains this behavior?",
+      "opciones": [
+        "DNS poisoning",
+        "MAC flooding",
+        "DDoS attack",
+        "ARP poisoning"
+      ],
+      "respuesta": 2,
+      "explicacion": "Explanation:DDoS attack: A Distributed Denial of Service (DDoS) attack involves overwhelming a target system, network, or application with a flood of traffic from multiple sources. In this scenario, the application is facing degraded response time, which is a common outcome of a DDoS attack aimed at overwhelming its resources.The other options:DNS poisoning: DNS poisoning involves manipulating the DNS resolution process to redirect users to malicious websites. While it can impact internet-facing services, it may not directly lead to degraded response times.MAC flooding: MAC flooding is an attack that targets the network switch by flooding it with MAC address information. This attack is more focused on network switches and may not directly impact the response time of an internet-facing application.ARP poisoning: ARP poisoning involves manipulating ARP (Address Resolution Protocol) to associate an attacker's MAC address with the IP address of another network host. While it can be used for man-in-the-middle attacks, it may not be the primary cause of degraded response time for an internet-facing application."
+    },
+    {
+      "pregunta": "Which of the following will increase cryptographic security?",
+      "opciones": [
+        "High data entropy",
+        "Algorithms that require less computing power",
+        "Longer key longevity",
+        "Hashing"
+      ],
+      "respuesta": 0,
+      "explicacion": "Explanation:High data entropy: Entropy is a measure of randomness or disorder in data. High data entropy means that the data is more random and unpredictable, which is desirable for cryptographic security. It ensures that the output of encryption is not easily predictable or susceptible to statistical analysis.The other options:Algorithms that require less computing power: The computing power required by an algorithm is not necessarily directly correlated with its cryptographic security. In fact, modern cryptographic algorithms often aim to provide high security while efficiently using computing resources.Longer key longevity: Key longevity refers to the duration for which a cryptographic key is used. While using a key for a longer duration may provide continuity, it does not necessarily increase cryptographic security. Key rotation and periodic key updates are often recommended for security.Hashing: Hashing is a cryptographic technique, but it is primarily used for data integrity and not encryption. It is not directly related to increasing cryptographic security in the context of encrypting data."
+    },
+    {
+      "pregunta": "Which of the following statements BEST describes zero-day exploits?",
+      "opciones": [
+        "When a zero-day exploit is discovered, the system cannot be protected by any means.",
+        "Zero-day exploits have their own scoring category in CVSS.",
+        "A zero-day exploit is initially undetectable, and no patch for it exists.",
+        "Discovering zero-day exploits is always performed via bug bounty programs."
+      ],
+      "respuesta": 2,
+      "explicacion": "A zero-day exploit is initially undetectable, and no patch for it exists : Zero-day exploits target vulnerabilities in software or hardware that are unknown to the vendor or the public. As a result, there is no patch or fix available when the exploit is first discovered, making it initially undetectable and unprotected.The other options:When a zero-day exploit is discovered, the system cannot be protected by any means: While it is true that discovering a zero-day exploit leaves systems vulnerable until a patch is developed, the wording in this option is a bit absolute. Security measures such as intrusion detection systems, behavioral analysis, and heuristics may help detect or mitigate zero-day exploits.Zero-day exploits have their own scoring category in CVSS : The Common Vulnerability Scoring System (CVSS) includes a base score and various metrics, but \"zero-day exploits\" do not have a separate scoring category in CVSS. The scoring is based on factors like exploitability, impact, and complexity.Discovering zero-day exploits is always performed via bug bounty programs: While bug bounty programs may be one avenue for discovering zero-day exploits, they can be found through various means, including independent security research, security assessments, and even malicious actors."
+    },
+    {
+      "pregunta": "A company wants to restrict emailing of PHI documents. The company is implementing a DLP solution. In order to restrict PHI documents, which of the following should be performed FIRST?",
+      "opciones": [
+        "Retention",
+        "Governance",
+        "Classification",
+        "Change management"
+      ],
+      "respuesta": 2,
+      "explicacion": "Explanation:Classification: The first step in implementing a DLP solution to restrict emailing of PHI documents is to classify the data. Classification involves identifying and labeling data based on its sensitivity or classification level. In this case, PHI documents need to be identified and classified as sensitive.The other options:Retention: Retention policies come into play after data has been classified. They define how long data should be retained and under what conditions it can be deleted. While retention is important, it follows classification in the DLP process.Governance: Governance refers to the overall management and control of policies, procedures, and compliance. While governance is crucial for the overall management of security policies, it is not the initial step in restricting emailing of PHI documents through DLP.Change management: Change management involves the process of planning, implementing, and controlling changes to systems. While it is an important aspect of IT security, it is not the first step in implementing DLP for restricting PHI documents."
+    },
+    {
+      "pregunta": "A security analyst is investigating some users who are being redirected to a fake website that resembles www.comptia.org. The following output was found on the naming server of the organization:Which of the following attacks has taken place?",
+      "opciones": [
+        "Domain reputation",
+        "Domain hijacking",
+        "Disassociation",
+        "DNS poisoning"
+      ],
+      "respuesta": 1,
+      "explicacion": "DNS server cache poisoning aims to corrupt the records held by the DNS server itself. This can be accomplished by performing DoS against the server that holds the authorized records for the domain, and then spoofing replies to requests from other name servers. Another attack involves getting the victim name server to respond to a recursive query from the attacking host. A recursive query compels the DNS server to query the authoritative server for the answer on behalf of the client."
+    },
+    {
+      "pregunta": "Which of the following describes the continuous delivery software development methodology?",
+      "opciones": [
+        "Waterfall",
+        "Spiral",
+        "V-shaped",
+        "Agile"
+      ],
+      "respuesta": 3,
+      "explicacion": "Explanation:Agile: Continuous delivery is often associated with the Agile software development methodology. Agile emphasizes iterative and incremental development, collaboration between cross-functional teams, and the ability to adapt to changing requirements. Continuous delivery, in the context of Agile, focuses on delivering software in small, frequent releases, allowing for quick feedback and adaptation.The other options:Waterfall: Waterfall is a traditional software development methodology where the project progresses through distinct phases sequentially, with each phase building on the previous one. It is not characterized by continuous delivery but rather by a linear and structured approach.Spiral: The spiral model is a risk-driven software development model that combines elements of both waterfall and prototyping methodologies. It involves iterative development and is driven by risk analysis, but it is not specifically associated with continuous delivery.V-shaped: The V-shaped model is a variation of the waterfall model that emphasizes testing at each stage of development. It is not specifically associated with continuous delivery."
+    },
+    {
+      "pregunta": "Which of the following is the BEST example of a cost-effective physical control to enforce a USB removable media restriction policy?",
+      "opciones": [
+        "Putting security/antitamper tape over USB ports, logging the port numbers, and regularly inspecting the ports",
+        "Implementing a GPO that will restrict access to authorized USB removable media and regularly verifying that it is enforced",
+        "Placing systems into locked, key-controlled containers with no access to the USB ports",
+        "Installing an endpoint agent to detect connectivity of USB and removable media"
+      ],
+      "respuesta": 0,
+      "explicacion": "Explanation:Putting security/antitamper tape over USB ports: This solution involves physically securing the USB ports with tape, which acts as a visual indicator of tampering. Logging the port numbers and regularly inspecting the ports adds an additional layer of monitoring and control. This method is a cost-effective physical control that provides a visible deterrent and allows for manual inspection.The other options:Implementing a GPO that will restrict access to authorized USB removable media: This is a software-based control using Group Policy Objects (GPOs) to restrict access. While effective, it is not a physical control, and the question specifically asks for a physical control.Placing systems into locked, key-controlled containers with no access to the USB ports: This is a physical control, but it may involve higher costs associated with containers and key-controlled access. The cost-effectiveness is relative to the available budget.Installing an endpoint agent to detect connectivity of USB and removable media: This is a software-based control involving an endpoint agent. While it can be effective, the question specifically asks for a cost-effective physical control."
+    },
+    {
+      "pregunta": "A company suspects that some corporate accounts were compromised. The number of suspicious logins from locations not recognized by the users is increasing. Employees who travel need their accounts protected without the risk of blocking legitimate login requests that may be made over new sign-in properties. Which of the following security controls can be implemented?",
+      "opciones": [
+        "Enforce MFA when an account request reaches a risk threshold.",
+        "Implement geofencing to only allow access from headquarters.",
+        "Enforce time-based login requests that align with business hours.",
+        "Shift the access control scheme to a discretionary access control."
+      ],
+      "respuesta": 0,
+      "explicacion": "Explanation:Enforce MFA when an account request reaches a risk threshold: Multi-Factor Authentication (MFA) adds an extra layer of security by requiring users to provide multiple forms of identification before granting access. In this case, when an account request is deemed risky (e.g., from an unrecognized location), enforcing MFA adds an additional authentication factor, mitigating the risk of unauthorized access without completely blocking legitimate login requests.The other options:Implement geofencing to only allow access from headquarters: Geofencing restricts access based on geographic location. While it could be effective, it may overly restrict legitimate login requests from employees who travel.Enforce time-based login requests that align with business hours: Time-based access controls restrict access based on specific time periods. While this may be useful in certain scenarios, it does not directly address the issue of suspicious logins from unrecognized locations.Shift the access control scheme to a discretionary access control: Discretionary access control (DAC) allows users to control access to their own objects. However, it may not be directly applicable to the scenario described and may not address the specific issue of compromised accounts and suspicious logins."
+    },
+    {
+      "pregunta": "An organization wants to participate in threat intelligence information sharing with peer groups. Which of the following would MOST likely meet the organization's requirement?",
+      "opciones": [
+        "Perform OSINT investigations.",
+        "Subscribe to threat intelligence feeds.",
+        "Submit RFCs.",
+        "Implement a TAXII server."
+      ],
+      "respuesta": 3,
+      "explicacion": "Explanation:Implement a TAXII server: Trusted Automated eXchange of Indicator Information (TAXII) is a standard designed for the automated exchange of threat intelligence information. Implementing a TAXII server allows organizations to share and receive threat intelligence in a standardized and automated manner, facilitating collaboration and information sharing with peer groups.The other options:Perform OSINT investigations: Open Source Intelligence (OSINT) involves gathering information from publicly available sources. While OSINT is valuable, it is more about gathering information rather than participating in structured threat intelligence sharing with peer groups.Subscribe to threat intelligence feeds: Subscribing to threat intelligence feeds involves receiving updates and information about current threats. While useful, this is more of a one-way consumption of information rather than active participation in information sharing with peer groups.Submit RFCs: Request for Comments (RFCs) are documents that define standards and protocols for the internet. Submitting RFCs is not typically associated with threat intelligence information sharing among peer groups."
+    },
+    {
+      "pregunta": "Which of the following is the MOST effective control against zero-day vulnerabilities?",
+      "opciones": [
+        "Network segmentation",
+        "Patch management",
+        "Intrusion prevention system",
+        "Multiple vulnerability scanners"
+      ],
+      "respuesta": 0,
+      "explicacion": "Explanation:Network segmentation: Network segmentation involves dividing a network into smaller, isolated segments. By implementing network segmentation, organizations can contain the impact of a zero-day vulnerability to a specific segment, preventing it from spreading to other parts of the network. This control is effective in limiting the potential damage caused by an exploit of a zero-day vulnerability.The other options:Patch management: Patch management is crucial for addressing known vulnerabilities by applying patches provided by software vendors. However, it may not be effective against zero-day vulnerabilities for which patches have not been released.Intrusion prevention system: Intrusion Prevention Systems (IPS) can detect and block malicious activity, including exploits targeting vulnerabilities. However, their effectiveness depends on the availability of signatures or behavioral patterns for the specific threat, and they may not be optimized for zero-day threats.Multiple vulnerability scanners: While using multiple vulnerability scanners can enhance coverage, it does not directly address zero-day vulnerabilities since scanners typically rely on known vulnerabilities and may not have signatures for unknown threats."
+    },
+    {
+      "pregunta": "Which of the following is the GREATEST security concern when outsourcing code development to third-party contractors for an internet-facing application?",
+      "opciones": [
+        "Intellectual property theft",
+        "Elevated privileges",
+        "Unknown backdoor",
+        "Quality assurance"
+      ],
+      "respuesta": 2,
+      "explicacion": "Explanation:Unknown backdoor: The presence of unknown backdoors in the code represents a significant security concern. Backdoors are hidden entry points that allow unauthorized access to a system. If a third-party contractor introduces an unknown backdoor intentionally or unintentionally, it can lead to unauthorized access, data breaches, and compromise of the internet-facing application.The other options:Intellectual property theft: While intellectual property theft is a concern, it may not have an immediate and direct impact on the security and integrity of the internet-facing application. It is more of a legal and business concern.Elevated privileges: Elevated privileges refer to the level of access granted to users or processes. While controlling privileges is important, introducing unknown backdoors poses a more immediate and severe risk to the security of the application.Quality assurance: Quality assurance is important for ensuring the reliability and functionality of the application, but it is not a security concern in the same sense as the potential presence of unknown backdoors."
+    },
+    {
+      "pregunta": "An organization has hired a red team to simulate attacks on its security posture. Which of the following will the blue team do after detecting an IoC?",
+      "opciones": [
+        "Reimage the impacted workstations.",
+        "Activate runbooks for incident response.",
+        "Conduct forensics on the compromised system.",
+        "Conduct passive reconnaissance to gather information."
+      ],
+      "respuesta": 1,
+      "explicacion": "Explanation:Activate runbooks for incident response: When an IoC is detected, the blue team's primary responsibility is to respond swiftly and effectively to contain and mitigate the incident. Activating runbooks for incident response involves following predefined procedures and workflows to address and remediate the detected compromise.The other options:Reimage the impacted workstations: Reimaging impacted workstations may be part of the incident response process, especially if the compromise is severe. However, it is a specific action within the broader incident response plan.Conduct forensics on the compromised system: Conducting forensics is a post-incident activity that involves analyzing and investigating the compromised system to understand the nature of the attack. While forensics is important for learning from incidents, it typically follows initial incident response actions.Conduct passive reconnaissance to gather information: Passive reconnaissance is an activity that is more relevant to the red team's activities before an attack simulation. It involves gathering information about the target without directly interacting with it."
+    },
+    {
+      "pregunta": "An amusement park is implementing a biometric system that validates customers' fingerprints to ensure they are not sharing tickets. The park's owner values customers above all and would prefer customers' convenience over security. For this reason, which of the following features should the security team prioritize FIRST?",
+      "opciones": [
+        "Low FAR",
+        "Low efficacy",
+        "Low FRR",
+        "Low CER"
+      ],
+      "respuesta": 2,
+      "explicacion": "Explanation:Low FRR (False Rejection Rate): The False Rejection Rate represents the rate at which the biometric system incorrectly rejects valid matches. A lower FRR means fewer instances of customers being falsely rejected, contributing to a smoother and more convenient experience for park visitors. Prioritizing a low FRR helps reduce the likelihood of customers experiencing inconvenience due to false rejections.The other options:Low FAR (False Acceptance Rate): While a low FAR is generally desirable for security, prioritizing a low FAR could potentially increase the risk of unauthorized access if the system accepts fingerprints that do not match valid ones.Low efficacy: Low efficacy implies a lack of effectiveness in the system, which is not a desirable outcome. However, prioritizing low efficacy would not align with the goal of providing a convenient experience for customers.Low CER (Crossover Error Rate): The Crossover Error Rate represents the point at which the FAR and FRR are equal. Prioritizing a low CER is generally desirable for balancing security, but in this case, the emphasis is on prioritizing customers' convenience over absolute security."
+    },
+    {
+      "pregunta": "Which of the following organizations sets frameworks and controls for optimal security configuration on systems?",
+      "opciones": [
+        "ISO",
+        "GDPR",
+        "PCI DSS",
+        "NIST"
+      ],
+      "respuesta": 3,
+      "explicacion": "Explanation:NIST (National Institute of Standards and Technology): NIST is an agency of the U.S. Department of Commerce that develops and publishes standards, guidelines, and best practices for various areas, including cybersecurity. NIST's Special Publication 800-53, \"Security and Privacy Controls for Federal Information Systems and Organizations,\" is particularly relevant to security configuration and provides a comprehensive set of controls.The other options:ISO (International Organization for Standardization): ISO develops international standards, including those related to information security (e.g., ISO/IEC 27001). While ISO standards provide guidance on information security, NIST is specifically known for its detailed controls.GDPR (General Data Protection Regulation): GDPR is a European Union regulation that focuses on data protection and privacy. While it mandates certain security measures, it does not provide detailed controls for security configuration.PCI DSS (Payment Card Industry Data Security Standard): PCI DSS is a standard for organizations that handle credit card transactions. While it includes requirements for securing systems, it is more specific to payment card data security."
+    },
+    {
+      "pregunta": "An organization discovered files with proprietary financial data have been deleted. The files have been recovered from backup, but every time the Chief Financial Officer logs in to the file server, the same files are deleted again. No other users are experiencing this issue. Which of the following types of malware is MOST likely causing this behavior?",
+      "opciones": [
+        "Logic bomb",
+        "Cryptomalware",
+        "Spyware",
+        "Remote access Trojan"
+      ],
+      "respuesta": 0,
+      "explicacion": "Explanation:Logic bomb: A logic bomb is a piece of code that is set to execute under specific conditions, such as a particular event or when a specific user logs in. In this scenario, the logic bomb may have been triggered to delete the files upon the Chief Financial Officer's login.The other options:Cryptomalware: Cryptomalware is typically associated with encrypting files for ransom, rather than selectively deleting files upon a specific user's login.Spyware: Spyware is designed to gather information covertly, rather than deleting files upon login.Remote access Trojan: While a remote access Trojan could be used to control a system remotely, the specific behavior of files being deleted upon a particular user's login is more indicative of a logic bomb."
+    },
+    {
+      "pregunta": "A security analyst has identified malware spreading through the corporate network and has activated the CSIRT. Which of the following should the analyst do NEXT?",
+      "opciones": [
+        "Review how the malware was introduced to the network.",
+        "Attempt to quarantine all infected hosts to limit further spread.",
+        "Create help desk tickets to get infected systems reimaged.",
+        "Update all endpoint antivirus solutions with the latest updates."
+      ],
+      "respuesta": 1,
+      "explicacion": "Explanation:Attempt to quarantine all infected hosts: The immediate priority is to contain the spread of the malware within the corporate network. Quarantining infected hosts helps prevent the malware from propagating further and affecting additional systems.The other options:Review how the malware was introduced to the network: While investigating the malware's entry point is crucial for understanding the incident's root cause, the immediate priority is to contain the spread to prevent further damage.Create help desk tickets to get infected systems reimaged: Reimaging infected systems may be part of the incident response process, but the immediate action should be to quarantine and prevent further spread before initiating recovery efforts.Update all endpoint antivirus solutions with the latest updates: While keeping antivirus solutions updated is important for overall security, the immediate focus in an ongoing incident is to contain and mitigate the impact before addressing preventive measures."
+    },
+    {
+      "pregunta": "During an incident response, an analyst applied rules to all inbound traffic on the border firewall and implemented ACLs on each critical server. Following an investigation, the company realizes it is still vulnerable because outbound traffic is not restricted, and the adversary is able to maintain a presence in the network.In which of the following stages of the Cyber Kill Chain is the adversary currently operating?",
+      "opciones": [
+        "Reconnaissance",
+        "Command and control",
+        "Actions on objective",
+        "Exploitation"
+      ],
+      "respuesta": 1,
+      "explicacion": "Explanation:Command and control: In the Cyber Kill Chain model, the \"Command and control\" stage involves the adversary establishing communication channels to control compromised systems and maintain a foothold within the network. In this case, the adversary has likely established outbound communication channels, allowing them to maintain control and presence.The other options:Reconnaissance: Reconnaissance is the initial stage where the adversary gathers information about the target. In the described scenario, the adversary has progressed beyond this stage.Actions on objective: \"Actions on objective\" refer to the stage where the adversary achieves their goals or objectives within the target environment. The scenario describes a situation where the adversary is maintaining a presence rather than completing their objective.Exploitation: Exploitation is the stage where the adversary leverages vulnerabilities to gain access. The scenario indicates that the adversary has already gained access and is maintaining a presence."
+    },
+    {
+      "pregunta": "A recent security breach exploited software vulnerabilities in the firewall and within the network management solution. Which of the following will MOST likely be used to identify when the breach occurred through each device?",
+      "opciones": [
+        "SIEM correlation dashboards",
+        "Firewall syslog event logs",
+        "Network management solution login audit logs",
+        "Bandwidth monitors and interface sensors"
+      ],
+      "respuesta": 0,
+      "explicacion": "Explanation:SIEM correlation dashboards: Security Information and Event Management (SIEM) systems are designed to collect, aggregate, and analyze log data from various sources, including firewalls and network management solutions. SIEM correlation dashboards allow security analysts to correlate events across different devices and systems, providing a comprehensive view of security-related activities. This can help identify the timeline of the security breach and the sequence of events that occurred.The other options:Firewall syslog event logs: Firewall syslog event logs contain information about activities and events on the firewall. While these logs are valuable for understanding firewall-related events, they may not provide a holistic view of the entire network.Network management solution login audit logs: Login audit logs from the network management solution are useful for tracking user logins and activities within the network management system. However, they may not cover all aspects of the security breach, especially if the compromise occurred without unauthorized logins.Bandwidth monitors and interface sensors: Bandwidth monitors and interface sensors are more focused on network performance metrics rather than security events. While they can be useful for detecting unusual network behavior, they may not be the primary source for identifying the timeline of a security breach."
+    },
+    {
+      "pregunta": "Which of the following is the FIRST environment in which proper, secure coding should be practiced?",
+      "opciones": [
+        "Stage",
+        "Development",
+        "Production",
+        "Test"
+      ],
+      "respuesta": 1,
+      "explicacion": "Explanation:Development: Secure coding practices should be integrated into the development phase of the software development life cycle (SDLC). By incorporating security measures during the development process, developers can identify and address security issues early, reducing the likelihood of vulnerabilities making their way into the final product. This proactive approach helps build security into the software from the beginning.The other options:Stage: The stage environment typically comes after development and is used for testing the software in an environment that closely resembles the production environment. However, secure coding practices should ideally start in the development phase.Production: Production is the live environment where the software is deployed for actual use. While security should be maintained in production, it is more effective to address security issues earlier in the SDLC.Test: The testing environment, including various testing phases such as unit testing, integration testing, and system testing, is important for identifying and addressing bugs and security issues. However, the emphasis on secure coding should begin in the development phase."
+    },
+    {
+      "pregunta": "A cloud service provider has created an environment where customers can connect existing local networks to the cloud for additional computing resources and block internal HR applications from reaching the cloud. Which of the following cloud models is being used?",
+      "opciones": [
+        "Public",
+        "Community",
+        "Hybrid",
+        "Private"
+      ],
+      "respuesta": 2,
+      "explicacion": "Explanation:Hybrid: A hybrid cloud model involves the integration of on-premises or private cloud infrastructure with public cloud services. In this scenario, customers connect their existing local networks (on-premises) to the cloud for additional computing resources, creating a hybrid environment. The ability to block internal HR applications from reaching the cloud indicates a selective approach where certain services or applications are kept within the local network while leveraging cloud resources for other needs.The other options:Public: A public cloud model involves providing computing resources over the internet to the general public. It is not specific to the integration of existing local networks.Community: A community cloud involves shared infrastructure among organizations with common concerns, such as security or compliance. It is not explicitly mentioned in the scenario.Private: A private cloud model involves dedicated infrastructure for a single organization. In the described scenario, the integration with the cloud for additional computing resources suggests a connection beyond a purely private cloud."
+    },
+    {
+      "pregunta": "A financial institution would like to store its customer data in a cloud but still allow the data to be accessed and manipulated while encrypted. Doing so would prevent the cloud service provider from being able to decipher the data due to its sensitivity. The financial institution is not concerned about computational overheads and slow speeds. Which of the following cryptographic techniques would BEST meet the requirement?",
+      "opciones": [
+        "Asymmetric",
+        "Symmetric",
+        "Homomorphic",
+        "Ephemeral"
+      ],
+      "respuesta": 2,
+      "explicacion": "The correct answer is Homomorphic.\nExplanation:Homomorphic encryption allows computations to be performed on encrypted data without decrypting it first. In the context of the financial institution's requirement, homomorphic encryption is well-suited. It enables the data to remain encrypted while still allowing operations and computations to be performed on the encrypted data in the cloud.\nIn this scenario, the financial institution can perform necessary data manipulations and computations on the encrypted data within the cloud environment, preserving the confidentiality of sensitive customer information. This ensures that the cloud service provider cannot access or decipher the actual data even during processing.\nOther options:\nAsymmetric:Asymmetric encryption involves key pairs (public and private). While it provides secure communication between parties, it doesn't inherently support computations on encrypted data as required by the scenario.\nSymmetric:Symmetric encryption is efficient for secure communication and storage but doesn't inherently support computations on encrypted data without decryption.\nEphemeral:Ephemeral generally refers to short-lived keys or data. While ephemeral keys can enhance security, it doesn't directly address the requirement for performing computations on encrypted data while maintaining confidentiality."
+    },
+    {
+      "pregunta": "A cryptomining company recently deployed a new antivirus application to all of its mining systems. The installation of the antivirus application was tested on many personal devices, and no issues were observed. Once the antivirus application was rolled out to the servers, constant issues were reported. As a result, the company decided to remove the mining software. The antivirus application was MOST likely classifying the software as:",
+      "opciones": [
+        "a rootkit.",
+        "a PUP.",
+        "a backdoor.",
+        "ransomware.",
+        "a RAT."
+      ],
+      "respuesta": 1,
+      "explicacion": "The correct answer is a PUP (Potentially Unwanted Program).Explanation:Antivirus applications often include heuristics and signatures to detect and block various types of malicious software. In this case, the cryptomining software was likely classified as a Potentially Unwanted Program (PUP). PUPs are not necessarily malicious but might exhibit behaviors that users or security software find undesirable or unwanted.Cryptomining software, while not inherently malicious, can sometimes be flagged as a PUP because it might use system resources intensively and could be considered unwanted by users or administrators. The fact that the antivirus application was initially tested on personal devices without issues suggests that it might have encountered specific behaviors on the mining servers that triggered the PUP classification.Other options:a rootkit:Rootkits are malicious software designed to hide the existence of certain processes or programs. While cryptomining software can be detected as unwanted, it's not typically classified as a rootkit.a backdoor:A backdoor is a type of malware that provides unauthorized access to a system. Cryptomining software, while possibly unwanted, is not a backdoor.ransomware:Ransomware is a type of malware that encrypts files and demands payment for their release. Cryptomining software is distinct from ransomware.a RAT (Remote Access Trojan):RATs provide unauthorized remote access to a system. Cryptomining software is not classified as a RAT."
+    },
+    {
+      "pregunta": "A cybersecurity administrator is using iptables as an enterprise firewall. The administrator created some rules, but the network now seems to be unresponsive. All connections are being dropped by the firewall. Which of the following would be the BEST option to remove the rules?",
+      "opciones": [
+        "# iptables -t mangle -X",
+        "# iptables -F",
+        "# iptables -Z",
+        "# iptables -P INPUT -j DROP"
+      ],
+      "respuesta": 1,
+      "explicacion": "The correct option is  # iptables -FExplanation:iptables -F is used to flush all the rules in the specified chain (or all chains if none is specified). This will remove all rules from the specified chain, effectively resetting the firewall rules.Options and explanations: # iptables -t mangle -X:This command deletes the specified table (mangle in this case). It removes all the rules from the specified table and allows the removal of the table itself. However, this may not be the right approach for removing rules from the main filter table.# iptables -F:This command flushes (removes) all rules from the specified chain (or all chains if none is specified), which is suitable for resetting the firewall rules to default.# iptables -Z:This command zeroizes the packet and byte counters in all chains of the specified table. It doesn't remove the rules; it only resets the counters.# iptables -P INPUT -j DROP:This command sets the default policy for the INPUT chain to DROP, meaning that by default, all incoming packets will be dropped. While this changes the default policy, it doesn't remove existing rules in the chain."
+    }
+  ]
+}

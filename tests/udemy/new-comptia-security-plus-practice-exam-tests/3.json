@@ -1,0 +1,695 @@
+{
+  "titulo": "New CompTIA Security+ Practice Exam Tests — Test 3",
+  "procedencia": "Udemy — New CompTIA Security+ Practice Exam Tests",
+  "descripcion": "Batería de práctica 3 para la preparación del examen CompTIA Security+.",
+  "preguntas": [
+    {
+      "pregunta": "An untrusted SSL certificate was discovered during the most recent vulnerability scan. A security analyst determines the certificate is signed properly and is a valid wildcard. This same certificate is installed on the other company servers without issue. Which of the following is the MOST likely reason for this finding?",
+      "opciones": [
+        "The required intermediate certificate is not loaded as part of the certificate chain.",
+        "The certificate is on the CRL and is no longer valid.",
+        "The corporate CA has expired on every server, causing the certificate to fail verification.",
+        "The scanner is incorrectly configured to not trust this certificate when detected on the server."
+      ],
+      "respuesta": 0,
+      "explicacion": "The required intermediate certificate is not loaded as part of the certificate chain.The most likely reason for the finding is that the required intermediate certificate is not loaded as part of the certificate chain on the server where the untrusted SSL certificate was discovered. When a certificate is signed by a certificate authority (CA), it forms a chain of trust that includes the root CA certificate, intermediate CA certificates, and the end-entity certificate. If any of the intermediate certificates in the chain is missing, the SSL/TLS handshake may fail, leading to the certificate being considered untrusted.Explanation of other options:The certificate is on the Certificate Revocation List (CRL) and is no longer valid: This is less likely because the scenario states that the certificate is valid and properly signed. Being on the CRL would indicate that the certificate has been revoked.The corporate CA has expired on every server, causing the certificate to fail verification: This is less likely, as the scenario mentions that the certificate is valid on other company servers. If the corporate CA had expired, it would likely affect all servers using certificates signed by that CA.The scanner is incorrectly configured to not trust this certificate when detected on the server: This is less likely, as the scenario mentions that the certificate is valid and properly signed. If the scanner were misconfigured, it would likely affect the detection of the certificate on all servers."
+    },
+    {
+      "pregunta": "A company has a flat network in the cloud. The company needs to implement a solution to segment its production and non-production servers without migrating servers to a new network. Which of the following solutions should the company implement?",
+      "opciones": [
+        "Intranet",
+        "Screened subnet",
+        "VLAN segmentation",
+        "Zero Trust"
+      ],
+      "respuesta": 2,
+      "explicacion": "VLAN segmentationTo segment production and non-production servers in a flat network in the cloud without migrating servers to a new network, the company can implement VLAN (Virtual Local Area Network) segmentation. VLANs allow the logical segmentation of a network, enabling different groups of devices to be isolated from one another within the same physical infrastructure.Explanation of other options: Intranet: An intranet is a private network within an organization and is not typically used for segmenting servers within a flat network.Screened subnet: A screened subnet (also known as a DMZ) is a network architecture that separates an internal network from an external network. It is not specifically designed for segmenting production and non-production servers within the same network.Zero Trust: Zero Trust is a security model that assumes no implicit trust and verifies everything, but it doesn't directly address the segmentation of servers within a flat network.In summary, VLAN segmentation is a suitable solution for the company to achieve the required segmentation without migrating servers to a new network."
+    },
+    {
+      "pregunta": "Which of the following can work as an authentication method and as an alerting mechanism for unauthorized access attempts?",
+      "opciones": [
+        "Smart card",
+        "Push notifications",
+        "Attestation service",
+        "HMAC-based",
+        "one-time password"
+      ],
+      "respuesta": 1,
+      "explicacion": "Push notificationsPush notifications can work as an authentication method and as an alerting mechanism for unauthorized access attempts. In this scenario, a user receives a push notification on a registered device to confirm their identity when attempting to access a system. If an unauthorized access attempt is detected, the system can generate a push notification to alert the user and possibly trigger additional security measures.Explanation of other options:Smart card: Smart cards are typically used as a physical authentication method but may not serve as an alerting mechanism for unauthorized access attempts.Attestation service: Attestation services verify the integrity and security of a system or device but may not directly function as an authentication method or alerting mechanism for access attempts.HMAC-based: HMAC (Hash-based Message Authentication Code) is a cryptographic method for message authentication but may not serve as an alerting mechanism.One-time password: One-time passwords provide a time-limited code for authentication but may not serve as an alerting mechanism for unauthorized access attempts.In summary, push notifications are versatile, serving both as an authentication method and as an alerting mechanism for unauthorized access attempts."
+    },
+    {
+      "pregunta": "A security analyst has been tasked with ensuring all programs that are deployed into the enterprise have been assessed in a runtime environment. Any critical issues found in the program must be sent back to the developer for verification and remediation. Which of the following BEST describes the type of assessment taking place?",
+      "opciones": [
+        "Input validation",
+        "Dynamic code analysis",
+        "Fuzzing",
+        "Manual code review"
+      ],
+      "respuesta": 1,
+      "explicacion": "Dynamic code analysisDynamic code analysis, also known as dynamic application security testing (DAST), involves assessing an application's behavior in a runtime environment. In this type of assessment, the security analyst tests the application while it is running to identify vulnerabilities, security flaws, and critical issues. Any issues discovered during dynamic code analysis can be communicated to the developer for verification and remediation.Explanation of other options:Input validation: Input validation is a static analysis technique used to check whether input data is valid before processing. It is not specifically related to runtime assessment.Fuzzing: Fuzzing involves sending invalid or unexpected input to an application to discover vulnerabilities. While it can be part of dynamic analysis, it is not the comprehensive assessment described in the scenario.Manual code review: Manual code review is a static analysis technique that involves manually reviewing the source code for security issues. It is not specifically focused on assessing the program in a runtime environment.In summary, dynamic code analysis is the most appropriate description for the type of assessment where the program is tested in a runtime environment to identify critical issues."
+    },
+    {
+      "pregunta": "A company is required to continue using legacy software to support a critical service. Which of the following BEST explains a risk of this practice ?",
+      "opciones": [
+        "Default system configuration",
+        "Unsecure protocols",
+        "Lack of vendor support",
+        "Weak encryption"
+      ],
+      "respuesta": 2,
+      "explicacion": "Lack of vendor supportThe primary risk associated with continuing to use legacy software is the lack of vendor support. As software becomes outdated, vendors may stop providing updates, patches, and security fixes. This leaves the system vulnerable to known and unknown security vulnerabilities, increasing the risk of exploitation by malicious actors.Explanation of other options:Default system configuration: This refers to the initial configuration settings of a system and is not specific to the use of legacy software.Unsecure protocols: While the use of insecure protocols can pose a risk, it is not unique to legacy software and can be addressed through proper configuration and security measures.Weak encryption: Weak encryption is a risk associated with the use of outdated or improperly configured encryption algorithms. While it may be relevant, it is not specific to the use of legacy software."
+    },
+    {
+      "pregunta": "A major political party experienced a server breach. The hacker then publicly posted stolen internal communications concerning campaign strategies to give the opposition party an advantage. Which of the following BEST describes these threat actors?",
+      "opciones": [
+        "Semi-authorized hackers",
+        "State actors",
+        "Script kiddies",
+        "Advanced persistent threats"
+      ],
+      "respuesta": 1,
+      "explicacion": "State actorsThe scenario describes threat actors who engage in politically motivated cyberattacks by breaching the servers of a major political party and publicly disclosing sensitive information to influence a political advantage. In this context, the term \"state actors\" is appropriate, as it suggests the involvement of nation-states or entities acting on behalf of a nation-state.Explanation of other options:Semi-authorized hackers: This term is not commonly used in the context of describing threat actors. It may imply individuals with partial authorization, but it doesn't specifically address the politically motivated nature of the attack.Script kiddies: Script kiddies are typically individuals with limited technical skills who use readily available tools and scripts to launch attacks. The scenario involves a more sophisticated and politically motivated attack, which is not characteristic of script kiddies.Advanced persistent threats (APTs): APTs typically refer to long-term, targeted cyberattacks conducted by well-funded and organized groups. While APTs are sophisticated, they may not always be politically motivated, and the term may not fully capture the political context of the scenario."
+    },
+    {
+      "pregunta": "A user wanted to catch up on some work over the weekend but had issues logging in to the corporate network using a VPN. On Monday, the user opened a ticket for this issue but was able to log in successfully. Which of the following BEST describes the policy that is being implemented ?",
+      "opciones": [
+        "Time-based logins",
+        "Geofencing",
+        "Network location",
+        "Password history"
+      ],
+      "respuesta": 0,
+      "explicacion": "Time-based logins involve defining specific time periods during which users are allowed or denied access."
+    },
+    {
+      "pregunta": "A company is under investigation for possible fraud. As part of the investigation, the authorities need to review all emails and ensure data is not deleted. Which of the following should the company implement to assist in the investigation ?",
+      "opciones": [
+        "Legal hold",
+        "Chain of custody",
+        "Data loss prevention",
+        "Content filter"
+      ],
+      "respuesta": 0,
+      "explicacion": "Legal holdTo assist in the investigation and ensure that data is not deleted, the company should implement a legal hold. A legal hold is a process by which an organization preserves all relevant electronic records, including emails, to ensure they are not altered or deleted during the course of a legal or regulatory investigation.Explanation of other options:Chain of custody: Chain of custody refers to the documentation of the chronological history of the physical and electronic evidence. While it is important in maintaining the integrity of evidence, it doesn't directly prevent data from being deleted.Data loss prevention (DLP): DLP solutions focus on preventing unauthorized access and transmission of sensitive data. While important for overall data security, DLP may not be the primary solution for preserving data during an investigation.Content filter: Content filters are used to block or allow specific types of content based on policies. They may not be directly related to preserving data for an investigation."
+    },
+    {
+      "pregunta": "A company wants to improve end users' experiences when they log in to a trusted partner website. The company does not want the users to be issued separate credentials for the partner website. Which of the following should be implemented to allow users to authenticate using their own credentials to log in to the trusted partner's website ?",
+      "opciones": [
+        "Directory service",
+        "AAA server",
+        "Federation",
+        "Multifactor authentication"
+      ],
+      "respuesta": 2,
+      "explicacion": "FederationFederation is the solution that allows users to authenticate using their own credentials to log in to a trusted partner's website without the need for separate credentials. Federation enables a Single Sign-On (SSO) experience across different organizations or domains.Explanation of other options:Directory service: A directory service stores and organizes information about users, but it doesn't necessarily facilitate authentication between trusted partners.AAA server (Authentication, Authorization, and Accounting): While AAA servers handle authentication, they typically do so within a single organization or domain and may not provide the seamless cross-domain authentication needed for a trusted partner's website.Multifactor authentication: Multifactor authentication enhances security by requiring users to provide multiple forms of identification. While it can be part of a comprehensive authentication solution, it does not specifically address the goal of allowing users to use their own credentials for a trusted partner's website."
+    },
+    {
+      "pregunta": "The president of a regional bank likes to frequently provide SOC tours to potential investors. Which of the following policies BEST reduces the risk of malicious activity occurring after a tour?",
+      "opciones": [
+        "Password complexity",
+        "Acceptable use",
+        "Access control",
+        "Clean desk"
+      ],
+      "respuesta": 2,
+      "explicacion": "Access controlImplementing access control policies would be the most effective in reducing the risk of malicious activity occurring after SOC (Security Operations Center) tours. Access control policies define who has access to what resources and under what conditions. By enforcing strict access controls, the bank can limit access to sensitive areas and systems, reducing the risk of unauthorized or malicious activities.Explanation of other options:Password complexity: While important for overall security, password complexity is more focused on user authentication and access to systems. It may not directly address the risk associated with SOC tours.Acceptable use: Acceptable use policies define the acceptable ways in which resources, such as computer systems and networks, may be used. While important, it may not specifically address the risk during or after SOC tours.Clean desk: A clean desk policy is aimed at maintaining a tidy and organized workspace to protect sensitive information. It is relevant but may not directly address the risk of malicious activity occurring after SOC tours.In summary, access control policies are the most relevant for controlling and limiting access to sensitive areas and systems, reducing the risk associated with SOC tours."
+    },
+    {
+      "pregunta": "An organization maintains several environments in which patches are developed and tested before being deployed to an operational status. Which of the following is the environment in which patches will be deployed just prior to being put into an operational status ?",
+      "opciones": [
+        "Development",
+        "Test",
+        "Production",
+        "Staging"
+      ],
+      "respuesta": 3,
+      "explicacion": "StagingThe environment in which patches will be deployed just prior to being put into an operational status is typically referred to as the \"Staging\" environment. The staging environment is a controlled and isolated space where changes, updates, or patches are tested in a production-like environment before being deployed to the actual production environment.Explanation of other options: Development: The development environment is where software or patches are initially created and modified. It is not the environment just prior to deployment into production.Test: The test environment is used for rigorous testing of patches and updates after the development phase but before deployment to the production environment. It helps ensure that changes do not negatively impact production.Production: The production environment is the live, operational environment where end-users interact with the system. Patches are not directly deployed to the production environment without testing in staging or test environments first."
+    },
+    {
+      "pregunta": "Two hospitals merged into a single organization. The privacy officer requested a review of all records to ensure encryption was used during record storage, in compliance with regulations. During the review, the officer discovered that medical diagnosis codes and patient names were left unsecured. Which of the following types of data does this combination BEST represent?",
+      "opciones": [
+        "Personal health information",
+        "Personally identifiable information",
+        "Tokenized data",
+        "Proprietary data"
+      ],
+      "respuesta": 0,
+      "explicacion": "Personal health informationThe combination of medical diagnosis codes and patient names left unsecured represents Personal Health Information (PHI). PHI includes any individually identifiable health information, and it is subject to privacy and security regulations, such as the Health Insurance Portability and Accountability Act (HIPAA) in the United States.Explanation of other options:Personally identifiable information: While medical diagnosis codes and patient names are personally identifiable information, in the context of healthcare, they specifically fall under the category of PHI.Tokenized data: Tokenized data typically involves replacing sensitive information with non-sensitive placeholders (tokens). It is not applicable to the scenario described.Proprietary data: Proprietary data refers to information that is owned or controlled by an organization, and it may include trade secrets or intellectual property. In the healthcare context, the focus is on the protection of patient information, making PHI a more relevant category."
+    },
+    {
+      "pregunta": "On the way into a secure building, an unknown individual strikes up a conversation with an employee. The employee scans the required badge at the door while the unknown individual holds the door open, seemingly out of courtesy, for the employee. Which of the following social engineering techniques is being utilized ?",
+      "opciones": [
+        "Shoulder surfing",
+        "Watering-hole attack",
+        "Tailgating",
+        "Impersonation"
+      ],
+      "respuesta": 2,
+      "explicacion": "TailgatingTailgating, also known as piggybacking, is the social engineering technique being utilized in this scenario. It involves an unauthorized person following closely behind an authorized person to gain access to a secure area. In this case, the unknown individual strikes up a conversation to create a sense of normalcy and holds the door open, allowing them to enter the secure building without proper authentication.Explanation of other options:Shoulder surfing: Shoulder surfing involves an attacker observing or eavesdropping on someone to obtain sensitive information, such as passwords or access credentials. It does not involve physical entry into a secure building.Watering-hole attack: A watering-hole attack involves compromising a website that is frequently visited by the target audience, with the goal of infecting their systems. It is not applicable to the scenario described.Impersonation: Impersonation involves pretending to be someone else to deceive others. While tailgating may involve some level of impersonation, the specific act of following closely to gain physical access is better described as tailgating."
+    },
+    {
+      "pregunta": "The Chief Information Security Officer is concerned about employees using personal email rather than company email to communicate with clients and sending sensitive business information and PII. Which of the following would be the BEST solution to install on the employees' workstations to prevent information from leaving the company's network?",
+      "opciones": [
+        "HIPS",
+        "DLP",
+        "HIDS",
+        "EDR"
+      ],
+      "respuesta": 1,
+      "explicacion": "DLP (Data Loss Prevention)The best solution to prevent information from leaving the company's network and control the transfer of sensitive data is Data Loss Prevention (DLP). DLP solutions are designed to monitor, detect, and block the unauthorized transmission of sensitive information, such as PII (Personally Identifiable Information), outside the organization's network. It can enforce policies to prevent users from sending sensitive data through personal email accounts or other channels.Explanation of other options: HIPS (Host-based Intrusion Prevention System): HIPS focuses on detecting and preventing specific types of attacks on individual workstations. While it enhances endpoint security, it may not specifically address data loss prevention.HIDS (Host-based Intrusion Detection System): HIDS is designed to detect suspicious activities on individual hosts. Similar to HIPS, it may not be the most suitable solution for preventing sensitive data from leaving the network.EDR (Endpoint Detection and Response): EDR solutions focus on detecting and responding to cyber threats on endpoints. While they provide visibility into endpoint activities, they may not be solely focused on preventing data loss."
+    },
+    {
+      "pregunta": "Users are presented with a banner upon each login to a workstation. The banner mentions that users are not entitled to any reasonable expectation of privacy and access is for authorized personnel only. In order to proceed past that banner, users must click the OK button. Which of the following is this an example of?",
+      "opciones": [
+        "AUP",
+        "NDA",
+        "SLA",
+        "MOU"
+      ],
+      "respuesta": 0,
+      "explicacion": "AUP (Acceptable Use Policy)This is an example of an Acceptable Use Policy (AUP). An AUP is a policy that outlines the acceptable ways in which computer systems and networks may be used. The banner presented to users, stating that they are not entitled to any reasonable expectation of privacy and that access is for authorized personnel only, is a typical component of an AUP. Users must acknowledge and agree to the terms outlined in the banner by clicking the OK button before gaining access to the system.Explanation of other options:NDA (Non-Disclosure Agreement): An NDA is a legal agreement that outlines the confidential information that one party may disclose to another. It is not typically presented through a banner at login.SLA (Service Level Agreement): An SLA is a contractual agreement that defines the expected level of service between a service provider and a customer. It does not typically involve a banner presented at user login.MOU (Memorandum of Understanding): An MOU is a formal agreement between two or more parties. It is not typically presented through a banner at user login."
+    },
+    {
+      "pregunta": "Which of the following would be the BEST way to analyze diskless malware that has infected a VDI?",
+      "opciones": [
+        "Shut down the VDI and copy off the event logs.",
+        "Take a memory snapshot of the running system.",
+        "Use NetFlow to identify command-and-control IPs.",
+        "Run a full on-demand scan of the root volume."
+      ],
+      "respuesta": 1,
+      "explicacion": "Take a memory snapshot of the running system.Analyzing diskless malware that has infected a Virtual Desktop Infrastructure (VDI) would involve capturing a memory snapshot of the running system. Memory analysis allows security professionals to investigate the active processes, loaded modules, and other runtime information, which can be crucial in identifying and understanding the behavior of malware that operates without leaving traces on disk.Explanation of other options:Shut down the VDI and copy off the event logs: Shutting down the VDI may lose valuable volatile information, and event logs might not capture all details of diskless malware activity.Use NetFlow to identify command-and-control IPs: NetFlow is typically used for network traffic analysis, but it may not provide detailed insights into the internal memory and process activity of the infected VDI. Run a full on-demand scan of the root volume: Running an on-demand scan may be less effective against diskless malware, as it may not be stored on disk. Additionally, it might alert the malware to defensive actions, leading to evasion."
+    },
+    {
+      "pregunta": "A large bank with two geographically dispersed data centers is concerned about major power disruptions at both locations. Every day each location experiences very brief outages that last for a few seconds. However, during the summer a high risk of intentional brownouts that last up to an hour exists, particularly at one of the locations near an industrial smelter. Which of the following is the BEST solution to reduce the risk of data loss?",
+      "opciones": [
+        "Dual supply",
+        "Generator",
+        "UPS",
+        "POU",
+        "Daily backups"
+      ],
+      "respuesta": 2,
+      "explicacion": "UPS (Uninterruptible Power Supply)The best solution to reduce the risk of data loss in the scenario described is to implement Uninterruptible Power Supplies (UPS). A UPS provides a temporary power source during brief outages or fluctuations, allowing critical systems to continue running without interruption. It can bridge the gap between the loss of primary power and the activation of backup power sources.Explanation of other options:Dual supply: Having dual power supplies is a redundancy measure, but it may not address brief outages and intentional brownouts directly. It is often used in conjunction with other power protection measures.Generator: While generators can provide backup power during outages, they may not be as effective in mitigating brief outages or fluctuations. Additionally, generators may take some time to start and may not address the risk of intentional brownouts.POU (Point of Use): POU typically refers to a water purification term and may not be directly applicable to the scenario described.Daily backups: While regular backups are essential for data protection, they do not directly address the risk of data loss during power disruptions. Daily backups are important for recovery after an incident, but they do not prevent data loss during outages."
+    },
+    {
+      "pregunta": "Which of the following is a security best practice that ensures the integrity of aggregated log files within a SIEM?",
+      "opciones": [
+        "Set up hashing on the source log file servers that complies with local regulatory requirements.",
+        "Back up the aggregated log files at least two times a day or as stated by local regulatory requirements.",
+        "Write protect the aggregated log files and move them to an isolated server with limited access.",
+        "Back up the source log files and archive them for at least six years or in accordance with local regulatory requirements."
+      ],
+      "respuesta": 0,
+      "explicacion": "Set up hashing on the source log file servers that complies with local regulatory requirements.Setting up hashing on the source log file servers helps ensure the integrity of the log files. Hashing involves generating a cryptographic hash (checksum) of the log files and comparing it with a previously computed hash. If the hashes match, it indicates that the log files have not been altered. This practice is crucial for maintaining the integrity of log files, which is essential for accurate and trustworthy security monitoring and analysis within a Security Information and Event Management (SIEM) system.While the other options involve practices such as regular backups, write protection, and archiving, they do not specifically address the integrity of aggregated log files within a SIEM. Hashing, on the other hand, provides a method to detect any unauthorized modifications to log files, ensuring their integrity."
+    },
+    {
+      "pregunta": "A security analyst is evaluating the risks of authorizing multiple security solutions to collect data from the company's cloud environment. Which of the following is an immediate consequence of these integrations?",
+      "opciones": [
+        "Non-compliance with data sovereignty rules",
+        "Loss of the vendors interoperability support",
+        "Mandatory deployment of a SIEM solution",
+        "Increase in the attack surface"
+      ],
+      "respuesta": 3,
+      "explicacion": "Increase in the attack surfaceIntegrating multiple security solutions to collect data from the company's cloud environment can lead to an increase in the attack surface. Each integrated solution may introduce additional entry points, interfaces, or dependencies, potentially expanding the attack surface that adversaries could exploit. The more integrations and connections there are, the higher the complexity and potential vulnerabilities, making it crucial for security teams to carefully assess and manage the risks associated with these integrations."
+    },
+    {
+      "pregunta": "Which of the following explains why RTO is included in a BIA?",
+      "opciones": [
+        "It identifies the amount of allowable downtime for an application or system.",
+        "It prioritizes risks so the organization can allocate resources appropriately.",
+        "It monetizes the loss of an asset and determines a break-even point for risk mitigation.",
+        "It informs the backup approach so that the organization can recover data to a known time."
+      ],
+      "respuesta": 0,
+      "explicacion": "It identifies the amount of allowable downtime for an application or system.Explanation: Recovery Time Objective (RTO) is a key component of Business Impact Analysis (BIA) and is included to determine the maximum allowable downtime for an application or system. RTO represents the targeted duration within which a business process or system must be restored after a disruption to avoid unacceptable consequences. It is crucial for organizations to understand their RTOs to develop effective continuity and recovery plans.The other options:It prioritizes risks so the organization can allocate resources appropriately.This statement is not accurate in the context of RTO. The prioritization of risks is typically part of a risk assessment process, not directly tied to RTO.It monetizes the loss of an asset and determines a break-even point for risk mitigation.This statement refers more to cost-benefit analysis and break-even points rather than RTO, which specifically deals with downtime.It informs the backup approach so that the organization can recover data to a known time.While backups are related to recovery, RTO is more about the time it takes to recover a system or process, not the specific approach to backups. The answer is more aligned with the overall recovery strategy."
+    },
+    {
+      "pregunta": "A security analyst is reviewing the vulnerability scan report for a web server following an incident. The vulnerability that was used to exploit the server is present in historical vulnerability scan reports, and a patch is available for the vulnerability. Which of the following is the MOST likely cause?",
+      "opciones": [
+        "Security patches were uninstalled due to user impact.",
+        "An adversary altered the vulnerability scan reports",
+        "A zero-day vulnerability was used to exploit the web server",
+        "The scan reported a false negative for the vulnerability"
+      ],
+      "respuesta": 0,
+      "explicacion": "Security patches were uninstalled due to user impact.Explanation: If the vulnerability used to exploit the web server is present in historical vulnerability scan reports, and a patch is available for that vulnerability, it suggests that security patches might have been uninstalled or rolled back. This could occur if the security patches caused issues or user impact, leading to their removal. It's crucial to investigate why the server was vulnerable despite historical knowledge of the issue and available patches.The other options:An adversary altered the vulnerability scan reports.While this is a possibility, it is less likely than the scenario of uninstalled security patches. Adversaries altering scan reports would require a level of access and sophistication that may not align with the presented situation.A zero-day vulnerability was used to exploit the web server.If a zero-day vulnerability was used, it wouldn't be present in historical scan reports. Zero-day vulnerabilities are unknown to the public and security vendors until they are actively exploited.The scan reported a false negative for the vulnerability.If the vulnerability was present in historical scan reports and a patch is available, it's less likely that the scan reported a false negative. False negatives typically occur when a scan fails to detect a vulnerability that is present."
+    },
+    {
+      "pregunta": "Which of the following is a known security risk associated with data archives that contain financial information?",
+      "opciones": [
+        "Data can become a liability if archived longer than required by regulatory guidance.",
+        "Data must be archived off-site to avoid breaches and meet business requirements.",
+        "Companies are prohibited from providing archived data to e-discovery requests.",
+        "Unencrypted archives should be preserved as long as possible and encrypted."
+      ],
+      "respuesta": 0,
+      "explicacion": "Data can become a liability if archived longer than required by regulatory guidance.Explanation: Archiving financial information for longer than required by regulatory guidance poses a security risk. Regulatory requirements often specify retention periods for financial data to ensure compliance, and keeping data beyond the necessary timeframe can expose the organization to unnecessary risks. This may include the risk of unauthorized access, data breaches, and potential legal or regulatory consequences. Proper data lifecycle management, including adherence to regulatory retention requirements, helps mitigate these risks.The other options:Data must be archived off-site to avoid breaches and meet business requirements.This option doesn't directly address a security risk associated with data archives but focuses on the physical location of the archives.Companies are prohibited from providing archived data to e-discovery requests.This statement is not generally true. In legal and regulatory contexts, companies may be required to provide archived data in response to e-discovery requests, subject to relevant laws and regulations.Unencrypted archives should be preserved as long as possible and encrypted.This option recommends preserving unencrypted archives, which contradicts security best practices. Archives containing sensitive information, especially financial data, should be encrypted to protect against unauthorized access and breaches."
+    },
+    {
+      "pregunta": "Which of the following BEST describes the process of documenting who has access to evidence?",
+      "opciones": [
+        "Order of volatility",
+        "Chain of custody",
+        "Non-repudiation",
+        "Admissibility"
+      ],
+      "respuesta": 1,
+      "explicacion": "Chain of custodyExplanation: The chain of custody is the process of documenting the chronological history of evidence, including its handling, storage, and who has had access to it. It establishes a clear trail that can be used to demonstrate the integrity and authenticity of the evidence throughout its lifecycle. Maintaining a secure and well-documented chain of custody is essential in legal and forensic contexts to ensure the admissibility of evidence in court. This process helps establish the reliability of the evidence and prevents tampering or unauthorized access.The other options: Order of volatilityOrder of volatility refers to the sequence in which data is collected based on its volatility or likelihood of changing. It is not directly related to documenting access to evidence. Non-repudiationNon-repudiation is the ability to ensure that a party cannot deny the authenticity or origin of a message or transaction. It is not specifically about documenting access to evidence.AdmissibilityAdmissibility refers to the quality of being accepted as evidence in a legal context. While the chain of custody contributes to the admissibility of evidence, documenting access is a specific aspect of maintaining the chain of custody."
+    },
+    {
+      "pregunta": "Which of the following is a policy that provides a greater depth and breadth of knowledge across an organization?",
+      "opciones": [
+        "Asset management policy",
+        "Separation of duties policy",
+        "Acceptable use policy",
+        "Job rotation policy"
+      ],
+      "respuesta": 3,
+      "explicacion": "Job rotation policyExplanation:A job rotation policy involves periodically moving employees between different roles or departments within an organization. This policy aims to provide employees with a greater depth and breadth of knowledge across various functions. By rotating employees through different positions, organizations can enhance their skills, broaden their understanding of the business, and reduce the risk of knowledge silos. Job rotation can contribute to a more versatile and adaptable workforce.The other options:Asset management policy:An asset management policy typically focuses on the identification, classification, and management of organizational assets, including hardware, software, and other resources.Separation of duties policy:Separation of duties is a security principle that involves dividing tasks and responsibilities among multiple individuals to prevent conflicts of interest and reduce the risk of fraud or errors.Acceptable use policy:An acceptable use policy outlines the rules and guidelines regarding the appropriate use of organizational resources, such as computers, networks, and the internet. It aims to ensure that employees use these resources responsibly and in compliance with organizational standards."
+    },
+    {
+      "pregunta": "A company is moving its retail website to a public cloud provider. The company wants to tokenize credit card data but not allow the cloud provider to see the stored credit card information. Which of the following would BEST meet these objectives?",
+      "opciones": [
+        "WAF",
+        "CASB",
+        "VPN",
+        "TLS"
+      ],
+      "respuesta": 1,
+      "explicacion": "CASB (Cloud Access Security Broker)Explanation:CASB (Cloud Access Security Broker) is a security solution that helps organizations extend their security policies and controls to the cloud. It acts as an intermediary between an organization's on-premises infrastructure and the cloud service provider's infrastructure. CASB can provide visibility, data security, and compliance enforcement for data stored in the cloud.In the context of the scenario described, using a CASB solution would be the most appropriate choice. CASB can help the company tokenize credit card data and enforce policies that prevent the cloud provider from accessing the actual credit card information. It allows organizations to control and secure data as it moves between the on-premises environment and the public cloud.The other options: WAF (Web Application Firewall):A WAF protects web applications from various security threats, but it may not directly address the specific requirement of tokenizing credit card data while preventing the cloud provider from accessing it. VPN (Virtual Private Network):VPNs are used for secure communication over the internet, but they may not provide the level of control needed to tokenize credit card data and restrict access within a cloud environment. TLS (Transport Layer Security):TLS is a protocol for securing communication over a network. While it is essential for securing data in transit, it doesn't directly address the tokenization of credit card data or control access within a cloud provider's environment."
+    },
+    {
+      "pregunta": "A security engineer obtained the following output from a threat intelligence source that recently performed an attack on the company’s server:Which of the following BEST describes this kind of attack?",
+      "opciones": [
+        "Directory traversal",
+        "SQL injection",
+        "API",
+        "Request forgery"
+      ],
+      "respuesta": 0,
+      "explicacion": "The best description of this kind of attack is  Directory traversal. Directory traversal is an attack technique used to gain access to restricted directories or files on a computer system by manipulating directory traversal characters such as '..%2F'."
+    },
+    {
+      "pregunta": "An organization’s Chief Information Security Officer is creating a position that will be responsible for implementing technical controls to protect data, including ensuring backups are properly maintained. Which of the following roles would MOST likely include these responsibilities?",
+      "opciones": [
+        "Data protection officer",
+        "Data owner",
+        "Backup administrator",
+        "Data custodian",
+        "Internal auditor"
+      ],
+      "respuesta": 3,
+      "explicacion": "Data custodianExplanation:The role that would most likely include responsibilities for implementing technical controls to protect data and ensuring backups are properly maintained is the \"Data custodian.\" The data custodian is typically responsible for the hands-on technical implementation and management of data security measures, including ensuring the integrity and availability of backups."
+    },
+    {
+      "pregunta": "Which of the following BEST describes the team that acts as a referee during a penetration-testing exercise?",
+      "opciones": [
+        "White team",
+        "Purple team",
+        "Green team",
+        "Blue team",
+        "Red team"
+      ],
+      "respuesta": 0,
+      "explicacion": "White team:Explanation: The White team typically acts as a referee or an objective observer during a penetration testing exercise. They are responsible for establishing the rules of engagement, defining the scope of the test, and ensuring that the testing is conducted in a controlled and ethical manner. The White team does not actively participate in the attack but monitors and assesses the actions of the Red team, providing oversight and guidance.Other options:Purple team:The Purple team is a collaborative approach where both the Red team (attackers) and Blue team (defenders) work closely together. It involves sharing information and insights between the offensive and defensive teams to improve overall security posture.Green team:The Green team is a term less commonly used in the context of penetration testing. In some cases, it might refer to an internal team responsible for monitoring environmental sustainability or compliance, but it is not directly associated with penetration testing. Blue team:The Blue team is responsible for defending against the Red team's attacks. They focus on monitoring, detecting, and responding to security incidents. The Blue team's goal is to strengthen the organization's security defenses.Red team:The Red team is the offensive team in a penetration test. They simulate real-world attackers, attempting to exploit vulnerabilities and weaknesses in the organization's security. The goal is to identify and address security flaws before malicious actors can exploit them."
+    },
+    {
+      "pregunta": "Which of the following would MOST likely be identified by a credentialed scan but would be missed by an uncredentialed scan?",
+      "opciones": [
+        "Vulnerabilities with a CVSS score greater than 6.9.",
+        "Critical infrastructure vulnerabilities on non-IP protocols.",
+        "CVEs related to non-Microsoft systems such as printers and switches.",
+        "Missing patches for third-party software on Windows workstations and servers."
+      ],
+      "respuesta": 3,
+      "explicacion": "Missing patches for third-party software on Windows workstations and servers.Explanation:A credentialed scan involves using valid credentials (e.g., username and password) to log in to the target system during the scanning process. This allows the scanner to access more detailed information about the system, including the installed software and its patch status.Third-party software on Windows workstations and servers often includes applications and programs from vendors other than Microsoft. Credentialed scans are more likely to identify missing patches for these third-party applications because the scanner has access to the system's internal data, such as the list of installed software and the specific patches applied.In contrast, uncredentialed scans have limited access to system details and may rely on network-based checks, making them less effective in identifying missing patches for third-party software.Other options: (Vulnerabilities with a CVSS score greater than 6.9): Both credentialed and uncredentialed scans can identify vulnerabilities based on their Common Vulnerability Scoring System (CVSS) scores. Credential information doesn't significantly impact the scoring of vulnerabilities. (Critical infrastructure vulnerabilities on non-IP protocols): The effectiveness of scans in identifying critical infrastructure vulnerabilities depends more on the scanning tool's capability to handle specific protocols and less on credentialing.(CVEs related to non-Microsoft systems such as printers and switches): Credentialed scans are more likely to identify vulnerabilities, including CVEs, on non-Microsoft systems, but the type of system (printers, switches, etc.) does not solely depend on credentialing."
+    },
+    {
+      "pregunta": "A security administrator is seeking a solution to prevent unauthorized access to the internal network. Which of the following security solutions should the administrator choose ?",
+      "opciones": [
+        "MAC filtering",
+        "Anti-malware",
+        "Translation gateway",
+        "VPN"
+      ],
+      "respuesta": 3,
+      "explicacion": "VPN (Virtual Private Network)Explanation:A Virtual Private Network (VPN) is a secure network connection that enables users to access a private network over the Internet securely. It provides encrypted communication, allowing users to connect to the internal network from remote locations.VPNs are commonly used to prevent unauthorized access to internal networks, especially when users need to connect from external or untrusted networks. The encrypted tunnel created by a VPN ensures that the data exchanged between the user and the internal network remains secure and protected from eavesdropping.Other options: (MAC filtering): MAC (Media Access Control) filtering is a technique used in wireless networks to control access based on the physical addresses of devices. While it can be part of a security strategy, it is not a comprehensive solution for preventing unauthorized access to an internal network.(Anti-malware): Anti-malware solutions focus on detecting and preventing malicious software (malware) infections on endpoints. While crucial for protecting against malware, it doesn't directly address preventing unauthorized access to the internal network. (Translation gateway): The term \"translation gateway\" is not specific, and without additional context, it's unclear how it addresses preventing unauthorized access. It could refer to various types of gateways, such as network address translation (NAT) gateways or protocol translation gateways, but these serve different purposes than network access control."
+    },
+    {
+      "pregunta": "After multiple on premises security solutions were migrated to the cloud, the incident response time increased. The analysts are spending a long time trying to trace information on different cloud consoles and correlating data in different formats. Which of the following can be used to optimize the incident response time?",
+      "opciones": [
+        "CASB",
+        "VPC",
+        "SWG",
+        "CMS"
+      ],
+      "respuesta": 0,
+      "explicacion": "CASB (Cloud Access Security Broker)To optimize incident response time and streamline security operations in a cloud environment, a Cloud Access Security Broker (CASB) can be used. CASB solutions provide visibility and control over data and applications in the cloud, helping security analysts consolidate and correlate information across various cloud platforms. They offer a centralized view of cloud activities, enabling more efficient incident detection, analysis, and response.Explanation of other options:VPC (Virtual Private Cloud): VPC is a networking construct in cloud computing that provides isolated virtual networks. While important for network segmentation and security, it may not directly address the incident response challenges related to data correlation and visibility.SWG (Secure Web Gateway): SWG solutions are typically focused on securing web traffic. While important for web security, they may not be the primary solution for optimizing incident response time across various cloud platforms.CMS (Content Management System): CMS generally refers to a content management system used for managing digital content. It is not directly related to incident response in a cloud security context."
+    },
+    {
+      "pregunta": "A security analyst generated a file named host1.pcap and shared it with a team member who is going to use it for further incident analysis. Which of the following tools will the other team member MOST likely use to open this file?",
+      "opciones": [
+        "Autopsy",
+        "Memdump",
+        "FTK imager",
+        "Wireshark"
+      ],
+      "respuesta": 3,
+      "explicacion": "WiresharkWireshark is a popular network protocol analyzer that is commonly used for capturing and analyzing packet data in a network. The file extension \".pcap\" (Packet Capture) is often associated with Wireshark, and it is the standard file format used by Wireshark to save captured network traffic.Explanation of other options:Autopsy: Autopsy is a digital forensics platform, but it is more focused on disk and file system analysis rather than packet-level analysis. It is not typically used for analyzing network capture files like \".pcap.\"Memdump: Memdump is a tool used for capturing the contents of a computer's memory (RAM). It is not designed for analyzing packet capture files.FTK Imager: FTK Imager is a forensic imaging tool used for creating forensic images of storage devices. It is not specifically designed for analyzing network capture files like \".pcap.\""
+    },
+    {
+      "pregunta": "An application developer accidentally uploaded a company's code-signing certificate private key to a public web server. The company is concerned about malicious use of its certificate. Which of the following should the company do FIRST?",
+      "opciones": [
+        "Delete the private key from the repository.",
+        "Verify the public key is not exposed as well.",
+        "Update the DLP solution to check for private keys.",
+        "Revoke the code-signing certificate."
+      ],
+      "respuesta": 3,
+      "explicacion": "Revoke the code-signing certificate.In a situation where a code-signing certificate's private key has been accidentally uploaded to a public web server, the first and most critical action the company should take is to revoke the code-signing certificate. Revocation is necessary to invalidate the compromised certificate and prevent its malicious use.Explanation of other options:Delete the private key from the repository: Deleting the private key from the repository is important, but it does not address the fact that the private key may have been compromised. Revoking the certificate is a more immediate and effective response.Verify the public key is not exposed as well: While checking the exposure of the public key is a good practice, the primary concern is the compromise of the private key. Revoking the certificate is a more decisive and urgent action.Update the DLP solution to check for private keys: Updating the Data Loss Prevention (DLP) solution is a good long-term measure, but in this scenario, the immediate concern is to prevent the malicious use of the compromised certificate. Revoking the certificate takes precedence."
+    },
+    {
+      "pregunta": "An organization implemented a process that compares the settings currently configured on systems against secure configuration guidelines in order to identify any gaps. Which of the following control types has the organization implemented?",
+      "opciones": [
+        "Compensating",
+        "Corrective",
+        "Preventive",
+        "Detective"
+      ],
+      "respuesta": 3,
+      "explicacion": "DetectiveThe organization has implemented a detective control. Detective controls are designed to detect and identify security incidents or deviations from security policies and guidelines. In this case, the process that compares the settings on systems against secure configuration guidelines is used to detect any gaps or deviations from the expected secure configuration. Detective controls are valuable for identifying potential security issues and taking appropriate actions in response.Explanation of other options:Compensating: Compensating controls are implemented to compensate for the shortcomings of primary controls. They do not directly involve the comparison of settings against secure configuration guidelines.Corrective: Corrective controls are implemented to correct or remedy security issues after they have been identified. The process described in the question focuses more on detecting gaps rather than correcting them.Preventive: Preventive controls are implemented to prevent security incidents or vulnerabilities from occurring. The process described is more focused on detecting and identifying issues rather than preventing them proactively."
+    },
+    {
+      "pregunta": "The Chief Information Security Officer directed a risk reduction in shadow IT and created a policy requiring all unsanctioned high-risk SaaS applications to be blocked from user access. Which of the following is the BEST security solution to reduce this risk?",
+      "opciones": [
+        "CASB",
+        "VPN concentrator",
+        "MFA",
+        "VPC endpoint"
+      ],
+      "respuesta": 0,
+      "explicacion": "CASB (Cloud Access Security Broker)A Cloud Access Security Broker (CASB) is the best security solution to reduce the risk associated with shadow IT and unsanctioned high-risk SaaS applications. CASBs provide visibility into cloud application usage, enforce security policies, and apply controls to ensure secure access and data protection in cloud environments.In this case, a CASB can help identify and block access to unsanctioned high-risk SaaS applications, ensuring that users are not using unauthorized cloud services. CASBs typically offer features such as real-time monitoring, access controls, data loss prevention (DLP), and threat protection for cloud applications.Explanation of other options: VPN concentrator: VPN concentrators are used for providing secure remote access to corporate networks. While they enhance security, they are not specifically designed to address the risks associated with unsanctioned SaaS applications or shadow IT.MFA (Multi-Factor Authentication): MFA is a valuable security measure, but it may not directly address the risk of unsanctioned high-risk SaaS applications. MFA is typically used to enhance authentication security rather than control access to specific applications.VPC endpoint: A VPC (Virtual Private Cloud) endpoint is used to enable private connectivity between a VPC and supported AWS services. It is not a direct solution for addressing shadow IT and controlling access to unsanctioned SaaS applications."
+    },
+    {
+      "pregunta": "A technician enables full disk encryption on a laptop that will be taken on a business trip. Which of the following does this process BEST protect?",
+      "opciones": [
+        "Data in transit",
+        "Data in processing",
+        "Data at rest",
+        "Data tokenization"
+      ],
+      "respuesta": 2,
+      "explicacion": "Data at restEnabling full disk encryption on a laptop primarily protects data at rest. Full disk encryption ensures that the data stored on the laptop's hard drive is encrypted, making it unreadable without the proper decryption key or credentials. This protection is particularly relevant when the laptop is powered off or in a powered-down state.Explanation of other options:Data in transit: Data in transit refers to data moving over a network or between devices. Full disk encryption does not directly protect data during transit; other encryption measures, such as VPNs or HTTPS, are more relevant for securing data in transit.Data in processing: Full disk encryption primarily focuses on protecting data when the laptop is not actively processing or running programs. It doesn't directly address data in processing, which involves data being actively manipulated or used by applications.Data tokenization: Data tokenization is a method of replacing sensitive data with non-sensitive placeholders (tokens). While it is a security technique, it is not directly related to the encryption of entire disks or protecting data at rest."
+    },
+    {
+      "pregunta": "A security analyst was called to investigate a file received directly from a hardware manufacturer. The analyst is trying to determine whether the file was modified in transit before installation on the user's computer. Which of the following can be used to safely assess the file?",
+      "opciones": [
+        "Check the hash of the installation file.",
+        "Match the file names.",
+        "Verify the URL download location.",
+        "Verify the code signing certificate."
+      ],
+      "respuesta": 0,
+      "explicacion": "The most common way to validate that a forensic copy matched an original copy is to create a hash of the copy and to create a hash of the original drive, and then compare them. If the hashes match, the forensic copy is identical to the original."
+    },
+    {
+      "pregunta": "A help desk technician receives a phone call from someone claiming to be a part of the organization's cybersecurity incident response team. The caller asks the technician to verify the network's internal firewall IP Address. Which of the following is the technician's BEST course of action?",
+      "opciones": [
+        "Direct the caller to stop by the help desk in person and hang up declining any further requests from the caller.",
+        "Ask for the caller's name, verify the person's identity in the email directory, and provide the requested information over the phone.",
+        "Write down the phone number of the caller if possible, the name of the person requesting the information, hang up, and notify the organization's cybersecurity officer.",
+        "Request the caller send an email for identity verification and provide the requested information via email to the caller."
+      ],
+      "respuesta": 2,
+      "explicacion": "Write down the phone number of the caller if possible, the name of the person requesting the information, hang up, and notify the organization's cybersecurity officer.The technician's best course of action is to exercise caution and prioritize security. Providing sensitive information, such as the network's internal firewall IP address, over the phone to an unverified caller poses a security risk. Writing down the phone number and name, hanging up, and notifying the organization's cybersecurity officer allows for further investigation and verification of the caller's identity.Explanation of other options: Direct the caller to stop by the help desk in person and hang up, declining any further requests from the caller: This option introduces the risk of the caller attempting to physically access the organization without proper verification. It is safer to follow the appropriate procedures for verifying identity.Ask for the caller's name, verify the person's identity in the email directory, and provide the requested information over the phone: Verifying the caller's identity solely through the email directory may not be sufficient. It is better to follow a more comprehensive verification process and involve the cybersecurity officer.Request the caller send an email for identity verification and provide the requested information via email to the caller: Responding to such requests via email may expose sensitive information and is not a secure method of verifying identity. It is essential to follow proper procedures and involve the appropriate personnel for verification."
+    },
+    {
+      "pregunta": "Which of the following would BEST provide detective and corrective controls for thermal regulation?",
+      "opciones": [
+        "A smoke detector",
+        "A fire alarm",
+        "An HVAC system",
+        "A fire suppression system",
+        "Guards"
+      ],
+      "respuesta": 2,
+      "explicacion": "An HVAC systemAn HVAC (Heating, Ventilation, and Air Conditioning) system would BEST provide both detective and corrective controls for thermal regulation. Here's how:Detective Control:An HVAC system typically includes sensors and controls to monitor the temperature levels within a facility.It can detect variations in temperature that deviate from the set parameters.Corrective Control:Once the HVAC system detects abnormal temperatures, it can automatically adjust the heating or cooling functions to bring the temperature back to the desired range.This corrective action helps maintain a comfortable and safe thermal environment within the facility.Explanation of other options:A smoke detector: A smoke detector is designed to detect the presence of smoke, not specifically for thermal regulation. While it can be part of a fire detection system, it doesn't regulate temperature.A fire alarm: A fire alarm is designed to alert occupants of a building in the event of a fire. It may not directly regulate temperature but serves as a detective control for fire incidents.A fire suppression system: A fire suppression system is designed to extinguish or control fires. While it can provide corrective control for fire incidents, it is not focused on thermal regulation in a general sense.Guards: Guards can provide physical security but are not directly related to thermal regulation or temperature control within a facility."
+    },
+    {
+      "pregunta": "Which of the following is a benefit of including a risk management framework into an organization's security approach?",
+      "opciones": [
+        "It defines expected service levels from participating supply chain partners to ensure system outages are remediated in a timely manner.",
+        "It identifies specific vendor products that have been tested and approved for use in a secure environment.",
+        "It provides legal assurances and remedies in the event a data breach occurs.",
+        "It incorporates control, development, policy, and management activities into IT operations."
+      ],
+      "respuesta": 3,
+      "explicacion": "It incorporates control, development, policy, and management activities into IT operations. Including a risk management framework into an organization's security approach has several benefits, including incorporating control, development, policy, and management activities into IT operations. A risk management framework provides a structured and systematic approach to identify, assess, and manage risks to an organization's information systems and assets. It allows the organization to prioritize risks and allocate resources accordingly, which can lead to more effective and efficient security measures."
+    },
+    {
+      "pregunta": "An organization maintains several environments in which patches are developed and tested before being deployed to an operational status. Which of the following is the environment in which patches will be deployed just prior to being put into an operational status?",
+      "opciones": [
+        "Development",
+        "Test",
+        "Production",
+        "Staging"
+      ],
+      "respuesta": 3,
+      "explicacion": "StagingThe environment in which patches will be deployed just prior to being put into an operational status is typically referred to as the \"Staging\" environment. The staging environment is a controlled and isolated space where changes, updates, or patches are tested in a production-like environment before being deployed to the actual production environment.Explanation of other options: Development: The development environment is where software or patches are initially created and modified. It is not the environment just prior to deployment into production.Test: The test environment is used for rigorous testing of patches and updates after the development phase but before deployment to the production environment. It helps ensure that changes do not negatively impact production.Production: The production environment is the live, operational environment where end-users interact with the system. Patches are not directly deployed to the production environment without testing in staging or test environments first."
+    },
+    {
+      "pregunta": "During a trial, a judge determined evidence gathered from a hard drive was not admissible. Which of the following BEST explains this reasoning?",
+      "opciones": [
+        "The forensic investigator forgot to run a checksum on the disk image after creation.",
+        "The chain of custody form did not note time zone offsets between transportation regions.",
+        "The computer was turned off, and a RAM image could not be taken at the same time.",
+        "The hard drive was not properly kept in an antistatic bag when it was moved."
+      ],
+      "respuesta": 1,
+      "explicacion": "The chain of custody form did not note time zone offsets between transportation regions.The reason that the evidence gathered from a hard drive may not be admissible, as described in option B, is related to issues with the chain of custody. The chain of custody is a documented record that details the chronological history of the physical or electronic evidence from the moment it is collected to its presentation in court. Failure to accurately document and maintain the chain of custody can lead to questions about the integrity and authenticity of the evidence, making it inadmissible in court.Explanation of other options:The forensic investigator forgot to run a checksum on the disk image after creation: While running a checksum is a good practice for verifying the integrity of a disk image, this alone may not render the evidence inadmissible. It is more related to the integrity of the forensic process.The computer was turned off, and a RAM image could not be taken at the same time: While capturing a RAM image is a valuable forensic technique, the inability to capture one does not necessarily make the evidence inadmissible. It depends on the circumstances and the relevance of the RAM data to the case.The hard drive was not properly kept in an antistatic bag when it was moved: Failing to use an antistatic bag during transportation may impact the physical condition of the hard drive but is less likely to be a primary reason for evidence inadmissibility. It is more of a concern for preserving the hardware than the admissibility of the evidence in court."
+    },
+    {
+      "pregunta": "An organization wants to implement a biometric system with the highest likelihood that an unauthorized user will be denied access. Which of the following should the organization use to compare biometric solutions?",
+      "opciones": [
+        "FRR",
+        "Difficulty of use",
+        "Cost",
+        "FAR",
+        "CER"
+      ],
+      "respuesta": 3,
+      "explicacion": "FAR (False Acceptance Rate)The False Acceptance Rate (FAR) is a crucial metric when evaluating biometric systems. It represents the probability that the system will incorrectly accept an unauthorized user. In other words, FAR measures the likelihood of a biometric system incorrectly identifying an unauthorized person as an authorized user.For the organization's goal of implementing a biometric system with the highest likelihood that an unauthorized user will be denied access, they should focus on selecting a system with a low FAR. A lower FAR indicates a lower probability of unauthorized access, making it more challenging for unauthorized users to gain entry.Explanation of other options:FRR (False Rejection Rate): FRR represents the probability that the system will incorrectly reject an authorized user. While important, it is not the primary concern for the organization's goal of denying access to unauthorized users.Difficulty of use: The difficulty of use is a usability factor and may not directly correlate with the likelihood of unauthorized access. The organization's priority is to minimize false acceptance rather than assessing the difficulty of use.Cost: Cost is a consideration, but it does not directly measure the likelihood of unauthorized access. FAR is more relevant to the organization's security goal.CER (Crossover Error Rate): CER is the point where the FAR and FRR are equal. It is not the primary metric for the organization's goal of maximizing denial to unauthorized users."
+    },
+    {
+      "pregunta": "A company recently experienced a significant data loss when proprietary information was leaked to a competitor. The company took special precautions by using proper labels; however, email filter logs do not have any record of the incident. An investigation confirmed the corporate network was not breached, but documents were downloaded from an employee's COPE tablet and passed to the competitor via cloud storage. Which of the following is the BEST remediation for this data leak?",
+      "opciones": [
+        "User training",
+        "CASB",
+        "MDM",
+        "DLP"
+      ],
+      "respuesta": 3,
+      "explicacion": "DLP (Data Loss Prevention)The best remediation for the data leak, where proprietary information was leaked from an employee's COPE (Corporate Owned, Personally Enabled) tablet and passed to a competitor via cloud storage, is the implementation of Data Loss Prevention (DLP) measures. DLP solutions are designed to identify, monitor, and prevent the unauthorized transmission of sensitive data.Explanation of other options:User training: User training is important for promoting security awareness, but it may not be sufficient on its own to prevent data leaks in situations where employees may unintentionally or maliciously transfer sensitive data. CASB (Cloud Access Security Broker): CASB solutions focus on securing interactions with cloud services and applications. While they can provide additional controls over cloud storage, they are not specifically designed to prevent data leaks from endpoints.MDM (Mobile Device Management): MDM solutions are primarily focused on managing and securing mobile devices, including tablets. While MDM may help enforce security policies on the device, it may not provide comprehensive data leak prevention.DLP (Data Loss Prevention): DLP solutions are specifically designed to prevent the unauthorized transmission of sensitive data. They can be configured to monitor and block the transfer of proprietary information to unauthorized destinations, including cloud storage. This is the most targeted and effective remediation measure in this scenario."
+    },
+    {
+      "pregunta": "An attacker was eavesdropping on a user who was shopping online. The attacker was able to spoof the IP address associated with the shopping site. Later, the user received an email regarding the credit card statement with unusual purchases. Which of the following attacks took place?",
+      "opciones": [
+        "On-path attack",
+        "Protocol poisoning",
+        "Domain hijacking",
+        "Bluejacking"
+      ],
+      "respuesta": 0,
+      "explicacion": "On-path attackThe described scenario is indicative of an on-path attack. In an on-path attack, the attacker positions themselves in the communication path between the user and the legitimate shopping site. By spoofing the IP address associated with the shopping site, the attacker intercepts the communication between the user and the site, potentially capturing sensitive information such as credit card details.Explanation of other options:Protocol poisoning: Protocol poisoning typically involves manipulating or corrupting network protocols. In the given scenario, the focus is on the attacker eavesdropping on the user's online shopping and later sending a fraudulent email.Domain hijacking: Domain hijacking involves unauthorized acquisition or control of a domain. It is not directly related to the scenario where the attacker spoofed the IP address of the shopping site.Bluejacking: Bluejacking is a different type of attack that involves sending unsolicited messages or data to Bluetooth-enabled devices. It is not relevant to the scenario described, which involves eavesdropping on online shopping and email fraud."
+    },
+    {
+      "pregunta": "A company is considering transitioning to the cloud. The company employs individuals from various locations around the world. The company does not want to increase its on premises infrastructure blueprint and only wants to pay for additional compute power required. Which of the following solutions would BEST meet the needs of the company?",
+      "opciones": [
+        "Private cloud",
+        "Hybrid environment",
+        "Managed security service provider",
+        "Hot backup site"
+      ],
+      "respuesta": 1,
+      "explicacion": "Hybrid environmentA hybrid environment would be the best solution for the company's needs. In a hybrid cloud environment, the company can leverage both on-premises infrastructure and cloud resources. This allows the company to scale its compute power as needed without increasing on-premises infrastructure significantly. It provides flexibility and cost-effectiveness by allowing the organization to use cloud resources for additional compute power while retaining some on-premises infrastructure for specific requirements.Explanation of other options: Private cloud: A private cloud is hosted on-premises or by a third-party provider exclusively for one organization. While it offers control and customization, it may not be as cost-effective or flexible as a hybrid solution.Managed security service provider: This option involves outsourcing security services to a third-party provider. While security is important, it doesn't directly address the company's goal of scaling compute power and avoiding an increase in on-premises infrastructure.Hot backup site: A hot backup site is a duplicate of the primary data center that is ready to take over operations in the event of a disaster. While it is a good practice for disaster recovery, it does not directly address the company's goal of scaling compute power in a cost-effective manner."
+    },
+    {
+      "pregunta": "A database administrator wants to grant access to an application that will be reading and writing data to a database. The database is shared by other applications also used by the finance department. Which of the following account types is MOST appropriate for this purpose?",
+      "opciones": [
+        "Service",
+        "Shared",
+        "Generic",
+        "Admin"
+      ],
+      "respuesta": 0,
+      "explicacion": "ServiceFor an application that will be reading and writing data to a database, the most appropriate account type is a Service account. A Service account is typically created for services or applications to interact with a database without requiring direct user interaction. It is specifically designed for non-interactive, automated processes.Explanation of other options:Shared: Shared accounts are often used by multiple users and may not be suitable for automated applications that need to perform specific tasks in a database.Generic: The term \"generic\" doesn't typically refer to a specific type of account in the context of database access.Admin: An Admin account would generally have higher privileges and is not recommended for applications unless the application specifically requires administrative access, which is usually not the case for standard application usage. Using an admin account for an application can pose security risks."
+    },
+    {
+      "pregunta": "Which of the following control types would be BEST to use in an accounting department to reduce losses from fraudulent transactions?",
+      "opciones": [
+        "Recovery",
+        "Deterrent",
+        "Corrective",
+        "Detective"
+      ],
+      "respuesta": 3,
+      "explicacion": "DetectiveIn an accounting department, the use of Detective controls would be best to reduce losses from fraudulent transactions. Detective controls are designed to identify and detect incidents or deviations from normal operations. In the context of fraudulent transactions, detective controls help in the early detection of suspicious activities, allowing timely intervention and response.Explanation of other options:Recovery: Recovery controls are focused on restoring systems or processes after an incident has occurred. While important for business continuity, they do not directly prevent or detect fraudulent transactions.Deterrent: Deterrent controls are intended to discourage individuals from engaging in fraudulent activities. While important for discouraging potential fraudsters, they do not directly detect or identify fraudulent transactions.Corrective: Corrective controls are designed to correct or remedy issues identified through detective controls. They are part of the response to incidents but do not directly reduce losses from fraudulent transactions."
+    },
+    {
+      "pregunta": "A company is receiving emails with links to phishing sites that look very similar to the company's own website address and content. Which of the following is the BEST way for the company to mitigate this attack?",
+      "opciones": [
+        "Create a honeynet to trap attackers who access the VPN with credentials obtained by phishing.",
+        "Generate a list of domains similar to the company's own and implement a DNS sinkhole for each.",
+        "Disable POP and IMAP on all Internet-facing email servers and implement SMTPS.",
+        "Use an automated tool to flood the phishing websites with fake usernames and passwords."
+      ],
+      "respuesta": 1,
+      "explicacion": "Generate a list of domains similar to the company's own and implement a DNS sinkhole for each.Implementing a DNS sinkhole for domains similar to the company's own is the best way to mitigate the phishing attack described. A DNS sinkhole involves redirecting the resolution of specific domain names to a non-existent or controlled IP address, effectively preventing users from reaching the phishing sites. This approach helps protect users from inadvertently accessing fraudulent websites that mimic the company's domain.Explanation of other options:Create a honeynet to trap attackers who access the VPN with credentials obtained by phishing: While honeypots or honeynets can be valuable for detecting and studying attackers, they are not directly related to mitigating phishing attacks on the company's users.Disable POP and IMAP on all Internet-facing email servers and implement SMTPS: This option focuses on email server security measures but does not directly address the issue of users falling victim to phishing attacks and accessing fraudulent websites.Use an automated tool to flood the phishing websites with fake usernames and passwords: This option involves a form of attack known as \"credential stuffing\" and is not a recommended approach for mitigating phishing. It may not effectively prevent legitimate users from falling victim to phishing attacks."
+    },
+    {
+      "pregunta": "A SOC operator is receiving continuous alerts from multiple Linux systems indicating that unsuccessful SSH attempts to a functional user ID have been attempted on each one of them in a short period of time. Which of the following BEST explains this behavior?",
+      "opciones": [
+        "Rainbow table attack",
+        "Password spraying",
+        "Logic bomb",
+        "Malware bot"
+      ],
+      "respuesta": 1,
+      "explicacion": "Password sprayingThe behavior described, where there are continuous alerts from multiple Linux systems indicating unsuccessful SSH attempts to a functional user ID in a short period, is indicative of a password spraying attack.Explanation of other options:Rainbow table attack: A rainbow table attack involves precomputed tables of password hashes. It is not the best explanation for the scenario described, which involves continuous unsuccessful SSH attempts.Logic bomb: A logic bomb is malicious code designed to execute in response to a specific event, often triggered by a date or time. It is not the best explanation for the scenario, which involves repeated SSH login attempts.Malware bot: While malware bots can be involved in various types of attacks, the specific behavior described, continuous unsuccessful SSH attempts, is better explained by password spraying. Malware bots may perform a range of malicious activities beyond password spraying."
+    },
+    {
+      "pregunta": "A tax organization is working on a solution to validate the online submission of documents. The solution should be carried on a portable USB device that should be inserted on any computer that is transmitting a transaction securely. Which of the following is the BEST certificate for these requirements?",
+      "opciones": [
+        "User certificate",
+        "Self-signed certificate",
+        "Computer certificate",
+        "Root certificate"
+      ],
+      "respuesta": 0,
+      "explicacion": "Right answer - User Certificate. Key word 'portable'User Certificate: User certificates specify which resources a given user can have access to. They are sometimes used on devices that several users share. When different users log in, their profile and certificate are automatically loaded, granting them access to their required information. Self-signed certificate: A self-signed certificate is one that is not signed by a CA at all – neither private nor public. In this case, the certificate is signed with its own private key, instead of requesting it from a public or a private CA (Certificate Authority). Root Certificate: Root certificates are the cornerstone of authentication and security in software and on the Internet. They're issued by a certified authority (CA) and, essentially, verify that the software/website owner is who they say they are."
+    },
+    {
+      "pregunta": "A routine audit of medical billing claims revealed that several claims were submitted without the subscriber's knowledge. A review of the audit logs for the medical billing company's system indicated a company employee downloaded customer records and adjusted the direct deposit information to a personal bank account.Which of the following does this action describe?",
+      "opciones": [
+        "Insider threat",
+        "Social engineering",
+        "Third-party risk",
+        "Data breach"
+      ],
+      "respuesta": 0,
+      "explicacion": "Insider threatThe action described, where a company employee downloads customer records and adjusts direct deposit information to a personal bank account, aligns with the concept of an insider threat. An insider threat refers to a security threat that originates from individuals within an organization who have knowledge of, and access to, the organization's internal data and systems. In this case, the employee is misusing their authorized access to commit fraudulent activities.Explanation of other options: Social engineering: Social engineering involves manipulating individuals to divulge confidential information or perform actions that may compromise security. While it can be a component of an insider threat, the scenario described is more focused on an internal employee's actions. Third-party risk: Third-party risk typically refers to the potential security risks associated with external entities or vendors. The scenario described involves actions taken by an internal employee rather than a third-party.Data breach: A data breach refers to unauthorized access, disclosure, or acquisition of sensitive data. While the scenario involves unauthorized access to customer records, the emphasis is on the malicious actions of an insider rather than a broader data breach."
+    },
+    {
+      "pregunta": "A recent audit cited a risk involving numerous low-criticality vulnerabilities created by a web application using a third-party library. The development staff state there are still customers using the application even though it is end of life and it would be a substantial burden to update the application for compatibility with more secure libraries. Which of the following would be the MOST prudent course of action?",
+      "opciones": [
+        "Accept the risk if there is a clear road map for timely decommission.",
+        "Deny the risk due to the end-of-life status of the application.",
+        "Use containerization to segment the application from other applications to eliminate the risk.",
+        "Outsource the application to a third-party developer group."
+      ],
+      "respuesta": 0,
+      "explicacion": "Accept the risk if there is a clear road map for timely decommission.In situations where an application is at its end-of-life, and updating it for compatibility with more secure libraries is a substantial burden, accepting the risk with a clear road map for timely decommission is often the most prudent course of action. This approach acknowledges the existing vulnerabilities but also recognizes the plan to retire or replace the application within a defined timeframe.Explanation of other options:Deny the risk due to the end-of-life status of the application: Denying the risk may not be realistic, as the existence of low-criticality vulnerabilities in an end-of-life application is a valid concern. Ignoring the risk without a plan for decommissioning could lead to security issues.Use containerization to segment the application from other applications to eliminate the risk: While containerization can provide isolation and segmentation, it does not eliminate the underlying vulnerabilities in the application. It may be a partial solution, but not the most comprehensive one in this context.Outsource the application to a third-party developer group: Outsourcing may be an option, but it introduces its own set of challenges, and the security issues associated with the end-of-life application may persist. Additionally, the cost and effort of outsourcing need to be considered. Accepting the risk with a clear decommissioning plan might be a more practical approach."
+    },
+    {
+      "pregunta": "A security analyst is evaluating solutions to deploy an additional layer of protection for a web application. The goal is to allow only encrypted communications without relying on network devices. Which of the following can be implemented?",
+      "opciones": [
+        "HTTP security header",
+        "DNSSEC implementation",
+        "SRTP",
+        "S/MIME"
+      ],
+      "respuesta": 0,
+      "explicacion": "HTTP security headerTo enforce encrypted communications for a web application and ensure that only secure connections are established, implementing HTTP security headers is a recommended approach. One specific security header is the HTTP Strict Transport Security (HSTS) header.HSTS instructs web browsers to only interact with the web application over secure HTTPS connections, even if a user attempts to access it over HTTP. This helps mitigate the risk of man-in-the-middle attacks and ensures that communications are encrypted.Explanation of other options:DNSSEC implementation: DNS Security Extensions (DNSSEC) is a set of extensions to DNS that adds an additional layer of security. While DNSSEC helps address certain security concerns related to DNS, it does not directly enforce encrypted communications for a web application.SRTP (Secure Real-time Transport Protocol): SRTP is typically used for securing real-time communications such as VoIP. It is not directly applicable to enforcing encrypted communications for a web application.S/MIME (Secure/Multipurpose Internet Mail Extensions): S/MIME is used for securing email communications and is not designed for securing web applications."
+    },
+    {
+      "pregunta": "A company labeled some documents with the public sensitivity classification. This means the documents can be accessed by:",
+      "opciones": [
+        "employees of other companies and the press.",
+        "all members of the department that created the documents.",
+        "Only the company's employees and those listed in the document.",
+        "Only the individuals listed in the documents."
+      ],
+      "respuesta": 2,
+      "explicacion": "Only the company's employees and those listed in the document.A public sensitivity classification typically means that the documents can be accessed by only the company's employees and those individuals specifically listed or authorized in the document. It does not grant access to employees of other companies, the press, or all members of the department unless explicitly specified in the document.Option: Only the company's employees and those listed in the document,  aligns with the common understanding of a public classification, which implies broader accessibility than a more restricted classification but still limits access to specified individuals within or outside the organization."
+    },
+    {
+      "pregunta": "Which of the following is the MOST relevant security check to be performed before embedding third-party libraries in developed code?",
+      "opciones": [
+        "Check to see if the third party has resources to create dedicated development and staging environments.",
+        "Verify the number of companies that downloaded the third-party code and the number of contributions on the code repository.",
+        "Assess existing vulnerabilities affecting the third-party code and the remediation efficiency of the libraries' developers.",
+        "Read multiple penetration-testing reports for environments running software that reused the library."
+      ],
+      "respuesta": 2,
+      "explicacion": "Assess existing vulnerabilities affecting the third-party code and the remediation efficiency of the libraries' developers.Before embedding third-party libraries in developed code, the most relevant security check is to assess existing vulnerabilities affecting the third-party code and evaluate the remediation efficiency of the libraries' developers. This involves checking for known security vulnerabilities in the third-party libraries and understanding how promptly and effectively the library developers address and remediate identified vulnerabilities.Explanation of other options: Check to see if the third party has resources to create dedicated development and staging environments: While having dedicated development and staging environments is important, it is not the most relevant security check specifically related to assessing the security of third-party libraries.Verify the number of companies that downloaded the third-party code and the number of contributions on the code repository: While community involvement and popularity may be factors to consider, they do not directly address the security aspects of the third-party code.Read multiple penetration-testing reports for environments running software that reused the library: Penetration-testing reports may provide insights into security, but they are not as direct and specific to the third-party library itself. Assessing existing vulnerabilities and the remediation efficiency of the library developers is more focused on the security of the code in question."
+    },
+    {
+      "pregunta": "A help desk technician receives an email from the Chief Information Officer (CIO) asking for documents. The technician knows the CIO is on vacation for a few weeks. Which of the following should the technician do to validate the authenticity of the email?",
+      "opciones": [
+        "Check the metadata in the email header of the received path in reverse order to follow the email's path.",
+        "Hover the mouse over the CIO's email address to verify the email address.",
+        "Look at the metadata in the email header and verify the From line matches the CIO's email address.",
+        "Forward the email to the CIO and ask if the CIO sent the email requesting the documents."
+      ],
+      "respuesta": 2,
+      "explicacion": "Look at the metadata in the email header and verify the \"From:\" line matches the CIO's email address.To validate the authenticity of the email, the help desk technician should check the metadata in the email header and specifically verify the \"From:\" line to ensure that it matches the CIO's legitimate email address. This can help in detecting potential email spoofing or phishing attempts.Explanation of other options:Check the metadata in the email header of the received path in reverse order to follow the email's path: While analyzing the email header can provide useful information, it may not be necessary to reverse the path to validate the authenticity of the sender.Hover the mouse over the CIO's email address to verify the email address: Hovering over the email address can reveal the actual email address, but sophisticated attackers may use email spoofing to display a fake address. Checking the metadata is a more reliable method. Forward the email to the CIO and ask if the CIO sent the email requesting the documents: While contacting the CIO for verification is a good practice, it is not the most immediate and direct way to validate the authenticity of the email. Checking the metadata first can provide quick insights."
+    },
+    {
+      "pregunta": "A company needs to validate its updated incident response plan using a real-world scenario that will test decision points and relevant incident response actions without interrupting daily operations. Which of the following would BEST meet the company's requirements?",
+      "opciones": [
+        "Red-team exercise",
+        "Capture-the-flag exercise",
+        "Tabletop exercise",
+        "Phishing exercise"
+      ],
+      "respuesta": 2,
+      "explicacion": "Tabletop exerciseA tabletop exercise would be the most suitable option for validating an updated incident response plan without interrupting daily operations. In a tabletop exercise, participants, typically key members of the incident response team, gather to discuss and simulate an incident scenario. The exercise is conducted in a \"tabletop\" format, allowing participants to talk through the incident response process, decision points, and actions without actually executing them in a live environment. This helps identify gaps, improve communication, and refine the incident response plan.Explanation of other options: Red-team exercise: Red-team exercises involve simulating attacks from external or internal threat actors to test the organization's defenses. While valuable for security testing, they are more focused on assessing technical security controls and may have a more operational impact.Capture-the-flag exercise: Capture-the-flag exercises are typically used to assess and improve cybersecurity skills, especially in areas such as penetration testing and exploiting vulnerabilities. They are more technical and may not directly address the validation of an incident response plan.Phishing exercise: Phishing exercises involve simulating phishing attacks to test the organization's ability to detect and respond to phishing attempts. While important for security awareness training, they may not comprehensively test the entire incident response plan and its decision points."
+    },
+    {
+      "pregunta": "Security analysts are conducting an investigation of an attack that occurred inside the organization's network. An attacker was able to collect network traffic between workstations throughout the network. The analysts review the following logs:The Layer 2 address table has hundreds of entries similar to the ones above. Which of the following attacks has MOST likely occurred?",
+      "opciones": [
+        "SQL injection",
+        "DNS spoofing",
+        "MAC flooding",
+        "ARP poisoning"
+      ],
+      "respuesta": 2,
+      "explicacion": "MAC flooding The question mentions that the table is on Layer 2 which is the Data link layer. The data-link layer is where switches operates on to move traffic. Switches will use MAC addresses to find the physical address of the device. This is because the Layer 2 address(MAC Address) will be unique on the local network. MAC flooding is a cyber attack that overflows the MAC Table (Layer 2 Table) of switches by sending out invalid MAC addresses. When a MAC Address table is full, the switch is no longer able to save new addresses, so it will enter into fail-open mode and begin broadcasting data (like a hub) to all ports. This will allow an attacker to get data packets intended for another computer and be able to steal sensitive information."
+    },
+    {
+      "pregunta": "A security policy states that common words should not be used as passwords. A security auditor was able to perform a dictionary attack against corporate credentials. Which of the following controls was being violated?",
+      "opciones": [
+        "Password complexity",
+        "Password reuse",
+        "Password history",
+        "Password length"
+      ],
+      "respuesta": 0,
+      "explicacion": "Password complexityThe security policy stating that common words should not be used as passwords implies the requirement for password complexity. Password complexity typically involves the use of a combination of different character types, such as uppercase letters, lowercase letters, numbers, and special characters, to create stronger and less predictable passwords. The fact that a security auditor was able to perform a dictionary attack against corporate credentials suggests a lack of effective password complexity controls.Explanation of other options:Password history: Password history usually involves keeping track of previous passwords to prevent users from reusing the same passwords. While important, it is not directly related to the use of common words as passwords.Password reuse: Password reuse is the practice of using the same password across multiple accounts. This is a separate issue from the use of common words and is typically addressed through password policies and education.Password length: Password length is another aspect of password security, but the violation in this scenario is more related to the lack of complexity (use of common words) rather than the length of the passwords."
+    },
+    {
+      "pregunta": "A SOC operator is analyzing a log file that contains the following entries:Which of the following explains these log entries?",
+      "opciones": [
+        "SQL injection and improper input-handling attempts",
+        "Cross-site scripting and resource exhaustion attempts",
+        "Command injection and directory traversal attempts",
+        "Error handling and privilege escalation attempts"
+      ],
+      "respuesta": 2,
+      "explicacion": "Command injection and directory traversal attempts Directory traversal is when an attacker uses the software on a web server to access data in a directory other than the server's root directory. If the attempt is successful, the threat actor can view restricted files or execute commands on the server. Command injection is an attack that involves executing commands on a host. Typically, the threat actor injects the commands by exploiting an application vulnerability, such as insufficient input validation. The attacker is attempting to traverse the directory of the host and execute the cat command which could be used to print the contents of a file."
+    },
+    {
+      "pregunta": "A security incident has been resolved. Which of the following BEST describes the importance of the final phase of the incident response plan?",
+      "opciones": [
+        "It examines and documents how well the team responded, discovers what caused the incident, and determines how the incident can be avoided in the future.",
+        "It returns the affected systems back into production once systems have been fully patched, data restored, and vulnerabilities addressed.",
+        "It identifies the incident and the scope of the breach, how it affects the production environment, and the ingress point.",
+        "It contains the affected systems and disconnects them from the network, preventing further spread of the attack or breach."
+      ],
+      "respuesta": 0,
+      "explicacion": "It examines and documents how well the team responded, discovers what caused the incident, and determines how the incident can be avoided in the future.The final phase of the incident response plan typically involves post-incident activities, including a thorough examination and documentation of the incident response process. This phase is important for learning from the incident, improving response procedures, understanding the root cause, and implementing measures to avoid similar incidents in the future.Explanation of other options: It returns the affected systems back into production once systems have been fully patched, data restored, and vulnerabilities addressed: This describes the recovery phase, which occurs earlier in the incident response process. It identifies the incident and the scope of the breach, how it affects the production environment, and the ingress point: This describes activities in the detection and identification phases of incident response, not the final phase.It contains the affected systems and disconnects them from the network, preventing further spread of the attack or breach: This describes actions taken in the containment phase, which occurs earlier in the incident response process."
+    }
+  ]
+}

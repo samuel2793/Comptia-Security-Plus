@@ -1,0 +1,645 @@
+{
+  "titulo": "New CompTIA Security+ Practice Exam Tests — Test 6",
+  "procedencia": "Udemy — New CompTIA Security+ Practice Exam Tests",
+  "descripcion": "Batería de práctica 6 para la preparación del examen CompTIA Security+.",
+  "preguntas": [
+    {
+      "pregunta": "The marketing department at a retail company wants to publish an internal website to the internet so it is reachable by a limited number of specific, external service providers in a secure manner. Which of the following configurations would be BEST to fulfil this requirement?",
+      "opciones": [
+        "NAC",
+        "ACL",
+        "WAF",
+        "NAT"
+      ],
+      "respuesta": 1,
+      "explicacion": "In the context of allowing access to a limited number of specific external service providers, an Access Control List (ACL) could indeed be a viable option. ACLs, when configured on network devices such as routers or firewalls, allow or deny traffic based on specified criteria, such as IP addresses, protocols, or ports.\nIf the goal is to control network access based on IP addresses of specific external service providers, an ACL could be used to permit traffic only from those trusted IP addresses while blocking traffic from other sources. This would effectively limit access to the internal website to the specified external service providers."
+    },
+    {
+      "pregunta": "An information security manager for an organization is completing a PCI DSS self-assessment for the first time. Which of the following is the MOST likely reason for this type of assessment?",
+      "opciones": [
+        "An international expansion project is currently underway.",
+        "Outside consultants utilize this tool to measure security maturity.",
+        "The organization is expecting to process credit card information.",
+        "A government regulator has requested this audit to be completed."
+      ],
+      "respuesta": 2,
+      "explicacion": "The organization is expecting to process credit card information.The Payment Card Industry Data Security Standard (PCI DSS) is a set of security standards designed to ensure that all companies that accept, process, store, or transmit credit card information maintain a secure environment. Organizations that handle credit card transactions are required to comply with PCI DSS to protect sensitive cardholder data."
+    },
+    {
+      "pregunta": "Physical access to the organization's servers in the data center requires entry and exit through multiple access points: a lobby, an access control vestibule, three doors leading to the server floor, a door to the server floor itself, and eventually to a caged area solely for the organization’s hardware. Which of the following controls is described in this scenario?",
+      "opciones": [
+        "Compensating",
+        "Deterrent",
+        "Preventive",
+        "Detective"
+      ],
+      "respuesta": 2,
+      "explicacion": "PreventiveIn the scenario described, multiple access points are in place to restrict physical access to the organization's servers in the data center. These access points act as preventive controls by implementing barriers and measures to prevent unauthorized individuals from gaining physical access to sensitive areas. The controls include an access control vestibule, doors with access control leading to the server floor, and a caged area for the organization's hardware. Preventive controls are designed to proactively stop or limit security incidents.Explanation of other options: Compensating: Compensating controls are alternative measures that are put in place to address a deficiency in the effectiveness of other controls. The scenario does not explicitly mention addressing deficiencies.Deterrent: Deterrent controls are intended to discourage potential attackers or intruders. While the presence of multiple access points may act as a deterrent, the primary focus in the scenario is on preventing unauthorized access.Detective: Detective controls are designed to identify or detect security incidents or unauthorized activities after they have occurred. The scenario focuses more on preventing unauthorized access rather than detecting it after the fact."
+    },
+    {
+      "pregunta": "A new security engineer has started hardening systems. One of the hardening techniques the engineer is using involves disabling remote logins to the NAS. Users are now reporting the inability to use SCP to transfer files to the NAS, even though the data is still viewable from the users’ PCs. Which of the following is the MOST likely cause of this issue?",
+      "opciones": [
+        "TFTP was disabled on the local hosts.",
+        "SSH was turned off instead of modifying the configuration file.",
+        "Remote login was disabled in the networkd.conf instead of using the sshd.conf.",
+        "Network services are no longer running on the NAS."
+      ],
+      "respuesta": 1,
+      "explicacion": "SSH was turned off instead of modifying the configuration file.In the scenario described, the most likely cause of the issue is that the security engineer disabled SSH (Secure Shell) instead of modifying its configuration to prevent remote logins. SCP (Secure Copy) relies on SSH for secure file transfer, and disabling SSH would impact SCP functionality.Explanation of the other options: TFTP was disabled on the local hosts: TFTP (Trivial File Transfer Protocol) is a different protocol from SCP, and disabling TFTP on local hosts wouldn't directly affect SCP to a NAS.Remote login was disabled in the networkd.conf instead of using the sshd.conf: The correct configuration file for SSH is typically sshd_config, not networkd.conf. Additionally, modifying the SSH configuration should be done in sshd_config, not networkd.conf. Network services are no longer running on the NAS: If network services were completely disabled on the NAS, it would likely impact all network services, not just SSH/SCP. The description suggests that the data is still viewable from users' PCs, indicating that network services are still operational."
+    },
+    {
+      "pregunta": "Which of the following BEST describes data streams that are compiled through artificial intelligence that provides insight on current cyberintrusions, phishing, and other malicious cyberactivity ?",
+      "opciones": [
+        "Intelligence fusion",
+        "Review reports",
+        "Log reviews",
+        "Threat feeds"
+      ],
+      "respuesta": 3,
+      "explicacion": "Threat feedsThreat feeds best describe data streams that are compiled through artificial intelligence to provide insight into current cyber intrusions, phishing, and other malicious cyber activity. Threat feeds are curated sources of information about potential cybersecurity threats and vulnerabilities. They often leverage artificial intelligence and machine learning to analyze vast amounts of data and identify patterns indicative of malicious activity.Explanation of each option: Intelligence fusion: Intelligence fusion involves combining and analyzing various sources of intelligence to create a comprehensive understanding of potential threats. While related, it is a broader concept than the specific compilation of data streams through artificial intelligence. Review reports: This option is generic and does not specifically address the use of artificial intelligence or data streams in compiling information about cyber intrusions and malicious activity. Log reviews: Log reviews involve the analysis of system logs to identify security events. While an essential practice, it does not specifically refer to the compilation of data streams through artificial intelligence.Threat feeds: Threat feeds are curated streams of data that provide information about current cyber threats, vulnerabilities, and malicious activities. They often use artificial intelligence to process and analyze data, helping organizations stay informed about potential risks."
+    },
+    {
+      "pregunta": "A network engineer and a security engineer are discussing ways to monitor network operations. Which of the following is the BEST method?",
+      "opciones": [
+        "Disable Telnet and force SSH.",
+        "Establish a continuous ping.",
+        "Utilize an agentless monitor.",
+        "Enable SNMPv3 with passwords."
+      ],
+      "respuesta": 2,
+      "explicacion": "Utilize an agentless monitor.An agentless monitoring approach involves collecting data from network devices without installing agents on each device. This can be advantageous in terms of simplicity, reduced impact on device performance, and ease of deployment. Agentless monitoring solutions often use protocols like SNMP (Simple Network Management Protocol) to gather information from network devices.Explanation of the other options: Disable Telnet and force SSH: This is a security best practice but relates more to securing remote access protocols rather than monitoring network operations.Establish a continuous ping: Continuous ping can be used for basic network connectivity testing, but it may not provide comprehensive monitoring and analysis of network operations.Enable SNMPv3 with passwords: SNMPv3 is a secure version of SNMP that allows for monitoring and management of network devices. However, it involves configuring security features such as authentication and encryption rather than being completely agentless."
+    },
+    {
+      "pregunta": "A security analyst is looking for a solution to help communicate to the leadership team the severity levels of the organization’s vulnerabilities. Which of the following would BEST meet this need?",
+      "opciones": [
+        "CVE",
+        "SIEM",
+        "SOAR",
+        "CVSS"
+      ],
+      "respuesta": 3,
+      "explicacion": "CVSSCVSS (Common Vulnerability Scoring System) is a framework for communicating the characteristics and severity of software vulnerabilities. It provides a standardized scoring system to assess and communicate the impact of vulnerabilities. The CVSS score takes into account various factors, such as exploitability, impact, and complexity, and assigns a numerical value to represent the severity level of a vulnerability.Explanation of the other options: CVE (Common Vulnerabilities and Exposures): CVE is a system for identifying and standardizing names for vulnerabilities. It provides identifiers for publicly known cybersecurity vulnerabilities.SIEM (Security Information and Event Management): SIEM is a solution that combines security information management (SIM) and security event management (SEM) to provide real-time analysis of security alerts generated by applications and network hardware.SOAR (Security Orchestration, Automation, and Response): SOAR platforms integrate disparate security technologies and automate incident response processes, but they are not specifically designed for communicating vulnerability severity levels."
+    },
+    {
+      "pregunta": "A company is switching to a remote work model for all employees. All company and employee resources will be in the cloud. Employees must use their personal computers to access the cloud computing environment. The company will manage the operating system. Which of the following deployment models is the company implementing?",
+      "opciones": [
+        "CYOD",
+        "MDM",
+        "COPE",
+        "VDI"
+      ],
+      "respuesta": 3,
+      "explicacion": "VDI (Virtual Desktop Infrastructure)In a VDI deployment model, employees access their desktop environments, including the operating system and applications, from remote devices (such as personal computers) through a virtualized infrastructure hosted in the cloud. The virtual desktops are managed centrally, providing a consistent and controlled computing environment for users.Explanation of the other options:CYOD (Choose Your Own Device): In a CYOD model, employees are given a selection of company-approved devices to choose from for work, but the company retains ownership and control.MDM (Mobile Device Management): MDM involves managing mobile devices, such as smartphones and tablets, including securing and configuring them for work-related activities. COPE (Corporate-Owned, Personally Enabled): In a COPE model, employees are provided with corporate-owned devices that they can also use for personal activities, but the company retains control over the device and its configuration."
+    },
+    {
+      "pregunta": "A security administrator needs to inspect in-transit files on the enterprise network to search for PII, credit card data, and classification words. Which of the following would be the BEST to use?",
+      "opciones": [
+        "IDS solution",
+        "EDR solution",
+        "HIPS software solution",
+        "Network DLP solution"
+      ],
+      "respuesta": 3,
+      "explicacion": "Network DLP solutionA Network Data Loss Prevention (DLP) solution is designed to inspect and control data transfers over the network. It can monitor and analyze in-transit files to identify sensitive information, such as personally identifiable information (PII), credit card data, and specific keywords or classification patterns. Network DLP helps prevent unauthorized disclosure or leakage of sensitive data by enforcing policies and taking action based on predefined rules.Explanation of the other options: IDS (Intrusion Detection System): IDS monitors network or system activities for malicious activities or security policy violations. While it can detect certain patterns or signatures, it is not specifically designed for content inspection of in-transit files.EDR (Endpoint Detection and Response): EDR solutions focus on monitoring and responding to security incidents at the endpoint (individual devices). They are not primarily designed for inspecting in-transit files on the network. HIPS (Host-based Intrusion Prevention System): HIPS monitors and controls activities on an individual host or endpoint to prevent security threats. It is not specifically designed for inspecting files in transit on the network."
+    },
+    {
+      "pregunta": "The Chief Executive Officer announced a new partnership with a strategic vendor and asked the Chief Information Security Officer to federate user digital identities using SAML-based protocols. Which of the following will this enable?",
+      "opciones": [
+        "SSO",
+        "MFA",
+        "PKI",
+        "DLP"
+      ],
+      "respuesta": 0,
+      "explicacion": "SSOFederating user digital identities using SAML (Security Assertion Markup Language) enables Single Sign-On (SSO). SSO allows users to access multiple applications or services with a single set of credentials, streamlining the authentication process and providing a seamless user experience. When users authenticate to one service, the federated identity provider generates a security assertion (SAML token), which can be used to access other federated services without the need to re-enter credentials. This facilitates secure and efficient collaboration between organizations and their strategic partners."
+    },
+    {
+      "pregunta": "A large industrial system’s smart generator monitors the system status and sends alerts to third-party maintenance personnel when critical failures occur. While reviewing the network logs, the company’s security manager notices the generator’s IP is sending packets to an internal file server’s IP. Which of the following mitigations would be BEST for the security manager to implement while maintaining alerting capabilities ?",
+      "opciones": [
+        "Segmentation",
+        "Firewall allow list",
+        "Containment",
+        "Isolation"
+      ],
+      "respuesta": 0,
+      "explicacion": "SegmentationSegmentation is the best mitigation in this scenario. It involves dividing a network into smaller segments or subnetworks to isolate different parts of the network from each other. By implementing segmentation, the security manager can separate the industrial system's smart generator and the internal file server, preventing direct communication between them. This helps control and restrict communication paths, reducing the risk of unauthorized access or potential attacks.While firewall allow lists and containment may offer some level of control, segmentation is a comprehensive approach to isolate network components and enhance security. Isolation may involve separating the affected system entirely, but segmentation provides a more structured and controlled way to achieve isolation within the network."
+    },
+    {
+      "pregunta": "A global pandemic is forcing a private organization to close some business units and reduce staffing at others. Which of the following would be BEST to help the organization's executives determine their next course of action?",
+      "opciones": [
+        "An incident response plan",
+        "A communication plan",
+        "A disaster recovery plan",
+        "A business continuity plan"
+      ],
+      "respuesta": 3,
+      "explicacion": "A business continuity plan\nIn this scenario, where a global pandemic is causing closures and staffing reductions, the best course of action for the organization's executives would be to refer to a business continuity plan (BCP). A business continuity plan is designed to help an organization continue its critical operations in the face of various disruptions, such as natural disasters, pandemics, or other significant events.\nWhile elements of communication plans, incident response plans, and disaster recovery plans may be relevant, a business continuity plan provides a more comprehensive framework for managing and sustaining essential business functions during disruptive events. It addresses the organization's overall strategy for maintaining operations, including communication, response, and recovery measures."
+    },
+    {
+      "pregunta": "A cybersecurity analyst reviews the log files from a web server and sees a series of files that indicate a directory traversal attack has occurred. Which of the following is the analyst MOST likely seeing?",
+      "opciones": [
+        "http://sample.url.com/",
+        "http://sample.url.com/someotherpageonsite/../../../etc/shadow",
+        "http://sample.url.com/select-from-database-where-password-null",
+        "http://redirect.sameple.url.sampleurl.com/malicious-dns-redirect"
+      ],
+      "respuesta": 1,
+      "explicacion": "http://sample.url.com/someotherpageonsite/../../../etc/shadowA directory traversal attack occurs when an attacker attempts to access files or directories that are outside the intended directory. In the provided example, the URL \"http://sample.url.com/someotherpageonsite/../../../etc/shadow\" suggests an attempt to traverse directories by using \"../\" to go up the directory tree. The \"/etc/shadow\" path indicates an attempt to access sensitive system files, typically associated with password hashes on Unix-based systems. This is a classic example of a directory traversal attack, aiming to exploit improper input validation in web applications."
+    },
+    {
+      "pregunta": "A candidate attempts to go to http://google.com but accidentally visits http://gogle.com. The malicious website looks exactly like the legitimate website. Which of the following BEST describes this type of attack?",
+      "opciones": [
+        "Reconnaissance",
+        "Impersonation",
+        "Typosquatting",
+        "Watering-hole"
+      ],
+      "respuesta": 2,
+      "explicacion": "TyposquattingTyposquatting, also known as URL hijacking, is a type of cyberattack where an attacker registers domain names that are similar to legitimate domains but contain typographical errors. The attacker aims to take advantage of users making common mistakes in typing the domain names, leading them to malicious websites that often mimic the appearance of legitimate sites. In this scenario, the user intending to visit \"http://google.com\" mistakenly visits \"http://gogle.com,\" falling victim to typosquatting."
+    },
+    {
+      "pregunta": "Which of the following is an example of risk avoidance?",
+      "opciones": [
+        "Installing security updates directly in production to expedite vulnerability fixes",
+        "Buying insurance to prepare for financial loss associated with exploits",
+        "Not installing new software to prevent compatibility errors",
+        "Not taking preventive measures to stop the theft of equipment"
+      ],
+      "respuesta": 2,
+      "explicacion": "Not installing new software to prevent compatibility errorsRisk avoidance involves taking actions to eliminate or avoid the risk altogether. In the given options, choosing not to install new software to prevent compatibility errors is an example of risk avoidance. By avoiding the introduction of new software, the organization is minimizing the risk of compatibility issues that may arise from the integration of unfamiliar or untested software with existing systems.Explanation of each option: Installing security updates directly in production to expedite vulnerability fixes: This is not an example of risk avoidance. It may represent a risk acceptance or mitigation strategy where the organization chooses to expedite vulnerability fixes by directly installing updates in production.Buying insurance to prepare for financial loss associated with exploits: This is an example of risk transfer, not risk avoidance. The organization is transferring the financial risk associated with exploits to an insurance provider.Not installing new software to prevent compatibility errors: This is an example of risk avoidance. By refraining from installing new software, the organization is avoiding the potential risks and complications that may arise from compatibility issues.Not taking preventive measures to stop the theft of equipment: This is not an example of risk avoidance. It may represent a lack of preventive measures or risk acceptance, but it does not involve actively avoiding the risk."
+    },
+    {
+      "pregunta": "A retail executive recently accepted a job with a major competitor. The following week, a security analyst reviews the security logs and identifies successful logon attempts to access the departed executive’s accounts. Which of the following security practices would have addressed the issue?",
+      "opciones": [
+        "A non-disclosure agreement",
+        "Least privilege",
+        "An acceptable use policy",
+        "Offboarding"
+      ],
+      "respuesta": 3,
+      "explicacion": "Offboarding\nOffboarding is the process of managing an employee's departure from an organization, including revoking their access to systems and accounts. In this scenario, conducting proper offboarding procedures would involve promptly revoking the departed executive's access to accounts and systems, preventing unauthorized access after leaving the organization. This aligns with the principle of least privilege, which also emphasizes providing users with only the permissions they need to perform their job duties. Offboarding is a critical security practice to prevent unauthorized access and potential security breaches."
+    },
+    {
+      "pregunta": "A network-connected magnetic resonance imaging (MRI) scanner at a hospital is controlled and operated by an outdated and unsupported specialized Windows OS. Which of the following is MOST likely preventing the IT manager at the hospital from upgrading the specialized OS?",
+      "opciones": [
+        "The time needed for the MRI vendor to upgrade the system would negatively impact patients.",
+        "The MRI vendor does not support newer versions of the OS.",
+        "Changing the OS breaches a support SLA with the MRI vendor.",
+        "The IT team does not have the budget required to upgrade the MRI scanner."
+      ],
+      "respuesta": 1,
+      "explicacion": "The MRI vendor does not support newer versions of the OS.\nIn many cases, specialized equipment such as MRI scanners comes with specific software or systems that are tightly integrated with the hardware. If the vendor does not provide support or compatibility for newer versions of the operating system, the hospital may be limited in its ability to upgrade the OS on the MRI scanner. This can create challenges in terms of security and ongoing support, especially if the vendor has not updated their software to work with more recent operating system versions."
+    },
+    {
+      "pregunta": "A company received a “right to be forgotten” request. To legally comply, the company must remove data related to the requester from its systems. Which of the following is the company MOST likely complying with?",
+      "opciones": [
+        "NIST CSF",
+        "GDPR",
+        "PCI DSS",
+        "ISO 27001"
+      ],
+      "respuesta": 1,
+      "explicacion": "GDPR\nThe \"right to be forgotten\" is a concept introduced by the General Data Protection Regulation (GDPR), a data protection and privacy regulation in the European Union. GDPR grants individuals the right to request the erasure of their personal data held by organizations under certain circumstances. Therefore, complying with a \"right to be forgotten\" request is most likely related to GDPR."
+    },
+    {
+      "pregunta": "A security team suspects that the cause of recent power consumption overloads is the unauthorized use of empty power outlets in the network rack. Which of the following options will mitigate this issue without compromising the number of outlets available?",
+      "opciones": [
+        "Adding a new UPS dedicated to the rack",
+        "Installing a managed PDU",
+        "Using only a dual power supplies unit",
+        "Increasing power generator capacity"
+      ],
+      "respuesta": 1,
+      "explicacion": "Installing a managed PDU\nA Managed Power Distribution Unit (PDU) provides the ability to monitor and manage power consumption at the individual outlet level. With a managed PDU, the security team can gain insights into power usage, identify any unauthorized devices, and even remotely turn off or control power to specific outlets, helping to mitigate the issue of unauthorized use of power outlets in the network rack."
+    },
+    {
+      "pregunta": "An engineer wants to inspect traffic to a cluster of web servers in a cloud environment. Which of the following solutions should the engineer implement?",
+      "opciones": [
+        "CASB",
+        "WAF",
+        "Load balancer",
+        "VPN"
+      ],
+      "respuesta": 1,
+      "explicacion": "WAFA Web Application Firewall (WAF) is designed to inspect and filter traffic to and from a web application, providing protection against various web-based attacks. It helps safeguard web servers by analyzing HTTP traffic and can be deployed to protect applications in a cloud environment."
+    },
+    {
+      "pregunta": "A malicious actor recently penetrated a company's network and moved laterally to the data center. Upon investigation, a forensics firm wants to know what was in the memory on the compromised server. Which of the following files should be given to the forensics firm?",
+      "opciones": [
+        "Security",
+        "Application",
+        "Dump",
+        "Syslog"
+      ],
+      "respuesta": 2,
+      "explicacion": "Dump (Correct Option): A memory dump, or memory image, is a snapshot of the contents of a system's RAM at a specific moment. It captures the state of running processes, including those that might be related to a security incident. Forensic investigators use memory dumps to analyze the activities and artifacts present in the system's memory, helping to identify signs of intrusion, malware, or unauthorized access.Security (Incorrect Option): The \"Security\" file typically refers to logs and records related to security events on a system. While security logs are valuable for monitoring and auditing, they may not provide the detailed snapshot of the system's memory needed for in-depth forensic analysis.Application (Incorrect Option): The \"Application\" files are related to specific applications on the system. They might contain logs, configurations, or other data associated with individual applications. However, they are unlikely to provide a comprehensive view of the system's memory state during a security incident.Syslog (Incorrect Option): Syslog is a standard protocol for forwarding log messages in an IP network. While syslog messages are important for understanding system events, they are not equivalent to a memory dump. Syslog data provides a historical record of events but lacks the real-time, detailed information about the contents of the system's memory."
+    },
+    {
+      "pregunta": "A company is looking to migrate some servers to the cloud to minimize its technology footprint. The company has a customer relationship management system on premises. Which of the following solutions will require the LEAST infrastructure and application support from the company?",
+      "opciones": [
+        "SaaS",
+        "IaaS",
+        "PaaS",
+        "SDN"
+      ],
+      "respuesta": 0,
+      "explicacion": "SaaS (Software as a Service): SaaS is a cloud computing service model that provides access to software applications over the internet. With SaaS, the company doesn't need to worry about managing the underlying infrastructure, operating system, or application updates. The service provider takes care of these aspects, allowing the company to focus on using the software without the burden of infrastructure management.Explanation of other options:IaaS (Infrastructure as a Service): With IaaS, the company is responsible for managing its applications, data, runtime, middleware, and the operating system. While the cloud provider handles the infrastructure, the company still has control over the applications and the operating system.PaaS (Platform as a Service): PaaS provides a platform that includes the infrastructure and middleware, but the company is responsible for managing its applications and data. PaaS allows more control over applications compared to SaaS but still requires some application support.SDN (Software-Defined Networking): SDN is a networking approach that separates the control plane from the data plane. It is not directly related to the management of applications and infrastructure in the context of migrating servers to the cloud."
+    },
+    {
+      "pregunta": "Which of the following is the BEST reason to maintain a functional and effective asset management policy that aids in ensuring the security of an organization?",
+      "opciones": [
+        "To provide data to quantify risk based on the organization's systems",
+        "To keep all software and hardware fully patched for known vulnerabilities",
+        "To only allow approved, organization-owned devices onto the business network",
+        "To standardize by selecting one laptop model for all users in the organization"
+      ],
+      "respuesta": 0,
+      "explicacion": "To provide data to quantify risk based on the organization's systems\nMaintaining a functional and effective asset management policy helps in providing accurate and up-to-date information about the organization's systems and assets. This data is crucial for quantifying risk, understanding the attack surface, and making informed decisions about security measures. Knowing what assets are present, their configurations, and their status allows for a more comprehensive risk assessment and helps in implementing appropriate security controls."
+    },
+    {
+      "pregunta": "A security administrator, who is working for a government organization, would like to utilize classification and granular planning to secure top secret data and grant access on a need-to-know basis. Which of the following access control schemas should the administrator consider?",
+      "opciones": [
+        "Mandatory",
+        "Rule-based",
+        "Discretionary",
+        "Role-based"
+      ],
+      "respuesta": 0,
+      "explicacion": "MandatoryMandatory Access Control (MAC) is a type of access control where the operating system and/or security kernel constrains the ability of a subject or initiator to access or generally perform some sort of operation on an object or target. MAC often involves the use of labels, clearances, and strict hierarchical access rules. In a government or military context, MAC is commonly used for handling classified information, ensuring that access is restricted based on the security clearance level and the classification level of the data."
+    },
+    {
+      "pregunta": "An organization is outlining data stewardship roles and responsibilities. Which of the following employee roles would determine the purpose of data and how to process it?",
+      "opciones": [
+        "Data custodian",
+        "Data controller",
+        "Data protection officer",
+        "Data processor"
+      ],
+      "respuesta": 1,
+      "explicacion": "Data controllerThe data controller is responsible for determining the purposes for which personal data is processed and the means by which it is processed. They are essentially the entity (or person) that determines why and how personal data is processed. Data controllers have specific obligations under data protection regulations, such as the GDPR (General Data Protection Regulation)."
+    },
+    {
+      "pregunta": "A security analyst is reviewing the output of a web server log and notices a particular account is attempting to transfer large amounts of money:Which of the following types of attacks is MOST likely being conducted?",
+      "opciones": [
+        "SQLi",
+        "CSRF",
+        "Spear phishing",
+        "API"
+      ],
+      "respuesta": 1,
+      "explicacion": "Cross-site request forgery• One-click attack, session riding - XSRF, CSRF (sea surf)• Takes advantage of the trust that a web applicationhas for the user– The web site trusts your browser– Requests are made without your consent or your knowledge\nOnce you authenticate legitimately, an attacked forges requests to induce action which you didnt intend."
+    },
+    {
+      "pregunta": "The technology department at a large global company is expanding its Wi-Fi network infrastructure at the headquarters building. Which of the following should be closely coordinated between the technology, cybersecurity, and physical security departments? Select 1",
+      "opciones": [
+        "Authentication protocol",
+        "Encryption type",
+        "WAP placement",
+        "VPN configuration"
+      ],
+      "respuesta": 2,
+      "explicacion": "WAP placementWAP (Wireless Access Point) placement should be closely coordinated between the technology, cybersecurity, and physical security departments when expanding a Wi-Fi network infrastructure. The physical placement of WAPs can have significant implications for both the performance and security of the wireless network.Explanation of each option: Authentication protocol: While the choice of authentication protocol is important for security, it may not require as close coordination with physical security as WAP placement.Encryption type: The choice of encryption type is critical for securing wireless communications, but it may not directly involve physical security concerns or coordination.WAP placement: The physical placement of WAPs can impact the coverage, performance, and security of the Wi-Fi network. Coordinating with physical security ensures that WAPs are strategically placed to minimize unauthorized access and interference.VPN configuration: VPN (Virtual Private Network) configuration is more related to securing network communications but may not have as direct implications for physical security as WAP placement."
+    },
+    {
+      "pregunta": "A security administrator needs to block a TCP connection using the corporate firewall. Because this connection is potentially a threat, the administrator does not want to send back an RST. Which of the following actions in the firewall rule would work BEST?",
+      "opciones": [
+        "Drop",
+        "Reject",
+        "Log alert",
+        "Permit"
+      ],
+      "respuesta": 0,
+      "explicacion": "DropTo block a TCP connection without sending back an RST (reset) and providing minimal information to the sender, the security administrator should use the \"Drop\" action in the firewall rule.Explanation of each option:Drop: When a firewall rule is set to \"Drop,\" the firewall silently discards the packets without providing any response. This is effective in blocking the connection while minimizing information disclosed to the sender.Reject: When a firewall rule is set to \"Reject,\" the firewall sends back an ICMP \"port unreachable\" message, indicating that the destination port is unreachable. This provides more information to the sender than simply dropping the connection.Log alert: Logging an alert records information about the connection attempt but does not inherently block the connection. It provides visibility into potential threats but doesn't actively prevent the connection.Permit: Permitting the connection allows the traffic to pass through the firewall without any restriction. This is the opposite of what is needed to block a potentially threatening connection."
+    },
+    {
+      "pregunta": "A security team discovered a large number of company-issued devices with non-work-related software installed. Which of the following policies would MOST likely contain language that would prohibit this activity?",
+      "opciones": [
+        "NDA",
+        "BPA",
+        "AUP",
+        "SLA"
+      ],
+      "respuesta": 2,
+      "explicacion": "AUP (Acceptable Use Policy)An Acceptable Use Policy (AUP) is a policy that outlines the acceptable and unacceptable use of company resources, including devices. A well-defined AUP would likely contain language prohibiting the installation of non-work-related software on company-issued devices.Explanation of each option:NDA (Non-Disclosure Agreement): An NDA is a legal contract that focuses on protecting confidential information and preventing its unauthorized disclosure. It typically does not address the acceptable use of company-issued devices. BPA (Business Partnership Agreement): A BPA is a formal agreement between businesses, and it may not specifically address the use of company-issued devices by individual employees.AUP (Acceptable Use Policy): An AUP is designed to guide employees on the appropriate and inappropriate use of company resources, including devices. It commonly includes language prohibiting the installation of unauthorized or non-work-related software.SLA (Service Level Agreement): An SLA is a contract that defines the level of service expected between a service provider and a customer. It typically focuses on service performance rather than the use of individual devices."
+    },
+    {
+      "pregunta": "Which of the following BEST describes data streams that are compiled through artificial intelligence that provides insight on current cyberintrusions, phishing, and other malicious cyberactivity?",
+      "opciones": [
+        "Intelligence fusion",
+        "Review reports",
+        "Log reviews",
+        "Threat feeds"
+      ],
+      "respuesta": 3,
+      "explicacion": "Threat feedsThreat feeds best describe data streams that are compiled through artificial intelligence to provide insight into current cyber intrusions, phishing, and other malicious cyber activity. Threat feeds are curated sources of information about potential cybersecurity threats and vulnerabilities. They often leverage artificial intelligence and machine learning to analyze vast amounts of data and identify patterns indicative of malicious activity.Explanation of each option: Intelligence fusion: Intelligence fusion involves combining and analyzing various sources of intelligence to create a comprehensive understanding of potential threats. While related, it is a broader concept than the specific compilation of data streams through artificial intelligence. Review reports: This option is generic and does not specifically address the use of artificial intelligence or data streams in compiling information about cyber intrusions and malicious activity. Log reviews: Log reviews involve the analysis of system logs to identify security events. While an essential practice, it does not specifically refer to the compilation of data streams through artificial intelligence.Threat feeds: Threat feeds are curated streams of data that provide information about current cyber threats, vulnerabilities, and malicious activities. They often use artificial intelligence to process and analyze data, helping organizations stay informed about potential risks."
+    },
+    {
+      "pregunta": "Which of the following would be the BEST resource for a software developer who is looking to improve secure coding practices for web applications?",
+      "opciones": [
+        "OWASP",
+        "Vulnerability scan results",
+        "NIST CSF",
+        "Third-party libraries"
+      ],
+      "respuesta": 0,
+      "explicacion": "OWASP (Open Web Application Security Project)The best resource for a software developer looking to improve secure coding practices for web applications is OWASP (Open Web Application Security Project). OWASP is a non-profit organization that focuses on improving the security of software. It provides resources, tools, and guidelines for developers to enhance the security of their web applications.Explanation of each option: OWASP (Open Web Application Security Project): OWASP is a widely recognized and respected resource in the field of web application security. It offers guides, tools, and best practices for secure coding to help developers address common security issues.Vulnerability scan results: Vulnerability scan results provide information about potential security vulnerabilities in an application but may not offer comprehensive guidance on secure coding practices.NIST CSF (National Institute of Standards and Technology Cybersecurity Framework): NIST CSF is a framework for improving cybersecurity posture, but it is not specifically tailored to secure coding practices for web applications.Third-party libraries: While third-party libraries are commonly used in software development, they may introduce security risks if not properly managed. They are not a dedicated resource for improving secure coding practices."
+    },
+    {
+      "pregunta": "Meriam, a customer, received a notification from her mortgage company stating her PII may be shared with partners, affiliates, and associates to maintain day-to-day business operations. Which of the following documents did Meriam receive?",
+      "opciones": [
+        "An annual privacy notice",
+        "A non-disclosure agreement",
+        "A privileged-user agreement",
+        "A memorandum of understanding"
+      ],
+      "respuesta": 0,
+      "explicacion": "An annual privacy noticeMeriam received an annual privacy notice. This type of notice is typically sent by businesses, including financial institutions like mortgage companies, to inform customers about their privacy policies and practices regarding the collection, use, and sharing of personally identifiable information (PII). The notice often includes information about how the company protects customer privacy and the circumstances under which PII may be shared with partners, affiliates, or associates for day-to-day business operations.Explanation of each option:An annual privacy notice: Annual privacy notices are sent by organizations to inform customers about their privacy policies and how they handle customers' personal information, including any sharing practices.A non-disclosure agreement: A non-disclosure agreement is a legal contract between parties that outlines the terms and conditions under which confidential information will be shared. It is not typically sent to customers in the context of privacy notifications.A privileged-user agreement: A privileged-user agreement is a document that outlines the terms and conditions for individuals who have privileged access to certain systems or information within an organization. It is not related to privacy notices for customers.A memorandum of understanding: A memorandum of understanding (MOU) is a document that outlines an agreement between parties for cooperation or collaboration. It is not typically used for privacy notices sent to individual customers."
+    },
+    {
+      "pregunta": "A Chief Information Security Officer (CISO) is evaluating the dangers involved in deploying a new ERP system for the company. The CISO categorizes the system, selects the controls that apply to the system, implements the controls, and then assesses the success of the controls before authorizing the system. Which of the following is the CISO using to evaluate the environment for this new ERP system?",
+      "opciones": [
+        "The Diamond Model of Intrusion Analysis",
+        "CIS Critical Security Controls",
+        "NIST Risk Management Framework",
+        "ISO 27002"
+      ],
+      "respuesta": 2,
+      "explicacion": "NIST Risk Management FrameworkThe Chief Information Security Officer (CISO) is using the NIST (National Institute of Standards and Technology) Risk Management Framework to evaluate the environment for the new ERP (Enterprise Resource Planning) system.Explanation of each option: The Diamond Model of Intrusion Analysis: The Diamond Model is a conceptual framework used in intrusion analysis to model cyber threats and incidents. It is not specifically designed for risk management or the evaluation of new system deployments. CIS Critical Security Controls: The CIS Critical Security Controls (formerly known as the SANS Top 20 Critical Security Controls) are a set of best practices designed to help organizations prioritize and improve their cybersecurity posture. While they provide valuable guidance, they may not be the primary framework for evaluating the environment for a new ERP system.NIST Risk Management Framework: The NIST Risk Management Framework is a comprehensive and widely used framework for managing information security risk within federal agencies and other organizations. It involves categorizing the system, selecting and implementing security controls, and ongoing monitoring and assessment.ISO 27002: ISO 27002 is a part of the ISO 27000 series, providing a code of practice for information security management. While it offers guidance on information security controls, it may not cover the full risk management process in the same detailed manner as the NIST Risk Management Framework."
+    },
+    {
+      "pregunta": "A manufacturing company has several one-off legacy information systems that cannot be migrated to a newer OS due to software compatibility issues. The OSs are still supported by the vendor, but the industrial software is no longer supported. The Chief Information Security Officer has created a resiliency plan for these systems that will allow OS patches to be installed in a non-production environment, while also creating backups of the systems for recovery. Which of the following resiliency techniques will provide these capabilities?",
+      "opciones": [
+        "Redundancy",
+        "RAID 1+5",
+        "Virtual machines"
+      ],
+      "respuesta": 2,
+      "explicacion": "Virtual machines (VMs) are software emulations of physical computers. They can be used to run operating systems and applications in a controlled environment. This makes them a good choice for running legacy systems, as they can be isolated from the rest of the network and protected from security threats. In this case, the VMs can be used to create a non-production environment where OS patches can be installed and tested. The production systems can then be restored from the VMs if the patches cause any problems."
+    },
+    {
+      "pregunta": "A retail store has a business requirement to deploy a kiosk computer in an open area. The kiosk computer’s operating system has been hardened and tested. A security engineer is concerned that someone could use removable media to install a rootkit. Which of the following should the security engineer configure to BEST protect the kiosk computer?",
+      "opciones": [
+        "Measured boot",
+        "Boot attestation",
+        "UEFI",
+        "EDR"
+      ],
+      "respuesta": 0,
+      "explicacion": "Measured bootTo BEST protect the kiosk computer from the potential installation of a rootkit via removable media, the security engineer should configure \"Measured boot.\"Explanation of each option: Measured boot: Measured boot, also known as secure boot, is a security feature that ensures the integrity of the boot process by measuring each component's digital signature before allowing it to run. This helps prevent the execution of unauthorized or tampered code during the boot process.Boot attestation: Boot attestation involves verifying and validating the integrity of the boot process, similar to measured boot. While it is related, boot attestation typically refers to the process of verifying and reporting the integrity status to a remote attestation service.UEFI (Unified Extensible Firmware Interface): UEFI is a modern replacement for the traditional BIOS and provides advanced features, including secure boot capabilities. Measured boot is often associated with UEFI.EDR (Endpoint Detection and Response): EDR is a security solution that monitors and responds to advanced threats on endpoints. While EDR is valuable for threat detection and response, it may not be the primary mechanism for preventing rootkit installation during the boot process."
+    },
+    {
+      "pregunta": "A company is implementing MFA for all applications that store sensitive data. The IT manager wants MFA to be non-disruptive and user friendly. Which of the following technologies should the IT manager use when implementing MFA?",
+      "opciones": [
+        "One-time passwords",
+        "Email tokens",
+        "Push notifications",
+        "Hardware authentication"
+      ],
+      "respuesta": 2,
+      "explicacion": "Push notificationsFor a non-disruptive and user-friendly Multi-Factor Authentication (MFA) implementation, the IT manager should use push notifications.Explanation of each option: One-time passwords: One-time passwords (OTP) typically involve the generation of a temporary code that users must enter to authenticate. While effective, entering codes might be considered less user-friendly than other options.Email tokens: Email tokens involve sending a one-time code to the user via email for authentication. However, relying solely on email tokens may introduce delays and dependencies on email delivery. Push notifications: Push notifications involve sending a notification to a user's mobile device, prompting them to approve or deny the authentication request. This method is often considered user-friendly as it minimizes manual input, and users can quickly respond with a simple action on their mobile device.Hardware authentication: Hardware authentication involves using physical devices like tokens or smart cards for authentication. While secure, it may not be as user-friendly as push notifications, and users need to carry a separate physical device."
+    },
+    {
+      "pregunta": "A security engineer is reviewing the logs from a SAML application that is configured to use MFA. During this review, the engineer notices a high volume of successful logins that did not require MFA from users who were traveling internationally. The application, which can be accessed without a VPN, has a policy that allows time-based tokens to be generated. Users who change locations should be required to reauthenticate but have been able to log in without doing so. Which of the following statements BEST explains the issue?",
+      "opciones": [
+        "OpenID is mandatory to make the MFA requirements work.",
+        "An incorrect browser has been detected by the SAML application.",
+        "The access device has a trusted certificate installed that is overwriting the session token.",
+        "The user’s IP address is changing between logins, but the application is not invalidating the token."
+      ],
+      "respuesta": 3,
+      "explicacion": "The user’s IP address is changing between logins, but the application is not invalidating the tokenThe issue described is related to the fact that users' IP addresses are changing between logins, but the application is not invalidating the token as expected. This lack of token invalidation upon a change in the user's location could lead to successful logins without requiring Multi-Factor Authentication (MFA).Explanation of each option: OpenID is mandatory to make the MFA requirements work: OpenID is an identity protocol but is not directly related to the described issue of changing IP addresses and token invalidation. The problem seems to be more about session management.An incorrect browser has been detected by the SAML application: This statement doesn't align with the described issue of changing IP addresses and token invalidation. The problem seems to be more about location changes and session management.The access device has a trusted certificate installed that is overwriting the session token: This statement is not the most likely explanation for the issue described. The problem seems to be related to the dynamic change in the user's location.The user’s IP address is changing between logins, but the application is not invalidating the token: This statement accurately describes the issue. The application is not properly handling the change in the user's IP address and is allowing logins without requiring MFA, even when the location changes."
+    },
+    {
+      "pregunta": "An organization wants to enable built-in FDE on all laptops. Which of the following should the organization ensure is installed on all laptops?",
+      "opciones": [
+        "TPM",
+        "CA",
+        "SAML",
+        "CRL"
+      ],
+      "respuesta": 0,
+      "explicacion": "TPM (Trusted Platform Module)To enable built-in Full Disk Encryption (FDE) on laptops, the organization should ensure that TPM (Trusted Platform Module) is installed on all laptops.Explanation of each option: TPM (Trusted Platform Module): TPM is a hardware-based security feature that provides a secure area on the system's motherboard for storing cryptographic keys and ensuring the integrity of the system. It is commonly used to enable features like Full Disk Encryption (FDE) for securing data on laptops.CA (Certificate Authority): A Certificate Authority issues digital certificates and is not directly related to Full Disk Encryption. While certificates play a role in various security mechanisms, they are not the primary component for enabling FDE.SAML (Security Assertion Markup Language): SAML is a standard for exchanging authentication and authorization data between parties, typically in the context of single sign-on. It is not directly related to Full Disk Encryption. CRL (Certificate Revocation List): A Certificate Revocation List is a list of certificates that have been revoked by the issuing Certificate Authority before their expiration date. CRL is not directly related to Full Disk Encryption."
+    },
+    {
+      "pregunta": "An organization recently released a software assurance policy that requires developers to run code scans each night on the repository. After the first night, the security team alerted the developers that more than 2,000 findings were reported and need to be addressed. Which of the following is the MOST likely cause for the high number of findings?",
+      "opciones": [
+        "The vulnerability scanner was not properly configured and generated a high number of false positives",
+        "Third-party libraries have been loaded into the repository and should be removed from the codebase",
+        "The vulnerability scanner found several memory leaks during runtime, causing duplicate reports for the same issue",
+        "The vulnerability scanner was not loaded with the correct benchmarks and needs to be updated"
+      ],
+      "respuesta": 0,
+      "explicacion": "The vulnerability scanner was not properly configured and generated a high number of false positives.The most likely cause for the high number of findings (over 2,000) after the first night of code scans is that the vulnerability scanner was not properly configured and generated a high number of false positives. This can result in an inflated number of reported issues that may not represent actual security vulnerabilities.Explanation of each option: The vulnerability scanner was not properly configured and generated a high number of false positives: If the vulnerability scanner is not configured correctly or the scan settings are too aggressive, it may generate false positives, resulting in a large number of reported findings that do not necessarily indicate real vulnerabilities. Third-party libraries have been loaded into the repository and should be removed from the codebase: While third-party libraries can introduce vulnerabilities, this option does not address the immediate cause of the high number of findings. It's possible that some findings are related to third-party libraries, but the overall issue might be with the scanner configuration.The vulnerability scanner found several memory leaks during runtime, causing duplicate reports for the same issue: Memory leaks may result in repeated reports for the same issue, but they are unlikely to generate a large number of findings on their own. The primary cause might still be related to the scanner configuration.The vulnerability scanner was not loaded with the correct benchmarks and needs to be updated: While having the correct benchmarks is important for accurate scanning, the sheer quantity of findings is more likely attributed to a configuration issue, such as false positives."
+    },
+    {
+      "pregunta": "An organization is concerned about intellectual property theft by employees who leave the organization. Which of the following should the organization MOST likely implement?",
+      "opciones": [
+        "CBT",
+        "NDA",
+        "MOU",
+        "AUP"
+      ],
+      "respuesta": 1,
+      "explicacion": "NDA (Non-Disclosure Agreement)To address concerns about intellectual property theft by employees who leave the organization, the organization should most likely implement Non-Disclosure Agreements (NDAs).Explanation of each option:CBT (Computer-Based Training): Computer-Based Training is a method of training employees using technology, but it is not specifically designed to address intellectual property theft concerns. NDA (Non-Disclosure Agreement): An NDA is a legal contract that outlines the confidential information an employee has access to and prohibits them from disclosing or using that information for unauthorized purposes. Implementing NDAs is a common practice to protect intellectual property.MOU (Memorandum of Understanding): A Memorandum of Understanding is a formal agreement between two or more parties, typically used to outline the terms of a collaborative effort. It may not be as suitable for addressing intellectual property theft concerns.AUP (Acceptable Use Policy): An Acceptable Use Policy outlines the acceptable use of an organization's computer systems and networks. While it may include provisions related to data security, it is not the primary tool for addressing intellectual property theft concerns."
+    },
+    {
+      "pregunta": "A major manufacturing company updated its internal infrastructure and just recently started to allow OAuth applications to access corporate data. Data leakage is now being reported. Which of the following MOST likely caused the issue?",
+      "opciones": [
+        "Privilege creep",
+        "Unmodified default settings",
+        "TLS protocol vulnerabilities",
+        "Improper patch management"
+      ],
+      "respuesta": 1,
+      "explicacion": "Unmodified default settingsThe most likely cause of data leakage after allowing OAuth applications to access corporate data is unmodified default settings.Explanation of each option: Privilege creep: Privilege creep refers to the gradual accumulation of access rights or privileges beyond what an individual needs to perform their job functions. While it can lead to security issues, it may not be the primary cause of data leakage in the context of OAuth applications.Unmodified default settings: Often, default settings in applications or services may not be configured securely. Failure to modify or customize these default settings can expose vulnerabilities, leading to data leakage.TLS protocol vulnerabilities: Transport Layer Security (TLS) is a protocol used to secure communication over a computer network. While TLS vulnerabilities can be a security concern, they might not be the direct cause of data leakage related to OAuth applications. Improper patch management: Failing to apply patches and updates can leave systems vulnerable to known exploits. However, it may not be the primary cause of data leakage in the context of OAuth applications unless there are specific vulnerabilities related to the OAuth implementation."
+    },
+    {
+      "pregunta": "After installing a patch on a security appliance, an organization realized a massive data exfiltration had occurred. Which of the following BEST describes the incident?",
+      "opciones": [
+        "Supply chain attack",
+        "Ransomware attack",
+        "Cryptographic attack",
+        "Password attack"
+      ],
+      "respuesta": 0,
+      "explicacion": "Supply chain attackThe scenario described, where a massive data exfiltration occurred after installing a patch on a security appliance, aligns with characteristics of a supply chain attack. In a supply chain attack, adversaries exploit vulnerabilities or compromise the integrity of the supply chain, which includes the processes involved in the development, distribution, and maintenance of software or hardware.Explanation of other options:Ransomware attack: Ransomware typically involves encrypting or blocking access to data, and the incident described does not align with the typical behavior of ransomware. Cryptographic attack: A cryptographic attack involves exploiting weaknesses in cryptographic algorithms or protocols, and it is not directly related to the situation described.Password attack: A password attack involves attempting to guess or crack passwords, and it doesn't explain the massive data exfiltration after applying a patch to a security appliance."
+    },
+    {
+      "pregunta": "Audit logs indicate an administrative account that belongs to a security engineer has been locked out multiple times during the day. The security engineer has been on vacation for a few days. Which of the following attacks can the account lockout be attributed to?",
+      "opciones": [
+        "Backdoor",
+        "Brute-force",
+        "Rootkit",
+        "Trojan"
+      ],
+      "respuesta": 1,
+      "explicacion": "Brute-forceThe account lockout of an administrative account, especially when the account owner is on vacation, is indicative of a brute-force attack. In a brute-force attack, an attacker systematically attempts various combinations of usernames and passwords until the correct credentials are found, leading to multiple login failures and triggering the account lockout mechanism.Explanation of other options: Backdoor: A backdoor is a hidden entry point into a system that allows unauthorized access, but it doesn't necessarily involve repeated attempts to log in.Rootkit: A rootkit is a type of malicious software that provides unauthorized access to a computer or network, but it doesn't typically involve the repeated login attempts indicated in the scenario.Trojan: A Trojan is a type of malware disguised as legitimate software, and it may facilitate unauthorized access, but it doesn't directly imply repeated login failures and account lockouts."
+    },
+    {
+      "pregunta": "A company uses specially configured workstations for any work that requires administrator privileges to its Tier 0 and Tier 1 systems. The company follows a strict process to harden systems immediately upon delivery. Even with these strict security measures in place, an incident occurred from one of the workstations. The root cause appears to be that the SoC was tampered with or replaced. Which of the following MOST likely occurred?",
+      "opciones": [
+        "Fileless malware",
+        "A downgrade attack",
+        "A supply-chain attack",
+        "A logic bomb",
+        "Misconfigured BIOS"
+      ],
+      "respuesta": 2,
+      "explicacion": "A supply-chain attackThe scenario described, where the root cause appears to be tampering with or replacing the SoC (System-on-Chip), is indicative of a supply-chain attack. A supply-chain attack occurs when an adversary targets the manufacturing or distribution process of hardware or software components, seeking to compromise the integrity of the products before they reach the end-user. In this case, tampering with the SoC, which is a critical component of the workstation, suggests a compromise in the supply chain.Explanation of other options: Fileless malware: Fileless malware operates in memory and leaves little to no footprint on the disk. It does not involve tampering with hardware components like the SoC.A downgrade attack: A downgrade attack involves forcing a system or application to use an older and less secure version, but it doesn't align with the described tampering of the SoC.A logic bomb: A logic bomb is a piece of code that triggers a malicious action under specific conditions, but it is not related to tampering with hardware components. Misconfigured BIOS: While a misconfigured BIOS could introduce security vulnerabilities, the scenario specifically mentions tampering with or replacing the SoC, which is a deeper level of compromise."
+    },
+    {
+      "pregunta": "During a Chief Information Security Officer (CISO) convention to discuss security awareness, the attendees are provided with a network connection to use as a resource. As the convention progresses, one of the attendees starts to notice delays in the connection, and the HTTPS site requests are reverting to HTTP. Which of the following BEST describes what is happening?",
+      "opciones": [
+        "Birthday collision on the certificate key",
+        "DNS hijacking to reroute traffic",
+        "Brute force to the access point",
+        "A SSL/TLS downgrade"
+      ],
+      "respuesta": 3,
+      "explicacion": "A SSL/TLS downgradeThe scenario described, where HTTPS requests revert to HTTP and there are delays in the connection, is indicative of a SSL/TLS downgrade attack. In this type of attack, an adversary manipulates the communication between a client and a server to force the use of weaker or unencrypted protocols (e.g., downgrading from HTTPS to HTTP). This leaves the communication vulnerable to eavesdropping and other security risks.Explanation of other options: Birthday collision on the certificate key: A birthday collision refers to a type of cryptographic attack, but it is not directly related to the scenario described.DNS hijacking to reroute traffic: DNS hijacking involves redirecting DNS queries to a malicious server, but it may not directly cause the described behavior of HTTPS requests reverting to HTTP.Brute force to the access point: Brute force attacks involve attempting multiple combinations of usernames and passwords to gain unauthorized access. While a compromised access point could potentially lead to security issues, it doesn't align with the symptoms described in the scenario."
+    },
+    {
+      "pregunta": "Employees at a company are receiving unsolicited text messages on their corporate cell phones. The unsolicited text messages contain a password reset link. Which of the following attacks is being used to target the company?",
+      "opciones": [
+        "Phishing",
+        "Vishing",
+        "Smishing",
+        "Spam"
+      ],
+      "respuesta": 2,
+      "explicacion": "SmishingThe attack described, where employees receive unsolicited text messages containing a password reset link, is characteristic of a smishing (SMS phishing) attack. Smishing is a form of phishing that uses SMS (Short Message Service) or text messages to trick individuals into taking certain actions, such as clicking on malicious links or providing sensitive information.Explanation of each option: Phishing: Phishing is a broader term that encompasses various deceptive techniques, including email phishing, where attackers attempt to trick individuals into revealing sensitive information or taking malicious actions.Vishing: Vishing stands for voice phishing and involves attackers using voice communication (such as phone calls) to trick individuals into providing sensitive information. It does not specifically refer to text messages. Smishing: This is the correct answer. Smishing involves the use of SMS or text messages to conduct phishing attacks.Spam: Spam refers to unsolicited and often irrelevant or inappropriate messages sent over the internet, and it can include various types of unwanted communication, such as email spam, but it does not specifically refer to text messages."
+    },
+    {
+      "pregunta": "Which of the following is an administrative control that would be MOST effective to reduce the occurrence of malware execution?",
+      "opciones": [
+        "Security awareness training",
+        "Frequency of NIDS updates",
+        "Change control procedures",
+        "EDR reporting cycle"
+      ],
+      "respuesta": 0,
+      "explicacion": "Security awareness trainingSecurity awareness training is an administrative control that can be highly effective in reducing the occurrence of malware execution. Educating employees about the risks associated with malware, providing guidance on identifying phishing emails, and promoting safe online behavior can significantly contribute to preventing malware infections.Explanation of other options: Frequency of NIDS updates: Network Intrusion Detection Systems (NIDS) play a role in detecting and preventing network-based attacks, but the frequency of updates is more related to the system's capability to identify and respond to the latest threats rather than directly reducing the occurrence of malware execution. Change control procedures: Change control procedures are essential for managing changes to the IT environment, but they are not specifically designed to reduce malware execution. They help ensure that changes are planned, documented, and approved to maintain the integrity and security of the environment.EDR reporting cycle: Endpoint Detection and Response (EDR) solutions are designed to detect and respond to security incidents at the endpoint level. The reporting cycle is more about the analysis and reporting of incidents rather than preventing malware execution."
+    },
+    {
+      "pregunta": "An organization is moving away from the use of client-side and server-side certificates for EAP. The company would like for the new EAP solution to have the ability to detect rogue access points. Which of the following would accomplish these requirements?",
+      "opciones": [
+        "PEAP",
+        "EAP-FAST",
+        "EAP-TLS",
+        "EAP-TTLS"
+      ],
+      "respuesta": 1,
+      "explicacion": "EAP-FAST\nEAP-FAST (Extensible Authentication Protocol-Flexible Authentication via Secure Tunneling) does not require server-side or client-side digital certificates, making it a popular EAP method for organizations that do not want to deploy and manage digital certificates. Instead of certificates, EAP-FAST uses a shared secret to establish a secure tunnel for authentication, which can be easier to manage and deploy than digital certificates.\nEAP-FAST can detect rogue access points. This is accomplished through the use of mutual authentication, where both the client and the authentication server validate each other's identity before establishing a secure tunnel for transmitting user authentication credentials. Rogue access points that are not part of the secure network infrastructure will not be able to pass this mutual authentication and will be detected by the EAP-FAST solution."
+    },
+    {
+      "pregunta": "An attacker is trying to gain access by installing malware on a website that is known to be visited by the target victims. Which of the following is the attacker MOST likely attempting?",
+      "opciones": [
+        "A spear-phishing attack",
+        "A watering-hole attack",
+        "Typo squatting",
+        "A phishing attack"
+      ],
+      "respuesta": 1,
+      "explicacion": "A watering-hole attackIn a watering-hole attack, the attacker targets a specific group of individuals by compromising a website that they are known to visit. By infecting the website with malware, the attacker aims to exploit the trust the victims have in the website, making it more likely that they will become victims themselves. This technique is similar to predators waiting near a watering hole to attack animals that come to drink.Explanation of each option: A spear-phishing attack: Spear-phishing involves targeted, personalized attacks where the attacker tailors the phishing message to a specific individual or group. While it may involve malware, the focus is on tricking the target into taking specific actions, such as clicking on a malicious link or providing sensitive information.A watering-hole attack: This is the correct answer. In a watering-hole attack, the attacker infects a website that is frequented by the target victims, using it as a trap to compromise their systems.Typo squatting: Typo squatting involves registering domain names that are intentionally similar to legitimate websites but contain typographical errors. It is not directly related to compromising websites with malware to target specific individuals.A phishing attack: Phishing attacks involve tricking individuals into providing sensitive information or taking malicious actions. While phishing attacks can include the use of malware, the term \"phishing\" does not specifically refer to compromising websites that victims are known to visit."
+    },
+    {
+      "pregunta": "The help desk has received calls from users in multiple locations who are unable to access core network services. The network team has identified and turned off the network switches using remote commands. Which of the following actions should the network team take NEXT?",
+      "opciones": [
+        "Disconnect all external network connections from the firewall.",
+        "Send response teams to the network switch locations to perform updates.",
+        "Turn on all the network switches by using the centralized management software.",
+        "Initiate the organization's incident response plan."
+      ],
+      "respuesta": 3,
+      "explicacion": "Initiate the organization's incident response plan.When facing a situation where users in multiple locations are unable to access core network services, and the network team has identified and turned off the network switches, the next appropriate action would be to initiate the organization's incident response plan.Explanation: Disconnect all external network connections from the firewall: While isolating external network connections may be a measure during an incident, it should be done in a coordinated manner as part of the incident response plan. Initiating the incident response plan is the first step.Send response teams to the network switch locations to perform updates: Performing updates may be necessary, but this action should be based on a coordinated plan within the incident response process. Turn on all the network switches by using the centralized management software: Before turning on network switches, it's crucial to understand the cause of the issue and ensure that turning on the switches will not exacerbate the problem. This decision should be part of the incident response plan.Initiate the organization's incident response plan: This is the most appropriate next step. The incident response plan is designed to guide the organization through a systematic process to identify, manage, and resolve incidents. It includes actions such as understanding the scope and impact of the incident, containing and eradicating the threat, and restoring normal operations."
+    },
+    {
+      "pregunta": "A security analyst is reviewing the latest vulnerability scan report for a web server following an incident. The vulnerability report showed no concerning findings. The vulnerability that was used to exploit the server is present in historical vulnerability scan reports, and a patch is available for the vulnerability. Which of the following is the MOST likely cause?",
+      "opciones": [
+        "Security patches failed to install due to a version incompatibility.",
+        "An adversary altered the vulnerability scan reports.",
+        "A zero-day vulnerability was used to exploit the web server.",
+        "The scan reported a false negative for the vulnerability."
+      ],
+      "respuesta": 3,
+      "explicacion": "The scan reported a false negative for the vulnerability.The most likely cause, given the circumstances described, is that the vulnerability scan reported a false negative for the vulnerability that was later exploited.Explanation of each option:Security patches failed to install due to a version incompatibility: This option suggests that security patches failed to install, but it doesn't explain why the vulnerability scan did not detect the unpatched vulnerability. If this were the case, it would be reflected in the vulnerability scan report. An adversary altered the vulnerability scan reports: While this is a possibility, it is less likely than the occurrence of a false negative in the vulnerability scan. Altering vulnerability scan reports would be a sophisticated attack and may leave traces that can be detected.A zero-day vulnerability was used to exploit the web server: A zero-day vulnerability is one that is not known to the vendor or the public, so it would not be present in historical vulnerability scan reports. If a patch is available for the vulnerability, it is not a zero-day vulnerability.The scan reported a false negative for the vulnerability: This is the most likely cause. A false negative occurs when a vulnerability is present, but the scan incorrectly reports it as not being there. In this case, the vulnerability was in historical reports, but the scan did not identify it."
+    },
+    {
+      "pregunta": "While preparing a software inventory report, a security analyst discovers an unauthorized program installed on most of the company’s servers. The program utilizes the same code signing certificate as an application deployed to only the accounting team. After removing the unauthorized program, which of the following mitigations should the analyst implement to BEST secure the server environment?",
+      "opciones": [
+        "Revoke the code signing certificate used by both programs.",
+        "Block all unapproved file hashes from installation.",
+        "Add the accounting application file hash to the allowed list.",
+        "Update the code signing certificate for the approved application."
+      ],
+      "respuesta": 0,
+      "explicacion": "Revoke the code signing certificate used by both programs.The BEST mitigation to secure the server environment after discovering an unauthorized program using the same code signing certificate as an approved application is to revoke the code signing certificate.Explanation of each option:Revoke the code signing certificate used by both programs: Revoking the compromised code signing certificate is crucial to prevent both the unauthorized program and the approved application from being trusted. This ensures that any software signed with that certificate is no longer considered valid.Block all unapproved file hashes from installation: While blocking unapproved file hashes can be a security measure, it may not address the root cause of the issue, which is the compromised code signing certificate. It also has the potential to block legitimate applications if not carefully managed.Add the accounting application file hash to the allowed list: Adding the accounting application's file hash to the allowed list may temporarily allow the approved application but does not address the compromise of the code signing certificate. It's more of a workaround than a comprehensive solution.Update the code signing certificate for the approved application: While updating the code signing certificate for the approved application is a good practice, it may not be sufficient if the compromised certificate is still valid. The key action is to revoke the compromised certificate."
+    },
+    {
+      "pregunta": "A network manager is concerned that business may be negatively impacted if the firewall in its data center goes offline. The manager would like to implement a high availability pair to:",
+      "opciones": [
+        "decrease the mean time between failures.",
+        "remove the single point of failure.",
+        "cut down the mean time to repair.",
+        "reduce the recovery time objective."
+      ],
+      "respuesta": 1,
+      "explicacion": "remove the single point of failure.To address the concern of potential business impact if the firewall in the data center goes offline, the network manager would like to implement a high availability pair to remove the single point of failure.Explanation of each option: Decrease the mean time between failures: This statement refers to increasing the reliability of a system to reduce the average time between failures. However, implementing a high availability pair is more about preventing a single point of failure rather than influencing the frequency of failures.Remove the single point of failure: Implementing a high availability pair helps eliminate a single point of failure by having redundant systems in place. If one system fails, the other can take over, reducing the risk of downtime.Cut down the mean time to repair: This statement is related to reducing the time it takes to repair a system after a failure occurs. While important, it is not the primary goal of implementing a high availability pair. Reduce the recovery time objective: The recovery time objective (RTO) is the targeted duration for restoring a system to normal operation after a failure. While a high availability pair can contribute to reducing downtime, directly focusing on RTO involves additional considerations beyond redundancy."
+    },
+    {
+      "pregunta": "Multiple beaconing activities to a malicious domain have been observed. The malicious domain is hosting malware from various endpoints on the network. Which of the following technologies would be BEST to correlate the activities between the different endpoints?",
+      "opciones": [
+        "Firewall",
+        "SIEM",
+        "IPS",
+        "Protocol analyzer"
+      ],
+      "respuesta": 1,
+      "explicacion": "SIEM (Security Information and Event Management)A SIEM system is designed to collect, analyze, and correlate log and event data from various sources across an organization's IT infrastructure. It can help in identifying patterns and anomalies, making it suitable for correlating activities between different endpoints, including multiple beaconing activities to a malicious domain. SIEM systems play a crucial role in security monitoring and incident detection."
+    },
+    {
+      "pregunta": "Which of the following types of controls is a turnstile?",
+      "opciones": [
+        "Physical",
+        "Detective",
+        "Corrective",
+        "Technical"
+      ],
+      "respuesta": 0,
+      "explicacion": "PhysicalA turnstile is a physical control used to regulate or restrict access to a specific area. It is a physical barrier that allows only one person to pass at a time, typically preventing unauthorized entry."
+    },
+    {
+      "pregunta": "Which of the following scenarios BEST describes a risk reduction technique?",
+      "opciones": [
+        "A security control objective cannot be met through a technical change, so the company purchases insurance and is no longer concerned about losses from data breaches.",
+        "A security control objective cannot be met through a technical change, so the company implements a policy to train users on a more secure method of operation.",
+        "A security control objective cannot be met through a technical change, so the company performs regular audits to determine if violations have occurred.",
+        "A security control objective cannot be met through a technical change, so the Chief Information Officer decides to sign off on the risk."
+      ],
+      "respuesta": 1,
+      "explicacion": "In this scenario, the company recognizes that a technical change alone cannot effectively address the security control objective. Instead, they opt to implement a policy to train users on a more secure method of operation. By providing proper training and education to users, the company aims to reduce the risk associated with the control objective that cannot be met through technical means. This approach focuses on enhancing user awareness, knowledge, and behavior to mitigate potential security risks and improve overall security posture."
+    },
+    {
+      "pregunta": "Which of the following social engineering attacks BEST describes an email that is primarily intended to mislead recipients into forwarding the email to others?",
+      "opciones": [
+        "Hoaxing",
+        "Pharming",
+        "Watering-hole",
+        "Phishing"
+      ],
+      "respuesta": 0,
+      "explicacion": "HoaxingExplanation:Hoaxing is a social engineering attack where the primary intention is to mislead or trick individuals into spreading false information or forwarding deceptive messages. Hoaxes often circulate through emails and other communication channels, and they rely on the recipients' trust and willingness to share information.Other options: Pharming: Pharming is a technique used to redirect website traffic to fraudulent websites. It typically involves DNS poisoning or other means to manipulate the domain name resolution.Watering-hole: Watering-hole attacks involve compromising websites that the targeted individuals are likely to visit. The attackers infect these legitimate websites with malware to exploit the visitors.Phishing: Phishing is a type of social engineering attack where attackers attempt to trick individuals into providing sensitive information, such as usernames, passwords, or financial details, by posing as a trustworthy entity. Phishing emails often contain deceptive links or ask recipients to click on malicious attachments."
+    },
+    {
+      "pregunta": "Employees in the research and development business unit receive extensive training to ensure they understand how to best protect company data. Which of the following is the type of data these employees are most likely to use in day-to-day work activities?",
+      "opciones": [
+        "Encrypted",
+        "Intellectual property",
+        "Critical",
+        "Data in transit"
+      ],
+      "respuesta": 1,
+      "explicacion": "Intellectual property is a type of data that consists of ideas, inventions, designs, or other creative works that have commercial value and are protected by law. Employees in the research and development business unit are most likely to use intellectual property data in their day-to-day work activities, as they are involved in creating new products or services for the company. Intellectual property data needs to be protected from unauthorized use, disclosure, or theft, as it can give the company a competitive advantage in the market. Therefore, these employees receive extensive training to ensure they understand how to best protect this type of data."
+    }
+  ]
+}
