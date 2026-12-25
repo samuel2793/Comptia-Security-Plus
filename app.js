@@ -73,6 +73,8 @@ const menu = document.querySelector("#domainMenu");
 const tocList = document.querySelector("#tocList");
 const content = document.querySelector("#content");
 const searchInput = document.querySelector("#searchInput");
+const toolsMenuButton = document.querySelector("#toolsMenuButton");
+const toolsMenu = document.querySelector("#toolsMenu");
 const epubButton = document.querySelector("#epubButton");
 const printButton = document.querySelector("#printButton");
 const summaryMenuButton = document.querySelector("#summaryMenuButton");
@@ -82,6 +84,7 @@ const menuBackdrop = document.querySelector("#menuBackdrop");
 
 let activeDomain = null;
 let activeLessons = [];
+let activeSummary = null;
 let testBatteries = [];
 let currentTestRun = null;
 let activeTestSelection = null;
@@ -93,6 +96,7 @@ const baseUrl = new URL(".", document.baseURI);
 const OFFICIAL_PASSING_SCORE = 750;
 const OFFICIAL_SCORE_MIN = 100;
 const OFFICIAL_SCORE_MAX = 900;
+const EPUB_COVER_IMAGE = null;
 const TEST_ORIGIN_ORDER = ["oficial", "gpt-2026", "udemy", "github", "otros"];
 const TEST_ORIGIN_LABELS = {
   oficial: "Oficial",
@@ -485,6 +489,27 @@ async function fetchLesson(domain, file) {
   };
 }
 
+function setToolsMenuOpen(isOpen) {
+  if (!toolsMenu || !toolsMenuButton) return;
+  toolsMenu.hidden = !isOpen;
+  toolsMenuButton.setAttribute("aria-expanded", String(isOpen));
+}
+
+function closeToolsMenu() {
+  setToolsMenuOpen(false);
+}
+
+function normalizeSearchText(value) {
+  return String(value || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+function pluralize(count, singular, plural) {
+  return `${count} ${count === 1 ? singular : plural}`;
+}
+
 function cleanupTestListeners() {
   if (testDomainResizeHandler) {
     window.removeEventListener("resize", testDomainResizeHandler);
@@ -496,6 +521,7 @@ async function loadDomain(domainId, updateHash = true, scrollTarget = null) {
   stopOfficialMockTimer();
   cleanupTestListeners();
   officialMockRun = null;
+  activeSummary = null;
   const domain = DOMAINS.find((item) => item.id === domainId) || DOMAINS[0];
 
   activeDomain = domain;
@@ -530,7 +556,7 @@ async function loadDomain(domainId, updateHash = true, scrollTarget = null) {
 
 function renderDomain(domain, lessons) {
   const body = lessons.map((lesson) => `
-    <article id="${lessonId(domain.id, lesson.file)}" class="lesson markdown" data-search="${escapeHtml((titleFromFile(lesson.file) + " " + lesson.markdown).toLowerCase())}">
+    <article id="${lessonId(domain.id, lesson.file)}" class="lesson markdown" data-search="${escapeHtml(normalizeSearchText(titleFromFile(lesson.file) + " " + lesson.markdown))}">
       ${renderMarkdown(lesson.markdown, domain.path)}
     </article>
   `).join("");
@@ -544,12 +570,34 @@ function renderDomain(domain, lessons) {
   `;
 }
 
+function normalizedTextWithMap(text) {
+  let normalized = "";
+  const starts = [];
+  const ends = [];
+
+  for (let i = 0; i < text.length; ) {
+    const codePoint = text.codePointAt(i);
+    const char = String.fromCodePoint(codePoint);
+    const nextIdx = i + char.length;
+    const stripped = char.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    for (let j = 0; j < stripped.length; j += 1) {
+      normalized += stripped[j];
+      starts.push(i);
+      ends.push(nextIdx);
+    }
+    i = nextIdx;
+  }
+
+  return { normalized, starts, ends };
+}
+
 function highlightText(container, query) {
-  if (!query) return;
+  const normQuery = normalizeSearchText(query);
+  if (!normQuery) return 0;
 
   const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
-      if (!node.nodeValue.toLowerCase().includes(query)) return NodeFilter.FILTER_REJECT;
+      if (!normalizeSearchText(node.nodeValue).includes(normQuery)) return NodeFilter.FILTER_REJECT;
       if (node.parentElement.closest("script, style, mark")) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     }
@@ -558,25 +606,31 @@ function highlightText(container, query) {
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
 
+  let matchCount = 0;
   nodes.forEach((node) => {
     const text = node.nodeValue;
-    const lower = text.toLowerCase();
+    const { normalized, starts, ends } = normalizedTextWithMap(text);
     const fragment = document.createDocumentFragment();
-    let start = 0;
-    let match = lower.indexOf(query);
+    let origCursor = 0;
+    let normPos = normalized.indexOf(normQuery);
 
-    while (match !== -1) {
-      fragment.append(document.createTextNode(text.slice(start, match)));
+    while (normPos !== -1) {
+      const origStart = starts[normPos];
+      const origEnd = ends[normPos + normQuery.length - 1];
+      fragment.append(document.createTextNode(text.slice(origCursor, origStart)));
       const mark = document.createElement("mark");
-      mark.textContent = text.slice(match, match + query.length);
+      mark.textContent = text.slice(origStart, origEnd);
       fragment.append(mark);
-      start = match + query.length;
-      match = lower.indexOf(query, start);
+      matchCount += 1;
+      origCursor = origEnd;
+      normPos = normalized.indexOf(normQuery, normPos + normQuery.length);
     }
 
-    fragment.append(document.createTextNode(text.slice(start)));
+    fragment.append(document.createTextNode(text.slice(origCursor)));
     node.parentNode.replaceChild(fragment, node);
   });
+
+  return matchCount;
 }
 
 function filterLessons() {
@@ -585,7 +639,7 @@ function filterLessons() {
   renderDomain(activeDomain, activeLessons);
 
   const rawQuery = searchInput.value.trim();
-  const query = rawQuery.toLowerCase();
+  const query = normalizeSearchText(rawQuery);
   if (!query) return;
 
   let visibleCount = 0;
@@ -594,7 +648,7 @@ function filterLessons() {
     lesson.hidden = !visible;
     if (visible) {
       visibleCount += 1;
-      highlightText(lesson, query);
+      highlightText(lesson, rawQuery);
     }
   });
 
@@ -603,6 +657,39 @@ function filterLessons() {
     if (doc) {
       doc.insertAdjacentHTML("beforeend", `<div class="empty-state">No se encontraron coincidencias para "${escapeHtml(rawQuery)}".</div>`);
     }
+  }
+}
+
+function filterSummary() {
+  if (!activeSummary) return;
+  const mount = document.querySelector("#summaryDocument");
+  if (!mount) return;
+
+  const rawQuery = searchInput.value.trim();
+  const normQuery = normalizeSearchText(rawQuery);
+  mount.innerHTML = `<article class="markdown">${renderMarkdown(activeSummary.markdown, "Resumenes y chuletas")}</article>`;
+
+  if (!normQuery) return;
+
+  const article = mount.querySelector("article");
+  const matches = article ? highlightText(article, rawQuery) : 0;
+
+  if (matches === 0) {
+    mount.innerHTML = `<div class="empty-state">No se encontraron coincidencias para "${escapeHtml(rawQuery)}" en esta chuleta.</div>`;
+    return;
+  }
+
+  mount.insertAdjacentHTML(
+    "afterbegin",
+    `<p class="summary-search-status" role="status">${pluralize(matches, "coincidencia encontrada", "coincidencias encontradas")} para "${escapeHtml(rawQuery)}".</p>`
+  );
+}
+
+function handleSearchInput() {
+  if (activeDomain) {
+    filterLessons();
+  } else if (activeSummary) {
+    filterSummary();
   }
 }
 
@@ -648,9 +735,9 @@ function testOriginFromPath(path) {
   return TEST_ORIGIN_ORDER.includes(origin) ? origin : "otros";
 }
 
-function normalizeBattery(raw, sourceName, group = null, origin = "otros") {
+function normalizeBattery(raw, sourceName, group = null, origin = "otros", domainMap = null) {
   if (!raw || typeof raw !== "object") {
-    throw new Error(`${sourceName}: la bateria no es un objeto JSON valido`);
+    throw new Error(`${sourceName}: la batería no es un objeto JSON válido`);
   }
 
   if (!raw.procedencia || typeof raw.procedencia !== "string") {
@@ -682,7 +769,9 @@ function normalizeBattery(raw, sourceName, group = null, origin = "otros") {
       opciones: opciones.map(String),
       respuesta: question.respuesta ?? question.correcta,
       explicacion: question.explicacion ? String(question.explicacion) : "",
-      dominio: normalizeQuestionDomain(question.dominio ?? question.domain ?? question.dominioId ?? question.domainId)
+      dominio: normalizeQuestionDomain(
+        question.dominio ?? question.domain ?? question.dominioId ?? question.domainId ?? domainMap?.[index]
+      )
     };
 
     const correct = answerIndex(normalized);
@@ -693,6 +782,8 @@ function normalizeBattery(raw, sourceName, group = null, origin = "otros") {
     return normalized;
   });
 
+  const isLegacy601 = /sy0-?601/i.test(sourceName);
+
   return {
     id: sourceName,
     titulo: raw.titulo || sourceName.replace(/\.json$/i, ""),
@@ -700,6 +791,8 @@ function normalizeBattery(raw, sourceName, group = null, origin = "otros") {
     procedencia: raw.procedencia,
     origen: origin,
     grupo: group,
+    versionTag: isLegacy601 ? "Base 601" : "SY0-701",
+    isLegacy601,
     preguntas
   };
 }
@@ -710,8 +803,21 @@ async function fetchJson(path) {
   return response.json();
 }
 
+async function tryFetchJson(path) {
+  try {
+    const response = await fetch(siteUrl(path));
+    if (!response.ok) return null;
+    return await response.json();
+  } catch {
+    return null;
+  }
+}
+
 async function loadTestBatteries() {
-  const manifest = await fetchJson("tests/manifest.json");
+  const [manifest, domainIndex] = await Promise.all([
+    fetchJson("tests/manifest.json"),
+    tryFetchJson("tests/domain-index.json")
+  ]);
   const entries = [];
 
   function pushEntry(file, group = null) {
@@ -777,7 +883,8 @@ async function loadTestBatteries() {
   const batteries = await Promise.all(entries.map(async ({ file, group }) => {
     const path = resolveTestPath(file);
     const raw = await fetchJson(path);
-    return normalizeBattery(raw, path, group, testOriginFromPath(path));
+    const domainMap = domainIndex?.batteries?.[path] || null;
+    return normalizeBattery(raw, path, group, testOriginFromPath(path), domainMap);
   }));
 
   return batteries;
@@ -786,6 +893,7 @@ async function loadTestBatteries() {
 function setTestViewActive(updateHash = true) {
   activeDomain = null;
   activeLessons = [];
+  activeSummary = null;
   document.querySelectorAll(".domain-button").forEach((button) => {
     button.classList.remove("active");
   });
@@ -794,7 +902,7 @@ function setTestViewActive(updateHash = true) {
   tocList.innerHTML = "";
   searchInput.value = "";
   searchInput.disabled = true;
-  searchInput.placeholder = "Busca dentro de un dominio";
+  searchInput.placeholder = "Busca dentro de un dominio o chuleta";
 
   if (updateHash) {
     history.replaceState(null, "", "#tests");
@@ -809,8 +917,8 @@ function setSummaryViewActive(updateHash = true) {
   testMenuButton.classList.remove("active");
   tocList.innerHTML = "";
   searchInput.value = "";
-  searchInput.disabled = true;
-  searchInput.placeholder = "Los resúmenes no necesitan búsqueda";
+  searchInput.disabled = false;
+  searchInput.placeholder = "Buscar en la chuleta actual";
 
   if (updateHash) history.replaceState(null, "", "#resumenes");
 }
@@ -1074,15 +1182,20 @@ async function loadSummary(summaryId = "resumen-dominio-1", updateHash = true) {
   const mount = document.querySelector("#summaryDocument");
   try {
     if (summary.type === "exam") {
+      activeSummary = null;
+      searchInput.disabled = true;
+      searchInput.placeholder = "Búsqueda no disponible en modo simulacro";
       await loadOfficialMock(summary, mount);
     } else {
       const response = await fetch(siteUrl(summary.file));
       if (!response.ok) throw new Error(`No se pudo cargar la chuleta (${response.status})`);
       const markdown = await response.text();
+      activeSummary = { summary, markdown };
       mount.innerHTML = `<article class="markdown">${renderMarkdown(markdown, "Resumenes y chuletas")}</article>`;
     }
     if (updateHash) history.replaceState(null, "", `#${summary.id}`);
   } catch (error) {
+    activeSummary = null;
     mount.innerHTML = `<div class="error-state">${escapeHtml(error.message)}</div>`;
   }
 }
@@ -1119,6 +1232,7 @@ function renderTestHome(errorMessage = "") {
         title: TEST_ORIGIN_LABELS[originId] || originId,
         icon: TEST_ORIGIN_ICONS[originId] || TEST_ORIGIN_ICONS.otros,
         items: [],
+        groups: new Map(),
         questions: 0
       });
     }
@@ -1126,28 +1240,78 @@ function renderTestHome(errorMessage = "") {
     const origin = origins.get(originId);
     origin.items.push({ battery, index });
     origin.questions += battery.preguntas.length;
+
+    const groupId = battery.grupo?.id || `${originId}-general`;
+    const groupTitle = battery.grupo?.titulo || origin.title;
+    if (!origin.groups.has(groupId)) {
+      origin.groups.set(groupId, {
+        id: groupId,
+        title: groupTitle,
+        originId,
+        batteries: [],
+        questions: 0,
+        isLegacy601: false
+      });
+    }
+    const groupEntry = origin.groups.get(groupId);
+    groupEntry.batteries.push({ battery, index });
+    groupEntry.questions += battery.preguntas.length;
+    if (battery.isLegacy601) groupEntry.isLegacy601 = true;
+
     return origins;
   }, new Map());
   const orderedOrigins = [
     ...TEST_ORIGIN_ORDER.filter((origin) => groupedByOrigin.has(origin)).map((origin) => groupedByOrigin.get(origin)),
     ...[...groupedByOrigin.values()].filter((origin) => !TEST_ORIGIN_ORDER.includes(origin.id))
   ];
-  const originControls = orderedOrigins.map((origin) => `
-    <label class="origin-toggle" data-origin="${escapeHtml(origin.id)}">
-      <input type="checkbox" name="testOriginOption" value="${escapeHtml(origin.id)}" ${!activeTestSelection || activeTestSelection.originIds.includes(origin.id) ? "checked" : ""}>
+  const orderedGroups = orderedOrigins.flatMap((origin) => [...origin.groups.values()]);
+  const hasGroupSelection = Array.isArray(activeTestSelection?.groupIds);
+  const originControls = orderedOrigins.map((origin) => {
+    const checked = hasGroupSelection
+      ? [...origin.groups.values()].some((g) => activeTestSelection.groupIds.includes(g.id))
+      : !activeTestSelection || activeTestSelection.originIds.includes(origin.id);
+    return `
+    <label class="origin-toggle${checked ? " active" : ""}" data-origin="${escapeHtml(origin.id)}">
+      <input type="checkbox" name="testOriginOption" value="${escapeHtml(origin.id)}" ${checked ? "checked" : ""}>
       <span class="origin-toggle-icon" aria-hidden="true">${escapeHtml(origin.icon)}</span>
       <span class="origin-toggle-copy">
         <span class="origin-toggle-title">${escapeHtml(origin.title)}</span>
-        <span class="origin-toggle-meta">${origin.items.length} baterías · ${origin.questions} preguntas</span>
+        <span class="origin-toggle-meta">${pluralize(origin.groups.size, "curso", "cursos")} · ${pluralize(origin.items.length, "batería", "baterías")} · ${origin.questions} preguntas</span>
       </span>
       <span class="origin-toggle-check" aria-hidden="true"></span>
     </label>
-  `).join("");
-  const hiddenBatteryInputs = orderedOrigins.flatMap((origin) => (
-    origin.items.map(({ battery, index }) => (
-      `<input type="checkbox" name="testBatteryOption" value="${index}" ${!activeTestSelection || activeTestSelection.batteryIds.includes(battery.id) ? "checked" : ""} hidden data-origin-id="${escapeHtml(origin.id)}">`
-    ))
+  `;
+  }).join("");
+  const groupControls = orderedGroups.map((group) => {
+    const checked = hasGroupSelection
+      ? activeTestSelection.groupIds.includes(group.id)
+      : !activeTestSelection || activeTestSelection.originIds.includes(group.originId);
+    const badgeLabel = group.isLegacy601 ? "Base 601" : "SY0-701";
+    const badgeClass = group.isLegacy601 ? "group-version-badge legacy" : "group-version-badge";
+    return `
+    <label class="group-option${checked ? " active" : ""}" data-group-id="${escapeHtml(group.id)}" data-origin-id="${escapeHtml(group.originId)}" data-legacy="${group.isLegacy601}">
+      <input type="checkbox" name="testGroupOption" value="${escapeHtml(group.id)}" data-origin-id="${escapeHtml(group.originId)}" data-legacy="${group.isLegacy601}" ${checked ? "checked" : ""}>
+      <span class="group-option-copy">
+        <span class="group-option-title">${escapeHtml(group.title)}</span>
+        <span class="group-option-meta">${pluralize(group.batteries.length, "batería", "baterías")} · ${group.questions} preguntas</span>
+      </span>
+      <span class="${badgeClass}">${badgeLabel}</span>
+    </label>
+  `;
+  }).join("");
+  const hiddenBatteryInputs = orderedGroups.flatMap((group) => (
+    group.batteries.map(({ battery, index }) => {
+      const checked = hasGroupSelection
+        ? activeTestSelection.groupIds.includes(group.id)
+        : !activeTestSelection || activeTestSelection.batteryIds.includes(battery.id);
+      return `<input type="checkbox" name="testBatteryOption" value="${index}" ${checked ? "checked" : ""} hidden data-origin-id="${escapeHtml(group.originId)}" data-group-id="${escapeHtml(group.id)}">`;
+    })
   )).join("");
+  const resumeText = currentTestRun
+    ? (currentTestRun.completed
+      ? `Resultado conservado: ${pluralize(currentTestRun.answers.length, "respuesta guardada", "respuestas guardadas")}. Pulsa Reiniciar test para empezar otro intento.`
+      : `Sesión conservada: pregunta ${currentTestRun.position + 1}/${currentTestRun.order.length}, ${pluralize(currentTestRun.answers.length, "respuesta guardada", "respuestas guardadas")}. Pulsa Reiniciar test para empezar de nuevo.`)
+    : "";
 
   content.innerHTML = `
     <div class="test-panel">
@@ -1156,7 +1320,7 @@ function renderTestHome(errorMessage = "") {
           <div class="test-heading">
             <span class="test-kicker">Simulador CompTIA Security+</span>
             <h1>Tests</h1>
-            <p>Practica por dominio y origen. El progreso y las respuestas se conservan al cambiar de sección; puedes consultar el historial.</p>
+            <p>Practica por dominio, origen y curso. El progreso y las respuestas se conservan al cambiar de sección; puedes consultar el historial.</p>
           </div>
 
           <div class="test-selector">
@@ -1166,31 +1330,47 @@ function renderTestHome(errorMessage = "") {
               </select>
             </label>
 
-            <label class="field-label">
+            <div class="field-label">
               Orígenes activos
               <div id="testOriginPicker" class="origin-picker">
                 ${originControls || '<p class="test-meta">No hay orígenes cargados.</p>'}
               </div>
               <div id="testBatteryPicker" class="hidden-battery-picker" aria-hidden="true">${hiddenBatteryInputs}</div>
-            </label>
+            </div>
+
+            ${orderedGroups.length ? `
+            <details id="testGroupPanel" class="group-picker-panel" open>
+              <summary class="group-picker-summary">
+                <span>Cursos / baterías activas</span>
+                <span id="testGroupSummary" class="group-picker-count"></span>
+              </summary>
+              <div class="group-picker-actions">
+                <button id="selectAllGroupsBtn" class="group-action-btn" type="button">Todos</button>
+                <button id="selectNoneGroupsBtn" class="group-action-btn" type="button">Ninguno</button>
+                <button id="selectOnly701Btn" class="group-action-btn" type="button">Solo SY0-701</button>
+              </div>
+              <div id="testGroupPicker" class="group-picker-list">
+                ${groupControls}
+              </div>
+            </details>` : ""}
           </div>
         </section>
 
         ${errorMessage ? `<div class="error-state">${escapeHtml(errorMessage)}</div>` : ""}
-  ${currentTestRun ? `<p class="test-resume-notice" role="status">${currentTestRun.completed ? `Resultado conservado: ${currentTestRun.answers.length} respuestas guardadas. Pulsa Reiniciar test para empezar otro intento.` : `Sesión conservada: pregunta ${currentTestRun.position + 1}/${currentTestRun.order.length}, ${currentTestRun.answers.length} respuestas guardadas. Pulsa Reiniciar test para empezar de nuevo.`}</p>` : ""}
+        ${resumeText ? `<p class="test-resume-notice" role="status">${resumeText}</p>` : ""}
 
         <section class="test-dashboard">
           <div class="test-stat test-stat-emphasis">
-            <span class="test-stat-value">${orderedOrigins.length}</span>
-            <span class="test-stat-label">Orígenes cargados</span>
+            <span id="statOriginsCount" class="test-stat-value">${orderedGroups.length}</span>
+            <span class="test-stat-label">Cursos disponibles</span>
           </div>
           <div class="test-stat">
-            <span class="test-stat-value">${testBatteries.length}</span>
-            <span class="test-stat-label">Baterías disponibles</span>
+            <span id="statBatteriesCount" class="test-stat-value">${testBatteries.length}</span>
+            <span class="test-stat-label">Baterías activas</span>
           </div>
           <div class="test-stat">
-            <span class="test-stat-value">${totalQuestions}</span>
-            <span class="test-stat-label">Preguntas disponibles</span>
+            <span id="statQuestionsCount" class="test-stat-value">${totalQuestions}</span>
+            <span class="test-stat-label">Preguntas activas</span>
           </div>
           <div class="test-stat">
             <span class="test-stat-value">${OFFICIAL_PASSING_SCORE}/${OFFICIAL_SCORE_MAX}</span>
@@ -1206,7 +1386,11 @@ function renderTestHome(errorMessage = "") {
   `;
 
   const originPicker = document.querySelector("#testOriginPicker");
+  const groupPicker = document.querySelector("#testGroupPicker");
   const domainFilter = document.querySelector("#testDomainFilter");
+  const selectAllBtn = document.querySelector("#selectAllGroupsBtn");
+  const selectNoneBtn = document.querySelector("#selectNoneGroupsBtn");
+  const selectOnly701Btn = document.querySelector("#selectOnly701Btn");
 
   cleanupTestListeners();
 
@@ -1214,10 +1398,28 @@ function renderTestHome(errorMessage = "") {
     return [...document.querySelectorAll('input[name="testOriginOption"]')];
   }
 
-  function syncBatterySelectionsFromOrigins() {
+  function groupInputs() {
+    return [...document.querySelectorAll('input[name="testGroupOption"]')];
+  }
+
+  function syncGroupsFromOrigins() {
     const selectedOrigins = new Set(originInputs().filter((input) => input.checked).map((input) => input.value));
-    batteryInputs().forEach((input) => {
+    groupInputs().forEach((input) => {
       input.checked = selectedOrigins.has(input.dataset.originId);
+    });
+  }
+
+  function syncOriginsFromGroups() {
+    const activeOrigins = new Set(groupInputs().filter((input) => input.checked).map((input) => input.dataset.originId));
+    originInputs().forEach((input) => {
+      input.checked = activeOrigins.has(input.value);
+    });
+  }
+
+  function syncBatterySelectionsFromGroups() {
+    const selectedGroups = new Set(groupInputs().filter((input) => input.checked).map((input) => input.value));
+    batteryInputs().forEach((input) => {
+      input.checked = selectedGroups.has(input.dataset.groupId);
     });
   }
 
@@ -1255,34 +1457,76 @@ function renderTestHome(errorMessage = "") {
     domainFilter.value = selectedValue && (counts[selectedValue] || 0) > 0 ? selectedValue : "";
   }
 
-  function updateOriginCards() {
+  function updateSelectionVisuals() {
     originInputs().forEach((input) => {
       input.closest(".origin-toggle")?.classList.toggle("active", input.checked);
     });
+    groupInputs().forEach((input) => {
+      input.closest(".group-option")?.classList.toggle("active", input.checked);
+    });
+    const activeGroupsCount = groupInputs().filter((input) => input.checked).length;
+    const selectedList = selectedBatteries();
+    const selectedQuestionsCount = selectedList.reduce((sum, battery) => sum + battery.preguntas.length, 0);
+    const summaryEl = document.querySelector("#testGroupSummary");
+    if (summaryEl) {
+      summaryEl.textContent = `${activeGroupsCount}/${orderedGroups.length} · ${selectedQuestionsCount} preguntas`;
+    }
+    const statBatteries = document.querySelector("#statBatteriesCount");
+    const statQuestions = document.querySelector("#statQuestionsCount");
+    if (statBatteries) statBatteries.textContent = String(selectedList.length);
+    if (statQuestions) statQuestions.textContent = String(selectedQuestionsCount);
   }
 
-  function applyOriginSelectionChange() {
-    syncBatterySelectionsFromOrigins();
-    updateOriginCards();
+  function applySelectionChange() {
+    syncBatterySelectionsFromGroups();
+    updateSelectionVisuals();
     updateDomainOptions();
     startSelectedBatteries();
   }
 
-  originPicker?.addEventListener("change", applyOriginSelectionChange);
+  originPicker?.addEventListener("change", () => {
+    syncGroupsFromOrigins();
+    applySelectionChange();
+  });
+  groupPicker?.addEventListener("change", () => {
+    syncOriginsFromGroups();
+    applySelectionChange();
+  });
+  selectAllBtn?.addEventListener("click", () => {
+    groupInputs().forEach((input) => {
+      input.checked = true;
+    });
+    syncOriginsFromGroups();
+    applySelectionChange();
+  });
+  selectNoneBtn?.addEventListener("click", () => {
+    groupInputs().forEach((input) => {
+      input.checked = false;
+    });
+    syncOriginsFromGroups();
+    applySelectionChange();
+  });
+  selectOnly701Btn?.addEventListener("click", () => {
+    groupInputs().forEach((input) => {
+      input.checked = input.dataset.legacy !== "true";
+    });
+    syncOriginsFromGroups();
+    applySelectionChange();
+  });
   domainFilter?.addEventListener("change", startSelectedBatteries);
   testDomainResizeHandler = updateDomainOptions;
   window.addEventListener("resize", testDomainResizeHandler);
 
   if (testBatteries.length) {
-    syncBatterySelectionsFromOrigins();
-    updateOriginCards();
+    syncBatterySelectionsFromGroups();
+    updateSelectionVisuals();
     updateDomainOptions();
-        if (currentTestRun) {
-          if (currentTestRun.completed) renderTestResult();
-          else renderCurrentQuestion();
-        } else {
-          startSelectedBatteries();
-        }
+    if (currentTestRun) {
+      if (currentTestRun.completed) renderTestResult();
+      else renderCurrentQuestion();
+    } else {
+      startSelectedBatteries();
+    }
   }
 }
 
@@ -1351,6 +1595,7 @@ function startSelectedBatteries() {
   const domainLabel = TEST_DOMAIN_OPTIONS.find((domain) => domain.id === domainId)?.label || "";
   activeTestSelection = {
     originIds: [...document.querySelectorAll('input[name="testOriginOption"]:checked')].map((input) => input.value),
+    groupIds: [...document.querySelectorAll('input[name="testGroupOption"]:checked')].map((input) => input.value),
     batteryIds: batteries.map((battery) => battery.id),
     domainId
   };
@@ -1887,7 +2132,7 @@ async function buildEpub() {
     }
   ];
 
-  const cover = await tryFetchBinary("portada.jpg");
+  const cover = EPUB_COVER_IMAGE ? await tryFetchBinary(EPUB_COVER_IMAGE) : null;
   if (cover) {
     entries.push({ name: "OEBPS/cover.jpg", data: cover });
   }
@@ -2083,7 +2328,7 @@ function downloadBlob(blob, filename) {
 
 async function downloadEpub() {
   epubButton.disabled = true;
-  epubButton.textContent = "Generando...";
+  epubButton.textContent = "Generando EPUB...";
 
   try {
     const epub = await buildEpub();
@@ -2092,20 +2337,36 @@ async function downloadEpub() {
     content.innerHTML = `<div class="error-state">${escapeHtml(error.message)}</div>`;
   } finally {
     epubButton.disabled = false;
-    epubButton.textContent = "EPUB completo";
+    epubButton.textContent = "Descargar EPUB completo";
+    closeToolsMenu();
   }
 }
 
-searchInput.addEventListener("input", filterLessons);
+searchInput.addEventListener("input", handleSearchInput);
+toolsMenuButton?.addEventListener("click", (event) => {
+  event.stopPropagation();
+  const isOpen = toolsMenu?.hidden ?? true;
+  setToolsMenuOpen(isOpen);
+});
 epubButton.addEventListener("click", downloadEpub);
-printButton.addEventListener("click", () => window.print());
+printButton.addEventListener("click", () => {
+  closeToolsMenu();
+  window.print();
+});
+document.addEventListener("click", (event) => {
+  if (toolsMenu && !toolsMenu.hidden && !event.target.closest(".toolbar-menu")) {
+    closeToolsMenu();
+  }
+});
 summaryMenuButton.addEventListener("click", () => {
   loadSummariesView();
   closeMobileMenu();
+  closeToolsMenu();
 });
 testMenuButton.addEventListener("click", () => {
   loadTestsView();
   closeMobileMenu();
+  closeToolsMenu();
 });
 menuToggle.addEventListener("click", () => {
   setMobileMenuOpen(!document.body.classList.contains("menu-open"));
@@ -2115,7 +2376,10 @@ tocList.addEventListener("click", (event) => {
   if (event.target.closest("a")) closeMobileMenu();
 });
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeMobileMenu();
+  if (event.key === "Escape") {
+    closeMobileMenu();
+    closeToolsMenu();
+  }
 });
 window.addEventListener("resize", () => {
   if (window.innerWidth > 920) closeMobileMenu();

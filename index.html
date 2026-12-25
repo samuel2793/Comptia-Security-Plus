@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>CompTIA Security+ - Dominios</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23c43b43' d='M32 4 8 14v18c0 14 10 24 24 28 14-4 24-14 24-28V14L32 4z'/%3E%3Cpath fill='%23fff' d='M30 22h4v8h8v4h-8v8h-4v-8h-8v-4h8z'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
@@ -29,8 +30,18 @@
             <span class="menu-toggle-lines" aria-hidden="true"></span>
           </button>
           <input id="searchInput" class="search" type="search" placeholder="Buscar en el dominio actual" autocomplete="off">
-          <button id="epubButton" class="action-button" type="button">EPUB completo</button>
-          <button id="printButton" class="action-button" type="button">Imprimir</button>
+          <div class="toolbar-menu">
+            <button id="toolsMenuButton" class="icon-button" type="button" aria-label="Herramientas y exportación" aria-haspopup="menu" aria-expanded="false" aria-controls="toolsMenu" title="Herramientas y exportación">
+              <svg class="icon-gear" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            </button>
+            <div id="toolsMenu" class="tools-dropdown" role="menu" hidden>
+              <button id="epubButton" class="tools-dropdown-item" type="button" role="menuitem">Descargar EPUB completo</button>
+              <button id="printButton" class="tools-dropdown-item" type="button" role="menuitem">Imprimir vista actual</button>
+            </div>
+          </div>
         </div>
 
         <section id="content" class="content-panel" aria-live="polite">

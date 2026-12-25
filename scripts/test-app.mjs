@@ -1,0 +1,504 @@
+import assert from "node:assert/strict";
+import { execFileSync, spawn } from "node:child_process";
+import fs from "node:fs";
+import http from "node:http";
+import os from "node:os";
+import path from "node:path";
+
+const projectRoot = path.resolve(import.meta.dirname, "..");
+
+const MIME_TYPES = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".md": "text/markdown; charset=utf-8",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".svg": "image/svg+xml",
+  ".webp": "image/webp"
+};
+
+function logPass(msg) {
+  console.log(`PASS: ${msg}`);
+}
+
+function runSyntaxAndStaticChecks() {
+  for (const rel of ["app.js", "scripts/prepare-capacitor-web.js", "scripts/classify-test-domains.mjs"]) {
+    execFileSync(process.execPath, ["--check", path.join(projectRoot, rel)], { stdio: "pipe" });
+  }
+  logPass("Syntax check (node --check) for app.js and scripts");
+
+  const manifest = JSON.parse(fs.readFileSync(path.join(projectRoot, "tests/manifest.json"), "utf8"));
+  const domainIndex = JSON.parse(fs.readFileSync(path.join(projectRoot, "tests/domain-index.json"), "utf8"));
+
+  const allFiles = [];
+  for (const group of manifest.grupos) {
+    for (const file of group.baterias) allFiles.push(file);
+  }
+  assert.equal(allFiles.length, 40, `Expected 40 batteries, got ${allFiles.length}`);
+
+  const domainCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  let totalQuestions = 0;
+  for (const file of allFiles) {
+    const raw = JSON.parse(fs.readFileSync(path.join(projectRoot, file), "utf8"));
+    const mapped = domainIndex.batteries[file];
+    assert.ok(Array.isArray(mapped), `Missing domain index entry for ${file}`);
+    assert.equal(mapped.length, raw.preguntas.length, `Domain index length mismatch for ${file}`);
+    for (const d of mapped) {
+      assert.ok([1, 2, 3, 4, 5].includes(d), `Invalid domain value ${d} in ${file}`);
+      domainCounts[d] += 1;
+      totalQuestions += 1;
+    }
+  }
+  assert.equal(totalQuestions, 3707, `Expected 3707 questions, got ${totalQuestions}`);
+  for (const d of [1, 2, 3, 4, 5]) {
+    assert.ok(domainCounts[d] > 0, `Domain ${d} has 0 classified questions`);
+  }
+  logPass(`Static test index check (${totalQuestions} questions across ${allFiles.length} batteries: D1=${domainCounts[1]}, D2=${domainCounts[2]}, D3=${domainCounts[3]}, D4=${domainCounts[4]}, D5=${domainCounts[5]})`);
+
+  return { manifest, domainCounts, totalQuestions, allFiles };
+}
+
+function startStaticServer() {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const reqPath = decodeURIComponent((req.url || "/").split("?")[0]);
+      const relative = reqPath === "/" ? "index.html" : reqPath.replace(/^\/+/, "");
+      const fullPath = path.resolve(projectRoot, relative);
+      if (!fullPath.startsWith(projectRoot + path.sep) && fullPath !== projectRoot) {
+        res.writeHead(403);
+        res.end("Forbidden");
+        return;
+      }
+      if (!fs.existsSync(fullPath) || fs.statSync(fullPath).isDirectory()) {
+        res.writeHead(404);
+        res.end("Not found");
+        return;
+      }
+      const ext = path.extname(fullPath).toLowerCase();
+      res.writeHead(200, { "Content-Type": MIME_TYPES[ext] || "application/octet-stream" });
+      fs.createReadStream(fullPath).pipe(res);
+    });
+    server.listen(0, "127.0.0.1", () => {
+      const addr = server.address();
+      resolve({ server, baseUrl: `http://127.0.0.1:${addr.port}` });
+    });
+  });
+}
+
+async function runHttpChecks(baseUrl, allFiles) {
+  const staticTargets = [
+    "/",
+    "/index.html",
+    "/app.js",
+    "/styles.css",
+    "/tests/manifest.json",
+    "/tests/domain-index.json",
+    ...allFiles.map((f) => "/" + f)
+  ];
+  for (const d of fs.readdirSync(projectRoot)) {
+    const full = path.join(projectRoot, d);
+    if (fs.statSync(full).isDirectory() && (d.startsWith("Dominio ") || d === "Resumenes y chuletas")) {
+      for (const fn of fs.readdirSync(full)) {
+        if (fn.endsWith(".md")) staticTargets.push(`/${d}/${fn}`);
+      }
+    }
+  }
+  for (const target of staticTargets) {
+    const encoded = target.split("/").map(encodeURIComponent).join("/");
+    const res = await fetch(`${baseUrl}${encoded}`);
+    assert.equal(res.status, 200, `Expected HTTP 200 for ${target}, got ${res.status}`);
+  }
+  logPass(`HTTP 200 verified for all ${staticTargets.length} web, domain, summary, and test assets`);
+}
+
+function findChromiumBinary() {
+  const cacheDir = path.join(os.homedir(), ".cache", "ms-playwright");
+  if (fs.existsSync(cacheDir)) {
+    const candidates = fs.readdirSync(cacheDir)
+      .filter((name) => name.startsWith("chromium-"))
+      .sort()
+      .reverse();
+    for (const dir of candidates) {
+      const bin = path.join(cacheDir, dir, "chrome-linux64", "chrome");
+      if (fs.existsSync(bin)) return bin;
+    }
+  }
+  for (const bin of ["/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome"]) {
+    if (fs.existsSync(bin)) return bin;
+  }
+  return null;
+}
+
+class CdpClient {
+  constructor(wsUrl) {
+    this.ws = new WebSocket(wsUrl);
+    this.nextId = 1;
+    this.pending = new Map();
+    this.events = [];
+  }
+
+  async connect() {
+    await new Promise((resolve, reject) => {
+      this.ws.addEventListener("open", resolve, { once: true });
+      this.ws.addEventListener("error", reject, { once: true });
+    });
+    this.ws.addEventListener("message", (event) => {
+      const msg = JSON.parse(String(event.data));
+      if (msg.id && this.pending.has(msg.id)) {
+        const { resolve, reject } = this.pending.get(msg.id);
+        this.pending.delete(msg.id);
+        if (msg.error) reject(new Error(msg.error.message));
+        else resolve(msg.result);
+      } else if (msg.method) {
+        this.events.push(msg);
+      }
+    });
+  }
+
+  send(method, params = {}) {
+    const id = this.nextId++;
+    this.ws.send(JSON.stringify({ id, method, params }));
+    return new Promise((resolve, reject) => {
+      this.pending.set(id, { resolve, reject });
+    });
+  }
+
+  async eval(expression) {
+    const res = await this.send("Runtime.evaluate", {
+      expression,
+      awaitPromise: true,
+      returnByValue: true
+    });
+    if (res.exceptionDetails) {
+      throw new Error(`Page eval error: ${res.exceptionDetails.text} ${res.exceptionDetails.exception?.description || ""}`);
+    }
+    return res.result?.value;
+  }
+
+  async waitFor(expression, timeoutMs = 10000, label = expression) {
+    const start = Date.now();
+    while (Date.now() - start < timeoutMs) {
+      if (await this.eval(`Boolean(${expression})`)) return;
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    throw new Error(`Timeout waiting for: ${label}`);
+  }
+
+  close() {
+    try { this.ws.close(); } catch {}
+  }
+}
+
+function validateEpubWithPython(epubBuffer) {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "secplus-epub-"));
+  const epubPath = path.join(tmpDir, "download.epub");
+  fs.writeFileSync(epubPath, epubBuffer);
+  try {
+    const script = `
+import sys, zipfile, xml.etree.ElementTree as ET
+with zipfile.ZipFile(sys.argv[1], "r") as zf:
+    infos = zf.infolist()
+    assert infos[0].filename == "mimetype", infos[0].filename
+    assert infos[0].compress_type == zipfile.ZIP_STORED, infos[0].compress_type
+    assert zf.read("mimetype") == b"application/epub+zip"
+    names = set(zf.namelist())
+    for req in ["META-INF/container.xml", "OEBPS/content.opf", "OEBPS/nav.xhtml", "OEBPS/toc.ncx", "OEBPS/cover.xhtml", "OEBPS/styles.css"] + [f"OEBPS/chapter-0{i}.xhtml" for i in range(1, 6)]:
+        assert req in names, f"Missing {req}"
+    assert "OEBPS/cover.jpg" not in names
+    xml_count = 0
+    for name in sorted(names):
+        data = zf.read(name)
+        if name.endswith((".xml", ".xhtml", ".opf", ".ncx")):
+            ET.fromstring(data)
+            xml_count += 1
+        if not name.endswith((".png", ".jpg", ".jpeg", ".gif", ".webp")):
+            assert "isc2" not in data.decode("utf-8").lower(), f"isc2 found in {name}"
+    print(f"OK:{xml_count}")
+`;
+    const out = execFileSync("python3", ["-c", script, epubPath], { encoding: "utf8" }).trim();
+    assert.ok(out.startsWith("OK:"), `EPUB validation failed: ${out}`);
+    return Number(out.split(":")[1]);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
+async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
+  const chromeBin = findChromiumBinary();
+  assert.ok(chromeBin, "No Chromium binary found for headless E2E tests");
+
+  const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), "secplus-chrome-"));
+  const chrome = spawn(
+    chromeBin,
+    [
+      "--headless=new",
+      "--no-sandbox",
+      "--disable-gpu",
+      "--disable-dev-shm-usage",
+      "--disable-crash-reporter",
+      "--disable-breakpad",
+      "--remote-debugging-port=0",
+      `--user-data-dir=${profileDir}`,
+      "about:blank"
+    ],
+    {
+      stdio: ["ignore", "pipe", "pipe"],
+      env: { ...process.env, HOME: profileDir, XDG_CONFIG_HOME: profileDir }
+    }
+  );
+
+  let stderrBuf = "";
+  const debugPort = await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`Chromium startup timeout:\n${stderrBuf}`)), 15000);
+    const onData = (chunk) => {
+      stderrBuf += chunk.toString("utf8");
+      const m = stderrBuf.match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)\//);
+      if (m) {
+        clearTimeout(timer);
+        resolve(Number(m[1]));
+      }
+    };
+    chrome.stderr.on("data", onData);
+    chrome.once("exit", (code) => {
+      clearTimeout(timer);
+      reject(new Error(`Chromium exited early (${code}):\n${stderrBuf}`));
+    });
+  });
+
+  let cdp;
+  try {
+    const targetsRes = await fetch(`http://127.0.0.1:${debugPort}/json/list`);
+    const targets = await targetsRes.json();
+    const pageTarget = targets.find((t) => t.type === "page") || targets[0];
+    cdp = new CdpClient(pageTarget.webSocketDebuggerUrl);
+    await cdp.connect();
+    await cdp.send("Runtime.enable");
+    await cdp.send("Log.enable");
+    await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+
+    // Navigate to app
+    await cdp.send("Page.navigate", { url: `${baseUrl}/` });
+    await cdp.waitFor('document.querySelectorAll(".lesson").length === 4', 10000, "Initial Dominio 1 load");
+
+    // 1. All 5 domains load cleanly
+    const expectedLessons = { "dominio-1": 4, "dominio-2": 5, "dominio-3": 4, "dominio-4": 9, "dominio-5": 6 };
+    for (const [domainId, count] of Object.entries(expectedLessons)) {
+      await cdp.eval(`document.querySelector('[data-domain="${domainId}"]').click()`);
+      await cdp.waitFor(`document.querySelectorAll(".lesson").length === ${count} && document.querySelector(".domain-header h1")`, 10000, `${domainId} render`);
+      const tocCount = await cdp.eval('document.querySelectorAll("#tocList li").length');
+      assert.equal(tocCount, count, `Expected ${count} TOC entries for ${domainId}, got ${tocCount}`);
+    }
+    logPass("All 5 domains (28 lessons + TOC) loaded and rendered in Chromium");
+
+    // 2. Search in Dominio 1 (with accents, without accents, no matches, clear)
+    await cdp.eval('document.querySelector(\'[data-domain="dominio-1"]\').click()');
+    await cdp.waitFor('document.querySelectorAll(".lesson").length === 4', 10000, "Reload Dominio 1");
+
+    const setSearch = async (value) => {
+      await cdp.eval(`(() => { const el = document.querySelector("#searchInput"); el.value = ${JSON.stringify(value)}; el.dispatchEvent(new Event("input", { bubbles: true })); })()`);
+    };
+
+    await setSearch("criptografía");
+    const accentedMarks = await cdp.eval('document.querySelectorAll(".lesson:not([hidden]) mark").length');
+    assert.ok(accentedMarks > 0, "Expected <mark> highlights for 'criptografía'");
+
+    await setSearch("criptografia");
+    const unaccentedInfo = await cdp.eval('({ marks: document.querySelectorAll(".lesson:not([hidden]) mark").length, first: document.querySelector(".lesson:not([hidden]) mark")?.textContent || "" })');
+    assert.ok(unaccentedInfo.marks > 0, "Expected <mark> highlights for accent-free 'criptografia'");
+    assert.ok(/criptograf/i.test(unaccentedInfo.first), `Unexpected highlight text: ${unaccentedInfo.first}`);
+
+    await setSearch("zzzznoexiste999");
+    const noMatchState = await cdp.eval('({ visible: document.querySelectorAll(".lesson:not([hidden])").length, empty: document.querySelector(".document .empty-state")?.textContent || "" })');
+    assert.equal(noMatchState.visible, 0, "Expected 0 visible lessons for non-existent search");
+    assert.ok(noMatchState.empty.includes("No se encontraron coincidencias"), `Missing empty-state message: ${noMatchState.empty}`);
+
+    await setSearch("");
+    const restoredLessons = await cdp.eval('document.querySelectorAll(".lesson:not([hidden])").length');
+    assert.equal(restoredLessons, 4, "Expected all 4 lessons restored after clearing search");
+    logPass("Domain search verified (accented, accent-free, no matches, clear)");
+
+    // 3. Summaries view + Search in summaries
+    await cdp.eval('document.querySelector("#summaryMenuButton").click()');
+    await cdp.waitFor('document.querySelectorAll("[data-summary]").length === 5 && document.querySelector("#summaryDocument .markdown")', 10000, "Summaries view");
+
+    for (let i = 1; i <= 5; i += 1) {
+      await cdp.eval(`document.querySelector('[data-summary="resumen-dominio-${i}"]').click()`);
+      await cdp.waitFor(`document.querySelector('[data-summary="resumen-dominio-${i}"].active') && document.querySelector("#summaryDocument .markdown")`, 10000, `Summary ${i}`);
+    }
+    const summarySearchEnabled = await cdp.eval('!document.querySelector("#searchInput").disabled');
+    assert.equal(summarySearchEnabled, true, "Search input should be enabled in Summaries view");
+
+    await cdp.eval('document.querySelector(\'[data-summary="resumen-dominio-4"]\').click()');
+    await cdp.waitFor('document.querySelector(\'[data-summary="resumen-dominio-4"].active\') && document.querySelector("#summaryDocument .markdown")', 10000, "Summary 4 active");
+    await setSearch("autenticacion");
+    const summaryMarks = await cdp.eval('document.querySelectorAll("#summaryDocument mark").length');
+    assert.ok(summaryMarks > 0, "Expected <mark> highlights for 'autenticacion' in Dominio 4 summary");
+
+    await setSearch("zzzznoexiste999");
+    const summaryEmpty = await cdp.eval('document.querySelector("#summaryDocument .empty-state")?.textContent || ""');
+    assert.ok(summaryEmpty.includes("No se encontraron coincidencias"), `Expected summary empty state, got: ${summaryEmpty}`);
+
+    await setSearch("");
+    const summaryRestored = await cdp.eval('Boolean(document.querySelector("#summaryDocument .markdown"))');
+    assert.equal(summaryRestored, true, "Expected summary markdown restored after clearing search");
+    logPass("All 5 summaries loaded and accent-insensitive summary search verified");
+
+    // 4. Gear menu dropdown (desktop + mobile) + Print + EPUB export
+    await cdp.eval(`(() => {
+      window.__printCalls = 0;
+      window.print = () => { window.__printCalls += 1; };
+      window.__lastBlob = null;
+      const origCreate = URL.createObjectURL.bind(URL);
+      URL.createObjectURL = (blob) => { window.__lastBlob = blob; return origCreate(blob); };
+    })()`);
+
+    // Desktop visibility & interactions
+    const gearVisibleDesktop = await cdp.eval('document.querySelector("#toolsMenuButton").offsetWidth > 0');
+    assert.equal(gearVisibleDesktop, true, "Gear button must be visible on desktop");
+
+    await cdp.eval('document.querySelector("#toolsMenuButton").click()');
+    assert.equal(await cdp.eval('!document.querySelector("#toolsMenu").hidden && document.querySelector("#toolsMenuButton").getAttribute("aria-expanded") === "true"'), true, "Gear dropdown should open");
+
+    await cdp.eval('document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }))');
+    assert.equal(await cdp.eval('document.querySelector("#toolsMenu").hidden && document.querySelector("#toolsMenuButton").getAttribute("aria-expanded") === "false"'), true, "Escape should close gear dropdown");
+
+    await cdp.eval('document.querySelector("#toolsMenuButton").click()');
+    await cdp.eval('document.querySelector(".content-panel").click()');
+    assert.equal(await cdp.eval('document.querySelector("#toolsMenu").hidden'), true, "Outside click should close gear dropdown");
+
+    // Print action
+    await cdp.eval('document.querySelector("#toolsMenuButton").click()');
+    await cdp.eval('document.querySelector("#printButton").click()');
+    assert.equal(await cdp.eval('window.__printCalls'), 1, "Print button should call window.print()");
+    assert.equal(await cdp.eval('document.querySelector("#toolsMenu").hidden'), true, "Print should close gear dropdown");
+
+    // EPUB generation & real ZIP/XML validation
+    await cdp.eval('document.querySelector("#toolsMenuButton").click()');
+    await cdp.eval('document.querySelector("#epubButton").click()');
+    await cdp.waitFor('Boolean(window.__lastBlob) && !document.querySelector("#epubButton").disabled', 15000, "EPUB generation");
+    const epubBase64 = await cdp.eval(`(async () => {
+      const buf = new Uint8Array(await window.__lastBlob.arrayBuffer());
+      let bin = "";
+      for (let i = 0; i < buf.length; i += 0x8000) {
+        bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+      }
+      return btoa(bin);
+    })()`);
+    const epubBuffer = Buffer.from(epubBase64, "base64");
+    assert.equal(epubBuffer[0], 0x50);
+    assert.equal(epubBuffer[1], 0x4b);
+    const xmlCount = validateEpubWithPython(epubBuffer);
+    assert.equal(await cdp.eval('document.querySelector("#toolsMenu").hidden'), true, "EPUB download should close gear dropdown");
+
+    // Mobile viewport check (390x844)
+    await cdp.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+    await new Promise((r) => setTimeout(r, 100));
+    const gearVisibleMobile = await cdp.eval('document.querySelector("#toolsMenuButton").offsetWidth > 0');
+    assert.equal(gearVisibleMobile, true, "Gear button must remain visible on mobile (390x844)");
+    await cdp.eval('document.querySelector("#toolsMenuButton").click()');
+    const mobileMenuItemsVisible = await cdp.eval('document.querySelector("#epubButton").offsetWidth > 0 && document.querySelector("#printButton").offsetWidth > 0');
+    assert.equal(mobileMenuItemsVisible, true, "EPUB and Print items must be visible inside gear menu on mobile");
+    await cdp.eval('document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }))');
+    await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+    logPass(`Gear dropdown (desktop + mobile), Print hook, and live EPUB export verified (${epubBuffer.length} bytes, ${xmlCount} valid XML files)`);
+
+    // 5. Tests view: domain counts, filtering, course groups, Solo SY0-701, answering, grammar, restart
+    await cdp.eval('document.querySelector("#testMenuButton").click()');
+    await cdp.waitFor('document.querySelector("#testMount .question-card") && document.querySelectorAll("#testDomainFilter option").length === 6', 15000, "Tests view load");
+
+    const options = await cdp.eval('[...document.querySelectorAll("#testDomainFilter option")].map((o) => ({ value: o.value, text: o.textContent.trim(), disabled: o.disabled }))');
+    assert.ok(options[0].text.includes(`(${expectedTotal})`), `Expected total (${expectedTotal}) in first option, got: ${options[0].text}`);
+    for (let d = 1; d <= 5; d += 1) {
+      const opt = options.find((o) => o.value === `dominio-${d}`);
+      assert.ok(opt && !opt.disabled, `Expected dominio-${d} enabled`);
+      assert.ok(opt.text.includes(`(${expectedDomainCounts[d]})`), `Expected dominio-${d} count (${expectedDomainCounts[d]}), got: ${opt.text}`);
+    }
+
+    // Filter by dominio-1
+    await cdp.eval(`(() => { const s = document.querySelector("#testDomainFilter"); s.value = "dominio-1"; s.dispatchEvent(new Event("change", { bubbles: true })); })()`);
+    const d1Badge = await cdp.eval('document.querySelector(".test-statusbar .test-badge")?.textContent.trim() || ""');
+    assert.equal(d1Badge, `Pregunta 1/${expectedDomainCounts[1]}`, `Unexpected D1 badge: ${d1Badge}`);
+
+    // Reset to all domains & test Solo SY0-701
+    await cdp.eval(`(() => { const s = document.querySelector("#testDomainFilter"); s.value = ""; s.dispatchEvent(new Event("change", { bubbles: true })); })()`);
+    await cdp.eval('document.querySelector("#selectOnly701Btn").click()');
+    const after701 = await cdp.eval('({ totalText: document.querySelector("#statQuestionsCount")?.textContent, legacyChecked: [...document.querySelectorAll(\'input[name="testGroupOption"][data-legacy="true"]:checked\')].length, allGroups: document.querySelectorAll(\'input[name="testGroupOption"]\').length, checkedGroups: document.querySelectorAll(\'input[name="testGroupOption"]:checked\').length })');
+    assert.equal(after701.legacyChecked, 0, "Solo SY0-701 should uncheck legacy 601 groups");
+    assert.equal(Number(after701.totalText), expectedTotal - 256, `Expected 3451 questions after excluding 256 SY0-601, got ${after701.totalText}`);
+
+    // None -> empty state
+    await cdp.eval('document.querySelector("#selectNoneGroupsBtn").click()');
+    const noneEmpty = await cdp.eval('document.querySelector("#testMount .empty-state")?.textContent || ""');
+    assert.ok(noneEmpty.includes("Selecciona al menos una batería"), `Expected empty state when no groups selected, got: ${noneEmpty}`);
+
+    // All -> restored
+    await cdp.eval('document.querySelector("#selectAllGroupsBtn").click()');
+    const allRestored = await cdp.eval('document.querySelector("#statQuestionsCount")?.textContent');
+    assert.equal(Number(allRestored), expectedTotal, "Select All should restore 3707 questions");
+
+    // Answer 1 question -> verify feedback + singular resume notice across navigation
+    await cdp.eval('document.querySelector(\'input[name="currentQuestion"]\').click()');
+    await cdp.waitFor('Boolean(document.querySelector(".question-feedback"))', 5000, "Answer feedback");
+
+    await cdp.eval('document.querySelector(\'[data-domain="dominio-1"]\').click()');
+    await cdp.waitFor('document.querySelectorAll(".lesson").length === 4', 10000, "Navigate back to Dominio 1");
+    await cdp.eval('document.querySelector("#testMenuButton").click()');
+    await cdp.waitFor('Boolean(document.querySelector(".test-resume-notice"))', 10000, "Resume notice after returning to Tests");
+    const resumeNotice = await cdp.eval('document.querySelector(".test-resume-notice").textContent');
+    assert.ok(resumeNotice.includes("1 respuesta guardada"), `Expected singular '1 respuesta guardada', got: ${resumeNotice}`);
+    assert.ok(!resumeNotice.includes("1 respuestas guardadas"), "Should not contain plural typo");
+
+    // Restart test
+    await cdp.eval('document.querySelector("#restartTestButton").click()');
+    const afterRestart = await cdp.eval('document.querySelector(".test-statusbar .test-badge")?.textContent.trim() || ""');
+    assert.equal(afterRestart, `Pregunta 1/${expectedTotal}`, `Unexpected badge after restart: ${afterRestart}`);
+    logPass("Tests view verified (domain counts, D1 filter, Solo SY0-701, None/All, answer, singular notice, restart)");
+
+    // Ensure zero console/runtime errors
+    const errors = cdp.events.filter((e) =>
+      e.method === "Runtime.exceptionThrown" ||
+      (e.method === "Log.entryAdded" && e.params?.entry?.level === "error")
+    );
+    assert.equal(errors.length, 0, `Browser runtime/console errors detected: ${JSON.stringify(errors, null, 2)}`);
+    logPass("Zero browser console or runtime errors");
+  } finally {
+    if (cdp) cdp.close();
+    chrome.kill("SIGTERM");
+    fs.rmSync(profileDir, { recursive: true, force: true });
+  }
+}
+
+function verifyWwwOutput() {
+  const wwwRoot = path.join(projectRoot, "www");
+  if (!fs.existsSync(wwwRoot)) {
+    throw new Error("www/ directory missing — run `npm run sync:android` first");
+  }
+  for (const rel of ["index.html", "app.js", "styles.css", "tests/manifest.json", "tests/domain-index.json"]) {
+    assert.ok(fs.existsSync(path.join(wwwRoot, rel)), `Missing in www/: ${rel}`);
+    const srcContent = fs.readFileSync(path.join(projectRoot, rel));
+    const wwwContent = fs.readFileSync(path.join(wwwRoot, rel));
+    assert.ok(srcContent.equals(wwwContent), `www/${rel} is out of sync with root`);
+  }
+  logPass("www/ matches root source files (index.html, app.js, styles.css, tests/manifest.json, tests/domain-index.json)");
+}
+
+async function main() {
+  const { domainCounts, totalQuestions, allFiles } = runSyntaxAndStaticChecks();
+  const { server, baseUrl } = await startStaticServer();
+  try {
+    await runHttpChecks(baseUrl, allFiles);
+    await runBrowserTests(baseUrl, domainCounts, totalQuestions);
+  } finally {
+    server.close();
+  }
+  verifyWwwOutput();
+  console.log("\nALL TESTS PASSED (100%)");
+}
+
+main().catch((error) => {
+  console.error("\nTEST FAILED:", error.message);
+  process.exit(1);
+});
