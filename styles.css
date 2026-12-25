@@ -3432,6 +3432,230 @@
         }
       }
 
+      .search-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .search-bar .search {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .search-scope-btn {
+        flex: none;
+        min-height: 42px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #ffffff;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 0.84rem;
+        font-weight: 700;
+        padding: 0 12px;
+        transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+      }
+
+      .search-scope-btn:hover,
+      .search-scope-btn:focus-visible {
+        border-color: var(--accent);
+        color: var(--accent-strong);
+        outline: none;
+      }
+
+      .search-scope-btn[aria-pressed="true"],
+      .search-scope-btn.active {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .search-scope-btn[hidden] {
+        display: none;
+      }
+
+      .summary-search-status {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .search-nav-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex: none;
+      }
+
+      .search-nav-btn {
+        min-height: 28px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #ffffff;
+        color: var(--accent-strong);
+        cursor: pointer;
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 0 9px;
+      }
+
+      .search-nav-btn:hover,
+      .search-nav-btn:focus-visible {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #ffffff;
+        outline: none;
+      }
+
+      .search-nav-counter {
+        min-width: 44px;
+        color: var(--text);
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      mark.is-current-mark {
+        background: #f08c2e;
+        color: #ffffff;
+        box-shadow: 0 0 0 2px rgba(196, 59, 67, 0.35);
+      }
+
+      .global-search-panel {
+        padding: 26px 34px 40px;
+      }
+
+      .global-search-header {
+        margin-bottom: 18px;
+      }
+
+      .global-search-header h1 {
+        margin: 0 0 6px;
+        font-size: 1.75rem;
+      }
+
+      .global-search-header p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .global-search-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .global-result-card {
+        display: grid;
+        gap: 6px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #ffffff;
+        color: var(--text);
+        cursor: pointer;
+        padding: 14px 16px;
+        text-align: left;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .global-result-card:hover,
+      .global-result-card:focus-visible {
+        border-color: var(--accent);
+        box-shadow: 0 6px 18px rgba(54, 26, 28, 0.08);
+        outline: none;
+      }
+
+      .global-result-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .global-result-badge {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--panel-soft);
+        color: var(--accent-strong);
+        font-size: 0.72rem;
+        font-weight: 800;
+        padding: 2px 9px;
+      }
+
+      .global-result-badge.is-summary {
+        border-color: #9db4dc;
+        background: #f0f5ff;
+        color: #34558b;
+      }
+
+      .global-result-count {
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .global-result-title {
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--text);
+      }
+
+      .global-result-snippet {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.45;
+      }
+
+      .mock-resume-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin: 0 0 18px;
+        border: 1px solid var(--accent);
+        border-left-width: 5px;
+        border-radius: 8px;
+        background: var(--panel-soft);
+        padding: 14px 16px;
+      }
+
+      .mock-resume-meta {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .mock-resume-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      @media (max-width: 560px) {
+        .search-bar {
+          gap: 6px;
+        }
+
+        .search-scope-btn {
+          min-height: 40px;
+          padding: 0 9px;
+          font-size: 0.78rem;
+        }
+
+        .global-search-panel {
+          padding: 18px 14px 28px;
+        }
+      }
+
       @media print {
         .sidebar,
         .menu-toggle,

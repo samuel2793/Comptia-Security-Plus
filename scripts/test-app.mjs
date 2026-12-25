@@ -28,7 +28,9 @@ function runSyntaxAndStaticChecks() {
   for (const rel of ["app.js", "pbq.js", "glossary.js", "boundary.js", "mock-exam.js", "scripts/prepare-capacitor-web.js", "scripts/classify-test-domains.mjs"]) {
     execFileSync(process.execPath, ["--check", path.join(projectRoot, rel)], { stdio: "pipe" });
   }
-  logPass("Syntax check (node --check) for app.js, pbq.js, glossary.js, boundary.js, mock-exam.js, and scripts");
+  const appJsSource = fs.readFileSync(path.join(projectRoot, "app.js"), "utf8");
+  assert.ok(!appJsSource.includes("renderOfficialMockIntro") && !appJsSource.includes("officialMockRun"), "Legacy mock exam code should be removed from app.js");
+  logPass("Syntax check (node --check) + zero legacy mock code in app.js");
 
   const manifest = JSON.parse(fs.readFileSync(path.join(projectRoot, "tests/manifest.json"), "utf8"));
   const domainIndex = JSON.parse(fs.readFileSync(path.join(projectRoot, "tests/domain-index.json"), "utf8"));
@@ -341,10 +343,37 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     assert.ok(accentedMarks > 0, "Expected <mark> highlights for 'criptografía'");
 
     await setSearch("criptografia");
-    const unaccentedInfo = await cdp.eval('({ marks: document.querySelectorAll(".lesson:not([hidden]) mark").length, first: document.querySelector(".lesson:not([hidden]) mark")?.textContent || "", status: document.querySelector(".document .summary-search-status")?.textContent || "" })');
-    assert.ok(unaccentedInfo.marks > 0, "Expected <mark> highlights for accent-free 'criptografia'");
+    const unaccentedInfo = await cdp.eval('({ marks: document.querySelectorAll(".lesson:not([hidden]) mark").length, first: document.querySelector(".lesson:not([hidden]) mark")?.textContent || "", status: document.querySelector(".document .summary-search-status")?.textContent || "", counter: document.querySelector("#searchMarkCounter")?.textContent || "" })');
+    assert.ok(unaccentedInfo.marks > 1, "Expected multiple <mark> highlights for accent-free 'criptografia'");
     assert.ok(/criptograf/i.test(unaccentedInfo.first), `Unexpected highlight text: ${unaccentedInfo.first}`);
     assert.ok(unaccentedInfo.status.includes("coincidencia"), `Expected search status banner, got: ${unaccentedInfo.status}`);
+    assert.equal(unaccentedInfo.counter, `1/${unaccentedInfo.marks}`, `Expected initial mark counter 1/${unaccentedInfo.marks}, got ${unaccentedInfo.counter}`);
+    await cdp.eval('document.querySelector("#searchNextMarkBtn").click()');
+    const afterNext = await cdp.eval('({ counter: document.querySelector("#searchMarkCounter")?.textContent || "", activeCount: document.querySelectorAll("mark.is-current-mark").length })');
+    assert.equal(afterNext.counter, `2/${unaccentedInfo.marks}`, `Expected mark counter 2/${unaccentedInfo.marks}, got ${afterNext.counter}`);
+    assert.equal(afterNext.activeCount, 1, "Expected exactly 1 active mark");
+    await cdp.eval('document.querySelector("#searchPrevMarkBtn").click()');
+    assert.equal(await cdp.eval('document.querySelector("#searchMarkCounter")?.textContent || ""'), `1/${unaccentedInfo.marks}`, "Prev button should return to 1/N");
+
+    // Global search across all 5 domains + 5 summaries
+    await cdp.eval('document.querySelector("#globalSearchToggle").click()');
+    assert.equal(await cdp.eval('document.querySelector("#globalSearchToggle").getAttribute("aria-pressed")'), "true", "Global search toggle should activate");
+    await setSearch("criptografia");
+    await cdp.waitFor('document.querySelectorAll(".global-result-card").length >= 3', 10000, "Global search results");
+    const globalSummary = await cdp.eval('({ count: document.querySelectorAll(".global-result-card").length, hasSummary: [...document.querySelectorAll(".global-result-badge")].some((b) => b.textContent.trim() === "Chuleta") })');
+    assert.ok(globalSummary.count >= 3 && globalSummary.hasSummary, `Expected global search hits across domains & summaries, got ${JSON.stringify(globalSummary)}`);
+    await cdp.eval('document.querySelector(".global-result-card").click()');
+    await cdp.waitFor('document.querySelectorAll("mark").length > 0 && document.querySelector("#globalSearchToggle").getAttribute("aria-pressed") === "false"', 10000, "Jump from global search result");
+    await setSearch("");
+    // Mobile search-bar layout check
+    await cdp.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+    await new Promise((r) => setTimeout(r, 80));
+    const searchBarMobileOk = await cdp.eval('(() => { const bar = document.querySelector(".search-bar"); const btn = document.querySelector("#globalSearchToggle"); return bar && btn && btn.offsetWidth > 0 && bar.scrollWidth <= bar.clientWidth + 2; })()');
+    assert.equal(searchBarMobileOk, true, "Search bar + Global button must fit cleanly on mobile (390x844)");
+    await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+    await cdp.eval('document.querySelector(\'[data-domain="dominio-1"]\').click()');
+    await cdp.waitFor('document.querySelectorAll(".lesson").length === 4', 10000, "Return to Dominio 1");
+    await setSearch("criptografia");
 
     await setSearch("zzzznoexiste999");
     const noMatchState = await cdp.eval('({ visible: document.querySelectorAll(".lesson:not([hidden])").length, empty: document.querySelector(".document .empty-state")?.textContent || "" })');
@@ -406,9 +435,12 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     await cdp.eval('document.querySelector(\'[data-summary="resumen-dominio-4"]\').click()');
     await cdp.waitFor('document.querySelector(\'[data-summary="resumen-dominio-4"].active\') && document.querySelector("#summaryDocument .markdown")', 10000, "Summary 4 active");
     await setSearch("autenticacion");
-    const summaryInfo = await cdp.eval('({ marks: document.querySelectorAll("#summaryDocument mark").length, status: document.querySelector("#summaryDocument .summary-search-status")?.textContent || "" })');
-    assert.ok(summaryInfo.marks > 0, "Expected <mark> highlights for 'autenticacion' in Dominio 4 summary");
+    const summaryInfo = await cdp.eval('({ marks: document.querySelectorAll("#summaryDocument mark").length, status: document.querySelector("#summaryDocument .summary-search-status")?.textContent || "", counter: document.querySelector("#searchMarkCounter")?.textContent || "" })');
+    assert.ok(summaryInfo.marks > 1, "Expected multiple <mark> highlights for 'autenticacion' in Dominio 4 summary");
     assert.ok(summaryInfo.status.includes("coincidencia"), `Expected summary search status banner, got: ${summaryInfo.status}`);
+    assert.equal(summaryInfo.counter, `1/${summaryInfo.marks}`, "Expected summary mark counter 1/N");
+    await cdp.eval('document.querySelector("#searchNextMarkBtn").click()');
+    assert.equal(await cdp.eval('document.querySelector("#searchMarkCounter")?.textContent || ""'), `2/${summaryInfo.marks}`, "Expected summary mark counter 2/N");
 
     await setSearch("zzzznoexiste999");
     const summaryEmpty = await cdp.eval('document.querySelector("#summaryDocument .empty-state")?.textContent || ""');
@@ -662,11 +694,27 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     assert.equal(bdStored, true, "Boundary progress should persist in localStorage");
     logPass("Boundary Drill verified (47 boundaries, 338 scenarios, ES/EN preserving pick, contrast feedback, localStorage)");
 
-    // 9. Official Mock Exam (90q/90min + PBQs + Flag + results + history)
-    await cdp.eval('document.querySelector("#summaryMenuButton").click()');
-    await cdp.waitFor('Boolean(document.querySelector(\'[data-summary="resumen-simulacro-sy0-701"]\'))', 10000, "Mock exam card in Summaries");
-    await cdp.eval('document.querySelector(\'[data-summary="resumen-simulacro-sy0-701"]\').click()');
-    await cdp.waitFor('Boolean(document.querySelector("#startOfficialMockButton"))', 10000, "Mock exam setup");
+    // Reload persistence in Tests (Page.reload)
+    await cdp.eval('document.querySelector("#testMenuButton").click()');
+    await cdp.waitFor('Boolean(document.querySelector("#testMount .question-card"))', 10000, "Open Tests for reload check");
+    await cdp.eval('document.querySelector(\'input[name="currentQuestion"]\').click()');
+    await cdp.waitFor('Boolean(localStorage.getItem("secplus_test_session_v1"))', 5000, "Test session saved");
+    await cdp.send("Page.reload");
+    await cdp.waitFor('document.querySelectorAll(".lesson").length === 4 || Boolean(document.querySelector("#testMount .question-card"))', 10000, "Page reloaded");
+    await cdp.eval('document.querySelector("#testMenuButton").click()');
+    await cdp.waitFor('Boolean(document.querySelector(".test-resume-notice"))', 10000, "Restored test session notice");
+    const reloadedTestNotice = await cdp.eval('document.querySelector(".test-resume-notice").textContent');
+    assert.ok(reloadedTestNotice.includes("Sesión recuperada tras recarga"), `Expected reload resume notice, got: ${reloadedTestNotice}`);
+    assert.ok(reloadedTestNotice.includes("1 respuesta guardada"), `Expected 1 saved answer after reload, got: ${reloadedTestNotice}`);
+    await cdp.eval('document.querySelector("#restartTestButton").click()');
+    assert.equal(await cdp.eval('localStorage.getItem("secplus_test_session_v1")'), null, "Restarting test should clear saved session");
+    logPass("Test session reload persistence verified (Page.reload -> restored -> restart clears)");
+
+    // 9. Official Mock Exam (race-free click, 90q/90min + PBQs, Flag, Page.reload resume, results + history)
+    await cdp.eval('document.querySelector("#summaryMenuButton").click(); document.querySelector(\'[data-summary="resumen-simulacro-sy0-701"]\')?.click();');
+    await cdp.waitFor('Boolean(document.querySelector("#startOfficialMockButton"))', 10000, "Mock exam setup without race overwrite");
+    await new Promise((r) => setTimeout(r, 250));
+    assert.equal(await cdp.eval('Boolean(document.querySelector("#startOfficialMockButton"))'), true, "Stale summary fetch must not overwrite mock exam view");
     await cdp.eval('document.querySelector("#startOfficialMockButton").click()');
     await cdp.waitFor('Boolean(document.querySelector("#mockSwitchToMcqBtn"))', 15000, "Mock exam PBQ phase");
     await cdp.eval('document.querySelector("#mockSwitchToMcqBtn").click()');
@@ -674,14 +722,35 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     await cdp.eval('document.querySelector("#flagMockQuestionBtn").click()');
     assert.equal(await cdp.eval('document.querySelector("#flagMockQuestionBtn").classList.contains("active")'), true, "Mock Flag button should toggle active");
     await cdp.eval('document.querySelector(\'input[name="mockMcqAnswer"]\').click()');
+    await cdp.waitFor('Boolean(localStorage.getItem("secplus_mock_session_v1"))', 5000, "Mock session saved");
+
+    // Reload and resume Official Mock Exam
+    await cdp.send("Page.reload");
+    await cdp.waitFor('Boolean(document.querySelector(\'[data-summary="resumen-simulacro-sy0-701"]\')) || Boolean(document.querySelector("#summaryMenuButton"))', 10000, "Reload after mock exam start");
+    await cdp.eval('document.querySelector("#summaryMenuButton").click()');
+    await cdp.waitFor('Boolean(document.querySelector(\'[data-summary="resumen-simulacro-sy0-701"]\'))', 10000, "Summaries after reload");
+    await cdp.eval('document.querySelector(\'[data-summary="resumen-simulacro-sy0-701"]\').click()');
+    await cdp.waitFor('Boolean(document.querySelector("#resumeOfficialMockBtn"))', 10000, "Resume mock exam banner");
+    await cdp.eval('document.querySelector("#resumeOfficialMockBtn").click()');
+    await cdp.waitFor('document.querySelectorAll(".mock-nav-cell").length === 90', 15000, "Resumed mock exam MCQ view");
+    const resumedMockText = await cdp.eval('document.querySelector(".mock-topbar").textContent');
+    assert.ok(resumedMockText.includes("Respondidas: 1/90"), `Expected 1/90 answered after reload, got: ${resumedMockText}`);
+    assert.ok(resumedMockText.includes("Marcadas: 1"), `Expected 1 flagged after reload, got: ${resumedMockText}`);
+
     await cdp.eval('document.querySelector("#finishMockExamBtn").click()');
     await cdp.waitFor('Boolean(document.querySelector(".mock-results .score-box"))', 10000, "Mock exam results");
+    assert.equal(await cdp.eval('localStorage.getItem("secplus_mock_session_v1")'), null, "Finishing mock exam should clear saved session");
     const mockHistLen = await cdp.eval('JSON.parse(localStorage.getItem("secplus_mock_history_v1") || "[]").length');
     assert.ok(mockHistLen >= 1, "Mock exam history should persist in localStorage");
-    logPass("Official Mock Exam verified (90q/90min weighted + 3 PBQs, Flag toggle, results, localStorage history)");
+    logPass("Official Mock Exam verified (race-free open, 90q/90min + 3 PBQs, Flag, Page.reload resume, results, history)");
 
-    // 10. Progress Export (JSON) inside gear menu
-    await cdp.eval('window.__lastBlob = null; document.querySelector("#toolsMenuButton").click();');
+    // 10. Progress Export (JSON) inside gear menu (re-attach spy after Page.reload)
+    await cdp.eval(`(() => {
+      window.__lastBlob = null;
+      const origCreate = URL.createObjectURL.bind(URL);
+      URL.createObjectURL = (blob) => { window.__lastBlob = blob; return origCreate(blob); };
+      document.querySelector("#toolsMenuButton").click();
+    })()`);
     await cdp.eval('document.querySelector("#exportProgressButton").click();');
     await cdp.waitFor('Boolean(window.__lastBlob)', 5000, "Export progress JSON blob");
     const exportedJson = await cdp.eval('window.__lastBlob.text()');

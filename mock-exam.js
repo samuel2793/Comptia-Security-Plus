@@ -2,6 +2,7 @@
   "use strict";
 
   const STORAGE_HISTORY_KEY = "secplus_mock_history_v1";
+  const STORAGE_SESSION_KEY = "secplus_mock_session_v1";
   const WEIGHTS = {
     "dominio-1": 11, // 12%
     "dominio-2": 20, // 22%
@@ -15,6 +16,7 @@
   let currentRun = null;
   let currentMount = null;
   let navFilter = "all"; // "all" | "flagged" | "unanswered"
+  let tickCount = 0;
 
   function readHistory() {
     try {
@@ -27,6 +29,43 @@
 
   function writeHistory(list) {
     try { localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(list.slice(0, 30))); } catch {}
+  }
+
+  function readSession() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_SESSION_KEY) || "null");
+      if (!raw || typeof raw !== "object" || !Array.isArray(raw.questionRefs) || !raw.questionRefs.length) {
+        return null;
+      }
+      if (!Number.isFinite(raw.remainingMs) || raw.remainingMs <= 0) return null;
+      return raw;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeSession(run) {
+    if (!run) return;
+    const payload = {
+      version: 1,
+      savedAt: new Date().toISOString(),
+      sourceMode: run.sourceMode,
+      sourceLabel: run.sourceLabel,
+      questionRefs: run.questions.map((q) => ({ batteryId: q.batteryId, questionIndex: q.questionIndex })),
+      pbqIds: run.pbqs.map((p) => p.id),
+      pbqAnswers: run.pbqAnswers,
+      pbqIdx: run.pbqIdx,
+      phase: run.phase,
+      mcqIdx: run.mcqIdx,
+      answers: run.answers,
+      flagged: [...run.flagged],
+      remainingMs: Math.max(1000, run.endsAt - Date.now())
+    };
+    try { localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(payload)); } catch {}
+  }
+
+  function clearSession() {
+    try { localStorage.removeItem(STORAGE_SESSION_KEY); } catch {}
   }
 
   function esc(v) { return deps.escapeHtml(String(v ?? "")); }
@@ -127,10 +166,29 @@
     currentRun = null;
     currentMount = mount;
     const history = readHistory();
+    const pendingSession = readSession();
+    const resumeBannerHtml = pendingSession ? `
+      <div class="mock-resume-banner" role="status">
+        <div>
+          <strong>Simulacro en curso guardado</strong>
+          <p class="mock-resume-meta">
+            ${esc(pendingSession.sourceLabel || "Combinado")} ·
+            Respondidas: ${Object.keys(pendingSession.answers || {}).length}/${pendingSession.questionRefs.length} ·
+            Marcadas: ${(pendingSession.flagged || []).length} ·
+            Tiempo restante: ${formatTime(pendingSession.remainingMs)}
+          </p>
+        </div>
+        <div class="mock-resume-actions">
+          <button id="resumeOfficialMockBtn" class="pbq-btn-primary" type="button">Reanudar simulacro</button>
+          <button id="discardOfficialMockBtn" class="pbq-btn-secondary" type="button">Descartar intento</button>
+        </div>
+      </div>
+    ` : "";
 
     mount.innerHTML = `
       <article class="mock-intro markdown">
         <h1>Simulacro oficial CompTIA Security+ (SY0-701)</h1>
+        ${resumeBannerHtml}
         <blockquote>90 preguntas ponderadas según los pesos oficiales del examen y cronómetro de 90 minutos. Puedes añadir entre 3 y 5 PBQs al principio y marcar preguntas para revisar (Flag) antes de entregar.</blockquote>
         <div class="table-wrap">
           <table>
@@ -190,6 +248,66 @@
       </article>
     `;
 
+    mount.querySelector("#discardOfficialMockBtn")?.addEventListener("click", () => {
+      clearSession();
+      renderIntro(mount);
+    });
+
+    mount.querySelector("#resumeOfficialMockBtn")?.addEventListener("click", async () => {
+      const btn = mount.querySelector("#resumeOfficialMockBtn");
+      const saved = readSession();
+      if (!saved) {
+        renderIntro(mount);
+        return;
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Reanudando...";
+      }
+      try {
+        const batteries = await deps.loadTestBatteries();
+        const qMap = new Map();
+        batteries.forEach((b) => {
+          b.preguntas.forEach((q, idx) => {
+            qMap.set(`${b.id}#${idx}`, { ...q, batteryId: b.id, questionIndex: idx });
+          });
+        });
+        const questions = saved.questionRefs
+          .map((ref) => qMap.get(`${ref.batteryId}#${ref.questionIndex}`))
+          .filter(Boolean);
+        if (!questions.length) {
+          clearSession();
+          renderIntro(mount);
+          return;
+        }
+        let pbqs = [];
+        if (Array.isArray(saved.pbqIds) && saved.pbqIds.length) {
+          const allPbqs = await loadAllPbqs();
+          const pbqMap = new Map(allPbqs.map((p) => [p.id, p]));
+          pbqs = saved.pbqIds.map((id) => pbqMap.get(id)).filter(Boolean);
+        }
+        currentRun = {
+          mount,
+          sourceMode: saved.sourceMode || "combined",
+          sourceLabel: saved.sourceLabel || "Combinado",
+          questions,
+          pbqs,
+          pbqAnswers: saved.pbqAnswers && typeof saved.pbqAnswers === "object" ? saved.pbqAnswers : {},
+          pbqIdx: Math.min(Math.max(0, Number(saved.pbqIdx) || 0), Math.max(0, pbqs.length - 1)),
+          phase: saved.phase === "pbq" && pbqs.length ? "pbq" : "mcq",
+          mcqIdx: Math.min(Math.max(0, Number(saved.mcqIdx) || 0), questions.length - 1),
+          answers: saved.answers && typeof saved.answers === "object" ? saved.answers : {},
+          flagged: new Set(Array.isArray(saved.flagged) ? saved.flagged : []),
+          endsAt: Date.now() + Math.max(1000, Number(saved.remainingMs) || 1000)
+        };
+        navFilter = "all";
+        startTimerLoop();
+        renderActive();
+      } catch (err) {
+        mount.innerHTML = `<div class="error-state">${esc(err.message)}</div>`;
+      }
+    });
+
     mount.querySelector("#startOfficialMockButton")?.addEventListener("click", async () => {
       const btn = mount.querySelector("#startOfficialMockButton");
       const sourceMode = mount.querySelector("#mockSourceSelect")?.value || "combined";
@@ -199,6 +317,7 @@
         btn.textContent = "Preparando examen...";
       }
       try {
+        clearSession();
         const batteries = await deps.loadTestBatteries();
         const questions = pickWeightedQuestions(batteries, sourceMode);
         let pbqs = [];
@@ -213,6 +332,22 @@
         mount.innerHTML = `<div class="error-state">${esc(err.message)}</div>`;
       }
     });
+  }
+
+  function startTimerLoop() {
+    stopTimer();
+    tickCount = 0;
+    timerId = window.setInterval(() => {
+      if (!currentRun) return stopTimer();
+      if (Date.now() >= currentRun.endsAt) {
+        finishExam(true);
+        return;
+      }
+      tickCount += 1;
+      if (tickCount % 15 === 0) writeSession(currentRun);
+      const el = document.querySelector("#officialMockTimer");
+      if (el) el.textContent = formatTime(currentRun.endsAt - Date.now());
+    }, 1000);
   }
 
   function startExam(mount, questions, pbqs, sourceMode) {
@@ -247,16 +382,8 @@
       endsAt: Date.now() + 90 * 60 * 1000
     };
     navFilter = "all";
-    stopTimer();
-    timerId = window.setInterval(() => {
-      if (!currentRun) return stopTimer();
-      if (Date.now() >= currentRun.endsAt) {
-        finishExam(true);
-        return;
-      }
-      const el = document.querySelector("#officialMockTimer");
-      if (el) el.textContent = formatTime(currentRun.endsAt - Date.now());
-    }, 1000);
+    writeSession(currentRun);
+    startTimerLoop();
     renderActive();
   }
 
@@ -372,9 +499,9 @@
       </section>
     `;
 
-    r.mount.querySelectorAll("[data-mock-pbq-match]").forEach((s) => s.addEventListener("change", () => { ans.matches[s.dataset.mockPbqMatch] = s.value; }));
-    r.mount.querySelectorAll("[data-mock-pbq-cfg]").forEach((s) => s.addEventListener("change", () => { ans.fields[s.dataset.mockPbqCfg] = s.value; }));
-    r.mount.querySelectorAll("[data-mock-pbq-wb]").forEach((s) => s.addEventListener("change", () => { ans.blanks[s.dataset.mockPbqWb] = s.value; }));
+    r.mount.querySelectorAll("[data-mock-pbq-match]").forEach((s) => s.addEventListener("change", () => { ans.matches[s.dataset.mockPbqMatch] = s.value; writeSession(r); }));
+    r.mount.querySelectorAll("[data-mock-pbq-cfg]").forEach((s) => s.addEventListener("change", () => { ans.fields[s.dataset.mockPbqCfg] = s.value; writeSession(r); }));
+    r.mount.querySelectorAll("[data-mock-pbq-wb]").forEach((s) => s.addEventListener("change", () => { ans.blanks[s.dataset.mockPbqWb] = s.value; writeSession(r); }));
     r.mount.querySelectorAll('input[name="mockPbqChoice"]').forEach((inp) => inp.addEventListener("change", () => {
       if (inp.dataset.multi === "true") {
         const set = new Set(ans.options || []);
@@ -383,17 +510,19 @@
       } else {
         ans.options = [inp.value];
       }
+      writeSession(r);
     }));
-    r.mount.querySelectorAll("[data-mock-pbq-hs]").forEach((btn) => btn.addEventListener("click", () => { ans.regionId = btn.dataset.mockPbqHs; renderActive(); }));
+    r.mount.querySelectorAll("[data-mock-pbq-hs]").forEach((btn) => btn.addEventListener("click", () => { ans.regionId = btn.dataset.mockPbqHs; writeSession(r); renderActive(); }));
     r.mount.querySelector("#mockPbqSlider")?.addEventListener("input", (e) => {
       ans.value = Number(e.target.value);
       const lbl = r.mount.querySelector("#mockPbqSliderVal");
       if (lbl) lbl.textContent = `${ans.value} ${p.unit || ""}`;
+      writeSession(r);
     });
-    r.mount.querySelector("#mockPbqPrevBtn")?.addEventListener("click", () => { r.pbqIdx -= 1; renderActive(); });
-    r.mount.querySelector("#mockPbqNextBtn")?.addEventListener("click", () => { r.pbqIdx += 1; renderActive(); });
-    r.mount.querySelector("#mockStartMcqBtn")?.addEventListener("click", () => { r.phase = "mcq"; renderActive(); });
-    r.mount.querySelector("#mockSwitchToMcqBtn")?.addEventListener("click", () => { r.phase = "mcq"; renderActive(); });
+    r.mount.querySelector("#mockPbqPrevBtn")?.addEventListener("click", () => { r.pbqIdx -= 1; writeSession(r); renderActive(); });
+    r.mount.querySelector("#mockPbqNextBtn")?.addEventListener("click", () => { r.pbqIdx += 1; writeSession(r); renderActive(); });
+    r.mount.querySelector("#mockStartMcqBtn")?.addEventListener("click", () => { r.phase = "mcq"; writeSession(r); renderActive(); });
+    r.mount.querySelector("#mockSwitchToMcqBtn")?.addEventListener("click", () => { r.phase = "mcq"; writeSession(r); renderActive(); });
     r.mount.querySelector("#finishMockExamBtn")?.addEventListener("click", () => finishExam(false));
   }
 
@@ -464,16 +593,18 @@
 
     r.mount.querySelectorAll('input[name="mockMcqAnswer"]').forEach((inp) => inp.addEventListener("change", () => {
       r.answers[r.mcqIdx] = Number(inp.value);
+      writeSession(r);
       renderActive();
     }));
     r.mount.querySelector("#flagMockQuestionBtn")?.addEventListener("click", () => {
       if (r.flagged.has(r.mcqIdx)) r.flagged.delete(r.mcqIdx);
       else r.flagged.add(r.mcqIdx);
+      writeSession(r);
       renderActive();
     });
-    r.mount.querySelector("#mockPrevMcqBtn")?.addEventListener("click", () => { r.mcqIdx -= 1; renderActive(); });
-    r.mount.querySelector("#mockNextMcqBtn")?.addEventListener("click", () => { r.mcqIdx += 1; renderActive(); });
-    r.mount.querySelector("#mockBackToPbqsBtn")?.addEventListener("click", () => { r.phase = "pbq"; renderActive(); });
+    r.mount.querySelector("#mockPrevMcqBtn")?.addEventListener("click", () => { r.mcqIdx -= 1; writeSession(r); renderActive(); });
+    r.mount.querySelector("#mockNextMcqBtn")?.addEventListener("click", () => { r.mcqIdx += 1; writeSession(r); renderActive(); });
+    r.mount.querySelector("#mockBackToPbqsBtn")?.addEventListener("click", () => { r.phase = "pbq"; writeSession(r); renderActive(); });
     r.mount.querySelector("#finishMockExamBtn")?.addEventListener("click", () => finishExam(false));
     r.mount.querySelectorAll("[data-mock-navfilter]").forEach((b) => b.addEventListener("click", () => {
       navFilter = b.dataset.mockNavfilter;
@@ -481,6 +612,7 @@
     }));
     r.mount.querySelectorAll("[data-mock-jump]").forEach((b) => b.addEventListener("click", () => {
       r.mcqIdx = Number(b.dataset.mockJump);
+      writeSession(r);
       renderActive();
     }));
   }
@@ -495,6 +627,7 @@
     const r = currentRun;
     if (!r) return;
     stopTimer();
+    clearSession();
 
     const byDomain = deps.DOMAINS.map((d) => {
       const qs = r.questions.map((q, i) => ({ q, i })).filter(({ q }) => q.dominio === d.id);
@@ -585,6 +718,7 @@
       renderIntro(mount);
     },
     stop() {
+      if (currentRun) writeSession(currentRun);
       stopTimer();
       currentRun = null;
     },

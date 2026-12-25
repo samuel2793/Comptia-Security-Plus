@@ -73,6 +73,7 @@ const menu = document.querySelector("#domainMenu");
 const tocList = document.querySelector("#tocList");
 const content = document.querySelector("#content");
 const searchInput = document.querySelector("#searchInput");
+const globalSearchToggle = document.querySelector("#globalSearchToggle");
 const toolsMenuButton = document.querySelector("#toolsMenuButton");
 const toolsMenu = document.querySelector("#toolsMenu");
 const epubButton = document.querySelector("#epubButton");
@@ -94,9 +95,14 @@ let activeSummary = null;
 let testBatteries = [];
 let currentTestRun = null;
 let activeTestSelection = null;
-let officialMockRun = null;
-let officialMockTimer = null;
 let testDomainResizeHandler = null;
+let viewRequestId = 0;
+let activeMarks = [];
+let activeMarkIndex = -1;
+let globalSearchEnabled = false;
+let globalSearchCorpus = null;
+let globalSearchSeq = 0;
+let pendingGlobalJump = null;
 const textEncoder = new TextEncoder();
 const baseUrl = new URL(".", document.baseURI);
 const OFFICIAL_PASSING_SCORE = 750;
@@ -105,7 +111,103 @@ const OFFICIAL_SCORE_MAX = 900;
 const EPUB_COVER_IMAGE = null;
 const TEST_ORIGIN_ORDER = ["oficial", "gpt-2026", "udemy", "github", "otros"];
 const TEST_PROGRESS_KEY = "secplus_test_progress_v1";
+const TEST_SESSION_KEY = "secplus_test_session_v1";
 let testLang = "es";
+
+function nextViewRequest() {
+  viewRequestId += 1;
+  return viewRequestId;
+}
+
+function clearTestSession() {
+  try { localStorage.removeItem(TEST_SESSION_KEY); } catch {}
+}
+
+function saveTestSession() {
+  if (!currentTestRun || (currentTestRun.answers.length === 0 && currentTestRun.position === 0 && !currentTestRun.completed)) {
+    clearTestSession();
+    return;
+  }
+  const { battery, order, position, correct, currentAnswer, completed, answers } = currentTestRun;
+  const orderRefs = order.map((idx) => {
+    const q = battery.preguntas[idx];
+    return q?.batteryId !== undefined ? `${q.batteryId}#${q.sourceIndex}` : null;
+  });
+  if (orderRefs.some((ref) => !ref)) return;
+  const payload = {
+    version: 1,
+    savedAt: new Date().toISOString(),
+    mode: battery.id === "missed-review" ? "missed-review" : "standard",
+    selection: activeTestSelection,
+    orderRefs,
+    position,
+    correct,
+    currentAnswer,
+    completed,
+    answers: answers.map((a) => ({
+      orderPos: Number.isInteger(a.orderPos) ? a.orderPos : 0,
+      selected: a.selected,
+      correct: Boolean(a.correct)
+    }))
+  };
+  try { localStorage.setItem(TEST_SESSION_KEY, JSON.stringify(payload)); } catch {}
+}
+
+function restoreTestSession(batteries) {
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(TEST_SESSION_KEY) || "null");
+  } catch {
+    clearTestSession();
+    return false;
+  }
+  if (!saved || typeof saved !== "object" || !Array.isArray(saved.orderRefs) || !saved.orderRefs.length) {
+    return false;
+  }
+  const qMap = new Map();
+  batteries.forEach((b) => {
+    b.preguntas.forEach((q, idx) => {
+      qMap.set(`${q.batteryId ?? b.id}#${q.sourceIndex ?? idx}`, q);
+    });
+  });
+  const preguntas = saved.orderRefs.map((ref) => qMap.get(ref)).filter(Boolean);
+  if (!preguntas.length) {
+    clearTestSession();
+    return false;
+  }
+  const order = preguntas.map((_, idx) => idx);
+  const pos = Math.min(Math.max(0, Number(saved.position) || 0), order.length - 1);
+  const answers = (Array.isArray(saved.answers) ? saved.answers : [])
+    .filter((a) => a && Number.isInteger(a.orderPos) && a.orderPos >= 0 && a.orderPos < order.length && Number.isInteger(a.selected))
+    .map((a) => ({
+      orderPos: a.orderPos,
+      questionIndex: a.orderPos,
+      selected: a.selected,
+      correct: Boolean(a.correct)
+    }));
+  const correctCount = answers.filter((a) => a.correct).length;
+  const isMissed = saved.mode === "missed-review";
+  if (saved.selection && typeof saved.selection === "object") {
+    activeTestSelection = saved.selection;
+  }
+  currentTestRun = {
+    battery: {
+      id: isMissed ? "missed-review" : "restored-session",
+      titulo: isMissed ? `Repaso de fallos (${preguntas.length})` : `Sesión recuperada (${preguntas.length})`,
+      descripcion: isMissed ? "Preguntas falladas anteriormente en Tests o Simulacros." : "Continuación de tu intento guardado.",
+      procedencia: isMissed ? "Banco local de fallos" : "Sesión restaurada",
+      preguntas
+    },
+    order,
+    position: pos,
+    correct: correctCount,
+    answers,
+    currentAnswer: Number.isInteger(saved.currentAnswer) ? saved.currentAnswer : null,
+    completed: Boolean(saved.completed),
+    restoredFromReload: true
+  };
+  return true;
+}
 
 function readTestProgress() {
   try {
@@ -656,19 +758,262 @@ function cleanupTestListeners() {
   }
 }
 
+function clearActiveMarks() {
+  activeMarks = [];
+  activeMarkIndex = -1;
+}
+
+function setActiveMark(index, shouldScroll = true) {
+  if (!activeMarks.length) return;
+  const total = activeMarks.length;
+  activeMarkIndex = ((index % total) + total) % total;
+  activeMarks.forEach((mark, i) => {
+    mark.classList.toggle("is-current-mark", i === activeMarkIndex);
+  });
+  const counter = document.querySelector("#searchMarkCounter");
+  if (counter) counter.textContent = `${activeMarkIndex + 1}/${total}`;
+  if (shouldScroll) {
+    activeMarks[activeMarkIndex]?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+function renderSearchStatusHtml(statusText, marksCount) {
+  const navHtml = marksCount > 0 ? `
+    <span class="search-nav-controls">
+      <button id="searchPrevMarkBtn" class="search-nav-btn" type="button" title="Coincidencia anterior (Shift+Enter)">↑ Anterior</button>
+      <span id="searchMarkCounter" class="search-nav-counter">1/${marksCount}</span>
+      <button id="searchNextMarkBtn" class="search-nav-btn" type="button" title="Siguiente coincidencia (Enter)">Siguiente ↓</button>
+    </span>
+  ` : "";
+  return `<p class="summary-search-status" role="status"><span>${statusText}</span>${navHtml}</p>`;
+}
+
+function bindSearchMarkNav(scopeEl, initialIndex = 0) {
+  activeMarks = scopeEl ? [...scopeEl.querySelectorAll("mark")] : [];
+  activeMarkIndex = -1;
+  if (!activeMarks.length) return;
+  document.querySelector("#searchPrevMarkBtn")?.addEventListener("click", () => setActiveMark(activeMarkIndex - 1, true));
+  document.querySelector("#searchNextMarkBtn")?.addEventListener("click", () => setActiveMark(activeMarkIndex + 1, true));
+  setActiveMark(initialIndex, true);
+}
+
+function setGlobalSearchAvailable(available) {
+  if (!globalSearchToggle) return;
+  globalSearchToggle.hidden = !available;
+  if (!available) {
+    globalSearchEnabled = false;
+    globalSearchToggle.setAttribute("aria-pressed", "false");
+    globalSearchToggle.classList.remove("active");
+  }
+}
+
+function setGlobalSearchEnabled(enabled) {
+  globalSearchEnabled = Boolean(enabled);
+  if (globalSearchToggle) {
+    globalSearchToggle.setAttribute("aria-pressed", String(globalSearchEnabled));
+    globalSearchToggle.classList.toggle("active", globalSearchEnabled);
+  }
+  if (globalSearchEnabled) {
+    searchInput.disabled = false;
+    searchInput.placeholder = "Buscar en los 5 dominios y las 5 chuletas";
+    runGlobalSearch(searchInput.value);
+  } else if (activeDomain) {
+    searchInput.placeholder = "Buscar en el dominio actual";
+    renderDomain(activeDomain, activeLessons);
+    filterLessons();
+  } else if (activeSummary) {
+    searchInput.placeholder = "Buscar en la chuleta actual";
+    filterSummary();
+  }
+}
+
+function stripMarkdownForSearch(markdown) {
+  return String(markdown || "")
+    .replace(/```[^\n]*\n?/g, " ")
+    .replace(/<video[\s\S]*?<\/video>/gi, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/^\[!BADGE:\s*([^\]]+)\]/gim, "$1")
+    .replace(/^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/gm, " ")
+    .replace(/[|`*_>#]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+async function loadGlobalSearchCorpus() {
+  if (globalSearchCorpus) return globalSearchCorpus;
+  const entries = [];
+  for (const domain of DOMAINS) {
+    const lessons = await Promise.all(domain.files.map((file) => fetchLesson(domain, file)));
+    lessons.forEach((lesson) => {
+      const title = titleFromFile(lesson.file);
+      const plainText = stripMarkdownForSearch(lesson.markdown);
+      entries.push({
+        kind: "domain",
+        domainId: domain.id,
+        domainNumber: domain.number,
+        lessonId: lessonId(domain.id, lesson.file),
+        badge: domain.number,
+        title,
+        plainText,
+        normText: normalizeSearchText(`${title} ${plainText}`)
+      });
+    });
+  }
+  const mdSummaries = SUMMARIES.filter((s) => s.available && s.type !== "exam");
+  for (const summary of mdSummaries) {
+    const response = await fetch(siteUrl(summary.file));
+    if (!response.ok) continue;
+    const markdown = await response.text();
+    const title = `${summary.number}: ${summary.title}`;
+    const plainText = stripMarkdownForSearch(markdown);
+    entries.push({
+      kind: "summary",
+      summaryId: summary.id,
+      badge: "Chuleta",
+      title,
+      plainText,
+      normText: normalizeSearchText(`${title} ${plainText}`)
+    });
+  }
+  globalSearchCorpus = entries;
+  return entries;
+}
+
+function buildSnippetHtml(plainText, rawQuery) {
+  const normQuery = normalizeSearchText(rawQuery);
+  const { normalized, starts, ends } = normalizedTextWithMap(plainText);
+  const pos = normalized.indexOf(normQuery);
+  if (pos === -1) return escapeHtml(plainText.slice(0, 160));
+  const origStart = starts[pos];
+  const origEnd = ends[pos + normQuery.length - 1];
+  const winStart = Math.max(0, origStart - 60);
+  const winEnd = Math.min(plainText.length, origEnd + 110);
+  const prefix = winStart > 0 ? "…" : "";
+  const suffix = winEnd < plainText.length ? "…" : "";
+  return `${prefix}${escapeHtml(plainText.slice(winStart, origStart))}<mark>${escapeHtml(plainText.slice(origStart, origEnd))}</mark>${escapeHtml(plainText.slice(origEnd, winEnd))}${suffix}`;
+}
+
+function countOccurrences(haystack, needle) {
+  if (!needle) return 0;
+  let count = 0;
+  let idx = haystack.indexOf(needle);
+  while (idx !== -1) {
+    count += 1;
+    idx = haystack.indexOf(needle, idx + needle.length);
+  }
+  return count;
+}
+
+async function runGlobalSearch(rawInput) {
+  const reqSeq = ++globalSearchSeq;
+  const rawQuery = String(rawInput || "").trim();
+  const normQuery = normalizeSearchText(rawQuery);
+  clearActiveMarks();
+
+  if (!normQuery) {
+    content.innerHTML = `
+      <section class="global-search-panel">
+        <header class="global-search-header">
+          <h1>Búsqueda global</h1>
+          <p>Escribe un término para buscar en los 5 dominios (28 temas) y las 5 chuletas.</p>
+        </header>
+      </section>
+    `;
+    return;
+  }
+
+  content.innerHTML = '<div class="loading-state">Buscando en los 5 dominios y las 5 chuletas...</div>';
+  try {
+    const corpus = await loadGlobalSearchCorpus();
+    if (!globalSearchEnabled || reqSeq !== globalSearchSeq) return;
+
+    const results = [];
+    let totalOccurrences = 0;
+    corpus.forEach((entry) => {
+      const count = countOccurrences(entry.normText, normQuery);
+      if (count > 0) {
+        totalOccurrences += count;
+        results.push({ entry, count });
+      }
+    });
+
+    if (!results.length) {
+      content.innerHTML = `
+        <section class="global-search-panel">
+          <header class="global-search-header">
+            <h1>Búsqueda global</h1>
+            <p>Sin coincidencias para "${escapeHtml(rawQuery)}".</p>
+          </header>
+          <div class="empty-state">No se encontraron coincidencias para "${escapeHtml(rawQuery)}" en ningún dominio ni chuleta.</div>
+        </section>
+      `;
+      return;
+    }
+
+    const cards = results.map(({ entry, count }, idx) => `
+      <button class="global-result-card" type="button" data-global-result="${idx}">
+        <div class="global-result-meta">
+          <span class="global-result-badge${entry.kind === "summary" ? " is-summary" : ""}">${escapeHtml(entry.badge)}</span>
+          <span class="global-result-count">${pluralize(count, "coincidencia", "coincidencias")}</span>
+        </div>
+        <span class="global-result-title">${escapeHtml(entry.title)}</span>
+        <p class="global-result-snippet">${buildSnippetHtml(entry.plainText, rawQuery)}</p>
+      </button>
+    `).join("");
+
+    content.innerHTML = `
+      <section class="global-search-panel">
+        <header class="global-search-header">
+          <h1>Búsqueda global</h1>
+          <p>${pluralize(totalOccurrences, "coincidencia", "coincidencias")} en ${pluralize(results.length, "sección", "secciones")} para "${escapeHtml(rawQuery)}".</p>
+        </header>
+        <div class="global-search-list">${cards}</div>
+      </section>
+    `;
+
+    content.querySelectorAll("[data-global-result]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const picked = results[Number(btn.dataset.globalResult)]?.entry;
+        if (!picked) return;
+        globalSearchEnabled = false;
+        if (globalSearchToggle) {
+          globalSearchToggle.setAttribute("aria-pressed", "false");
+          globalSearchToggle.classList.remove("active");
+        }
+        pendingGlobalJump = {
+          query: rawQuery,
+          lessonId: picked.lessonId || null
+        };
+        if (picked.kind === "domain") {
+          loadDomain(picked.domainId, true, picked.lessonId);
+        } else {
+          loadSummariesView(true, picked.summaryId);
+        }
+      });
+    });
+  } catch (error) {
+    if (!globalSearchEnabled || reqSeq !== globalSearchSeq) return;
+    content.innerHTML = `<div class="error-state">${escapeHtml(error.message)}</div>`;
+  }
+}
+
 async function loadDomain(domainId, updateHash = true, scrollTarget = null) {
-  stopOfficialMockTimer();
+  const reqId = nextViewRequest();
   cleanupTestListeners();
   closeSecondaryEngines();
-  officialMockRun = null;
   activeSummary = null;
+  clearActiveMarks();
   const domain = DOMAINS.find((item) => item.id === domainId) || DOMAINS[0];
+  const jump = pendingGlobalJump;
+  pendingGlobalJump = null;
 
   activeDomain = domain;
   activeLessons = [];
   setActiveButton(domain.id);
+  setGlobalSearchAvailable(true);
   renderToc(domain);
-  searchInput.value = "";
+  searchInput.value = jump ? jump.query : "";
   searchInput.disabled = false;
   searchInput.placeholder = "Buscar en el dominio actual";
 
@@ -676,6 +1021,7 @@ async function loadDomain(domainId, updateHash = true, scrollTarget = null) {
 
   try {
     const lessons = await Promise.all(domain.files.map((file) => fetchLesson(domain, file)));
+    if (reqId !== viewRequestId) return;
     activeLessons = lessons;
     renderToc(domain, lessons);
     renderDomain(domain, lessons);
@@ -684,12 +1030,15 @@ async function loadDomain(domainId, updateHash = true, scrollTarget = null) {
       history.replaceState(null, "", `#${domain.id}`);
     }
 
-    if (scrollTarget) {
+    if (jump?.query) {
+      filterLessons(jump.lessonId || scrollTarget);
+    } else if (scrollTarget) {
       requestAnimationFrame(() => {
         document.getElementById(scrollTarget)?.scrollIntoView();
       });
     }
   } catch (error) {
+    if (reqId !== viewRequestId) return;
     content.innerHTML = `<div class="error-state">${escapeHtml(error.message)}</div>`;
   }
 }
@@ -773,10 +1122,11 @@ function highlightText(container, query) {
   return matchCount;
 }
 
-function filterLessons() {
+function filterLessons(focusLessonId = null) {
   if (!activeDomain || activeLessons.length === 0) return;
 
   renderDomain(activeDomain, activeLessons);
+  clearActiveMarks();
 
   const rawQuery = searchInput.value.trim();
   const query = normalizeSearchText(rawQuery);
@@ -805,7 +1155,17 @@ function filterLessons() {
   const statusText = totalMarks > 0
     ? `${pluralize(totalMarks, "coincidencia encontrada", "coincidencias encontradas")} en ${pluralize(visibleCount, "sección", "secciones")} para "${escapeHtml(rawQuery)}".`
     : `Coincidencia encontrada en ${pluralize(visibleCount, "sección", "secciones")} para "${escapeHtml(rawQuery)}".`;
-  doc.insertAdjacentHTML("afterbegin", `<p class="summary-search-status" role="status">${statusText}</p>`);
+  doc.insertAdjacentHTML("afterbegin", renderSearchStatusHtml(statusText, totalMarks));
+  let initialIdx = 0;
+  if (focusLessonId && totalMarks > 0) {
+    const allMarks = [...doc.querySelectorAll("mark")];
+    const targetLesson = document.getElementById(focusLessonId);
+    if (targetLesson) {
+      const idx = allMarks.findIndex((m) => targetLesson.contains(m));
+      if (idx >= 0) initialIdx = idx;
+    }
+  }
+  bindSearchMarkNav(doc, initialIdx);
 }
 
 function filterSummary() {
@@ -813,6 +1173,7 @@ function filterSummary() {
   const mount = document.querySelector("#summaryDocument");
   if (!mount) return;
 
+  clearActiveMarks();
   const rawQuery = searchInput.value.trim();
   const normQuery = normalizeSearchText(rawQuery);
   mount.innerHTML = `<article class="markdown">${renderMarkdown(activeSummary.markdown, "Resumenes y chuletas")}</article>`;
@@ -827,7 +1188,7 @@ function filterSummary() {
     if (plainMatch) {
       mount.insertAdjacentHTML(
         "afterbegin",
-        `<p class="summary-search-status" role="status">Coincidencia encontrada en esta chuleta para "${escapeHtml(rawQuery)}".</p>`
+        renderSearchStatusHtml(`Coincidencia encontrada en esta chuleta para "${escapeHtml(rawQuery)}".`, 0)
       );
       return;
     }
@@ -837,12 +1198,15 @@ function filterSummary() {
 
   mount.insertAdjacentHTML(
     "afterbegin",
-    `<p class="summary-search-status" role="status">${pluralize(matches, "coincidencia encontrada", "coincidencias encontradas")} para "${escapeHtml(rawQuery)}".</p>`
+    renderSearchStatusHtml(`${pluralize(matches, "coincidencia encontrada", "coincidencias encontradas")} para "${escapeHtml(rawQuery)}".`, matches)
   );
+  bindSearchMarkNav(article, 0);
 }
 
 function handleSearchInput() {
-  if (window.PBQEngine?.isOpen()) {
+  if (globalSearchEnabled && !globalSearchToggle?.hidden) {
+    runGlobalSearch(searchInput.value);
+  } else if (window.PBQEngine?.isOpen()) {
     window.PBQEngine.setSearchQuery(searchInput.value);
   } else if (window.GlossaryEngine?.isOpen()) {
     window.GlossaryEngine.setSearchQuery(searchInput.value);
@@ -1057,6 +1421,8 @@ async function loadTestBatteries() {
 
 function setTestViewActive(updateHash = true) {
   closeSecondaryEngines();
+  clearActiveMarks();
+  setGlobalSearchAvailable(false);
   activeDomain = null;
   activeLessons = [];
   activeSummary = null;
@@ -1074,6 +1440,8 @@ function setTestViewActive(updateHash = true) {
 
 function setSummaryViewActive(updateHash = true) {
   closeSecondaryEngines();
+  clearActiveMarks();
+  setGlobalSearchAvailable(true);
   activeDomain = null;
   activeLessons = [];
   clearSidebarActive();
@@ -1087,12 +1455,12 @@ function setSummaryViewActive(updateHash = true) {
 }
 
 function setPbqViewActive(updateHash = true) {
-  stopOfficialMockTimer();
   cleanupTestListeners();
+  clearActiveMarks();
+  setGlobalSearchAvailable(false);
   window.GlossaryEngine?.close();
   window.BoundaryEngine?.close();
   window.MockExamEngine?.stop();
-  officialMockRun = null;
   activeDomain = null;
   activeLessons = [];
   activeSummary = null;
@@ -1107,17 +1475,18 @@ function setPbqViewActive(updateHash = true) {
 }
 
 async function loadPbqsView(updateHash = true) {
+  nextViewRequest();
   setPbqViewActive(updateHash);
   await window.PBQEngine?.open();
 }
 
 function setGlossaryViewActive(updateHash = true) {
-  stopOfficialMockTimer();
   cleanupTestListeners();
+  clearActiveMarks();
+  setGlobalSearchAvailable(false);
   window.PBQEngine?.close();
   window.BoundaryEngine?.close();
   window.MockExamEngine?.stop();
-  officialMockRun = null;
   activeDomain = null;
   activeLessons = [];
   activeSummary = null;
@@ -1132,17 +1501,18 @@ function setGlossaryViewActive(updateHash = true) {
 }
 
 async function loadGlossaryView(updateHash = true) {
+  nextViewRequest();
   setGlossaryViewActive(updateHash);
   await window.GlossaryEngine?.open();
 }
 
 function setBoundaryViewActive(updateHash = true) {
-  stopOfficialMockTimer();
   cleanupTestListeners();
+  clearActiveMarks();
+  setGlobalSearchAvailable(false);
   window.PBQEngine?.close();
   window.GlossaryEngine?.close();
   window.MockExamEngine?.stop();
-  officialMockRun = null;
   activeDomain = null;
   activeLessons = [];
   activeSummary = null;
@@ -1157,6 +1527,7 @@ function setBoundaryViewActive(updateHash = true) {
 }
 
 async function loadBoundaryView(updateHash = true) {
+  nextViewRequest();
   setBoundaryViewActive(updateHash);
   await window.BoundaryEngine?.open();
 }
@@ -1198,223 +1569,18 @@ function renderSummaryHome(errorMessage = "", activeSummaryId = "resumen-dominio
 }
 
 
-function stopOfficialMockTimer() {
-  if (officialMockTimer) window.clearInterval(officialMockTimer);
-  officialMockTimer = null;
-}
-
-function formatMockTime(milliseconds) {
-  const totalSeconds = Math.max(0, Math.ceil(milliseconds / 1000));
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-}
-
-function mockDomainName(domainId) {
-  return TEST_DOMAIN_OPTIONS.find((domain) => domain.id === domainId)?.label || domainId;
-}
-
-function renderOfficialMockIntro(battery, mount) {
-  officialMockRun = null;
-  stopOfficialMockTimer();
-  mount.innerHTML = `
-    <article class="markdown">
-      <h1>${escapeHtml(battery.titulo)}</h1>
-      <blockquote>${escapeHtml(battery.descripcion)}</blockquote>
-      <h2>Formato</h2>
-      <table>
-        <thead><tr><th>Dominio</th><th>Peso oficial</th></tr></thead>
-        <tbody>
-          <tr><td>1. Conceptos generales de seguridad</td><td>12%</td></tr>
-          <tr><td>2. Amenazas, vulnerabilidades y mitigaciones</td><td>22%</td></tr>
-          <tr><td>3. Arquitectura de seguridad</td><td>18%</td></tr>
-          <tr><td>4. Operaciones de seguridad</td><td>28%</td></tr>
-          <tr><td>5. Gestión y supervisión del programa de seguridad</td><td>20%</td></tr>
-        </tbody>
-      </table>
-      <p>El examen oficial CompTIA Security+ (SY0-701) tiene un máximo de 90 preguntas, una duración de 90 minutos y utiliza una escala de 100 a 900 puntos con umbral de aprobado en 750/900.</p>
-      <p><a href="https://www.comptia.org/certifications/security" target="_blank" rel="noopener noreferrer">Información oficial de CompTIA Security+</a></p>
-      <h2>Reglas de la sesión</h2>
-      <ul>
-        <li>90 minutos y orden aleatorio.</li>
-        <li>Una sola respuesta por pregunta; al confirmar no se puede volver atrás.</li>
-        <li>No hay corrección inmediata. Los fallos y explicaciones aparecen al finalizar.</li>
-        <li>Criterio de preparación integral: al menos 80% total y 70% en cada dominio. No equivale a la puntuación escalada oficial 750/900.</li>
-      </ul>
-      <p><button id="startOfficialMockButton" class="action-button" type="button">Comenzar simulacro</button></p>
-    </article>
-  `;
-  mount.querySelector("#startOfficialMockButton")?.addEventListener("click", () => startOfficialMock(battery, mount));
-}
-
-function startOfficialMock(battery, mount) {
-  const randomizedQuestions = battery.preguntas.map((question, questionIndex) => {
-    const correctIndex = answerIndex(question);
-    const correctOption = question.opciones[correctIndex];
-    const targetPosition = questionIndex % question.opciones.length;
-    const opciones = shuffle(question.opciones.filter((_, optionIndex) => optionIndex !== correctIndex));
-    opciones.splice(targetPosition, 0, correctOption);
-    return { ...question, opciones, respuesta: targetPosition };
-  });
-  const randomizedBattery = { ...battery, preguntas: randomizedQuestions };
-  officialMockRun = {
-    battery: randomizedBattery,
-    mount,
-    order: shuffle(randomizedQuestions.map((_, index) => index)),
-    position: 0,
-    selected: null,
-    answers: [],
-    startedAt: Date.now(),
-    endsAt: Date.now() + 90 * 60 * 1000
-  };
-  stopOfficialMockTimer();
-  officialMockTimer = window.setInterval(() => {
-    if (!officialMockRun) return stopOfficialMockTimer();
-    if (Date.now() >= officialMockRun.endsAt) {
-      finishOfficialMock(true);
-      return;
-    }
-    const timer = document.querySelector("#officialMockTimer");
-    if (timer) timer.textContent = formatMockTime(officialMockRun.endsAt - Date.now());
-  }, 1000);
-  renderOfficialMockQuestion();
-}
-
-function renderOfficialMockQuestion() {
-  const run = officialMockRun;
-  if (!run) return;
-  const questionIndex = run.order[run.position];
-  const question = run.battery.preguntas[questionIndex];
-  const options = question.opciones.map((option, index) => `
-    <label class="option-item">
-      <input type="radio" name="officialMockAnswer" value="${index}" ${run.selected === index ? "checked" : ""}>
-      <span class="option-index">${String.fromCharCode(65 + index)}</span>
-      <span class="option-copy">${escapeHtml(option)}</span>
-    </label>
-  `).join("");
-  const progress = Math.round((run.position / run.order.length) * 100);
-
-  run.mount.innerHTML = `
-    <section class="test-stage">
-      <div class="test-statusbar">
-        <span class="test-badge">Pregunta ${run.position + 1}/${run.order.length}</span>
-        <span id="officialMockTimer" class="test-badge">${formatMockTime(run.endsAt - Date.now())}</span>
-      </div>
-      <div class="test-progress">
-        <span>Progreso</span>
-        <div class="test-progress-meter" aria-hidden="true"><div class="test-progress-fill" style="width: ${progress}%"></div></div>
-        <span>${progress}%</span>
-      </div>
-      <article class="question-card">
-        <div class="question-eyebrow">
-          <span class="question-chip">Modo examen</span>
-          <span class="question-chip muted">Sin revisi\u00F3n ni feedback inmediato</span>
-        </div>
-        <p class="question-title">${escapeHtml(question.pregunta)}</p>
-        <div class="option-list">${options}</div>
-        <div class="test-actions">
-          <button id="confirmOfficialMockButton" class="action-button" type="button" ${run.selected === null ? "disabled" : ""}>Confirmar y continuar</button>
-        </div>
-      </article>
-    </section>
-  `;
-
-  run.mount.querySelectorAll('input[name="officialMockAnswer"]').forEach((input) => {
-    input.addEventListener("change", () => {
-      run.selected = Number(input.value);
-      run.mount.querySelector("#confirmOfficialMockButton").disabled = false;
-    });
-  });
-  run.mount.querySelector("#confirmOfficialMockButton")?.addEventListener("click", confirmOfficialMockAnswer);
-}
-
-function confirmOfficialMockAnswer() {
-  const run = officialMockRun;
-  if (!run || run.selected === null) return;
-  const questionIndex = run.order[run.position];
-  const question = run.battery.preguntas[questionIndex];
-  run.answers.push({
-    questionIndex,
-    selected: run.selected,
-    correct: run.selected === answerIndex(question)
-  });
-  if (run.position + 1 >= run.order.length) {
-    finishOfficialMock(false);
-    return;
-  }
-  run.position += 1;
-  run.selected = null;
-  renderOfficialMockQuestion();
-}
-
-function finishOfficialMock(timedOut = false) {
-  const run = officialMockRun;
-  if (!run) return;
-  stopOfficialMockTimer();
-
-  const byDomain = TEST_DOMAIN_OPTIONS.map((domain) => {
-    const answers = run.answers.filter((answer) => run.battery.preguntas[answer.questionIndex].dominio === domain.id);
-    const correct = answers.filter((answer) => answer.correct).length;
-    const total = run.battery.preguntas.filter((question) => question.dominio === domain.id).length;
-    const percent = total ? Math.round((correct / total) * 100) : 0;
-    return { ...domain, correct, total, percent };
-  });
-  const correct = run.answers.filter((answer) => answer.correct).length;
-  const percent = Math.round((correct / run.battery.preguntas.length) * 100);
-  const passed = run.answers.length === run.battery.preguntas.length
-    && percent >= 80
-    && byDomain.every((domain) => domain.percent >= 70);
-  const rows = byDomain.map((domain) => `
-    <tr><td>${escapeHtml(domain.label)}</td><td>${domain.correct}/${domain.total}</td><td>${domain.percent}%</td><td>${domain.percent >= 70 ? "Superado" : "Repasar"}</td></tr>
-  `).join("");
-  const answersByQuestion = new Map(run.answers.map((answer) => [answer.questionIndex, answer]));
-  const missed = run.battery.preguntas.map((question, questionIndex) => ({
-    question,
-    answer: answersByQuestion.get(questionIndex)
-  })).filter(({ answer }) => !answer?.correct).map(({ question, answer }, index) => {
-    const correctIndex = answerIndex(question);
-    const selectedText = answer ? question.opciones[answer.selected] : "Sin responder";
-    return `
-      <article class="question-card">
-        <div class="question-eyebrow"><span class="question-chip muted">Fallo ${index + 1} · ${escapeHtml(mockDomainName(question.dominio))}</span></div>
-        <p class="question-title">${escapeHtml(question.pregunta)}</p>
-        <p><strong>Tu respuesta:</strong> ${escapeHtml(selectedText)}</p>
-        <p><strong>Respuesta correcta:</strong> ${escapeHtml(question.opciones[correctIndex])}</p>
-        <p>${escapeHtml(question.explicacion)}</p>
-      </article>
-    `;
-  }).join("");
-
-  run.mount.innerHTML = `
-    <article class="markdown">
-      <h1>Resultado del simulacro</h1>
-      ${timedOut ? "<blockquote>Tiempo agotado: las preguntas no respondidas cuentan como incorrectas.</blockquote>" : ""}
-      <p class="score-box">${passed ? "Preparaci\u00F3n integral superada" : "A\u00FAn no superado"}: ${correct}/${run.battery.preguntas.length} \u00B7 ${percent}%</p>
-      <p>El criterio de esta herramienta exige 80% global y 70% en cada dominio. Es deliberadamente conservador y no convierte aciertos linealmente a la escala oficial.</p>
-      <table><thead><tr><th>Dominio</th><th>Aciertos</th><th>Resultado</th><th>Estado</th></tr></thead><tbody>${rows}</tbody></table>
-      <p><button id="restartOfficialMockButton" class="action-button" type="button">Repetir con otro orden</button></p>
-      <h2>Revisi\u00F3n de respuestas incorrectas</h2>
-      ${missed || "<p>No hay respuestas incorrectas.</p>"}
-    </article>
-  `;
-  run.mount.querySelector("#restartOfficialMockButton")?.addEventListener("click", () => startOfficialMock(run.battery, run.mount));
-}
-
 async function loadOfficialMock(summary, mount) {
-  if (window.MockExamEngine) {
-    window.MockExamEngine.renderIn(mount);
-    return;
+  if (!window.MockExamEngine) {
+    throw new Error("El motor del simulacro oficial no está disponible.");
   }
-  const raw = await fetchJson(summary.file);
-  const battery = normalizeBattery(raw, summary.file, null, "gpt-2026");
-  renderOfficialMockIntro(battery, mount);
+  window.MockExamEngine.renderIn(mount);
 }
 
 async function loadSummary(summaryId = "resumen-dominio-1", updateHash = true) {
-  stopOfficialMockTimer();
-  officialMockRun = null;
+  const reqId = nextViewRequest();
   const summary = SUMMARIES.find((item) => item.id === summaryId && item.available) || SUMMARIES[0];
+  const jump = pendingGlobalJump;
+  pendingGlobalJump = null;
   setSummaryViewActive(false);
   renderSummaryHome("", summary.id);
   document.querySelectorAll("[data-summary]").forEach((button) => {
@@ -1425,18 +1591,28 @@ async function loadSummary(summaryId = "resumen-dominio-1", updateHash = true) {
   try {
     if (summary.type === "exam") {
       activeSummary = null;
+      setGlobalSearchAvailable(false);
       searchInput.disabled = true;
       searchInput.placeholder = "Búsqueda no disponible en modo simulacro";
       await loadOfficialMock(summary, mount);
+      if (reqId !== viewRequestId) return;
     } else {
+      setGlobalSearchAvailable(true);
       const response = await fetch(siteUrl(summary.file));
       if (!response.ok) throw new Error(`No se pudo cargar la chuleta (${response.status})`);
       const markdown = await response.text();
+      if (reqId !== viewRequestId) return;
       activeSummary = { summary, markdown };
-      mount.innerHTML = `<article class="markdown">${renderMarkdown(markdown, "Resumenes y chuletas")}</article>`;
+      if (jump?.query) {
+        searchInput.value = jump.query;
+        filterSummary();
+      } else {
+        mount.innerHTML = `<article class="markdown">${renderMarkdown(markdown, "Resumenes y chuletas")}</article>`;
+      }
     }
     if (updateHash) history.replaceState(null, "", `#${summary.id}`);
   } catch (error) {
+    if (reqId !== viewRequestId) return;
     activeSummary = null;
     mount.innerHTML = `<div class="error-state">${escapeHtml(error.message)}</div>`;
   }
@@ -1444,21 +1620,22 @@ async function loadSummary(summaryId = "resumen-dominio-1", updateHash = true) {
 
 async function loadSummariesView(updateHash = true, summaryId = "resumen-dominio-1") {
   cleanupTestListeners();
-  setSummaryViewActive(updateHash);
-  renderSummaryHome();
-  await loadSummary(summaryId, false);
+  await loadSummary(summaryId, updateHash);
 }
 
 async function loadTestsView(updateHash = true) {
-  stopOfficialMockTimer();
-  officialMockRun = null;
+  const reqId = nextViewRequest();
   setTestViewActive(updateHash);
   content.innerHTML = '<div class="loading-state">Cargando baterías de test...</div>';
 
   try {
-    testBatteries = await loadTestBatteries();
+    const batteries = await loadTestBatteries();
+    if (reqId !== viewRequestId) return;
+    testBatteries = batteries;
+    if (!currentTestRun) restoreTestSession(testBatteries);
     renderTestHome();
   } catch (error) {
+    if (reqId !== viewRequestId) return;
     testBatteries = [];
     renderTestHome(error.message);
   }
@@ -1552,7 +1729,7 @@ function renderTestHome(errorMessage = "") {
   const resumeText = currentTestRun
     ? (currentTestRun.completed
       ? `Resultado conservado: ${pluralize(currentTestRun.answers.length, "respuesta guardada", "respuestas guardadas")}. Pulsa Reiniciar test para empezar otro intento.`
-      : `Sesión conservada: pregunta ${currentTestRun.position + 1}/${currentTestRun.order.length}, ${pluralize(currentTestRun.answers.length, "respuesta guardada", "respuestas guardadas")}. Pulsa Reiniciar test para empezar de nuevo.`)
+      : `${currentTestRun.restoredFromReload ? "Sesión recuperada tras recarga" : "Sesión conservada"}: pregunta ${currentTestRun.position + 1}/${currentTestRun.order.length}, ${pluralize(currentTestRun.answers.length, "respuesta guardada", "respuestas guardadas")}. Pulsa Reiniciar test para empezar de nuevo.`)
     : "";
   const missedCount = Object.keys(readTestProgress().missed).length;
 
@@ -1820,9 +1997,10 @@ function startBattery(battery) {
     correct: 0,
     answers: [],
     currentAnswer: null,
-    completed: false
+    completed: false,
+    restoredFromReload: false
   };
-
+  clearTestSession();
   renderCurrentQuestion();
 }
 
@@ -1877,6 +2055,7 @@ function startSelectedBatteries() {
       mount.innerHTML = '<div class="empty-state">Selecciona al menos una batería para empezar el test.</div>';
     }
     currentTestRun = null;
+    clearTestSession();
     return;
   }
 
@@ -1887,6 +2066,7 @@ function startSelectedBatteries() {
       mount.innerHTML = `<div class="empty-state">No hay preguntas etiquetadas para ${escapeHtml(domainLabel)} en las baterías seleccionadas.</div>`;
     }
     currentTestRun = null;
+    clearTestSession();
     return;
   }
 
@@ -2059,6 +2239,7 @@ function answerCurrentQuestion(optionIndex) {
   const isCorrect = optionIndex === answerIndex(question);
   currentTestRun.currentAnswer = optionIndex;
   currentTestRun.answers.push({
+    orderPos: currentTestRun.position,
     questionIndex: currentTestRun.order[currentTestRun.position],
     selected: optionIndex,
     correct: isCorrect
@@ -2066,6 +2247,7 @@ function answerCurrentQuestion(optionIndex) {
 
   if (isCorrect) currentTestRun.correct += 1;
   recordTestAnswer(question.batteryId, question.sourceIndex, question, isCorrect);
+  saveTestSession();
   const reviewBtn = document.querySelector("#reviewMissedTestsBtn");
   if (reviewBtn) {
     const cnt = Object.keys(readTestProgress().missed).length;
@@ -2080,12 +2262,14 @@ function nextQuestion() {
 
   if (currentTestRun.position + 1 >= currentTestRun.order.length) {
     currentTestRun.completed = true;
+    saveTestSession();
     renderTestResult();
     return;
   }
 
   currentTestRun.position += 1;
   currentTestRun.currentAnswer = null;
+  saveTestSession();
   renderCurrentQuestion();
 }
 
@@ -2707,6 +2891,17 @@ searchInput.addEventListener("input", handleSearchInput);
 searchInput.addEventListener("search", () => {
   if (!searchInput.value) handleSearchInput();
 });
+searchInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !globalSearchEnabled && activeMarks.length > 0) {
+    event.preventDefault();
+    setActiveMark(activeMarkIndex + (event.shiftKey ? -1 : 1), true);
+  }
+});
+globalSearchToggle?.addEventListener("click", () => {
+  if (globalSearchToggle.hidden) return;
+  setGlobalSearchEnabled(!globalSearchEnabled);
+  searchInput.focus();
+});
 toolsMenuButton?.addEventListener("click", (event) => {
   event.stopPropagation();
   const isOpen = toolsMenu?.hidden ?? true;
@@ -2766,10 +2961,16 @@ tocList.addEventListener("click", (event) => {
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
-    if (document.activeElement === searchInput && searchInput.value) {
-      searchInput.value = "";
-      handleSearchInput();
-      return;
+    if (document.activeElement === searchInput) {
+      if (searchInput.value) {
+        searchInput.value = "";
+        handleSearchInput();
+        return;
+      }
+      if (globalSearchEnabled) {
+        setGlobalSearchEnabled(false);
+        return;
+      }
     }
     closeMobileMenu();
     closeToolsMenu();
