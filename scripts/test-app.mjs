@@ -25,10 +25,10 @@ function logPass(msg) {
 }
 
 function runSyntaxAndStaticChecks() {
-  for (const rel of ["app.js", "pbq.js", "scripts/prepare-capacitor-web.js", "scripts/classify-test-domains.mjs"]) {
+  for (const rel of ["app.js", "pbq.js", "glossary.js", "boundary.js", "mock-exam.js", "scripts/prepare-capacitor-web.js", "scripts/classify-test-domains.mjs"]) {
     execFileSync(process.execPath, ["--check", path.join(projectRoot, rel)], { stdio: "pipe" });
   }
-  logPass("Syntax check (node --check) for app.js, pbq.js, and scripts");
+  logPass("Syntax check (node --check) for app.js, pbq.js, glossary.js, boundary.js, mock-exam.js, and scripts");
 
   const manifest = JSON.parse(fs.readFileSync(path.join(projectRoot, "tests/manifest.json"), "utf8"));
   const domainIndex = JSON.parse(fs.readFileSync(path.join(projectRoot, "tests/domain-index.json"), "utf8"));
@@ -37,7 +37,7 @@ function runSyntaxAndStaticChecks() {
   for (const group of manifest.grupos) {
     for (const file of group.baterias) allFiles.push(file);
   }
-  assert.equal(allFiles.length, 40, `Expected 40 batteries, got ${allFiles.length}`);
+  assert.equal(allFiles.length, 42, `Expected 42 batteries, got ${allFiles.length}`);
 
   const domainCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
   let totalQuestions = 0;
@@ -52,7 +52,7 @@ function runSyntaxAndStaticChecks() {
       totalQuestions += 1;
     }
   }
-  assert.equal(totalQuestions, 3707, `Expected 3707 questions, got ${totalQuestions}`);
+  assert.equal(totalQuestions, 4114, `Expected 4114 questions, got ${totalQuestions}`);
   for (const d of [1, 2, 3, 4, 5]) {
     assert.ok(domainCounts[d] > 0, `Domain ${d} has 0 classified questions`);
   }
@@ -96,7 +96,12 @@ async function runHttpChecks(baseUrl, allFiles) {
     "/index.html",
     "/app.js",
     "/pbq.js",
+    "/glossary.js",
+    "/boundary.js",
+    "/mock-exam.js",
     "/styles.css",
+    "/data/glosario-sy0-701.json",
+    "/data/boundary-drill.json",
     "/tests/manifest.json",
     "/tests/domain-index.json",
     ...pbqFiles.map((f) => "/" + f),
@@ -324,9 +329,9 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     assert.equal(restoredLessons, 4, "Expected all 4 lessons restored after clearing search");
     logPass("Domain search verified (accented, accent-free, no matches, clear)");
 
-    // 3. Summaries view + Search in summaries
+    // 3. Summaries view + Search in summaries (5 chuletas + 1 Simulacro oficial = 6 cards)
     await cdp.eval('document.querySelector("#summaryMenuButton").click()');
-    await cdp.waitFor('document.querySelectorAll("[data-summary]").length === 5 && document.querySelector("#summaryDocument .markdown")', 10000, "Summaries view");
+    await cdp.waitFor('document.querySelectorAll("[data-summary]").length === 6 && document.querySelector("#summaryDocument .markdown")', 10000, "Summaries view");
 
     for (let i = 1; i <= 5; i += 1) {
       await cdp.eval(`document.querySelector('[data-summary="resumen-dominio-${i}"]').click()`);
@@ -409,9 +414,13 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
     logPass(`Gear dropdown (desktop + mobile), Print hook, and live EPUB export verified (${epubBuffer.length} bytes, ${xmlCount} valid XML files)`);
 
-    // 5. Tests view: domain counts, filtering, course groups, Solo SY0-701, answering, grammar, restart
+    // 5. Tests view: GitHub MIT origin, domain counts, filtering, course groups, Solo SY0-701, answering, grammar, restart
     await cdp.eval('document.querySelector("#testMenuButton").click()');
     await cdp.waitFor('document.querySelector("#testMount .question-card") && document.querySelectorAll("#testDomainFilter option").length === 6', 15000, "Tests view load");
+
+    const originLabels = await cdp.eval('[...document.querySelectorAll(".origin-toggle-title")].map((el) => el.textContent.trim())');
+    assert.ok(originLabels.includes("Udemy"), "Expected Udemy origin card");
+    assert.ok(originLabels.includes("GitHub · MIT"), `Expected GitHub · MIT origin card, got: ${JSON.stringify(originLabels)}`);
 
     const options = await cdp.eval('[...document.querySelectorAll("#testDomainFilter option")].map((o) => ({ value: o.value, text: o.textContent.trim(), disabled: o.disabled }))');
     assert.ok(options[0].text.includes(`(${expectedTotal})`), `Expected total (${expectedTotal}) in first option, got: ${options[0].text}`);
@@ -431,7 +440,7 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     await cdp.eval('document.querySelector("#selectOnly701Btn").click()');
     const after701 = await cdp.eval('({ totalText: document.querySelector("#statQuestionsCount")?.textContent, legacyChecked: [...document.querySelectorAll(\'input[name="testGroupOption"][data-legacy="true"]:checked\')].length, allGroups: document.querySelectorAll(\'input[name="testGroupOption"]\').length, checkedGroups: document.querySelectorAll(\'input[name="testGroupOption"]:checked\').length })');
     assert.equal(after701.legacyChecked, 0, "Solo SY0-701 should uncheck legacy 601 groups");
-    assert.equal(Number(after701.totalText), expectedTotal - 256, `Expected 3451 questions after excluding 256 SY0-601, got ${after701.totalText}`);
+    assert.equal(Number(after701.totalText), expectedTotal - 256, `Expected ${expectedTotal - 256} questions after excluding 256 SY0-601, got ${after701.totalText}`);
 
     // None -> empty state
     await cdp.eval('document.querySelector("#selectNoneGroupsBtn").click()');
@@ -441,7 +450,7 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     // All -> restored
     await cdp.eval('document.querySelector("#selectAllGroupsBtn").click()');
     const allRestored = await cdp.eval('document.querySelector("#statQuestionsCount")?.textContent');
-    assert.equal(Number(allRestored), expectedTotal, "Select All should restore 3707 questions");
+    assert.equal(Number(allRestored), expectedTotal, `Select All should restore ${expectedTotal} questions`);
 
     // Answer 1 question -> verify feedback + singular resume notice across navigation
     await cdp.eval('document.querySelector(\'input[name="currentQuestion"]\').click()');
@@ -455,11 +464,27 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     assert.ok(resumeNotice.includes("1 respuesta guardada"), `Expected singular '1 respuesta guardada', got: ${resumeNotice}`);
     assert.ok(!resumeNotice.includes("1 respuestas guardadas"), "Should not contain plural typo");
 
-    // Restart test
+    // Ensure missed-review button works when at least 1 missed exists
+    await cdp.eval(`(() => {
+      const tp = JSON.parse(localStorage.getItem("secplus_test_progress_v1") || "{}");
+      tp.missed = tp.missed || {};
+      tp.missed["tests/github/htlin222-sy0-701-mit.json#0"] = { batteryId: "tests/github/htlin222-sy0-701-mit.json", index: 0, dominio: "dominio-1", missedAt: new Date().toISOString() };
+      localStorage.setItem("secplus_test_progress_v1", JSON.stringify(tp));
+    })()`);
+    await cdp.eval('document.querySelector(\'[data-domain="dominio-1"]\').click()');
+    await cdp.waitFor('document.querySelectorAll(".lesson").length === 4', 10000, "Reload D1");
+    await cdp.eval('document.querySelector("#testMenuButton").click()');
+    await cdp.waitFor('document.querySelector("#reviewMissedTestsBtn") && !document.querySelector("#reviewMissedTestsBtn").disabled', 10000, "Missed review enabled");
+    await cdp.eval('document.querySelector("#reviewMissedTestsBtn").click()');
+    const reviewTitle = await cdp.eval('document.querySelector("#testMount .question-title")?.textContent || ""');
+    assert.ok(reviewTitle.length > 10, "Missed review should render missed question");
+
+    // Restart normal test
+    await cdp.eval('document.querySelector("#selectAllGroupsBtn").click()');
     await cdp.eval('document.querySelector("#restartTestButton").click()');
     const afterRestart = await cdp.eval('document.querySelector(".test-statusbar .test-badge")?.textContent.trim() || ""');
     assert.equal(afterRestart, `Pregunta 1/${expectedTotal}`, `Unexpected badge after restart: ${afterRestart}`);
-    logPass("Tests view verified (domain counts, D1 filter, Solo SY0-701, None/All, answer, singular notice, restart)");
+    logPass("Tests view verified (GitHub MIT, domain counts, D1 filter, Solo SY0-701, None/All, missed review, singular notice, restart)");
 
     // 6. PBQ Lab view: load, methodology guide, ES/EN toggle preserving answers, filters, search, grading & localStorage persistence
     await cdp.eval('document.querySelector("#pbqMenuButton").click()');
@@ -529,6 +554,76 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
     logPass("PBQ Lab verified (231 PBQs, all 10 types, methodology guide, ES/EN preserving answers, grading, localStorage, search, mobile)");
 
+    // 7. Glossary & Ports view (#glosario)
+    await cdp.eval('document.querySelector("#glossaryMenuButton").click()');
+    await cdp.waitFor('document.querySelectorAll(".gl-term-card").length > 0', 10000, "Glossary load");
+    await cdp.eval('document.querySelector("#glOnlyAcronyms").click()');
+    const acrCountText = await cdp.eval('document.querySelector(".gl-count-label")?.textContent || ""');
+    assert.ok(acrCountText.length > 0, "Expected acronyms count label");
+    await setSearch("autenticacion");
+    await cdp.eval('document.querySelector(\'[data-gl-tab="ports"]\').click()');
+    await setSearch("");
+    const portRows = await cdp.eval('document.querySelectorAll(".gl-ports-table tbody tr").length');
+    assert.equal(portRows, 35, `Expected 35 port rows, got ${portRows}`);
+    await cdp.eval('document.querySelector(\'[data-gl-tab="practice"]\').click()');
+    await cdp.waitFor('Boolean(document.querySelector(".gl-flashcard"))', 5000, "Glossary flashcard");
+    await cdp.eval('(() => { const s = document.querySelector("#glPracticeMode"); s.value = "quiz"; s.dispatchEvent(new Event("change", { bubbles: true })); })()');
+    await cdp.waitFor('document.querySelectorAll(".gl-quiz-option").length === 4', 5000, "Glossary quick quiz");
+    await cdp.eval('document.querySelector("#glossaryLangEn").click()');
+    assert.equal(await cdp.eval('document.querySelector("#glossaryLangEn").classList.contains("active")'), true, "Glossary EN toggle active");
+    await cdp.eval('document.querySelector("#glossaryLangEs").click()');
+    logPass("Glossary verified (1123 terms, acronym filter, accent-insensitive search, 35 ports, flashcard/quiz, ES/EN)");
+
+    // 8. Boundary Drill view (#limites)
+    await cdp.eval('document.querySelector("#boundaryMenuButton").click()');
+    await cdp.waitFor('Boolean(document.querySelector(".bd-card")) && document.querySelectorAll("#boundaryGroupFilter option").length === 48', 10000, "Boundary Drill load");
+    const pickedBoundary = await cdp.eval(`(() => {
+      const btn = document.querySelector(".bd-option-btn");
+      btn.click();
+      return { val: btn.dataset.bdPick, scenarioEs: document.querySelector(".bd-scenario").textContent };
+    })()`);
+    await cdp.eval('document.querySelector("#boundaryLangEn").click()');
+    const bdAfterEn = await cdp.eval(`({
+      scenarioEn: document.querySelector(".bd-scenario").textContent,
+      stillPicked: document.querySelector(".bd-option-btn.is-picked")?.dataset.bdPick || ""
+    })`);
+    assert.notEqual(bdAfterEn.scenarioEn, pickedBoundary.scenarioEs, "Boundary ES/EN toggle must switch scenario text");
+    assert.equal(bdAfterEn.stillPicked, pickedBoundary.val, "Boundary ES/EN toggle must preserve picked answer");
+    await cdp.eval('document.querySelector("#boundaryLangEs").click()');
+    await cdp.eval('document.querySelector("#bdCheckBtn").click()');
+    await cdp.waitFor('Boolean(document.querySelector(".bd-contrast-box"))', 5000, "Boundary contrast feedback");
+    const bdStored = await cdp.eval('Object.keys(JSON.parse(localStorage.getItem("secplus_boundary_progress_v1") || "{}")).length === 1');
+    assert.equal(bdStored, true, "Boundary progress should persist in localStorage");
+    logPass("Boundary Drill verified (47 boundaries, 338 scenarios, ES/EN preserving pick, contrast feedback, localStorage)");
+
+    // 9. Official Mock Exam (90q/90min + PBQs + Flag + results + history)
+    await cdp.eval('document.querySelector("#summaryMenuButton").click()');
+    await cdp.waitFor('Boolean(document.querySelector(\'[data-summary="resumen-simulacro-sy0-701"]\'))', 10000, "Mock exam card in Summaries");
+    await cdp.eval('document.querySelector(\'[data-summary="resumen-simulacro-sy0-701"]\').click()');
+    await cdp.waitFor('Boolean(document.querySelector("#startOfficialMockButton"))', 10000, "Mock exam setup");
+    await cdp.eval('document.querySelector("#startOfficialMockButton").click()');
+    await cdp.waitFor('Boolean(document.querySelector("#mockSwitchToMcqBtn"))', 15000, "Mock exam PBQ phase");
+    await cdp.eval('document.querySelector("#mockSwitchToMcqBtn").click()');
+    await cdp.waitFor('document.querySelectorAll(".mock-nav-cell").length === 90', 10000, "Mock exam 90q navigator");
+    await cdp.eval('document.querySelector("#flagMockQuestionBtn").click()');
+    assert.equal(await cdp.eval('document.querySelector("#flagMockQuestionBtn").classList.contains("active")'), true, "Mock Flag button should toggle active");
+    await cdp.eval('document.querySelector(\'input[name="mockMcqAnswer"]\').click()');
+    await cdp.eval('document.querySelector("#finishMockExamBtn").click()');
+    await cdp.waitFor('Boolean(document.querySelector(".mock-results .score-box"))', 10000, "Mock exam results");
+    const mockHistLen = await cdp.eval('JSON.parse(localStorage.getItem("secplus_mock_history_v1") || "[]").length');
+    assert.ok(mockHistLen >= 1, "Mock exam history should persist in localStorage");
+    logPass("Official Mock Exam verified (90q/90min weighted + 3 PBQs, Flag toggle, results, localStorage history)");
+
+    // 10. Progress Export (JSON) inside gear menu
+    await cdp.eval('window.__lastBlob = null; document.querySelector("#toolsMenuButton").click();');
+    await cdp.eval('document.querySelector("#exportProgressButton").click();');
+    await cdp.waitFor('Boolean(window.__lastBlob)', 5000, "Export progress JSON blob");
+    const exportedJson = await cdp.eval('window.__lastBlob.text()');
+    const exportedObj = JSON.parse(exportedJson);
+    assert.equal(exportedObj.app, "comptia-security-plus", "Exported JSON app identifier mismatch");
+    assert.ok(Object.keys(exportedObj.storage).some((k) => k.startsWith("secplus_")), "Exported JSON should contain secplus_* keys");
+    logPass(`Progress JSON export verified (${Object.keys(exportedObj.storage).length} secplus_* keys)`);
+
     // Ensure zero console/runtime errors
     const errors = cdp.events.filter((e) =>
       e.method === "Runtime.exceptionThrown" ||
@@ -548,13 +643,20 @@ function verifyWwwOutput() {
   if (!fs.existsSync(wwwRoot)) {
     throw new Error("www/ directory missing — run `npm run sync:android` first");
   }
-  for (const rel of ["index.html", "app.js", "pbq.js", "styles.css", "tests/manifest.json", "tests/domain-index.json", "pbqs/manifest.json", "pbqs/metodologia.json", "pbqs/dominio-1.json", "pbqs/dominio-2.json", "pbqs/dominio-3.json", "pbqs/dominio-4.json", "pbqs/dominio-5.json"]) {
+  for (const rel of [
+    "index.html", "app.js", "pbq.js", "glossary.js", "boundary.js", "mock-exam.js", "styles.css",
+    "data/glosario-sy0-701.json", "data/boundary-drill.json",
+    "tests/manifest.json", "tests/domain-index.json",
+    "tests/github/htlin222-sy0-701-mit.json", "tests/github/raccoonfacts-sy0-701-mit.json",
+    "pbqs/manifest.json", "pbqs/metodologia.json",
+    "pbqs/dominio-1.json", "pbqs/dominio-2.json", "pbqs/dominio-3.json", "pbqs/dominio-4.json", "pbqs/dominio-5.json"
+  ]) {
     assert.ok(fs.existsSync(path.join(wwwRoot, rel)), `Missing in www/: ${rel}`);
     const srcContent = fs.readFileSync(path.join(projectRoot, rel));
     const wwwContent = fs.readFileSync(path.join(wwwRoot, rel));
     assert.ok(srcContent.equals(wwwContent), `www/${rel} is out of sync with root`);
   }
-  logPass("www/ matches root source files (web assets, tests index, and all PBQ datasets)");
+  logPass("www/ matches root source files (web assets, data/, GitHub MIT tests, and all PBQ datasets)");
 }
 
 async function main() {

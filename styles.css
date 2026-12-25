@@ -2851,6 +2851,582 @@
         }
       }
 
+      /* ── Glossary, Boundary Drill, Mock Exam & Toast ── */
+      .tools-dropdown-sep {
+        margin: 4px 6px;
+        border: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .test-quick-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 8px;
+      }
+
+      .gl-panel,
+      .bd-panel {
+        display: grid;
+        gap: 20px;
+        padding: 30px 34px 42px;
+      }
+
+      .gl-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+      }
+
+      .gl-tab {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        color: var(--text);
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 700;
+        padding: 8px 14px;
+      }
+
+      .gl-tab.active {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .gl-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: flex-end;
+        margin-bottom: 14px;
+      }
+
+      .gl-controls .field-label {
+        min-width: 190px;
+      }
+
+      .gl-toggle-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+        border: 1px solid #c9d6df;
+        border-radius: 8px;
+        background: #ffffff;
+        cursor: pointer;
+        font-size: 0.88rem;
+        font-weight: 700;
+        padding: 0 12px;
+      }
+
+      .gl-toggle-pill input {
+        margin: 0;
+        accent-color: var(--accent);
+      }
+
+      .gl-count-label {
+        color: var(--muted);
+        font-size: 0.86rem;
+        font-weight: 700;
+        margin-left: auto;
+      }
+
+      .gl-letters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-bottom: 14px;
+      }
+
+      .gl-letter-btn {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #ffffff;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 0.76rem;
+        font-weight: 800;
+        min-width: 28px;
+        padding: 4px 6px;
+      }
+
+      .gl-letter-btn.active {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .gl-term-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .gl-term-card {
+        display: grid;
+        gap: 6px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 12px 14px;
+      }
+
+      .gl-term-card.is-mastered {
+        border-color: #78b892;
+        background: #f5fbf7;
+      }
+
+      .gl-term-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .gl-acronym-badge {
+        display: inline-flex;
+        margin-right: 6px;
+        border-radius: 4px;
+        background: var(--panel-soft);
+        color: var(--accent-strong);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.78rem;
+        font-weight: 800;
+        padding: 1px 6px;
+      }
+
+      .gl-term-name {
+        font-size: 0.94rem;
+      }
+
+      .gl-term-def {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.45;
+      }
+
+      .gl-term-meta {
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+
+      .gl-master-btn {
+        flex: none;
+        width: 28px;
+        height: 28px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #ffffff;
+        color: var(--muted);
+        cursor: pointer;
+        font-weight: 800;
+      }
+
+      .gl-master-btn.active {
+        border-color: #2f8f5b;
+        background: #e8f7ee;
+        color: #206342;
+      }
+
+      .gl-load-more {
+        display: flex;
+        justify-content: center;
+        margin-top: 16px;
+      }
+
+      .gl-ports-table {
+        width: 100%;
+        min-width: 680px;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+      }
+
+      .gl-ports-table th,
+      .gl-ports-table td {
+        border: 1px solid var(--line);
+        padding: 9px 11px;
+        text-align: left;
+      }
+
+      .gl-ports-table th {
+        background: var(--panel-soft);
+        color: var(--accent-strong);
+      }
+
+      .gl-sec-badge {
+        display: inline-flex;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        padding: 2px 8px;
+        white-space: nowrap;
+      }
+
+      .gl-sec-badge.secure {
+        background: #e8f7ee;
+        color: #206342;
+      }
+
+      .gl-sec-badge.insecure {
+        background: #fff3e6;
+        color: #8c4d00;
+      }
+
+      .gl-flashcard,
+      .gl-quiz-card,
+      .bd-card {
+        display: grid;
+        gap: 16px;
+        border: 1px solid #dce5ee;
+        border-radius: 8px;
+        background: #ffffff;
+        box-shadow: var(--shadow);
+        padding: 24px;
+      }
+
+      .gl-flashcard-front {
+        text-align: center;
+        padding: 18px 12px;
+      }
+
+      .gl-flashcard-kicker {
+        color: var(--accent-strong);
+        font-size: 0.76rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .gl-flashcard-title {
+        margin: 10px 0 0;
+        font-size: 1.7rem;
+        font-weight: 800;
+      }
+
+      .gl-flashcard-hint,
+      .gl-flashcard-def {
+        margin: 10px auto 0;
+        max-width: 60ch;
+        color: var(--muted);
+      }
+
+      .gl-flashcard-sep {
+        margin: 18px auto;
+        max-width: 160px;
+        border: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .gl-flashcard-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+
+      .gl-quiz-option {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        color: var(--text);
+        cursor: pointer;
+        font-size: 0.92rem;
+        padding: 12px 14px;
+        text-align: left;
+      }
+
+      .gl-quiz-option:hover:not(:disabled) {
+        border-color: var(--accent);
+        background: #fff7f7;
+      }
+
+      .gl-quiz-option.is-correct {
+        border-color: #2f8f5b;
+        background: #e8f7ee;
+      }
+
+      .gl-quiz-option.is-incorrect {
+        border-color: #c45151;
+        background: #ffecec;
+      }
+
+      .bd-prompt {
+        margin: 0;
+        color: var(--accent-strong);
+        font-size: 1.05rem;
+        font-weight: 800;
+      }
+
+      .bd-scenario {
+        margin: 0;
+        border-left: 4px solid var(--accent);
+        background: var(--panel-soft);
+        padding: 14px 16px;
+        font-size: 0.98rem;
+      }
+
+      .bd-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .bd-option-btn {
+        flex: 1 1 150px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        color: var(--text);
+        cursor: pointer;
+        font-size: 0.92rem;
+        padding: 11px 14px;
+        text-align: center;
+      }
+
+      .bd-option-btn:hover:not(:disabled) {
+        border-color: var(--accent);
+      }
+
+      .bd-option-btn.is-picked {
+        border-color: var(--accent);
+        background: #fff3f3;
+        color: var(--accent-strong);
+      }
+
+      .bd-option-btn.is-correct {
+        border-color: #2f8f5b;
+        background: #e8f7ee;
+        color: #206342;
+      }
+
+      .bd-option-btn.is-incorrect {
+        border-color: #c45151;
+        background: #ffecec;
+        color: #8e2f2f;
+      }
+
+      .bd-contrast-box {
+        display: grid;
+        gap: 10px;
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+        font-size: 0.9rem;
+      }
+
+      .bd-contrast-box p {
+        margin: 0;
+      }
+
+      .bd-def-compare {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 10px;
+      }
+
+      .bd-def-item {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+      }
+
+      .bd-def-item.is-correct {
+        border-color: #78b892;
+        background: #f1fbf5;
+      }
+
+      .bd-def-item.is-incorrect {
+        border-color: #d48b8b;
+        background: #fff3f3;
+      }
+
+      .bd-def-tag {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 800;
+        margin-bottom: 4px;
+      }
+
+      .mock-setup-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 16px 0;
+      }
+
+      .mock-start-row {
+        margin: 16px 0 8px;
+      }
+
+      .mock-stage {
+        display: grid;
+        gap: 14px;
+      }
+
+      .mock-topbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .mock-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 260px;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .mock-flag-btn {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #ffffff;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 4px 10px;
+      }
+
+      .mock-flag-btn.active {
+        border-color: var(--focus);
+        background: #fff8e8;
+        color: #76520b;
+      }
+
+      .option-item.mock-selected {
+        border-color: var(--accent);
+        background: #fff6f6;
+      }
+
+      .mock-nav-panel {
+        display: grid;
+        gap: 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 12px;
+      }
+
+      .mock-nav-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .mock-nav-filters .group-action-btn.active {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .mock-nav-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 4px;
+        max-height: 360px;
+        overflow-y: auto;
+      }
+
+      .mock-nav-cell {
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--panel);
+        color: var(--text);
+        cursor: pointer;
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 5px 0;
+      }
+
+      .mock-nav-cell.is-answered {
+        border-color: #78b892;
+        background: #e8f7ee;
+        color: #206342;
+      }
+
+      .mock-nav-cell.is-flagged {
+        border-color: var(--focus);
+        background: #fff3d6;
+        color: #76520b;
+      }
+
+      .mock-nav-cell.is-current {
+        outline: 2px solid var(--accent);
+      }
+
+      .mock-review-card {
+        margin-bottom: 12px;
+      }
+
+      .app-toast {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 60;
+        border: 1px solid #78b892;
+        border-radius: 8px;
+        background: #206342;
+        color: #ffffff;
+        font-size: 0.9rem;
+        font-weight: 700;
+        padding: 10px 16px;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        transform: translateY(10px);
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+
+      .app-toast.is-error {
+        border-color: #e0a0a0;
+        background: #8f2028;
+      }
+
+      .app-toast.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 920px) {
+        .gl-panel,
+        .bd-panel {
+          padding: 20px;
+        }
+
+        .gl-term-grid,
+        .mock-layout,
+        .mock-setup-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .gl-count-label {
+          margin-left: 0;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .gl-panel,
+        .bd-panel {
+          padding: 16px 12px 28px;
+        }
+
+        .gl-flashcard,
+        .gl-quiz-card,
+        .bd-card {
+          padding: 16px;
+        }
+
+        .bd-panel .pbq-filters {
+          grid-template-columns: 1fr !important;
+        }
+      }
+
       @media print {
         .sidebar,
         .menu-toggle,

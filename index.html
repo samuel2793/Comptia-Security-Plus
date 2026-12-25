@@ -17,6 +17,8 @@
           <button id="summaryMenuButton" class="sidebar-action" type="button">Resúmenes / chuletas</button>
           <button id="testMenuButton" class="sidebar-action" type="button">Tests</button>
           <button id="pbqMenuButton" class="sidebar-action" type="button">PBQs</button>
+          <button id="glossaryMenuButton" class="sidebar-action" type="button">Glosario / Acrónimos</button>
+          <button id="boundaryMenuButton" class="sidebar-action" type="button">Trampas / Límites</button>
         </div>
         <section class="toc" aria-label="Índice del dominio">
           <p class="toc-title">Índice</p>
@@ -41,7 +43,11 @@
             <div id="toolsMenu" class="tools-dropdown" role="menu" hidden>
               <button id="epubButton" class="tools-dropdown-item" type="button" role="menuitem">Descargar EPUB completo</button>
               <button id="printButton" class="tools-dropdown-item" type="button" role="menuitem">Imprimir vista actual</button>
+              <hr class="tools-dropdown-sep" role="separator">
+              <button id="exportProgressButton" class="tools-dropdown-item" type="button" role="menuitem">Exportar progreso (JSON)</button>
+              <button id="importProgressButton" class="tools-dropdown-item" type="button" role="menuitem">Importar progreso (JSON)</button>
             </div>
+            <input id="importProgressInput" type="file" accept="application/json,.json" hidden>
           </div>
         </div>
 
@@ -52,6 +58,9 @@
     </div>
 
     <script src="pbq.js"></script>
+    <script src="glossary.js"></script>
+    <script src="boundary.js"></script>
+    <script src="mock-exam.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

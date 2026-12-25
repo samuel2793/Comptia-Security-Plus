@@ -1,0 +1,1734 @@
+{
+  "titulo": "CompTIA Security+ SY0-701 — 75 Scenario-Based Practice Questions (MIT)",
+  "procedencia": "GitHub — RaccoonFacts/CompTIA_SECPLUS_SY0701_PRACTICE_TEST (MIT)",
+  "licencia": "MIT",
+  "url": "https://github.com/RaccoonFacts/CompTIA_SECPLUS_SY0701_PRACTICE_TEST",
+  "descripcion": "75 preguntas basadas en escenarios extraídas de BANK en src/App.jsx (el README menciona 90, pero el código contiene 75), clasificadas por dominio SY0-701.",
+  "preguntas": [
+    {
+      "id": "rf-1",
+      "dominio": "dominio-1",
+      "pregunta": "¿Cuál de las siguientes opciones describe mejor un control de seguridad técnico (lógico)?",
+      "opciones": [
+        "Una política que exige a los empleados bloquear sus estaciones de trabajo",
+        "Cifrado que protege los datos en reposo",
+        "Un guardia apostado en la sala de servidores",
+        "Un proceso trimestral de revisión de accesos"
+      ],
+      "respuesta": 1,
+      "explicacion": "Los controles técnicos se aplican mediante tecnología: cifrado, ACL y firewalls. Las políticas son controles administrativos; los guardias son controles físicos; los procesos de revisión son controles operativos.",
+      "en": {
+        "pregunta": "Which of the following best describes a technical (logical) security control?",
+        "opciones": [
+          "A policy requiring employees to lock workstations",
+          "Encryption protecting data at rest",
+          "A guard stationed at the server room",
+          "A quarterly access review process"
+        ],
+        "explicacion": "Technical controls are enforced by technology — encryption, ACLs, firewalls. Policies are administrative; guards are physical; review processes are operational."
+      }
+    },
+    {
+      "id": "rf-2",
+      "dominio": "dominio-1",
+      "pregunta": "Una empresa quiere garantizar que los usuarios solo puedan realizar las acciones necesarias para su trabajo. ¿Qué principio aplica?",
+      "opciones": [
+        "Separación de funciones (Separation of duties)",
+        "Privilegio mínimo (Least privilege)",
+        "Rotación de puestos (Job rotation)",
+        "Control dual (Dual control)"
+      ],
+      "respuesta": 1,
+      "explicacion": "El principio de privilegio mínimo (least privilege) otorga los permisos mínimos necesarios para realizar el trabajo. La separación de funciones divide tareas críticas; la rotación de puestos reduce el riesgo de amenazas internas con el tiempo.",
+      "en": {
+        "pregunta": "A company wants to ensure users can only perform actions necessary for their job. Which principle applies?",
+        "opciones": [
+          "Separation of duties",
+          "Least privilege",
+          "Job rotation",
+          "Dual control"
+        ],
+        "explicacion": "Least privilege = minimum permissions to do the job. Separation of duties splits critical tasks; job rotation reduces insider threat over time."
+      }
+    },
+    {
+      "id": "rf-3",
+      "dominio": "dominio-1",
+      "pregunta": "¿Qué factor de autenticación corresponde a «algo que eres»?",
+      "opciones": [
+        "Tarjeta inteligente (Smart card)",
+        "Código de un solo uso por SMS",
+        "Escaneo de huella dactilar",
+        "Token de software"
+      ],
+      "respuesta": 2,
+      "explicacion": "La biometría (huella dactilar, retina, voz) equivale a «algo que eres». Una tarjeta inteligente o un token equivalen a «algo que tienes». Un PIN equivale a «algo que sabes».",
+      "en": {
+        "pregunta": "Which authentication factor is 'something you are'?",
+        "opciones": [
+          "Smart card",
+          "SMS one-time passcode",
+          "Fingerprint scan",
+          "Software token"
+        ],
+        "explicacion": "Biometrics (fingerprint, retina, voice) = something you are. Smart card/token = something you have. PIN = something you know."
+      }
+    },
+    {
+      "id": "rf-4",
+      "dominio": "dominio-1",
+      "pregunta": "¿Qué modelo de confianza PKI utiliza una única CA raíz que firma a todas las CA subordinadas?",
+      "opciones": [
+        "Confianza distribuida",
+        "Confianza en puente (Bridge trust)",
+        "Confianza jerárquica",
+        "Red de confianza (Web of trust)"
+      ],
+      "respuesta": 2,
+      "explicacion": "El modelo jerárquico tiene una única CA raíz en la cima que firma a las CA intermedias. El modelo distribuido tiene múltiples raíces independientes; el puente conecta jerarquías PKI separadas; y la red de confianza (Web of trust) se basa en la validación entre pares como en PGP.",
+      "en": {
+        "pregunta": "Which PKI trust model uses a single root CA that signs all subordinate CAs?",
+        "opciones": [
+          "Distributed trust",
+          "Bridge trust",
+          "Hierarchical trust",
+          "Web of trust"
+        ],
+        "explicacion": "Hierarchical — one root CA at top signs intermediate CAs. Distributed has multiple independent roots; bridge connects separate PKI hierarchies; web of trust is PGP peer-vouching."
+      }
+    },
+    {
+      "id": "rf-5",
+      "dominio": "dominio-1",
+      "pregunta": "¿En qué concepto se basa principalmente la arquitectura Zero Trust (ZTA)?",
+      "opciones": [
+        "Confianza implícita para el tráfico interno",
+        "Nunca confiar, verificar siempre con microsegmentación",
+        "Firewall perimetral como defensa principal",
+        "VPN para todo acceso remoto"
+      ],
+      "respuesta": 1,
+      "explicacion": "Zero Trust Architecture (ZTA) elimina la confianza implícita. Toda solicitud de acceso se verifica sin importar la ubicación en la red. La microsegmentación limita el movimiento lateral.",
+      "en": {
+        "pregunta": "Zero Trust Architecture relies primarily on which concept?",
+        "opciones": [
+          "Implicit trust for internal traffic",
+          "Never trust, always verify with micro-segmentation",
+          "Perimeter firewall as primary defense",
+          "VPN for all remote access"
+        ],
+        "explicacion": "ZTA eliminates implicit trust. Every access request is verified regardless of network location. Micro-segmentation limits lateral movement."
+      }
+    },
+    {
+      "id": "rf-6",
+      "dominio": "dominio-1",
+      "pregunta": "Una CA publica una lista de certificados revocados antes de su vencimiento. ¿Cómo se llama esto?",
+      "opciones": [
+        "OCSP stapling",
+        "CRL",
+        "CSR",
+        "CDP"
+      ],
+      "respuesta": 1,
+      "explicacion": "Certificate Revocation List (CRL). OCSP realiza la verificación de revocación en tiempo real; CSR es una solicitud de firma de certificado; y CDP es el campo CRL Distribution Point dentro de un certificado.",
+      "en": {
+        "pregunta": "A CA publishes a list of certificates revoked before expiration. What is this called?",
+        "opciones": [
+          "OCSP staple",
+          "CRL",
+          "CSR",
+          "CDP"
+        ],
+        "explicacion": "Certificate Revocation List (CRL). OCSP is real-time revocation checking; CSR is a certificate signing request; CDP is the CRL Distribution Point field in a cert."
+      }
+    },
+    {
+      "id": "rf-7",
+      "dominio": "dominio-1",
+      "pregunta": "Un letrero de «Precaución: cámaras de vigilancia en uso» corresponde a ¿qué tipo de control?",
+      "opciones": [
+        "Preventivo",
+        "Detectivo",
+        "Disuasorio",
+        "Correctivo"
+      ],
+      "respuesta": 2,
+      "explicacion": "Los controles disuasorios desalientan los intentos de ataque mediante advertencias. Los preventivos detienen ataques; los detectivos los identifican después de ocurrir; los correctivos reparan el daño.",
+      "en": {
+        "pregunta": "A 'Beware: surveillance cameras in use' sign is which control type?",
+        "opciones": [
+          "Preventive",
+          "Detective",
+          "Deterrent",
+          "Corrective"
+        ],
+        "explicacion": "Deterrent controls discourage attack attempts through warning. Preventive stops attacks; detective identifies them after; corrective fixes damage."
+      }
+    },
+    {
+      "id": "rf-8",
+      "dominio": "dominio-1",
+      "pregunta": "¿Qué opción de MFA es resistente al phishing según NIST AAL2/AAL3?",
+      "opciones": [
+        "OTP por correo electrónico",
+        "OTP por SMS más contraseña",
+        "Llave de hardware FIDO2 con PIN",
+        "Solo TOTP basado en aplicación"
+      ],
+      "respuesta": 2,
+      "explicacion": "Las llaves de hardware FIDO2 están vinculadas al dispositivo y no transmiten secretos por la red, por lo que no pueden ser objeto de phishing. Los OTP por SMS o correo electrónico pueden interceptarse, y los TOTP pueden ser robados mediante retransmisión en tiempo real.",
+      "en": {
+        "pregunta": "Which MFA option is phishing-resistant per NIST AAL2/AAL3?",
+        "opciones": [
+          "Email OTP",
+          "SMS OTP plus password",
+          "FIDO2 hardware key with PIN",
+          "App-based TOTP only"
+        ],
+        "explicacion": "FIDO2 hardware keys are device-bound — they don't transmit secrets over the network so they can't be phished. SMS/email OTP can be intercepted; TOTP can be phished via real-time relay."
+      }
+    },
+    {
+      "id": "rf-9",
+      "dominio": "dominio-1",
+      "pregunta": "Durante una investigación forense, ¿por qué se captura la RAM antes de crear la imagen del disco?",
+      "opciones": [
+        "Requisito de cadena de custodia",
+        "Orden de volatilidad: la RAM se pierde al apagar el equipo",
+        "Requisito de retención legal (Legal hold)",
+        "Soberanía de datos"
+      ],
+      "respuesta": 1,
+      "explicacion": "Orden de volatilidad: los datos más volátiles (RAM, caché de CPU) deben capturarse primero porque se pierden al cortar la energía. Los datos en disco persisten durante más tiempo.",
+      "en": {
+        "pregunta": "During forensic investigation, why is RAM captured before disk imaging?",
+        "opciones": [
+          "Chain of custody requirement",
+          "Order of volatility — RAM is lost on power-off",
+          "Legal hold requirement",
+          "Data sovereignty"
+        ],
+        "explicacion": "Order of volatility: most volatile data (RAM, CPU cache) captured first since it's lost when power is removed. Disk data persists longer."
+      }
+    },
+    {
+      "id": "rf-10",
+      "dominio": "dominio-1",
+      "pregunta": "¿Qué tecnología de correo electrónico permite a los destinatarios verificar el dominio del remitente mediante una firma digital?",
+      "opciones": [
+        "SPF",
+        "DMARC",
+        "DKIM",
+        "S/MIME"
+      ],
+      "respuesta": 2,
+      "explicacion": "DKIM firma los correos salientes con una clave privada; los destinatarios verifican la firma usando la clave pública publicada en DNS. SPF valida la IP emisora; DMARC aplica la política; S/MIME proporciona cifrado de extremo a extremo.",
+      "en": {
+        "pregunta": "Which email technology allows recipients to verify the sender's domain via digital signature?",
+        "opciones": [
+          "SPF",
+          "DMARC",
+          "DKIM",
+          "S/MIME"
+        ],
+        "explicacion": "DKIM signs outgoing emails with private key; recipients verify against public key in DNS. SPF checks sending IP; DMARC enforces policy; S/MIME is end-to-end encryption."
+      }
+    },
+    {
+      "id": "rf-11",
+      "dominio": "dominio-1",
+      "pregunta": "¿Qué protocolo proporciona el estado de un certificado en TIEMPO REAL sin descargar la CRL completa?",
+      "opciones": [
+        "LDAP",
+        "OCSP",
+        "CDP",
+        "TLS"
+      ],
+      "respuesta": 1,
+      "explicacion": "OCSP (Online Certificate Status Protocol) permite a un cliente consultar en tiempo real al respondedor OCSP de la CA por el estado de un certificado específico, sin necesidad de descargar toda la CRL.",
+      "en": {
+        "pregunta": "Which protocol provides REAL-TIME certificate status without downloading the full CRL?",
+        "opciones": [
+          "LDAP",
+          "OCSP",
+          "CDP",
+          "TLS"
+        ],
+        "explicacion": "OCSP (Online Certificate Status Protocol) lets a client query the CA's OCSP responder for a specific cert's status in real time, without downloading the entire CRL."
+      }
+    },
+    {
+      "id": "rf-12",
+      "dominio": "dominio-1",
+      "pregunta": "Un token de hardware que genera un código de 6 dígitos cada 30 segundos es un ejemplo de:",
+      "opciones": [
+        "HOTP — algo que sabes",
+        "TOTP — algo que tienes",
+        "HOTP — algo que tienes",
+        "Biométrico — algo que eres"
+      ],
+      "respuesta": 1,
+      "explicacion": "Time-based OTP (TOTP, RFC 6238) genera códigos utilizando el tiempo como factor. HOTP usa un contador en su lugar. Ambos son «algo que tienes». Un token de hardware que genera códigos basados en tiempo equivale a TOTP.",
+      "en": {
+        "pregunta": "A hardware token that generates a 6-digit code every 30 seconds is an example of:",
+        "opciones": [
+          "HOTP — something you know",
+          "TOTP — something you have",
+          "HOTP — something you have",
+          "Biometric — something you are"
+        ],
+        "explicacion": "Time-based OTP (TOTP, RFC 6238) generates codes using time as the factor. HOTP uses a counter instead. Both are 'something you have.' Hardware token generating time-based codes = TOTP."
+      }
+    },
+    {
+      "id": "rf-13",
+      "dominio": "dominio-2",
+      "pregunta": "Se registran múltiples inicios de sesión fallidos para la misma cuenta desde IPs geográficamente distantes en cuestión de minutos. ¿Qué es lo MÁS probable?",
+      "opciones": [
+        "Fuerza bruta (Brute force)",
+        "Credential stuffing",
+        "Pass-the-hash",
+        "Ataque de repetición (Replay attack)"
+      ],
+      "respuesta": 1,
+      "explicacion": "Credential stuffing utiliza pares de usuario y contraseña filtrados contra múltiples servicios de forma simultánea desde IPs distribuidas. La fuerza bruta prueba todas las combinaciones posibles; Pass-the-hash utiliza directamente hashes NTLM.",
+      "en": {
+        "pregunta": "Multiple login failures for the same account from geographically distant IPs in minutes. Most likely?",
+        "opciones": [
+          "Brute force",
+          "Credential stuffing",
+          "Pass-the-hash",
+          "Replay attack"
+        ],
+        "explicacion": "Credential stuffing uses breached username/password pairs against multiple services simultaneously from distributed IPs. Brute force tries all combinations; PtH uses NTLM hashes directly."
+      }
+    },
+    {
+      "id": "rf-14",
+      "dominio": "dominio-2",
+      "pregunta": "¿Cuál opción describe un virus polimórfico?",
+      "opciones": [
+        "Se propaga únicamente por correo electrónico",
+        "Cambia su firma de código para evadir la detección del antivirus",
+        "Cifra todos los archivos del host",
+        "Espera una fecha disparadora para activarse"
+      ],
+      "respuesta": 1,
+      "explicacion": "El malware polimórfico muta su propio código o firma en cada infección, evadiendo los antivirus basados en firmas. El ransomware cifra archivos; una bomba lógica (logic bomb) espera un disparador.",
+      "en": {
+        "pregunta": "Which describes a polymorphic virus?",
+        "opciones": [
+          "Spreads only via email",
+          "Changes its code signature to evade AV detection",
+          "Encrypts all files on the host",
+          "Waits for a trigger date to activate"
+        ],
+        "explicacion": "Polymorphic malware mutates its own code/signature with each infection, evading signature-based AV. Ransomware encrypts files; a logic bomb waits for a trigger."
+      }
+    },
+    {
+      "id": "rf-15",
+      "dominio": "dominio-2",
+      "pregunta": "Un correo electrónico que aparenta provenir del CFO solicita una transferencia bancaria urgente. Esto es MÁS probablemente:",
+      "opciones": [
+        "Vishing",
+        "Whaling",
+        "Business Email Compromise (BEC)",
+        "Pharming"
+      ],
+      "respuesta": 2,
+      "explicacion": "BEC (Business Email Compromise) apunta a empresas mediante la suplantación de ejecutivos para cometer fraude financiero. Whaling apunta directamente a los propios ejecutivos; vishing se realiza por voz; pharming redirige el tráfico DNS.",
+      "en": {
+        "pregunta": "An email appearing to be from the CFO requests an urgent wire transfer. This is MOST likely:",
+        "opciones": [
+          "Vishing",
+          "Whaling",
+          "Business Email Compromise (BEC)",
+          "Pharming"
+        ],
+        "explicacion": "BEC targets businesses via executive impersonation for financial fraud. Whaling targets the executive themselves; vishing is voice-based; pharming redirects DNS."
+      }
+    },
+    {
+      "id": "rf-16",
+      "dominio": "dominio-2",
+      "pregunta": "Un atacante captura un hash NTLM y lo utiliza directamente para autenticarse sin descifrarlo. Esto es:",
+      "opciones": [
+        "Ataque de repetición (Replay attack)",
+        "Kerberoasting",
+        "Pass-the-hash",
+        "Ataque Golden Ticket"
+      ],
+      "respuesta": 2,
+      "explicacion": "Pass-the-hash utiliza el hash NTLM directamente para autenticarse. Kerberoasting apunta a tickets TGS; Golden Ticket falsifica TGT de Kerberos; el ataque de repetición reutiliza tokens de sesión.",
+      "en": {
+        "pregunta": "An attacker captures an NTLM hash and uses it directly to authenticate without cracking it. This is:",
+        "opciones": [
+          "Replay attack",
+          "Kerberoasting",
+          "Pass-the-hash",
+          "Golden ticket attack"
+        ],
+        "explicacion": "Pass-the-hash uses the NTLM hash directly for authentication. Kerberoasting targets TGS tickets; golden ticket forges Kerberos TGTs; replay reuses session tokens."
+      }
+    },
+    {
+      "id": "rf-17",
+      "dominio": "dominio-2",
+      "pregunta": "Se inyecta <script>alert('XSS')</script> en un formulario y se ejecuta en los navegadores de otros usuarios. Esto es:",
+      "opciones": [
+        "Inyección SQL (SQL injection)",
+        "XSS almacenado (Stored XSS)",
+        "CSRF",
+        "Directory traversal"
+      ],
+      "respuesta": 1,
+      "explicacion": "XSS almacenado (persistente): el script se guarda en el servidor y se renderiza en los navegadores de otros usuarios. SQLi apunta a consultas de bases de datos; CSRF engaña al navegador para enviar peticiones; directory traversal navega por rutas de archivos.",
+      "en": {
+        "pregunta": "<script>alert('XSS')</script> injected into a form executes in other users' browsers. This is:",
+        "opciones": [
+          "SQL injection",
+          "Stored XSS",
+          "CSRF",
+          "Directory traversal"
+        ],
+        "explicacion": "Stored (persistent) XSS — script saved to server and rendered in other users' browsers. SQLi targets DB queries; CSRF tricks browser into making requests; dir traversal navigates file paths."
+      }
+    },
+    {
+      "id": "rf-18",
+      "dominio": "dominio-2",
+      "pregunta": "Un tráfico inesperado y elevado en el puerto TCP 445 inunda la LAN durante la noche. ¿Cuál es la causa MÁS probable?",
+      "opciones": [
+        "Ransomware",
+        "Adware",
+        "Gusano explotando SMB",
+        "RAT comunicándose con su servidor"
+      ],
+      "respuesta": 2,
+      "explicacion": "TCP 445 corresponde a SMB. Los gusanos autorreplicantes como WannaCry/NotPetya se propagan mediante SMB y generan exactamente ese patrón de tráfico. El ransomware cifra datos, pero no inunda SMB a gran escala por sí solo.",
+      "en": {
+        "pregunta": "High unexpected traffic on TCP 445 flooding the LAN overnight. Most likely cause?",
+        "opciones": [
+          "Ransomware",
+          "Adware",
+          "Worm exploiting SMB",
+          "RAT phoning home"
+        ],
+        "explicacion": "TCP 445 = SMB. Self-replicating worms like WannaCry/NotPetya spread via SMB and generate exactly this traffic pattern. Ransomware encrypts but doesn't flood SMB at scale."
+      }
+    },
+    {
+      "id": "rf-19",
+      "dominio": "dominio-2",
+      "pregunta": "Un investigador mapea a un adversario utilizando capacidades, infraestructura y víctimas. ¿Qué marco de trabajo está usando?",
+      "opciones": [
+        "CVSS",
+        "Diamond Model",
+        "MITRE ATT&CK",
+        "Cyber Kill Chain"
+      ],
+      "respuesta": 1,
+      "explicacion": "El Diamond Model estructura el análisis de adversarios en cuatro elementos: adversario, capacidad, infraestructura y víctima. MITRE ATT&CK cataloga TTP específicas; Cyber Kill Chain describe las fases de un ataque.",
+      "en": {
+        "pregunta": "A researcher maps an adversary using capabilities, infrastructure, and victims. Which framework?",
+        "opciones": [
+          "CVSS",
+          "Diamond Model",
+          "MITRE ATT&CK",
+          "Cyber Kill Chain"
+        ],
+        "explicacion": "Diamond Model structures adversary analysis across four elements: adversary, capability, infrastructure, victim. MITRE ATT&CK catalogs specific TTPs; Kill Chain describes attack phases."
+      }
+    },
+    {
+      "id": "rf-20",
+      "dominio": "dominio-2",
+      "pregunta": "Un atacante registra 'paypa1.com' para engañar a los usuarios que escriben mal la URL. Esto se llama:",
+      "opciones": [
+        "Envenenamiento DNS (DNS poisoning)",
+        "Typosquatting",
+        "Watering hole",
+        "Domain shadowing"
+      ],
+      "respuesta": 1,
+      "explicacion": "Typosquatting consiste en registrar variantes visuales o tipográficas de dominios legítimos. El envenenamiento DNS corrompe la caché del resolvedor; watering hole compromete sitios que visitan las víctimas; domain shadowing usa cuentas comprometidas del registrante.",
+      "en": {
+        "pregunta": "An attacker registers 'paypa1.com' to deceive users who mistype the URL. This is called:",
+        "opciones": [
+          "DNS poisoning",
+          "Typosquatting",
+          "Watering hole",
+          "Domain shadowing"
+        ],
+        "explicacion": "Typosquatting registers visual variants of legitimate domains. DNS poisoning corrupts resolver cache; watering hole compromises sites victims visit; domain shadowing uses compromised registrant accounts."
+      }
+    },
+    {
+      "id": "rf-21",
+      "dominio": "dominio-2",
+      "pregunta": "¿Qué describe MEJOR un ataque a la cadena de suministro (supply chain attack)?",
+      "opciones": [
+        "Explotar un zero-day en el servidor web del objetivo",
+        "Comprometer a un proveedor de confianza o una actualización para alcanzar al objetivo final",
+        "Aplicar ingeniería social directamente a un empleado",
+        "Lanzar un DDoS para interrumpir servicios"
+      ],
+      "respuesta": 1,
+      "explicacion": "Los ataques a la cadena de suministro comprometen un componente confiable aguas arriba —por ejemplo, SolarWinds (actualización maliciosa) o la puerta trasera de XZ Utils— para alcanzar al objetivo real mediante canales de confianza.",
+      "en": {
+        "pregunta": "Which BEST describes a supply chain attack?",
+        "opciones": [
+          "Exploiting a zero-day in the target's web server",
+          "Compromising a trusted vendor or update to reach the ultimate target",
+          "Social engineering an employee directly",
+          "DDoS to disrupt services"
+        ],
+        "explicacion": "Supply chain attacks compromise an upstream trusted component — e.g., SolarWinds (malicious update), XZ Utils backdoor — to reach the actual target through trusted channels."
+      }
+    },
+    {
+      "id": "rf-22",
+      "dominio": "dominio-2",
+      "pregunta": "Un correo electrónico dirigido a un ejecutivo específico utilizando información investigada en LinkedIn. Esto es:",
+      "opciones": [
+        "Phishing",
+        "Spear phishing",
+        "Smishing",
+        "Vishing"
+      ],
+      "respuesta": 1,
+      "explicacion": "Spear phishing se dirige a un individuo específico usando información personal investigada. El phishing genérico es masivo y no dirigido; smishing se realiza por SMS; vishing por llamadas de voz.",
+      "en": {
+        "pregunta": "A targeted email to a specific executive using researched LinkedIn data. This is:",
+        "opciones": [
+          "Phishing",
+          "Spear phishing",
+          "Smishing",
+          "Vishing"
+        ],
+        "explicacion": "Spear phishing targets a specific individual using researched personal info. Generic phishing is bulk/untargeted; smishing is SMS-based; vishing is voice-based."
+      }
+    },
+    {
+      "id": "rf-23",
+      "dominio": "dominio-2",
+      "pregunta": "Un actor de amenazas patrocinado por un Estado-nación se caracteriza por:",
+      "opciones": [
+        "Usar solo herramientas disponibles públicamente",
+        "Estar motivado principalmente por ganancias financieras rápidas",
+        "Capacidades persistentes avanzadas y objetivos estratégicos a largo plazo",
+        "Ser menos sofisticado que los script kiddies"
+      ],
+      "respuesta": 2,
+      "explicacion": "Las APT patrocinadas por Estados-nación cuentan con amplia financiación, son pacientes, emplean herramientas avanzadas o personalizadas y ejecutan campañas a largo plazo (espionaje, sabotaje, operaciones de influencia).",
+      "en": {
+        "pregunta": "A nation-state threat actor is characterized by:",
+        "opciones": [
+          "Uses only publicly available tools",
+          "Primarily motivated by quick financial gain",
+          "Advanced persistent capabilities and long-term strategic objectives",
+          "Less sophisticated than script kiddies"
+        ],
+        "explicacion": "Nation-state APTs are well-funded, patient, use advanced/custom tools, and conduct long-term campaigns (espionage, sabotage, influence ops)."
+      }
+    },
+    {
+      "id": "rf-24",
+      "dominio": "dominio-2",
+      "pregunta": "Un pentester quiere escanear puertos sin completar el handshake TCP completo. ¿Qué opción de Nmap debe usar?",
+      "opciones": [
+        "-sV",
+        "-sS",
+        "-sU",
+        "-sA"
+      ],
+      "respuesta": 1,
+      "explicacion": "-sS = escaneo SYN (sigiloso / half-open). Envía SYN, recibe SYN-ACK y envía RST de inmediato, sin completar nunca el handshake. -sV = detección de versiones; -sU = escaneo UDP; -sA = escaneo ACK.",
+      "en": {
+        "pregunta": "A pen tester wants to scan ports without completing a full TCP handshake. Which Nmap flag?",
+        "opciones": [
+          "-sV",
+          "-sS",
+          "-sU",
+          "-sA"
+        ],
+        "explicacion": "-sS = SYN (stealth/half-open) scan. Sends SYN, gets SYN-ACK, sends RST immediately — never completes the handshake. -sV = version detection; -sU = UDP; -sA = ACK scan."
+      }
+    },
+    {
+      "id": "rf-25",
+      "dominio": "dominio-2",
+      "pregunta": "Un servidor señuelo con datos falsos desplegado para detectar atacantes se denomina:",
+      "opciones": [
+        "Honeypot",
+        "DMZ",
+        "Sandbox",
+        "Bastion host"
+      ],
+      "respuesta": 0,
+      "explicacion": "Un honeypot es un sistema señuelo diseñado para atraer atacantes y detectar su actividad. Un honeytoken es una credencial o archivo falso específico. Una DMZ es una zona de red; un sandbox aísla la ejecución.",
+      "en": {
+        "pregunta": "A decoy server with fake data deployed to detect attackers is called a:",
+        "opciones": [
+          "Honeypot",
+          "DMZ",
+          "Sandbox",
+          "Bastion host"
+        ],
+        "explicacion": "Honeypot = decoy system designed to attract attackers and detect their activity. A honeytoken is a specific fake credential/file. DMZ is a network zone; sandbox isolates execution."
+      }
+    },
+    {
+      "id": "rf-26",
+      "dominio": "dominio-2",
+      "pregunta": "¿Qué métrica de CVSS mide las condiciones que el atacante debe cumplir para explotar una vulnerabilidad?",
+      "opciones": [
+        "Attack Vector",
+        "Attack Complexity",
+        "Privileges Required",
+        "Scope"
+      ],
+      "respuesta": 1,
+      "explicacion": "Attack Complexity (AC) en CVSS v3: Low = explotable de forma fiable; High = requiere condiciones especiales (sincronización, condición de carrera, configuración específica). Es distinto de Attack Vector (red frente a local).",
+      "en": {
+        "pregunta": "Which CVSS metric measures conditions the attacker must meet to exploit a vulnerability?",
+        "opciones": [
+          "Attack Vector",
+          "Attack Complexity",
+          "Privileges Required",
+          "Scope"
+        ],
+        "explicacion": "Attack Complexity (AC) in CVSS v3: Low = exploitable reliably; High = requires special conditions (timing, race condition, specific config). Different from Attack Vector (network vs. local)."
+      }
+    },
+    {
+      "id": "rf-27",
+      "dominio": "dominio-2",
+      "pregunta": "Un bit SUID está habilitado en un ejecutable con permisos de escritura para cualquiera (world-writable) en un sistema Linux. ¿Cuál es el problema de seguridad?",
+      "opciones": [
+        "No tiene el bit de ejecución configurado",
+        "El archivo se ejecuta con los privilegios del propietario (a menudo root) sin importar quién lo ejecute",
+        "El archivo es únicamente de escritura",
+        "El sticky bit impide la eliminación"
+      ],
+      "respuesta": 1,
+      "explicacion": "SUID (4xxx) en un ejecutable hace que se ejecute con los privilegios del propietario del archivo. Combinado con permisos world-writable (777), representa un vector crítico de escalada de privilegios: cualquiera puede modificarlo y luego ejecutarlo como root.",
+      "en": {
+        "pregunta": "A SUID bit is set on a world-writable executable on a Linux system. The security concern is:",
+        "opciones": [
+          "No execute bit set",
+          "File runs with the owner's (often root's) privileges regardless of who executes it",
+          "The file is only writable",
+          "Sticky bit prevents deletion"
+        ],
+        "explicacion": "SUID (4xxx) on an executable makes it run with the file owner's privileges. Combined with world-writable (777), this is a critical privilege escalation vector — anyone can modify then execute it as root."
+      }
+    },
+    {
+      "id": "rf-28",
+      "dominio": "dominio-2",
+      "pregunta": "No existe parche para un zero-day que está siendo explotado activamente. ¿Qué tipo de control compensa MEJOR esta situación?",
+      "opciones": [
+        "Gestión de parches",
+        "Segmentación de red / bastion host para aislar el sistema",
+        "Certificate pinning",
+        "Solo monitoreo de logs"
+      ],
+      "respuesta": 1,
+      "explicacion": "Cuando no existe parche, los controles compensatorios limitan el radio de impacto: aislar los sistemas vulnerables mediante segmentación o restringir el acceso. Esta es la definición de control compensatorio según SY0-701.",
+      "en": {
+        "pregunta": "No patch exists for an actively exploited zero-day. Which control type BEST compensates?",
+        "opciones": [
+          "Patch management",
+          "Network segmentation / bastion host to isolate the system",
+          "Certificate pinning",
+          "Log monitoring only"
+        ],
+        "explicacion": "When no patch exists, compensating controls limit blast radius — isolate vulnerable systems via segmentation or restrict access. This is the definition of a compensating control per SY0-701."
+      }
+    },
+    {
+      "id": "rf-29",
+      "dominio": "dominio-3",
+      "pregunta": "Dos VPC de AWS necesitan conectividad privada sin un internet gateway. ¿Qué configuración se requiere?",
+      "opciones": [
+        "Solo Transit Gateway",
+        "Conexión VPC peering",
+        "VPN site-to-site",
+        "Direct Connect"
+      ],
+      "respuesta": 1,
+      "explicacion": "VPC peering conecta dos VPC directamente usando IPs privadas sin atravesar internet. Direct Connect es un enlace físico dedicado; la VPN site-to-site cifra tráfico sobre internet; Transit Gateway funciona como hub para múltiples VPC.",
+      "en": {
+        "pregunta": "Two AWS VPCs need private connectivity without an internet gateway. What configuration?",
+        "opciones": [
+          "Transit Gateway only",
+          "VPC peering connection",
+          "Site-to-site VPN",
+          "Direct Connect"
+        ],
+        "explicacion": "VPC peering connects two VPCs directly using private IPs without internet traversal. Direct Connect is a dedicated physical link; site-to-site VPN encrypts over internet; Transit Gateway is a hub for multiple VPCs."
+      }
+    },
+    {
+      "id": "rf-30",
+      "dominio": "dominio-3",
+      "pregunta": "Los sistemas ICS/SCADA deben aislarse de la red corporativa de TI mediante:",
+      "opciones": [
+        "La misma VLAN que la red corporativa",
+        "Air gap o una DMZ fuertemente protegida por firewall",
+        "WPA3 en todos los AP inalámbricos",
+        "Únicamente cifrado SSL/TLS"
+      ],
+      "respuesta": 1,
+      "explicacion": "Aislamiento de ICS/SCADA: un air gap o una DMZ estricta con políticas de firewall evita el movimiento lateral. Estos sistemas suelen ejecutar sistemas operativos heredados que no pueden parchearse, por lo que el aislamiento de red es la defensa principal.",
+      "en": {
+        "pregunta": "ICS/SCADA systems should be isolated from corporate IT via:",
+        "opciones": [
+          "Same VLAN as corporate",
+          "Air gap or heavily firewalled DMZ",
+          "WPA3 on all wireless APs",
+          "SSL/TLS encryption only"
+        ],
+        "explicacion": "ICS/SCADA isolation: air gap or strict DMZ with firewall policy prevents lateral movement. These systems often run legacy OS that can't be patched — network isolation is the primary defense."
+      }
+    },
+    {
+      "id": "rf-31",
+      "dominio": "dominio-3",
+      "pregunta": "Un WAF protege principalmente contra:",
+      "opciones": [
+        "Inundaciones volumétricas DDoS",
+        "Inyección SQL y XSS en la capa de aplicación",
+        "Inundaciones SYN en la capa de red",
+        "Acceso físico al servidor"
+      ],
+      "respuesta": 1,
+      "explicacion": "Los WAF inspeccionan tráfico HTTP/HTTPS y filtran amenazas del OWASP Top 10 (SQLi, XSS, CSRF, path traversal). Los firewalls de red manejan L3/L4; la mitigación DDoS es un producto distinto; el acceso físico es un control físico.",
+      "en": {
+        "pregunta": "A WAF primarily protects against:",
+        "opciones": [
+          "DDoS volumetric floods",
+          "SQL injection and XSS at the application layer",
+          "Network-layer SYN floods",
+          "Physical server access"
+        ],
+        "explicacion": "WAFs inspect HTTP/HTTPS and filter OWASP Top 10 (SQLi, XSS, CSRF, path traversal). Network firewalls handle L3/L4; DDoS mitigation is a separate product; physical access is a physical control."
+      }
+    },
+    {
+      "id": "rf-32",
+      "dominio": "dominio-3",
+      "pregunta": "Un IPS configurado como fail-closed sufre una falla de hardware. ¿Qué ocurre?",
+      "opciones": [
+        "Todo el tráfico se deja pasar",
+        "Todo el tráfico se bloquea",
+        "Se disparan alertas pero el tráfico continúa",
+        "Cambia a monitoreo pasivo"
+      ],
+      "respuesta": 1,
+      "explicacion": "Fail-closed = fail-secure. Todo el tráfico se bloquea cuando el IPS falla, priorizando la seguridad sobre la disponibilidad. Fail-open permite todo el tráfico ante una falla, priorizando la disponibilidad sobre la seguridad.",
+      "en": {
+        "pregunta": "An IPS configured fail-closed experiences a hardware failure. What happens?",
+        "opciones": [
+          "All traffic is allowed through",
+          "All traffic is blocked",
+          "Alerts fire but traffic continues",
+          "Switches to passive monitoring"
+        ],
+        "explicacion": "Fail-closed = fail-secure. All traffic is blocked when the IPS fails — prioritizes security over availability. Fail-open allows all traffic on failure, prioritizing availability over security."
+      }
+    },
+    {
+      "id": "rf-33",
+      "dominio": "dominio-3",
+      "pregunta": "¿Qué modelo de servicio en la nube otorga al cliente el MAYOR control?",
+      "opciones": [
+        "SaaS",
+        "PaaS",
+        "IaaS",
+        "FaaS"
+      ],
+      "respuesta": 2,
+      "explicacion": "En IaaS el cliente gestiona el sistema operativo, middleware, runtime, aplicaciones y datos. En PaaS el proveedor gestiona la plataforma. En SaaS el proveedor gestiona todo. Cuantas más capas gestiona la nube, menor es el control del cliente.",
+      "en": {
+        "pregunta": "Which cloud service model gives the customer the MOST control?",
+        "opciones": [
+          "SaaS",
+          "PaaS",
+          "IaaS",
+          "FaaS"
+        ],
+        "explicacion": "IaaS: customer manages OS, middleware, runtime, apps, and data. PaaS: cloud manages the platform. SaaS: cloud manages everything. More layers managed by cloud = less customer control."
+      }
+    },
+    {
+      "id": "rf-34",
+      "dominio": "dominio-3",
+      "pregunta": "Una universidad almacena datos de estudiantes en dos proveedores de nube diferentes para reducir la dependencia de un solo proveedor. Esto es:",
+      "opciones": [
+        "Balanceo de carga",
+        "Diversidad de plataformas (Platform diversity)",
+        "Procesamiento paralelo",
+        "Clustering"
+      ],
+      "respuesta": 1,
+      "explicacion": "La diversidad de plataformas utiliza plataformas de múltiples proveedores para evitar el bloqueo de proveedor (vendor lock-in) y puntos únicos de falla. El balanceo de carga distribuye cargas de trabajo; el clustering agrupa servidores; el procesamiento paralelo divide el cómputo.",
+      "en": {
+        "pregunta": "A university stores student data across two different cloud providers to reduce vendor dependency. This is:",
+        "opciones": [
+          "Load balancing",
+          "Platform diversity",
+          "Parallel processing",
+          "Clustering"
+        ],
+        "explicacion": "Platform diversity uses multiple vendor platforms to avoid vendor lock-in and single points of failure. Load balancing distributes workload; clustering groups servers; parallel processing splits computation."
+      }
+    },
+    {
+      "id": "rf-35",
+      "dominio": "dominio-3",
+      "pregunta": "En un modelo de seguridad basado en zonas, los hosts de una misma zona comparten:",
+      "opciones": [
+        "La misma subred IP",
+        "Los mismos requisitos de control de acceso",
+        "La misma ubicación física",
+        "El mismo sistema operativo"
+      ],
+      "respuesta": 1,
+      "explicacion": "Modelo basado en zonas: misma zona = mismo nivel de confianza y mismos requisitos de control de acceso. Zonas distintas tienen diferentes niveles de confianza con políticas de firewall aplicadas entre ellas.",
+      "en": {
+        "pregunta": "In a zone-based security model, hosts in the same zone share:",
+        "opciones": [
+          "The same IP subnet",
+          "The same access control requirements",
+          "The same physical location",
+          "The same operating system"
+        ],
+        "explicacion": "Zone-based model: same zone = same trust level and access control requirements. Different zones have different trust levels with firewall policy enforced between them."
+      }
+    },
+    {
+      "id": "rf-36",
+      "dominio": "dominio-3",
+      "pregunta": "¿Qué control previene MÁS eficazmente la exfiltración de datos mediante unidades USB personales?",
+      "opciones": [
+        "Endpoint DLP con política de bloqueo de USB",
+        "Regla de firewall de red",
+        "Antivirus al iniciar sesión",
+        "Alertas en el SIEM"
+      ],
+      "respuesta": 0,
+      "explicacion": "Endpoint DLP con políticas de control de dispositivos bloquea medios extraíbles no autorizados a nivel del sistema operativo. Los firewalls de red no ven transferencias USB locales; el SIEM alerta a posteriori (control detectivo, no preventivo).",
+      "en": {
+        "pregunta": "Which control MOST effectively prevents data exfiltration via personal USB drives?",
+        "opciones": [
+          "Endpoint DLP with USB block policy",
+          "Network firewall rule",
+          "Antivirus on login",
+          "SIEM alerting"
+        ],
+        "explicacion": "Endpoint DLP with device control policies blocks unauthorized removable media at the OS level. Network firewalls can't see local USB transfers; SIEM alerts after the fact (detective, not preventive)."
+      }
+    },
+    {
+      "id": "rf-37",
+      "dominio": "dominio-3",
+      "pregunta": "Los lectores de tarjetas, puertas esclusa (mantrap) y escáneres biométricos son ¿qué tipo de control?",
+      "opciones": [
+        "Administrativo",
+        "Técnico",
+        "Físico",
+        "Detectivo"
+      ],
+      "respuesta": 2,
+      "explicacion": "Los controles físicos protegen ubicaciones y activos tangibles. Los controles técnicos se basan en software/hardware lógico; los administrativos en políticas; los detectivos identifican incidentes después de ocurrir.",
+      "en": {
+        "pregunta": "Badge readers, mantrap doors, and biometric scanners are which control type?",
+        "opciones": [
+          "Administrative",
+          "Technical",
+          "Physical",
+          "Detective"
+        ],
+        "explicacion": "Physical controls protect tangible locations and assets. Technical controls are software/hardware-based; administrative are policy-based; detective identifies incidents after the fact."
+      }
+    },
+    {
+      "id": "rf-38",
+      "dominio": "dominio-3",
+      "pregunta": "TLS 1.3 se prefiere sobre TLS 1.2 principalmente porque:",
+      "opciones": [
+        "Soporta cifrados RC4",
+        "Exige cifrados AEAD y elimina opciones heredadas",
+        "Es compatible con SSL 3.0",
+        "Usa únicamente intercambio de claves simétrico"
+      ],
+      "respuesta": 1,
+      "explicacion": "TLS 1.3 elimina RC4, 3DES y MAC con MD5; exige intercambio de claves con secreto hacia adelante (forward secrecy); y usa solo cifrados AEAD (AES-GCM, ChaCha20-Poly1305). Además, el handshake es más rápido (1-RTT frente a 2-RTT en TLS 1.2).",
+      "en": {
+        "pregunta": "TLS 1.3 is preferred over TLS 1.2 primarily because:",
+        "opciones": [
+          "Supports RC4 ciphers",
+          "Mandates AEAD ciphers and removes legacy options",
+          "Compatible with SSL 3.0",
+          "Uses symmetric key exchange only"
+        ],
+        "explicacion": "TLS 1.3 removes RC4, 3DES, MD5 MACs; mandates forward-secrecy key exchange; uses only AEAD ciphers (AES-GCM, ChaCha20-Poly1305). Handshake is faster (1-RTT vs 2-RTT in TLS 1.2)."
+      }
+    },
+    {
+      "id": "rf-39",
+      "dominio": "dominio-3",
+      "pregunta": "¿Cuál NO es una característica de un escaneo de vulnerabilidades?",
+      "opciones": [
+        "Explota vulnerabilidades para demostrar el acceso",
+        "Reduce la superficie de ataque",
+        "Identifica riesgos escaneando sistemas",
+        "Suele ser realizado por personal interno de seguridad"
+      ],
+      "respuesta": 0,
+      "explicacion": "Los escaneos de vulnerabilidades IDENTIFICAN debilidades; NO las explotan. La explotación corresponde a las pruebas de penetración (penetration testing). Esta es la característica clave que distingue ambas actividades.",
+      "en": {
+        "pregunta": "Which is NOT a characteristic of a vulnerability scan?",
+        "opciones": [
+          "It exploits vulnerabilities to prove access",
+          "Reduces attack surface",
+          "Identifies risks by scanning systems",
+          "Typically performed by internal security personnel"
+        ],
+        "explicacion": "Vulnerability scans IDENTIFY weaknesses — they do NOT exploit them. Exploitation is penetration testing. This is the key distinguishing characteristic between the two activities."
+      }
+    },
+    {
+      "id": "rf-40",
+      "dominio": "dominio-3",
+      "pregunta": "El beneficio principal de implementar NAC es:",
+      "opciones": [
+        "Cifra los datos en tránsito",
+        "Garantiza que solo se conecten dispositivos autenticados y en cumplimiento",
+        "Reemplaza el software antivirus",
+        "Gestiona los registros DNS"
+      ],
+      "respuesta": 1,
+      "explicacion": "NAC aplica el cumplimiento de políticas (nivel de parches, estado del AV, certificado) antes de conceder acceso a la red. Los dispositivos que no cumplen se ponen en cuarentena o se envían a una VLAN de remediación.",
+      "en": {
+        "pregunta": "The primary benefit of implementing NAC is:",
+        "opciones": [
+          "Encrypts data in transit",
+          "Ensures only compliant authenticated devices connect",
+          "Replaces antivirus software",
+          "Manages DNS records"
+        ],
+        "explicacion": "NAC enforces policy compliance (patch level, AV status, certificate) before granting network access. Non-compliant devices are quarantined or given remediation VLAN access."
+      }
+    },
+    {
+      "id": "rf-41",
+      "dominio": "dominio-3",
+      "pregunta": "¿Qué protocolo proporciona el estado de un certificado en tiempo real sin descargar la CRL completa?",
+      "opciones": [
+        "LDAP",
+        "OCSP",
+        "CDP",
+        "TLS"
+      ],
+      "respuesta": 1,
+      "explicacion": "OCSP (Online Certificate Status Protocol) permite a un cliente consultar al respondedor de la CA el estado de un certificado específico en tiempo real, sin descargar toda la CRL.",
+      "en": {
+        "pregunta": "Which protocol provides real-time certificate status without downloading the full CRL?",
+        "opciones": [
+          "LDAP",
+          "OCSP",
+          "CDP",
+          "TLS"
+        ],
+        "explicacion": "OCSP (Online Certificate Status Protocol) lets a client query the CA's responder for a specific cert's status in real time, without downloading the entire CRL."
+      }
+    },
+    {
+      "id": "rf-42",
+      "dominio": "dominio-4",
+      "pregunta": "Mejores fuentes de logs iniciales para investigar transacciones no autorizadas en un host:",
+      "opciones": [
+        "Solo logs de flujo de red y DNS",
+        "Logs de endpoint, logs de eventos del sistema operativo y logs de IDS basado en host (HIDS)",
+        "Logs de facturación en la nube",
+        "Solo logs de errores de aplicación"
+      ],
+      "respuesta": 1,
+      "explicacion": "Para investigar un incidente a nivel de host: los logs de endpoint + logs de eventos del SO + HIDS proporcionan datos de autenticación, ejecución de procesos, acceso a archivos y detección de anomalías desde el host afectado.",
+      "en": {
+        "pregunta": "Best starting log sources for investigating unauthorized transactions on a host:",
+        "opciones": [
+          "Network flow logs and DNS only",
+          "Endpoint logs, OS event logs, and host-based IDS logs",
+          "Cloud billing logs",
+          "Application error logs only"
+        ],
+        "explicacion": "For host-level incident investigation: endpoint logs + OS event logs + HIDS give authentication, process execution, file access, and anomaly detection data from the affected host."
+      }
+    },
+    {
+      "id": "rf-43",
+      "dominio": "dominio-4",
+      "pregunta": "Un SIEM genera demasiados falsos positivos. Mejor enfoque de ajuste (tuning):",
+      "opciones": [
+        "Deshabilitar todas las reglas de alerta",
+        "Alertar solo cuando ocurran N inicios de sesión fallidos en Y minutos para la misma cuenta",
+        "Reducir la ingesta de logs únicamente a los sistemas críticos",
+        "Configurar todos los umbrales a la máxima sensibilidad"
+      ],
+      "respuesta": 1,
+      "explicacion": "Las reglas de correlación con umbrales por ventana de tiempo reducen drásticamente los falsos positivos al exigir patrones significativos. Deshabilitar reglas crea puntos ciegos; reducir fuentes genera brechas de cobertura.",
+      "en": {
+        "pregunta": "A SIEM generates too many false positives. Best tuning approach:",
+        "opciones": [
+          "Disable all alerting rules",
+          "Alert only when N failed logins occur within Y minutes for the same account",
+          "Reduce log ingestion to critical systems only",
+          "Set all thresholds to maximum sensitivity"
+        ],
+        "explicacion": "Correlation rules with time-window thresholds dramatically reduce false positives by requiring meaningful patterns. Disabling rules = blind spots; reducing sources = coverage gaps."
+      }
+    },
+    {
+      "id": "rf-44",
+      "dominio": "dominio-4",
+      "pregunta": "Los logs de Windows, Linux, switches y firewalls tienen formatos distintos. ¿Qué capacidad del SIEM resuelve esto?",
+      "opciones": [
+        "Integración de feeds de inteligencia de amenazas",
+        "Agregación y normalización de logs",
+        "Ejecución de playbooks de SOAR",
+        "Análisis de comportamiento de usuarios"
+      ],
+      "respuesta": 1,
+      "explicacion": "La normalización de logs estandariza campos de distintas fuentes en un esquema común para que las reglas de correlación y las búsquedas funcionen de manera uniforme en todos los tipos de logs.",
+      "en": {
+        "pregunta": "Logs from Windows, Linux, switches, and firewalls have different formats. Which SIEM capability fixes this?",
+        "opciones": [
+          "Threat intelligence feed integration",
+          "Log aggregation and normalization",
+          "SOAR playbook execution",
+          "User behavior analytics"
+        ],
+        "explicacion": "Log normalization standardizes fields from different sources into a common schema so correlation rules and searches work consistently across all log types."
+      }
+    },
+    {
+      "id": "rf-45",
+      "dominio": "dominio-4",
+      "pregunta": "Un malware se propaga mediante correos de phishing que evaden los filtros actuales. Mejor contención INMEDIATA:",
+      "opciones": [
+        "Reinstalar la imagen de todas las máquinas de inmediato",
+        "Aislar los hosts infectados mediante segmentación de red",
+        "Implementar una solución DLP",
+        "Presentar primero una solicitud de cambio"
+      ],
+      "respuesta": 1,
+      "explicacion": "Contención inmediata = aislamiento de red para detener la propagación lateral. Reinstalar la imagen pertenece a la fase de erradicación (posterior); DLP es prevención a largo plazo; las solicitudes de cambio son posteriores a la contención.",
+      "en": {
+        "pregunta": "Malware is spreading via phishing emails bypassing current filters. Best IMMEDIATE containment:",
+        "opciones": [
+          "Reimage all machines immediately",
+          "Isolate infected hosts via network segmentation",
+          "Apply a DLP solution",
+          "File a change request first"
+        ],
+        "explicacion": "Immediate containment = network isolation to stop lateral spread. Reimaging is eradication (later phase); DLP is long-term prevention; change requests are for post-containment."
+      }
+    },
+    {
+      "id": "rf-46",
+      "dominio": "dominio-4",
+      "pregunta": "El equipo legal solicita conservar las comunicaciones por correo electrónico relacionadas con una brecha. ¿Qué se necesita?",
+      "opciones": [
+        "Política de clasificación de datos",
+        "Retención legal (Legal hold)",
+        "Registro de cadena de custodia",
+        "Rotación de copias de seguridad"
+      ],
+      "respuesta": 1,
+      "explicacion": "La retención legal (legal hold) suspende la eliminación normal de ESI (información almacenada electrónicamente) relevante para un litigio. La cadena de custodia documenta el manejo de evidencias; las copias de seguridad son herramientas de recuperación.",
+      "en": {
+        "pregunta": "Legal team requests email communications related to a breach be preserved. What is needed?",
+        "opciones": [
+          "Data classification policy",
+          "Legal hold",
+          "Chain of custody log",
+          "Backup rotation"
+        ],
+        "explicacion": "Legal hold suspends normal data deletion for ESI (electronically stored information) relevant to litigation. Chain of custody documents evidence handling; backups are recovery tools."
+      }
+    },
+    {
+      "id": "rf-47",
+      "dominio": "dominio-4",
+      "pregunta": "¿Qué fase de respuesta a incidentes (IR) implica determinar el alcance, los vectores de ataque y qué fue comprometido?",
+      "opciones": [
+        "Preparación",
+        "Identificación",
+        "Contención",
+        "Erradicación"
+      ],
+      "respuesta": 1,
+      "explicacion": "Identificación: determinar qué ocurrió, qué se vio afectado, cómo sucedió y el alcance completo. La preparación es previa al incidente; la contención detiene la propagación; la erradicación elimina la amenaza.",
+      "en": {
+        "pregunta": "Which IR phase involves determining scope, attack vectors, and what was compromised?",
+        "opciones": [
+          "Preparation",
+          "Identification",
+          "Containment",
+          "Eradication"
+        ],
+        "explicacion": "Identification: determine what happened, what was affected, how it occurred, and the full scope. Preparation is pre-incident; containment stops the spread; eradication removes the threat."
+      }
+    },
+    {
+      "id": "rf-48",
+      "dominio": "dominio-4",
+      "pregunta": "Principal mejora de seguridad de WPA3 respecto a WPA2:",
+      "opciones": [
+        "Transferencia de datos más rápida",
+        "SAE en reemplazo de PSK, lo que proporciona secreto hacia adelante (forward secrecy)",
+        "Solo banda de 5GHz",
+        "Compatibilidad hacia atrás con WEP"
+      ],
+      "respuesta": 1,
+      "explicacion": "WPA3 reemplaza PSK por SAE (handshake Dragonfly), proporcionando secreto hacia adelante (forward secrecy). Los handshakes capturados de WPA3 no pueden atacarse por fuerza bruta fuera de línea incluso con frases de contraseña débiles.",
+      "en": {
+        "pregunta": "WPA3's primary security improvement over WPA2:",
+        "opciones": [
+          "Faster data transfer",
+          "SAE replacing PSK — provides forward secrecy",
+          "5GHz band only",
+          "Backward compatibility with WEP"
+        ],
+        "explicacion": "WPA3 replaces PSK with SAE (Dragonfly handshake), providing forward secrecy. Captured WPA3 handshakes can't be brute-forced offline even with weak passphrases."
+      }
+    },
+    {
+      "id": "rf-49",
+      "dominio": "dominio-4",
+      "pregunta": "Antes de reutilizar servidores que contienen datos sensibles de clientes, el PRIMER paso es:",
+      "opciones": [
+        "Aplicar los últimos parches del sistema operativo",
+        "Sanitizar / borrar de forma segura las unidades",
+        "Instalar software nuevo",
+        "Documentar el inventario de hardware"
+      ],
+      "respuesta": 1,
+      "explicacion": "La sanitización segura de datos (NIST 800-88: clear, purge, destroy) debe realizarse antes de reutilizar el equipo. Para datos sensibles: borrado criptográfico o sobrescritura conforme a estándares. Un formateo estándar deja los datos recuperables.",
+      "en": {
+        "pregunta": "Before repurposing servers containing sensitive customer data, the FIRST step is:",
+        "opciones": [
+          "Apply latest OS patches",
+          "Sanitize / securely wipe the drives",
+          "Install new software",
+          "Document hardware inventory"
+        ],
+        "explicacion": "Secure data sanitization (NIST 800-88: clear, purge, destroy) must occur before repurposing. For sensitive data: cryptographic erase or DoD-compliant overwrite. Standard format leaves data recoverable."
+      }
+    },
+    {
+      "id": "rf-50",
+      "dominio": "dominio-4",
+      "pregunta": "Una bóveda de contraseñas PAM sirve principalmente para:",
+      "opciones": [
+        "Cifrar comunicaciones de correo electrónico",
+        "Almacenar y gestionar de forma segura credenciales de cuentas privilegiadas",
+        "Rotar automáticamente todas las contraseñas de los usuarios",
+        "Proporcionar SSO para aplicaciones web"
+      ],
+      "respuesta": 1,
+      "explicacion": "Las bóvedas PAM almacenan de forma centralizada las credenciales privilegiadas y aplican mecanismos de check-in/check-out, rotación automática y grabación de sesiones, evitando la dispersión de credenciales privilegiadas.",
+      "en": {
+        "pregunta": "A PAM password vault primarily serves to:",
+        "opciones": [
+          "Encrypt email communications",
+          "Securely store and manage privileged account credentials",
+          "Rotate all user passwords automatically",
+          "Provide SSO for web apps"
+        ],
+        "explicacion": "PAM vaults centrally store privileged credentials, enforce check-in/check-out, automatic rotation, and session recording — preventing privileged credential sprawl."
+      }
+    },
+    {
+      "id": "rf-51",
+      "dominio": "dominio-4",
+      "pregunta": "Se observan peticiones repetidas GET /../../etc/passwd en los logs del servidor web. ¿Qué tipo de ataque es?",
+      "opciones": [
+        "Inyección SQL (SQL injection)",
+        "Directory traversal",
+        "Inyección de comandos (Command injection)",
+        "SSRF"
+      ],
+      "respuesta": 1,
+      "explicacion": "Directory traversal utiliza secuencias ../ para salir de la raíz web y acceder a archivos sensibles. Mitigación: validación de entradas, WAF y entornos chroot.",
+      "en": {
+        "pregunta": "Repeated GET /../../etc/passwd in web server logs. What attack type?",
+        "opciones": [
+          "SQL injection",
+          "Directory traversal",
+          "Command injection",
+          "SSRF"
+        ],
+        "explicacion": "Directory traversal uses ../ sequences to escape the web root and access sensitive files. Mitigation: input validation, WAF, chroot environments."
+      }
+    },
+    {
+      "id": "rf-52",
+      "dominio": "dominio-4",
+      "pregunta": "¿Cuál opción describe MEJOR un ejercicio de mesa (tabletop exercise)?",
+      "opciones": [
+        "Simulación en vivo donde los sistemas son atacados realmente",
+        "Recorrido basado en discusión sobre los procedimientos de IR con las partes interesadas",
+        "Despliegue en tiempo real de herramientas de IR",
+        "Prueba técnica de restauración de copias de seguridad"
+      ],
+      "respuesta": 1,
+      "explicacion": "Tabletop = basado en discusión. Las partes interesadas repasan las respuestas ante escenarios hipotéticos sin interacción con sistemas en vivo. Las simulaciones implican ejecución técnica realista.",
+      "en": {
+        "pregunta": "Which BEST describes a tabletop exercise?",
+        "opciones": [
+          "Live simulation where systems are actually attacked",
+          "Discussion-based walkthrough of IR procedures with stakeholders",
+          "Real-time deployment of IR tools",
+          "Technical test of backup restoration"
+        ],
+        "explicacion": "Tabletop = discussion-based. Stakeholders walk through responses to hypothetical scenarios without live system interaction. Simulations involve realistic technical execution."
+      }
+    },
+    {
+      "id": "rf-53",
+      "dominio": "dominio-4",
+      "pregunta": "¿Qué fuente de logs está asociada más directamente con switches y puntos de acceso inalámbricos (AP)?",
+      "opciones": [
+        "Windows Event Logs",
+        "Logs de aplicaciones",
+        "Logs de infraestructura de red (syslog)",
+        "Telemetría EDR"
+      ],
+      "respuesta": 2,
+      "explicacion": "Los switches y WAP generan syslog (logs de infraestructura de red): cambios de estado de puertos, eventos de tabla MAC, cambios de VLAN e intentos de autenticación. EDR es a nivel de endpoint; Windows Event Logs es a nivel de sistema operativo.",
+      "en": {
+        "pregunta": "Which log source is most directly associated with switches and wireless APs?",
+        "opciones": [
+          "Windows Event Logs",
+          "Application logs",
+          "Network infrastructure logs (syslog)",
+          "EDR telemetry"
+        ],
+        "explicacion": "Switches and WAPs generate syslog (network infrastructure logs) — port state changes, MAC table events, VLAN changes, auth attempts. EDR is endpoint-level; Windows Event Logs are OS-level."
+      }
+    },
+    {
+      "id": "rf-54",
+      "dominio": "dominio-4",
+      "pregunta": "El departamento de I+D no está usando la VPN obligatoria para el acceso remoto. Esto describe MEJOR:",
+      "opciones": [
+        "Una violación de política",
+        "Shadow IT",
+        "Una mala configuración",
+        "Una amenaza interna (insider threat)"
+      ],
+      "respuesta": 0,
+      "explicacion": "No utilizar un control de seguridad obligatorio constituye una violación de política. Shadow IT corresponde a aplicaciones o servicios no autorizados. Sin evidencia de intención maliciosa, catalogarlo como amenaza interna requiere más investigación.",
+      "en": {
+        "pregunta": "R&D department isn't using the mandatory VPN for remote access. This BEST describes:",
+        "opciones": [
+          "A policy violation",
+          "Shadow IT",
+          "A misconfiguration",
+          "An insider threat"
+        ],
+        "explicacion": "Not using a mandatory security control is a policy violation. Shadow IT = unsanctioned apps/services. Without evidence of malicious intent, insider threat requires more investigation."
+      }
+    },
+    {
+      "id": "rf-55",
+      "dominio": "dominio-4",
+      "pregunta": "Deben retirarse 200 SSD con datos clasificados. ¿Cuál método cumple los requisitos de purga (purge) de NIST 800-88?",
+      "opciones": [
+        "Desmagnetización (Degaussing)",
+        "Borrado criptográfico (unidades autocifradas) o sobrescritura segura",
+        "Formateo estándar",
+        "Destruir únicamente la controladora"
+      ],
+      "respuesta": 1,
+      "explicacion": "Purga (Purge) según NIST 800-88: borrado criptográfico para SSD autocifrados o sobrescritura segura aprobada por el fabricante. La desmagnetización no funciona en SSD (no tienen medios magnéticos). El formateo estándar deja los datos recuperables.",
+      "en": {
+        "pregunta": "200 SSDs with classified data need retirement. Which meets NIST 800-88 purge requirements?",
+        "opciones": [
+          "Degaussing",
+          "Cryptographic erase (self-encrypting) or secure overwrite",
+          "Standard format",
+          "Destroying the controller only"
+        ],
+        "explicacion": "NIST 800-88 Purge: cryptographic erase for self-encrypting SSDs, or manufacturer-approved secure overwrite. Degaussing doesn't work on SSDs (no magnetic media). Standard format leaves data recoverable."
+      }
+    },
+    {
+      "id": "rf-56",
+      "dominio": "dominio-4",
+      "pregunta": "El CISO exige retirar las contraseñas compartidas de routers y switches para lograr responsabilidad individual. Mejor solución:",
+      "opciones": [
+        "Guardar las contraseñas en una hoja de cálculo",
+        "RADIUS o TACACS+ para autenticación por usuario en dispositivos de red",
+        "Bóveda de contraseñas para cuentas compartidas",
+        "Implementar SNMPv3"
+      ],
+      "respuesta": 1,
+      "explicacion": "TACACS+ (o RADIUS) proporciona AAA por usuario para la administración de dispositivos de red, eliminando las contraseñas compartidas de enable y manteniendo registros de auditoría completos por usuario.",
+      "en": {
+        "pregunta": "CISO requires retirement of shared router/switch passwords for individual accountability. Best solution:",
+        "opciones": [
+          "Store passwords in a spreadsheet",
+          "RADIUS or TACACS+ for per-user authentication to network devices",
+          "Password vault for shared accounts",
+          "Implement SNMPv3"
+        ],
+        "explicacion": "TACACS+ (or RADIUS) provides per-user AAA for network device management, eliminating shared enable passwords while maintaining full audit trails per user."
+      }
+    },
+    {
+      "id": "rf-57",
+      "dominio": "dominio-4",
+      "pregunta": "¿Qué herramienta se utiliza más comúnmente para pruebas automatizadas de inyección SQL?",
+      "opciones": [
+        "Nmap",
+        "sqlmap",
+        "Metasploit",
+        "OpenVAS"
+      ],
+      "respuesta": 1,
+      "explicacion": "sqlmap está diseñada específicamente para la detección y explotación automatizada de inyecciones SQL. Nmap es para escaneo de puertos; Metasploit es un framework amplio de explotación; OpenVAS es un escáner de vulnerabilidades.",
+      "en": {
+        "pregunta": "Which tool is most commonly used for automated SQL injection testing?",
+        "opciones": [
+          "Nmap",
+          "sqlmap",
+          "Metasploit",
+          "OpenVAS"
+        ],
+        "explicacion": "sqlmap is purpose-built for automated SQL injection detection and exploitation. Nmap is port scanning; Metasploit is a broad exploit framework; OpenVAS is a vulnerability scanner."
+      }
+    },
+    {
+      "id": "rf-58",
+      "dominio": "dominio-4",
+      "pregunta": "Una línea base de seguridad (security baseline) se describe MEJOR como:",
+      "opciones": [
+        "Una lista de todas las vulnerabilidades conocidas",
+        "Configuración mínima estandarizada de seguridad aplicada a todos los sistemas",
+        "Un registro de todos los eventos de acceso de usuarios",
+        "Una copia de seguridad de las configuraciones del sistema"
+      ],
+      "respuesta": 1,
+      "explicacion": "Línea base de seguridad = configuración mínima aceptable para un tipo de sistema (p. ej., CIS Benchmarks). Todos los sistemas deben cumplirla antes de su despliegue; las desviaciones requieren aprobación de gestión de cambios.",
+      "en": {
+        "pregunta": "A security baseline is BEST described as:",
+        "opciones": [
+          "A list of all known vulnerabilities",
+          "Standardized minimum security configuration applied to all systems",
+          "A log of all user access events",
+          "A backup of system configurations"
+        ],
+        "explicacion": "Security baseline = minimum acceptable configuration for a system type (e.g., CIS Benchmarks). All systems must meet this before deployment; deviations require change management approval."
+      }
+    },
+    {
+      "id": "rf-59",
+      "dominio": "dominio-4",
+      "pregunta": "Un gusano se está propagando mediante un adjunto de correo electrónico. Mejor acción para detener la propagación:",
+      "opciones": [
+        "Implementar una solución DLP",
+        "Aislar los hosts infectados mediante segmentación de red",
+        "Ejecutar filtrado de contenido de correo electrónico",
+        "Ejecutar un escaneo de vulnerabilidades"
+      ],
+      "respuesta": 1,
+      "explicacion": "Contención inmediata: aislar los hosts infectados mediante segmentación para frenar la propagación del gusano. El filtrado de correo previene infecciones futuras, no la propagación actual. DLP controla la exfiltración de datos.",
+      "en": {
+        "pregunta": "A worm is spreading via an email attachment. Best action to stop spread:",
+        "opciones": [
+          "Apply a DLP solution",
+          "Isolate infected hosts via network segmentation",
+          "Run email content filtering",
+          "Run a vulnerability scan"
+        ],
+        "explicacion": "Immediate containment: isolate infected hosts via segmentation to stop worm propagation. Email filtering prevents future infections, not current spread. DLP controls data exfiltration."
+      }
+    },
+    {
+      "id": "rf-60",
+      "dominio": "dominio-4",
+      "pregunta": "Un analista descubre un archivo accesible revisando logs tras un acceso no autorizado. ¿Qué técnica se utilizó?",
+      "opciones": [
+        "Honeypot",
+        "Honeytoken / canary token",
+        "Escaneo de puertos",
+        "Caza de amenazas (Threat hunt)"
+      ],
+      "respuesta": 1,
+      "explicacion": "Un canary token / honeytoken es un archivo o credencial falsa colocada en una ubicación sensible que dispara una alerta al ser accedida, revelando accesos internos no autorizados sin monitoreo activo.",
+      "en": {
+        "pregunta": "An analyst finds a file accessible by checking logs after unauthorized access. What technique was used?",
+        "opciones": [
+          "Honeypot",
+          "Honeytoken / canary token",
+          "Port scan",
+          "Threat hunt"
+        ],
+        "explicacion": "A canary token / honeytoken is a fake file or credential placed in a sensitive location that fires an alert when accessed, revealing unauthorized internal access without active monitoring."
+      }
+    },
+    {
+      "id": "rf-61",
+      "dominio": "dominio-5",
+      "pregunta": "Una organización calcula el riesgo como probabilidad × impacto. Este proceso se describe MEJOR como:",
+      "opciones": [
+        "Aceptación del riesgo",
+        "Evaluación cuantitativa del riesgo",
+        "Priorización del riesgo",
+        "Modelado de amenazas"
+      ],
+      "respuesta": 1,
+      "explicacion": "La evaluación cuantitativa del riesgo asigna valores numéricos a la probabilidad y al impacto (SLE × ARO = ALE). La cualitativa utiliza escalas descriptivas; la priorización ordena los riesgos; el modelado de amenazas identifica amenazas en el diseño.",
+      "en": {
+        "pregunta": "An org calculates risk as likelihood × impact. This process is BEST described as:",
+        "opciones": [
+          "Risk acceptance",
+          "Quantitative risk assessment",
+          "Risk prioritization",
+          "Threat modeling"
+        ],
+        "explicacion": "Quantitative risk assessment assigns numerical values to likelihood and impact (SLE × ARO = ALE). Qualitative uses descriptive scales; prioritization ranks risks; threat modeling identifies threats in design."
+      }
+    },
+    {
+      "id": "rf-62",
+      "dominio": "dominio-5",
+      "pregunta": "Una nueva regulación de seguridad entra en vigor el próximo año. ¿Qué debe hacer la empresa PRIMERO?",
+      "opciones": [
+        "Implementar nuevos controles técnicos de inmediato",
+        "Realizar un análisis de brechas (gap analysis): postura actual frente a la requerida",
+        "Contratar un CISO",
+        "Comprar un seguro de cumplimiento"
+      ],
+      "respuesta": 1,
+      "explicacion": "Primero el análisis de brechas (gap analysis): comparar los controles actuales frente a los requisitos de la regulación para identificar qué falta. Esto orienta la hoja de ruta de remediación y el presupuesto.",
+      "en": {
+        "pregunta": "A new security regulation takes effect next year. What should the company do FIRST?",
+        "opciones": [
+          "Implement new technical controls immediately",
+          "Conduct a gap analysis: current vs. required posture",
+          "Hire a CISO",
+          "Purchase compliance insurance"
+        ],
+        "explicacion": "Gap analysis first — compare current controls against the regulation's requirements to identify what's missing. This informs the remediation roadmap and budget."
+      }
+    },
+    {
+      "id": "rf-63",
+      "dominio": "dominio-5",
+      "pregunta": "¿Cuál describe MEJOR el rol de un propietario de datos (data owner)?",
+      "opciones": [
+        "Implementa controles técnicos para proteger los datos",
+        "Procesa datos en nombre del responsable (controller)",
+        "Determina por qué se recopilan los datos y establece los requisitos de clasificación y manejo",
+        "Gestiona las operaciones diarias de la base de datos"
+      ],
+      "respuesta": 2,
+      "explicacion": "El propietario de datos (data controller en legislación de privacidad) decide la finalidad de los datos, su clasificación y las políticas de manejo. Los custodios de datos implementan controles; los encargados (processors) manejan datos en nombre del propietario.",
+      "en": {
+        "pregunta": "Which BEST describes the role of a data owner?",
+        "opciones": [
+          "Implements technical controls to protect data",
+          "Processes data on behalf of the controller",
+          "Determines why data is collected and establishes classification and handling requirements",
+          "Manages day-to-day database operations"
+        ],
+        "explicacion": "Data owner (data controller in privacy law) decides data purpose, classification, and handling policy. Data custodians implement controls; processors handle data on behalf of the owner."
+      }
+    },
+    {
+      "id": "rf-64",
+      "dominio": "dominio-5",
+      "pregunta": "¿Qué marco normativo es OBLIGATORIO para las agencias federales de EE. UU. a fin de proteger sistemas de información federales?",
+      "opciones": [
+        "ISO 27001",
+        "SOC 2 Type II",
+        "NIST SP 800-53 / FISMA",
+        "PCI-DSS"
+      ],
+      "respuesta": 2,
+      "explicacion": "FISMA exige el uso de NIST SP 800-53 para agencias federales y contratistas. ISO 27001 es internacional/voluntario; SOC 2 es para organizaciones de servicios; PCI-DSS es para entornos de tarjetas de pago.",
+      "en": {
+        "pregunta": "Which framework is REQUIRED for U.S. federal agencies to secure federal information systems?",
+        "opciones": [
+          "ISO 27001",
+          "SOC 2 Type II",
+          "NIST SP 800-53 / FISMA",
+          "PCI-DSS"
+        ],
+        "explicacion": "FISMA mandates NIST SP 800-53 for federal agencies and contractors. ISO 27001 is international/voluntary; SOC 2 is for service organizations; PCI-DSS is for payment card environments."
+      }
+    },
+    {
+      "id": "rf-65",
+      "dominio": "dominio-5",
+      "pregunta": "La Expectativa de Pérdida Anual (ALE) se calcula como:",
+      "opciones": [
+        "SLE + ARO",
+        "SLE × ARO",
+        "AV × EF",
+        "ARO / SLE"
+      ],
+      "respuesta": 1,
+      "explicacion": "ALE = SLE × ARO. Single Loss Expectancy (SLE) = Asset Value × Exposure Factor (AV × EF). Annual Rate of Occurrence (ARO) = cuántas veces ocurre al año. ALE = pérdida financiera anual esperada.",
+      "en": {
+        "pregunta": "Annual Loss Expectancy (ALE) is calculated as:",
+        "opciones": [
+          "SLE + ARO",
+          "SLE × ARO",
+          "AV × EF",
+          "ARO / SLE"
+        ],
+        "explicacion": "ALE = SLE × ARO. Single Loss Expectancy (SLE) = Asset Value × Exposure Factor. Annual Rate of Occurrence (ARO) = how many times/year. ALE = expected annual financial loss."
+      }
+    },
+    {
+      "id": "rf-66",
+      "dominio": "dominio-5",
+      "pregunta": "Una nueva regulación rige los datos personales de ciudadanos de la UE. Regulación MÁS probable:",
+      "opciones": [
+        "HIPAA",
+        "PCI-DSS",
+        "GDPR",
+        "FERPA"
+      ],
+      "respuesta": 2,
+      "explicacion": "GDPR regula los datos personales de residentes de la UE, exige un DPO para ciertas organizaciones y requiere notificación de brechas en un plazo de 72 horas. HIPAA = salud (EE. UU.); PCI-DSS = tarjetas de pago; FERPA = registros educativos en EE. UU.",
+      "en": {
+        "pregunta": "A new regulation governs personal data of EU citizens. Most likely regulation:",
+        "opciones": [
+          "HIPAA",
+          "PCI-DSS",
+          "GDPR",
+          "FERPA"
+        ],
+        "explicacion": "GDPR governs personal data of EU residents, mandates a DPO for certain orgs, requires breach notification within 72 hours. HIPAA = healthcare (US); PCI-DSS = payment cards; FERPA = US education records."
+      }
+    },
+    {
+      "id": "rf-67",
+      "dominio": "dominio-5",
+      "pregunta": "Después de un incidente, el equipo revisa qué ocurrió, qué funcionó y qué mejorar. Esto es:",
+      "opciones": [
+        "Ejercicio tabletop",
+        "Lecciones aprendidas / revisión post-incidente",
+        "Solo análisis de causa raíz",
+        "Revisión de gestión de cambios"
+      ],
+      "respuesta": 1,
+      "explicacion": "Lecciones aprendidas (revisión post-incidente) es la fase final de IR: revisar la línea temporal, evaluar la eficacia del equipo y actualizar procedimientos y playbooks.",
+      "en": {
+        "pregunta": "After an incident, the team reviews what happened, what worked, and what to improve. This is:",
+        "opciones": [
+          "Tabletop exercise",
+          "Lessons learned / post-incident review",
+          "Root cause analysis only",
+          "Change management review"
+        ],
+        "explicacion": "Lessons learned (post-incident review) is the final IR phase — review timeline, assess team effectiveness, update procedures and playbooks."
+      }
+    },
+    {
+      "id": "rf-68",
+      "dominio": "dominio-5",
+      "pregunta": "Propósito PRINCIPAL de un Análisis de Impacto al Negocio (BIA):",
+      "opciones": [
+        "Identificar todo el malware en la red",
+        "Determinar las funciones críticas del negocio y el impacto de su interrupción",
+        "Calcular el costo de las herramientas de seguridad",
+        "Auditar los permisos de acceso de usuarios"
+      ],
+      "respuesta": 1,
+      "explicacion": "El BIA identifica procesos críticos y determina el RTO, RPO y MTD para cada uno. Esto guía la planificación de recuperación ante desastres (DRP) y continuidad del negocio (BCP).",
+      "en": {
+        "pregunta": "PRIMARY purpose of a Business Impact Analysis (BIA):",
+        "opciones": [
+          "Identify all malware on the network",
+          "Determine critical business functions and impact of their disruption",
+          "Calculate the cost of security tools",
+          "Audit user access permissions"
+        ],
+        "explicacion": "BIA identifies critical processes, determines RTO, RPO, and MTD for each. This drives disaster recovery and business continuity planning."
+      }
+    },
+    {
+      "id": "rf-69",
+      "dominio": "dominio-5",
+      "pregunta": "Un RTO de 4 horas significa:",
+      "opciones": [
+        "Los datos deben recuperarse con un desfase máximo de 4 horas respecto a la última copia de seguridad",
+        "El sistema debe restaurarse en un plazo de 4 horas tras una interrupción",
+        "Las copias de seguridad deben realizarse cada 4 horas",
+        "El incidente debe detectarse en un plazo de 4 horas"
+      ],
+      "respuesta": 1,
+      "explicacion": "RTO = tiempo máximo aceptable para restaurar un servicio tras una interrupción. RPO = pérdida máxima aceptable de datos (última copia válida). MTD = tiempo máximo tolerable de inactividad antes de que el negocio falle.",
+      "en": {
+        "pregunta": "An RTO of 4 hours means:",
+        "opciones": [
+          "Data must be recovered to within 4 hours of the last backup",
+          "System must be restored within 4 hours of a disruption",
+          "Backups must occur every 4 hours",
+          "Incident must be detected within 4 hours"
+        ],
+        "explicacion": "RTO = maximum acceptable time to restore a service after disruption. RPO = maximum acceptable data loss (last good backup). MTD = maximum tolerable downtime before business fails."
+      }
+    },
+    {
+      "id": "rf-70",
+      "dominio": "dominio-5",
+      "pregunta": "La capacitación en concientización sobre seguridad se clasifica como ¿qué tipo de control?",
+      "opciones": [
+        "Técnico preventivo",
+        "Administrativo preventivo",
+        "Físico disuasorio",
+        "Detectivo compensatorio"
+      ],
+      "respuesta": 1,
+      "explicacion": "La capacitación en concientización sobre seguridad = control administrativo (política/procedimiento/formación) de carácter preventivo: reduce la probabilidad de que los empleados caigan en ingeniería social antes de que ocurran incidentes.",
+      "en": {
+        "pregunta": "Security awareness training is classified as which control type?",
+        "opciones": [
+          "Technical preventive",
+          "Administrative preventive",
+          "Physical deterrent",
+          "Detective compensating"
+        ],
+        "explicacion": "Security awareness training = administrative control (policy/procedure/training) that is preventive — it reduces the likelihood of employees falling for social engineering before incidents occur."
+      }
+    },
+    {
+      "id": "rf-71",
+      "dominio": "dominio-5",
+      "pregunta": "Una empresa contrata un seguro de responsabilidad cibernética para compensar pérdidas financieras derivadas de una brecha. Esto es:",
+      "opciones": [
+        "Evitación del riesgo (Risk avoidance)",
+        "Aceptación del riesgo (Risk acceptance)",
+        "Transferencia del riesgo (Risk transference)",
+        "Mitigación del riesgo (Risk mitigation)"
+      ],
+      "respuesta": 2,
+      "explicacion": "La transferencia del riesgo traslada el impacto financiero a un tercero (seguros, externalización). La evitación elimina la actividad; la mitigación reduce la probabilidad o el impacto; la aceptación asume el riesgo sin actuar.",
+      "en": {
+        "pregunta": "A company buys cyber liability insurance to offset breach-related financial losses. This is:",
+        "opciones": [
+          "Risk avoidance",
+          "Risk acceptance",
+          "Risk transference",
+          "Risk mitigation"
+        ],
+        "explicacion": "Risk transference shifts financial impact to a third party (insurance, outsourcing). Risk avoidance eliminates the activity; risk mitigation reduces likelihood/impact; risk acceptance keeps the risk with no action."
+      }
+    },
+    {
+      "id": "rf-72",
+      "dominio": "dominio-5",
+      "pregunta": "¿Qué documento define los niveles de servicio esperados y las obligaciones de seguridad de un proveedor externo?",
+      "opciones": [
+        "NDA",
+        "SLA",
+        "MOU",
+        "BPA"
+      ],
+      "respuesta": 1,
+      "explicacion": "Un SLA (Service Level Agreement) especifica disponibilidad, métricas de rendimiento, controles de seguridad y plazos de remediación. NDA = confidencialidad; MOU = entendimiento general (no vinculante).",
+      "en": {
+        "pregunta": "Which document defines expected service levels and security obligations of a third-party vendor?",
+        "opciones": [
+          "NDA",
+          "SLA",
+          "MOU",
+          "BPA"
+        ],
+        "explicacion": "SLA (Service Level Agreement) specifies uptime, performance metrics, security controls, and remediation timelines. NDA = confidentiality; MOU = general understanding (non-binding)."
+      }
+    },
+    {
+      "id": "rf-73",
+      "dominio": "dominio-5",
+      "pregunta": "En la responsabilidad compartida en la nube, el proveedor de nube es responsable de:",
+      "opciones": [
+        "La clasificación de datos del cliente",
+        "La seguridad DE la nube: hardware, hipervisor, infraestructura física",
+        "Los controles de acceso a nivel de aplicación",
+        "La seguridad de los endpoints de los empleados del cliente"
+      ],
+      "respuesta": 1,
+      "explicacion": "Proveedor = seguridad DE la nube (física, red, hardware, hipervisor). Cliente = seguridad EN la nube (datos, aplicaciones, IAM, configuración del SO en IaaS). El límite exacto varía según el modelo de servicio.",
+      "en": {
+        "pregunta": "In cloud shared responsibility, the cloud provider is responsible for:",
+        "opciones": [
+          "Customer data classification",
+          "Security OF the cloud: hardware, hypervisor, physical",
+          "Application-level access controls",
+          "Endpoint security for customer employees"
+        ],
+        "explicacion": "Provider = security OF the cloud (physical, network, hardware, hypervisor). Customer = security IN the cloud (data, apps, IAM, OS config in IaaS). Exact boundary varies by service model."
+      }
+    },
+    {
+      "id": "rf-74",
+      "dominio": "dominio-5",
+      "pregunta": "Bajo HIPAA, ¿qué regla rige la seguridad de la Información de Salud Protegida electrónica (ePHI)?",
+      "opciones": [
+        "Privacy Rule",
+        "Security Rule",
+        "Breach Notification Rule",
+        "Enforcement Rule"
+      ],
+      "respuesta": 1,
+      "explicacion": "La HIPAA Security Rule exige salvaguardas administrativas, físicas y técnicas para la ePHI. La Privacy Rule rige toda la PHI sin importar su formato; la Breach Notification Rule cubre la divulgación tras una brecha.",
+      "en": {
+        "pregunta": "Under HIPAA, which rule governs security of electronic Protected Health Information (ePHI)?",
+        "opciones": [
+          "Privacy Rule",
+          "Security Rule",
+          "Breach Notification Rule",
+          "Enforcement Rule"
+        ],
+        "explicacion": "HIPAA Security Rule mandates administrative, physical, and technical safeguards for ePHI. Privacy Rule governs all PHI regardless of format; Breach Notification covers disclosure after a breach."
+      }
+    },
+    {
+      "id": "rf-75",
+      "dominio": "dominio-5",
+      "pregunta": "El software de seguridad se desinstaló accidentalmente de todos los servidores. Se requiere una solicitud de cambio para reinstalarlo. Mejor razón:",
+      "opciones": [
+        "Evitar instalar una versión incorrecta que cause inestabilidad u omitir una remediación más amplia",
+        "Retrasar intencionalmente las correcciones de seguridad",
+        "La gestión de cambios solo aplica a cambios planificados",
+        "Documentar públicamente quién cometió el error"
+      ],
+      "respuesta": 0,
+      "explicacion": "La gestión de cambios garantiza que todos los cambios se registren, prueben y aprueben, evitando consecuencias no deseadas como instalar una versión defectuosa u omitir una oportunidad de remediación más amplia.",
+      "en": {
+        "pregunta": "Security software was accidentally uninstalled from all servers. A change request is required to reinstall. Best reason:",
+        "opciones": [
+          "Avoid installing wrong version causing instability or missing broader remediation",
+          "Delay security fixes intentionally",
+          "Change management only applies to planned changes",
+          "Document who made the error publicly"
+        ],
+        "explicacion": "Change management ensures all changes are tracked, tested, approved — preventing unintended consequences like a bad version install or missing a broader remediation opportunity."
+      }
+    }
+  ]
+}

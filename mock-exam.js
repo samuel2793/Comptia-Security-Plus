@@ -1,0 +1,595 @@
+(function () {
+  "use strict";
+
+  const STORAGE_HISTORY_KEY = "secplus_mock_history_v1";
+  const WEIGHTS = {
+    "dominio-1": 11, // 12%
+    "dominio-2": 20, // 22%
+    "dominio-3": 16, // 18%
+    "dominio-4": 25, // 28%
+    "dominio-5": 18  // 20%
+  }; // Total = 90 questions
+
+  let deps = null;
+  let timerId = null;
+  let currentRun = null;
+  let currentMount = null;
+  let navFilter = "all"; // "all" | "flagged" | "unanswered"
+
+  function readHistory() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
+      return Array.isArray(raw) ? raw : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function writeHistory(list) {
+    try { localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(list.slice(0, 30))); } catch {}
+  }
+
+  function esc(v) { return deps.escapeHtml(String(v ?? "")); }
+
+  function stopTimer() {
+    if (timerId) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  function shuffle(items) {
+    const arr = [...items];
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function formatTime(ms) {
+    const total = Math.max(0, Math.ceil(ms / 1000));
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  async function loadAllPbqs() {
+    const mRes = await fetch(deps.siteUrl("pbqs/manifest.json"));
+    if (!mRes.ok) return [];
+    const manifest = await mRes.json();
+    const groups = await Promise.all(
+      manifest.domains.map(async (d) => {
+        const res = await fetch(deps.siteUrl(d.file));
+        if (!res.ok) return [];
+        const data = await res.json();
+        return data.items || [];
+      })
+    );
+    return groups.flat();
+  }
+
+  function pickWeightedQuestions(batteries, sourceMode) {
+    let poolBatteries = batteries;
+    if (sourceMode === "udemy") {
+      poolBatteries = batteries.filter((b) => b.origen === "udemy" && !b.isLegacy601);
+    } else if (sourceMode === "github") {
+      poolBatteries = batteries.filter((b) => b.origen === "github");
+    } else {
+      poolBatteries = batteries.filter((b) => !b.isLegacy601);
+    }
+
+    const byDomain = {
+      "dominio-1": [],
+      "dominio-2": [],
+      "dominio-3": [],
+      "dominio-4": [],
+      "dominio-5": []
+    };
+    poolBatteries.forEach((b) => {
+      b.preguntas.forEach((q, idx) => {
+        if (byDomain[q.dominio]) {
+          byDomain[q.dominio].push({ ...q, batteryId: b.id, questionIndex: idx });
+        }
+      });
+    });
+
+    const chosen = [];
+    for (const [domId, quota] of Object.entries(WEIGHTS)) {
+      const shuffled = shuffle(byDomain[domId]);
+      chosen.push(...shuffled.slice(0, quota));
+    }
+
+    // Backfill if any source has fewer than 90 in a domain
+    if (chosen.length < 90) {
+      const usedSet = new Set(chosen.map((q) => `${q.batteryId}#${q.questionIndex}`));
+      const extras = shuffle(
+        poolBatteries.flatMap((b) =>
+          b.preguntas.map((q, idx) => ({ ...q, batteryId: b.id, questionIndex: idx }))
+        ).filter((q) => !usedSet.has(`${q.batteryId}#${q.questionIndex}`))
+      );
+      chosen.push(...extras.slice(0, 90 - chosen.length));
+    }
+
+    return shuffle(chosen).slice(0, 90);
+  }
+
+  function answerIndex(q) {
+    const ans = q.respuesta ?? q.correcta;
+    if (Number.isInteger(ans)) return ans;
+    if (typeof ans === "string") return q.opciones.indexOf(ans);
+    return -1;
+  }
+
+  function renderIntro(mount) {
+    stopTimer();
+    currentRun = null;
+    currentMount = mount;
+    const history = readHistory();
+
+    mount.innerHTML = `
+      <article class="mock-intro markdown">
+        <h1>Simulacro oficial CompTIA Security+ (SY0-701)</h1>
+        <blockquote>90 preguntas ponderadas según los pesos oficiales del examen y cronómetro de 90 minutos. Puedes añadir entre 3 y 5 PBQs al principio y marcar preguntas para revisar (Flag) antes de entregar.</blockquote>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dominio</th><th>Peso oficial</th><th>Preguntas en este simulacro</th></tr></thead>
+            <tbody>
+              <tr><td>1. Conceptos generales de seguridad</td><td>12%</td><td>11</td></tr>
+              <tr><td>2. Amenazas, vulnerabilidades y mitigaciones</td><td>22%</td><td>20</td></tr>
+              <tr><td>3. Arquitectura de seguridad</td><td>18%</td><td>16</td></tr>
+              <tr><td>4. Operaciones de seguridad</td><td>28%</td><td>25</td></tr>
+              <tr><td>5. Gestión y supervisión del programa</td><td>20%</td><td>18</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mock-setup-grid">
+          <label class="field-label">
+            Origen de las preguntas
+            <select id="mockSourceSelect" class="pbq-filter-select">
+              <option value="combined">Combinado (Udemy SY0-701 + GitHub MIT)</option>
+              <option value="udemy">Solo Udemy (SY0-701)</option>
+              <option value="github">Solo GitHub (MIT)</option>
+            </select>
+          </label>
+          <label class="field-label">
+            PBQs al inicio
+            <select id="mockPbqCount" class="pbq-filter-select">
+              <option value="0">Sin PBQs (solo 90 preguntas)</option>
+              <option value="3" selected>3 PBQs + 90 preguntas</option>
+              <option value="4">4 PBQs + 90 preguntas</option>
+              <option value="5">5 PBQs + 90 preguntas</option>
+            </select>
+          </label>
+        </div>
+        <p class="mock-start-row">
+          <button id="startOfficialMockButton" class="pbq-btn-primary" type="button">Comenzar simulacro (90 min)</button>
+        </p>
+        <p class="test-official-note">Escala orientativa 100–900 (umbral oficial: 750/900). No replica la ponderación psicométrica interna de CompTIA.</p>
+        ${history.length ? `
+          <h2>Historial de simulacros (${history.length})</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Fecha</th><th>Origen</th><th>Resultado</th><th>Escala est.</th><th>PBQs</th><th>Estado</th></tr></thead>
+              <tbody>
+                ${history.slice(0, 10).map((h) => `
+                  <tr>
+                    <td>${esc(new Date(h.date).toLocaleString("es-ES"))}</td>
+                    <td>${esc(h.sourceLabel)}</td>
+                    <td>${h.correct}/${h.total} (${h.percent}%)</td>
+                    <td>${h.scaledScore}/900</td>
+                    <td>${h.pbqTotal ? `${h.pbqEarned}/${h.pbqTotal}` : "—"}</td>
+                    <td>${h.passed ? "Apto" : "No apto"}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        ` : ""}
+      </article>
+    `;
+
+    mount.querySelector("#startOfficialMockButton")?.addEventListener("click", async () => {
+      const btn = mount.querySelector("#startOfficialMockButton");
+      const sourceMode = mount.querySelector("#mockSourceSelect")?.value || "combined";
+      const pbqCount = Number(mount.querySelector("#mockPbqCount")?.value || 0);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Preparando examen...";
+      }
+      try {
+        const batteries = await deps.loadTestBatteries();
+        const questions = pickWeightedQuestions(batteries, sourceMode);
+        let pbqs = [];
+        if (pbqCount > 0) {
+          const pool = await loadAllPbqs();
+          // Favor concise single-screen PBQs (matching, configuration, sort, choice, slider, hotspot)
+          const preferred = pool.filter((p) => ["matching", "configuration", "choice", "slider", "hotspot", "word-bank"].includes(p.tipo));
+          pbqs = shuffle(preferred.length >= pbqCount ? preferred : pool).slice(0, pbqCount);
+        }
+        startExam(mount, questions, pbqs, sourceMode);
+      } catch (err) {
+        mount.innerHTML = `<div class="error-state">${esc(err.message)}</div>`;
+      }
+    });
+  }
+
+  function startExam(mount, questions, pbqs, sourceMode) {
+    const sourceLabels = {
+      combined: "Combinado",
+      udemy: "Udemy SY0-701",
+      github: "GitHub MIT"
+    };
+    const pbqAnswers = {};
+    pbqs.forEach((p) => {
+      if (p.tipo === "matching") pbqAnswers[p.id] = { matches: {} };
+      else if (p.tipo === "configuration") pbqAnswers[p.id] = { fields: {} };
+      else if (p.tipo === "word-bank") pbqAnswers[p.id] = { blanks: {} };
+      else if (p.tipo === "choice") pbqAnswers[p.id] = { options: [] };
+      else if (p.tipo === "hotspot") pbqAnswers[p.id] = { regionId: "" };
+      else if (p.tipo === "slider") pbqAnswers[p.id] = { value: Math.round((p.min + p.max) / 2) };
+      else pbqAnswers[p.id] = {};
+    });
+
+    currentRun = {
+      mount,
+      sourceMode,
+      sourceLabel: sourceLabels[sourceMode] || sourceMode,
+      questions,
+      pbqs,
+      pbqAnswers,
+      pbqIdx: 0,
+      phase: pbqs.length ? "pbq" : "mcq", // "pbq" | "mcq"
+      mcqIdx: 0,
+      answers: {}, // index -> optionIndex
+      flagged: new Set(),
+      endsAt: Date.now() + 90 * 60 * 1000
+    };
+    navFilter = "all";
+    stopTimer();
+    timerId = window.setInterval(() => {
+      if (!currentRun) return stopTimer();
+      if (Date.now() >= currentRun.endsAt) {
+        finishExam(true);
+        return;
+      }
+      const el = document.querySelector("#officialMockTimer");
+      if (el) el.textContent = formatTime(currentRun.endsAt - Date.now());
+    }, 1000);
+    renderActive();
+  }
+
+  function gradeSimplePbq(p, ans) {
+    if (p.tipo === "matching") {
+      const earned = p.rows.filter((r) => ans.matches?.[r.id] === r.correctOptionId).length;
+      return { earned, total: p.rows.length };
+    }
+    if (p.tipo === "configuration") {
+      const earned = p.fields.filter((f) => ans.fields?.[f.id] === f.correctOptionId).length;
+      return { earned, total: p.fields.length };
+    }
+    if (p.tipo === "word-bank") {
+      const earned = p.blanks.filter((b) => ans.blanks?.[b.id] === b.correctOptionId).length;
+      return { earned, total: p.blanks.length };
+    }
+    if (p.tipo === "choice") {
+      const picked = new Set(ans.options || []);
+      const expected = new Set(p.correctOptionIds || []);
+      let hits = 0;
+      let wrong = 0;
+      picked.forEach((id) => { if (expected.has(id)) hits += 1; else wrong += 1; });
+      return { earned: Math.max(0, hits - wrong), total: expected.size };
+    }
+    if (p.tipo === "hotspot") {
+      const reg = p.regions.find((r) => r.id === ans.regionId);
+      return { earned: reg?.correct ? 1 : 0, total: 1 };
+    }
+    if (p.tipo === "slider") {
+      const ok = Math.abs(Number(ans.value) - p.correctValue) <= Number(p.tolerance || 0);
+      return { earned: ok ? 1 : 0, total: 1 };
+    }
+    return { earned: 0, total: 0 };
+  }
+
+  function renderPbqPhase() {
+    const r = currentRun;
+    const p = r.pbqs[r.pbqIdx];
+    const ans = r.pbqAnswers[p.id];
+    const txt = p.es || p.en;
+
+    let body = "";
+    if (p.tipo === "matching") {
+      body = `<div class="pbq-matching-list">${p.rows.map((row) => `
+        <div class="pbq-matching-row">
+          <label class="pbq-row-label">${esc(row.label)}</label>
+          <select class="pbq-select" data-mock-pbq-match="${esc(row.id)}">
+            <option value="">Selecciona...</option>
+            ${p.options.map((o) => `<option value="${esc(o.id)}"${ans.matches?.[row.id] === o.id ? " selected" : ""}>${esc(o.text)}</option>`).join("")}
+          </select>
+        </div>
+      `).join("")}</div>`;
+    } else if (p.tipo === "configuration") {
+      body = `<div class="pbq-config-list">${p.fields.map((f) => `
+        <div class="pbq-config-row">
+          <label class="pbq-row-label">${esc(f.label)}</label>
+          <select class="pbq-select" data-mock-pbq-cfg="${esc(f.id)}">
+            <option value="">Selecciona...</option>
+            ${f.options.map((o) => `<option value="${esc(o.id)}"${ans.fields?.[f.id] === o.id ? " selected" : ""}>${esc(o.text)}</option>`).join("")}
+          </select>
+        </div>
+      `).join("")}</div>`;
+    } else if (p.tipo === "word-bank") {
+      body = `<div class="pbq-config-list">${p.blanks.map((b, i) => `
+        <div class="pbq-config-row">
+          <label class="pbq-row-label">${i + 1}. ${esc(b.label)}</label>
+          <select class="pbq-select" data-mock-pbq-wb="${esc(b.id)}">
+            <option value="">Elegir...</option>
+            ${p.bank.map((w) => `<option value="${esc(w.id)}"${ans.blanks?.[b.id] === w.id ? " selected" : ""}>${esc(w.text)}</option>`).join("")}
+          </select>
+        </div>
+      `).join("")}</div>`;
+    } else if (p.tipo === "choice") {
+      const multi = p.correctOptionIds.length > 1;
+      const picked = new Set(ans.options || []);
+      body = `<div class="pbq-choice-list">${p.options.map((o) => `
+        <label class="pbq-choice-item">
+          <input type="${multi ? "checkbox" : "radio"}" name="mockPbqChoice" value="${esc(o.id)}" data-multi="${multi}"${picked.has(o.id) ? " checked" : ""}>
+          <span>${esc(o.text)}</span>
+        </label>
+      `).join("")}</div>`;
+    } else if (p.tipo === "hotspot") {
+      body = `<div class="pbq-hotspot-buttons">${p.regions.map((reg) => `
+        <button type="button" class="pbq-hotspot-btn${ans.regionId === reg.id ? " is-picked" : ""}" data-mock-pbq-hs="${esc(reg.id)}">${esc(reg.label)}</button>
+      `).join("")}</div>`;
+    } else if (p.tipo === "slider") {
+      body = `<div class="pbq-slider-wrap">
+        <div class="pbq-slider-readout"><span id="mockPbqSliderVal" class="pbq-slider-value">${esc(ans.value)} ${esc(p.unit || "")}</span></div>
+        <input type="range" class="pbq-slider-input" min="${esc(p.min)}" max="${esc(p.max)}" step="${esc(p.step || 1)}" value="${esc(ans.value)}" id="mockPbqSlider">
+      </div>`;
+    }
+
+    r.mount.innerHTML = `
+      <section class="mock-stage">
+        <div class="mock-topbar">
+          <span class="test-badge">PBQ ${r.pbqIdx + 1}/${r.pbqs.length}</span>
+          <span id="officialMockTimer" class="test-badge">${formatTime(r.endsAt - Date.now())}</span>
+          <button type="button" id="mockSwitchToMcqBtn" class="pbq-btn-secondary">Ir a preguntas tipo test (${r.questions.length})</button>
+          <button type="button" id="finishMockExamBtn" class="pbq-btn-primary">Finalizar y entregar</button>
+        </div>
+        <article class="pbq-card">
+          <h2 class="pbq-card-title">${esc(txt.title)}</h2>
+          <p class="pbq-card-prompt">${esc(txt.prompt)}</p>
+          ${txt.context ? `<pre class="pbq-card-context">${esc(txt.context)}</pre>` : ""}
+          ${body}
+          <footer class="pbq-card-actions">
+            <button type="button" id="mockPbqPrevBtn" class="pbq-btn-secondary"${r.pbqIdx === 0 ? " disabled" : ""}>← PBQ anterior</button>
+            ${r.pbqIdx + 1 < r.pbqs.length
+              ? `<button type="button" id="mockPbqNextBtn" class="pbq-btn-primary">Siguiente PBQ →</button>`
+              : `<button type="button" id="mockStartMcqBtn" class="pbq-btn-primary">Continuar al test (90 preguntas) →</button>`}
+          </footer>
+        </article>
+      </section>
+    `;
+
+    r.mount.querySelectorAll("[data-mock-pbq-match]").forEach((s) => s.addEventListener("change", () => { ans.matches[s.dataset.mockPbqMatch] = s.value; }));
+    r.mount.querySelectorAll("[data-mock-pbq-cfg]").forEach((s) => s.addEventListener("change", () => { ans.fields[s.dataset.mockPbqCfg] = s.value; }));
+    r.mount.querySelectorAll("[data-mock-pbq-wb]").forEach((s) => s.addEventListener("change", () => { ans.blanks[s.dataset.mockPbqWb] = s.value; }));
+    r.mount.querySelectorAll('input[name="mockPbqChoice"]').forEach((inp) => inp.addEventListener("change", () => {
+      if (inp.dataset.multi === "true") {
+        const set = new Set(ans.options || []);
+        if (inp.checked) set.add(inp.value); else set.delete(inp.value);
+        ans.options = [...set];
+      } else {
+        ans.options = [inp.value];
+      }
+    }));
+    r.mount.querySelectorAll("[data-mock-pbq-hs]").forEach((btn) => btn.addEventListener("click", () => { ans.regionId = btn.dataset.mockPbqHs; renderActive(); }));
+    r.mount.querySelector("#mockPbqSlider")?.addEventListener("input", (e) => {
+      ans.value = Number(e.target.value);
+      const lbl = r.mount.querySelector("#mockPbqSliderVal");
+      if (lbl) lbl.textContent = `${ans.value} ${p.unit || ""}`;
+    });
+    r.mount.querySelector("#mockPbqPrevBtn")?.addEventListener("click", () => { r.pbqIdx -= 1; renderActive(); });
+    r.mount.querySelector("#mockPbqNextBtn")?.addEventListener("click", () => { r.pbqIdx += 1; renderActive(); });
+    r.mount.querySelector("#mockStartMcqBtn")?.addEventListener("click", () => { r.phase = "mcq"; renderActive(); });
+    r.mount.querySelector("#mockSwitchToMcqBtn")?.addEventListener("click", () => { r.phase = "mcq"; renderActive(); });
+    r.mount.querySelector("#finishMockExamBtn")?.addEventListener("click", () => finishExam(false));
+  }
+
+  function renderMcqPhase() {
+    const r = currentRun;
+    const q = r.questions[r.mcqIdx];
+    const picked = r.answers[r.mcqIdx];
+    const isFlagged = r.flagged.has(r.mcqIdx);
+    const answeredCount = Object.keys(r.answers).length;
+    const navItems = r.questions.map((_, i) => ({
+      i,
+      answered: r.answers[i] !== undefined,
+      flagged: r.flagged.has(i)
+    })).filter((it) => {
+      if (navFilter === "flagged") return it.flagged;
+      if (navFilter === "unanswered") return !it.answered;
+      return true;
+    });
+
+    r.mount.innerHTML = `
+      <section class="mock-stage">
+        <div class="mock-topbar">
+          <span class="test-badge">Pregunta ${r.mcqIdx + 1}/${r.questions.length}</span>
+          <span class="test-badge">Respondidas: ${answeredCount}/${r.questions.length}</span>
+          <span class="test-badge mock-flag-count">Marcadas: ${r.flagged.size}</span>
+          <span id="officialMockTimer" class="test-badge">${formatTime(r.endsAt - Date.now())}</span>
+          ${r.pbqs.length ? `<button type="button" id="mockBackToPbqsBtn" class="pbq-btn-secondary">PBQs (${r.pbqs.length})</button>` : ""}
+          <button type="button" id="finishMockExamBtn" class="pbq-btn-primary">Finalizar y entregar</button>
+        </div>
+
+        <div class="mock-layout">
+          <article class="question-card">
+            <div class="question-eyebrow">
+              <span class="question-chip">${esc(q.dominio.replace("dominio-", "Dominio "))}</span>
+              <button type="button" id="flagMockQuestionBtn" class="mock-flag-btn${isFlagged ? " active" : ""}">${isFlagged ? "⚑ Marcada para revisar" : "⚐ Marcar para revisar"}</button>
+            </div>
+            <p class="question-title">${esc(q.pregunta)}</p>
+            <div class="option-list">
+              ${q.opciones.map((opt, oi) => `
+                <label class="option-item${picked === oi ? " mock-selected" : ""}">
+                  <input type="radio" name="mockMcqAnswer" value="${oi}"${picked === oi ? " checked" : ""}>
+                  <span class="option-index">${String.fromCharCode(65 + oi)}</span>
+                  <span class="option-copy">${esc(opt)}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="test-actions">
+              <button type="button" id="mockPrevMcqBtn" class="pbq-btn-secondary"${r.mcqIdx === 0 ? " disabled" : ""}>← Anterior</button>
+              <button type="button" id="mockNextMcqBtn" class="pbq-btn-primary"${r.mcqIdx + 1 >= r.questions.length ? " disabled" : ""}>Siguiente →</button>
+            </div>
+          </article>
+
+          <aside class="mock-nav-panel">
+            <div class="mock-nav-filters">
+              <button type="button" class="group-action-btn${navFilter === "all" ? " active" : ""}" data-mock-navfilter="all">Todas</button>
+              <button type="button" class="group-action-btn${navFilter === "flagged" ? " active" : ""}" data-mock-navfilter="flagged">Marcadas (${r.flagged.size})</button>
+              <button type="button" class="group-action-btn${navFilter === "unanswered" ? " active" : ""}" data-mock-navfilter="unanswered">Sin responder</button>
+            </div>
+            <div class="mock-nav-grid">
+              ${navItems.map((it) => `
+                <button type="button" class="mock-nav-cell${it.i === r.mcqIdx ? " is-current" : ""}${it.answered ? " is-answered" : ""}${it.flagged ? " is-flagged" : ""}" data-mock-jump="${it.i}">${it.i + 1}</button>
+              `).join("")}
+            </div>
+          </aside>
+        </div>
+      </section>
+    `;
+
+    r.mount.querySelectorAll('input[name="mockMcqAnswer"]').forEach((inp) => inp.addEventListener("change", () => {
+      r.answers[r.mcqIdx] = Number(inp.value);
+      renderActive();
+    }));
+    r.mount.querySelector("#flagMockQuestionBtn")?.addEventListener("click", () => {
+      if (r.flagged.has(r.mcqIdx)) r.flagged.delete(r.mcqIdx);
+      else r.flagged.add(r.mcqIdx);
+      renderActive();
+    });
+    r.mount.querySelector("#mockPrevMcqBtn")?.addEventListener("click", () => { r.mcqIdx -= 1; renderActive(); });
+    r.mount.querySelector("#mockNextMcqBtn")?.addEventListener("click", () => { r.mcqIdx += 1; renderActive(); });
+    r.mount.querySelector("#mockBackToPbqsBtn")?.addEventListener("click", () => { r.phase = "pbq"; renderActive(); });
+    r.mount.querySelector("#finishMockExamBtn")?.addEventListener("click", () => finishExam(false));
+    r.mount.querySelectorAll("[data-mock-navfilter]").forEach((b) => b.addEventListener("click", () => {
+      navFilter = b.dataset.mockNavfilter;
+      renderActive();
+    }));
+    r.mount.querySelectorAll("[data-mock-jump]").forEach((b) => b.addEventListener("click", () => {
+      r.mcqIdx = Number(b.dataset.mockJump);
+      renderActive();
+    }));
+  }
+
+  function renderActive() {
+    if (!currentRun) return;
+    if (currentRun.phase === "pbq" && currentRun.pbqs.length) renderPbqPhase();
+    else renderMcqPhase();
+  }
+
+  function finishExam(timedOut) {
+    const r = currentRun;
+    if (!r) return;
+    stopTimer();
+
+    const byDomain = deps.DOMAINS.map((d) => {
+      const qs = r.questions.map((q, i) => ({ q, i })).filter(({ q }) => q.dominio === d.id);
+      const correct = qs.filter(({ q, i }) => r.answers[i] === answerIndex(q)).length;
+      const total = qs.length;
+      const percent = total ? Math.round((correct / total) * 100) : 0;
+      return { id: d.id, label: `${d.number}: ${d.title}`, correct, total, percent };
+    });
+
+    const correct = r.questions.filter((q, i) => r.answers[i] === answerIndex(q)).length;
+    const total = r.questions.length;
+    const percent = total ? Math.round((correct / total) * 100) : 0;
+    const scaledScore = 100 + Math.round((percent / 100) * 800);
+    const passed = scaledScore >= 750;
+
+    let pbqEarned = 0;
+    let pbqTotal = 0;
+    r.pbqs.forEach((p) => {
+      const res = gradeSimplePbq(p, r.pbqAnswers[p.id]);
+      pbqEarned += res.earned;
+      pbqTotal += res.total;
+    });
+
+    // Save missed questions to shared Tests missed store
+    r.questions.forEach((q, i) => {
+      const ok = r.answers[i] === answerIndex(q);
+      if (!ok) {
+        deps.recordTestAnswer?.(q.batteryId, q.questionIndex, q, false);
+      }
+    });
+
+    const history = readHistory();
+    history.unshift({
+      date: new Date().toISOString(),
+      source: r.sourceMode,
+      sourceLabel: r.sourceLabel,
+      correct,
+      total,
+      percent,
+      scaledScore,
+      passed,
+      pbqEarned,
+      pbqTotal,
+      byDomain
+    });
+    writeHistory(history);
+
+    const missed = r.questions.map((q, i) => ({ q, picked: r.answers[i] }))
+      .filter(({ q, picked }) => picked !== answerIndex(q));
+
+    r.mount.innerHTML = `
+      <article class="markdown mock-results">
+        <h1>Resultado del simulacro SY0-701</h1>
+        ${timedOut ? "<blockquote>Tiempo agotado: las preguntas sin responder se contabilizan como falladas.</blockquote>" : ""}
+        <p class="score-box">${passed ? "Apto (estimación)" : "No apto (estimación)"}: ${correct}/${total} (${percent}%) · ${scaledScore}/900</p>
+        ${pbqTotal ? `<p><strong>PBQs completados:</strong> ${pbqEarned}/${pbqTotal} puntos (${Math.round((pbqEarned / pbqTotal) * 100)}%).</p>` : ""}
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dominio</th><th>Aciertos</th><th>%</th><th>Estado</th></tr></thead>
+            <tbody>
+              ${byDomain.map((d) => `<tr><td>${esc(d.label)}</td><td>${d.correct}/${d.total}</td><td>${d.percent}%</td><td>${d.percent >= 75 ? "Sólido" : "Reforzar"}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+        <p><button type="button" id="restartMockSetupBtn" class="pbq-btn-primary">Nuevo simulacro</button></p>
+        <h2>Revisión de respuestas incorrectas (${missed.length})</h2>
+        ${missed.length ? missed.map(({ q, picked }, idx) => `
+          <article class="question-card mock-review-card">
+            <div class="question-eyebrow"><span class="question-chip muted">Fallo ${idx + 1} · ${esc(q.dominio.replace("dominio-", "Dominio "))}</span></div>
+            <p class="question-title">${esc(q.pregunta)}</p>
+            <p><strong>Tu respuesta:</strong> ${esc(picked !== undefined ? q.opciones[picked] : "Sin responder")}</p>
+            <p><strong>Correcta:</strong> ${esc(q.opciones[answerIndex(q)])}</p>
+            ${q.explicacion ? `<p>${esc(q.explicacion)}</p>` : ""}
+          </article>
+        `).join("") : "<p>¡Perfecto! No hay respuestas incorrectas.</p>"}
+      </article>
+    `;
+
+    r.mount.querySelector("#restartMockSetupBtn")?.addEventListener("click", () => renderIntro(r.mount));
+    currentRun = null;
+  }
+
+  window.MockExamEngine = {
+    init(sharedDeps) {
+      deps = sharedDeps;
+    },
+    renderIn(mount) {
+      renderIntro(mount);
+    },
+    stop() {
+      stopTimer();
+      currentRun = null;
+    },
+    refreshStorage() {
+      if (currentMount && !currentRun) renderIntro(currentMount);
+    }
+  };
+})();

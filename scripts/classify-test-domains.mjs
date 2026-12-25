@@ -264,7 +264,15 @@ for (const group of manifest.grupos || []) {
   for (const file of group.baterias || []) {
     const raw = JSON.parse(fs.readFileSync(path.join(projectRoot, file), "utf8"));
     const domains = raw.preguntas.map((q) => {
-      const d = classifyQuestion(q, tfidfModel);
+      let d = null;
+      const explicit = q.dominio ?? q.domain ?? q.dominioId ?? q.domainId;
+      if (Number.isInteger(explicit) && explicit >= 1 && explicit <= 5) {
+        d = explicit;
+      } else if (typeof explicit === "string") {
+        const m = explicit.match(/^[dD]?o?m?i?n?i?o?-?\s*([1-5])$/);
+        if (m) d = Number(m[1]);
+      }
+      if (!d) d = classifyQuestion(q, tfidfModel);
       counts[d] += 1;
       total += 1;
       if (samples[d].length < 5 && (total % 17 === 0 || samples[d].length < 2)) {

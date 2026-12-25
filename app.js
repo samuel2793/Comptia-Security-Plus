@@ -77,9 +77,14 @@ const toolsMenuButton = document.querySelector("#toolsMenuButton");
 const toolsMenu = document.querySelector("#toolsMenu");
 const epubButton = document.querySelector("#epubButton");
 const printButton = document.querySelector("#printButton");
+const exportProgressButton = document.querySelector("#exportProgressButton");
+const importProgressButton = document.querySelector("#importProgressButton");
+const importProgressInput = document.querySelector("#importProgressInput");
 const summaryMenuButton = document.querySelector("#summaryMenuButton");
 const testMenuButton = document.querySelector("#testMenuButton");
 const pbqMenuButton = document.querySelector("#pbqMenuButton");
+const glossaryMenuButton = document.querySelector("#glossaryMenuButton");
+const boundaryMenuButton = document.querySelector("#boundaryMenuButton");
 const menuToggle = document.querySelector("#menuToggle");
 const menuBackdrop = document.querySelector("#menuBackdrop");
 
@@ -99,11 +104,52 @@ const OFFICIAL_SCORE_MIN = 100;
 const OFFICIAL_SCORE_MAX = 900;
 const EPUB_COVER_IMAGE = null;
 const TEST_ORIGIN_ORDER = ["oficial", "gpt-2026", "udemy", "github", "otros"];
+const TEST_PROGRESS_KEY = "secplus_test_progress_v1";
+let testLang = "es";
+
+function readTestProgress() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(TEST_PROGRESS_KEY) || "{}");
+    return {
+      byDomain: raw.byDomain && typeof raw.byDomain === "object" ? raw.byDomain : {},
+      missed: raw.missed && typeof raw.missed === "object" ? raw.missed : {}
+    };
+  } catch {
+    return { byDomain: {}, missed: {} };
+  }
+}
+
+function writeTestProgress(tp) {
+  try { localStorage.setItem(TEST_PROGRESS_KEY, JSON.stringify(tp)); } catch {}
+}
+
+function recordTestAnswer(batteryId, qIdx, question, isCorrect) {
+  if (!batteryId) return;
+  const tp = readTestProgress();
+  const dom = question.dominio || "unknown";
+  if (!tp.byDomain[dom]) tp.byDomain[dom] = { answered: 0, correct: 0 };
+  tp.byDomain[dom].answered += 1;
+  if (isCorrect) tp.byDomain[dom].correct += 1;
+
+  const key = `${batteryId}#${qIdx}`;
+  if (!isCorrect) {
+    tp.missed[key] = {
+      batteryId,
+      index: qIdx,
+      dominio: dom,
+      missedAt: new Date().toISOString()
+    };
+  } else if (tp.missed[key]) {
+    delete tp.missed[key];
+  }
+  writeTestProgress(tp);
+}
+
 const TEST_ORIGIN_LABELS = {
   oficial: "Oficial",
   "gpt-2026": "GPT · SY0-701",
   udemy: "Udemy",
-  github: "GitHub",
+  github: "GitHub · MIT",
   otros: "Otros"
 };
 const TEST_ORIGIN_ICONS = {
@@ -162,7 +208,7 @@ const SUMMARIES = [
     title: "Simulacro oficial SY0-701",
     file: "Resumenes y chuletas/Simulacro oficial SY0-701.json",
     type: "exam",
-    available: false
+    available: true
   }
 ];
 
@@ -469,13 +515,27 @@ function renderToc(domain, lessons = []) {
   }).join("");
 }
 
-function setActiveButton(domainId) {
-  document.querySelectorAll(".domain-button").forEach((button) => {
-    button.classList.toggle("active", button.dataset.domain === domainId);
-  });
+function closeSecondaryEngines() {
+  window.PBQEngine?.close();
+  window.GlossaryEngine?.close();
+  window.BoundaryEngine?.close();
+  window.MockExamEngine?.stop();
+}
+
+function clearSidebarActive() {
+  document.querySelectorAll(".domain-button").forEach((button) => button.classList.remove("active"));
   summaryMenuButton.classList.remove("active");
   testMenuButton.classList.remove("active");
   pbqMenuButton?.classList.remove("active");
+  glossaryMenuButton?.classList.remove("active");
+  boundaryMenuButton?.classList.remove("active");
+}
+
+function setActiveButton(domainId) {
+  clearSidebarActive();
+  document.querySelectorAll(".domain-button").forEach((button) => {
+    button.classList.toggle("active", button.dataset.domain === domainId);
+  });
 }
 
 async function fetchLesson(domain, file) {
@@ -522,7 +582,7 @@ function cleanupTestListeners() {
 async function loadDomain(domainId, updateHash = true, scrollTarget = null) {
   stopOfficialMockTimer();
   cleanupTestListeners();
-  window.PBQEngine?.close();
+  closeSecondaryEngines();
   officialMockRun = null;
   activeSummary = null;
   const domain = DOMAINS.find((item) => item.id === domainId) || DOMAINS[0];
@@ -691,6 +751,10 @@ function filterSummary() {
 function handleSearchInput() {
   if (window.PBQEngine?.isOpen()) {
     window.PBQEngine.setSearchQuery(searchInput.value);
+  } else if (window.GlossaryEngine?.isOpen()) {
+    window.GlossaryEngine.setSearchQuery(searchInput.value);
+  } else if (window.BoundaryEngine?.isOpen()) {
+    window.BoundaryEngine.setSearchQuery(searchInput.value);
   } else if (activeDomain) {
     filterLessons();
   } else if (activeSummary) {
@@ -776,7 +840,10 @@ function normalizeBattery(raw, sourceName, group = null, origin = "otros", domai
       explicacion: question.explicacion ? String(question.explicacion) : "",
       dominio: normalizeQuestionDomain(
         question.dominio ?? question.domain ?? question.dominioId ?? question.domainId ?? domainMap?.[index]
-      )
+      ),
+      batteryId: sourceName,
+      sourceIndex: index,
+      ...(question.en && typeof question.en === "object" ? { en: question.en } : {})
     };
 
     const correct = answerIndex(normalized);
@@ -896,20 +963,16 @@ async function loadTestBatteries() {
 }
 
 function setTestViewActive(updateHash = true) {
-  window.PBQEngine?.close();
+  closeSecondaryEngines();
   activeDomain = null;
   activeLessons = [];
   activeSummary = null;
-  document.querySelectorAll(".domain-button").forEach((button) => {
-    button.classList.remove("active");
-  });
-  summaryMenuButton.classList.remove("active");
+  clearSidebarActive();
   testMenuButton.classList.add("active");
-  pbqMenuButton?.classList.remove("active");
   tocList.innerHTML = "";
   searchInput.value = "";
   searchInput.disabled = true;
-  searchInput.placeholder = "Busca dentro de un dominio, chuleta o PBQ";
+  searchInput.placeholder = "Busca en dominios, chuletas, PBQs o glosario";
 
   if (updateHash) {
     history.replaceState(null, "", "#tests");
@@ -917,13 +980,11 @@ function setTestViewActive(updateHash = true) {
 }
 
 function setSummaryViewActive(updateHash = true) {
-  window.PBQEngine?.close();
+  closeSecondaryEngines();
   activeDomain = null;
   activeLessons = [];
-  document.querySelectorAll(".domain-button").forEach((button) => button.classList.remove("active"));
+  clearSidebarActive();
   summaryMenuButton.classList.add("active");
-  testMenuButton.classList.remove("active");
-  pbqMenuButton?.classList.remove("active");
   tocList.innerHTML = "";
   searchInput.value = "";
   searchInput.disabled = false;
@@ -935,13 +996,14 @@ function setSummaryViewActive(updateHash = true) {
 function setPbqViewActive(updateHash = true) {
   stopOfficialMockTimer();
   cleanupTestListeners();
+  window.GlossaryEngine?.close();
+  window.BoundaryEngine?.close();
+  window.MockExamEngine?.stop();
   officialMockRun = null;
   activeDomain = null;
   activeLessons = [];
   activeSummary = null;
-  document.querySelectorAll(".domain-button").forEach((button) => button.classList.remove("active"));
-  summaryMenuButton.classList.remove("active");
-  testMenuButton.classList.remove("active");
+  clearSidebarActive();
   pbqMenuButton?.classList.add("active");
   tocList.innerHTML = "";
   searchInput.value = "";
@@ -954,6 +1016,56 @@ function setPbqViewActive(updateHash = true) {
 async function loadPbqsView(updateHash = true) {
   setPbqViewActive(updateHash);
   await window.PBQEngine?.open();
+}
+
+function setGlossaryViewActive(updateHash = true) {
+  stopOfficialMockTimer();
+  cleanupTestListeners();
+  window.PBQEngine?.close();
+  window.BoundaryEngine?.close();
+  window.MockExamEngine?.stop();
+  officialMockRun = null;
+  activeDomain = null;
+  activeLessons = [];
+  activeSummary = null;
+  clearSidebarActive();
+  glossaryMenuButton?.classList.add("active");
+  tocList.innerHTML = "";
+  searchInput.value = "";
+  searchInput.disabled = false;
+  searchInput.placeholder = "Buscar acrónimo, término o puerto";
+
+  if (updateHash) history.replaceState(null, "", "#glosario");
+}
+
+async function loadGlossaryView(updateHash = true) {
+  setGlossaryViewActive(updateHash);
+  await window.GlossaryEngine?.open();
+}
+
+function setBoundaryViewActive(updateHash = true) {
+  stopOfficialMockTimer();
+  cleanupTestListeners();
+  window.PBQEngine?.close();
+  window.GlossaryEngine?.close();
+  window.MockExamEngine?.stop();
+  officialMockRun = null;
+  activeDomain = null;
+  activeLessons = [];
+  activeSummary = null;
+  clearSidebarActive();
+  boundaryMenuButton?.classList.add("active");
+  tocList.innerHTML = "";
+  searchInput.value = "";
+  searchInput.disabled = false;
+  searchInput.placeholder = "Buscar escenario o límite conceptual";
+
+  if (updateHash) history.replaceState(null, "", "#limites");
+}
+
+async function loadBoundaryView(updateHash = true) {
+  setBoundaryViewActive(updateHash);
+  await window.BoundaryEngine?.open();
 }
 
 function renderSummaryHome(errorMessage = "", activeSummaryId = "resumen-dominio-1") {
@@ -1197,6 +1309,10 @@ function finishOfficialMock(timedOut = false) {
 }
 
 async function loadOfficialMock(summary, mount) {
+  if (window.MockExamEngine) {
+    window.MockExamEngine.renderIn(mount);
+    return;
+  }
   const raw = await fetchJson(summary.file);
   const battery = normalizeBattery(raw, summary.file, null, "gpt-2026");
   renderOfficialMockIntro(battery, mount);
@@ -1345,6 +1461,7 @@ function renderTestHome(errorMessage = "") {
       ? `Resultado conservado: ${pluralize(currentTestRun.answers.length, "respuesta guardada", "respuestas guardadas")}. Pulsa Reiniciar test para empezar otro intento.`
       : `Sesión conservada: pregunta ${currentTestRun.position + 1}/${currentTestRun.order.length}, ${pluralize(currentTestRun.answers.length, "respuesta guardada", "respuestas guardadas")}. Pulsa Reiniciar test para empezar de nuevo.`)
     : "";
+  const missedCount = Object.keys(readTestProgress().missed).length;
 
   content.innerHTML = `
     <div class="test-panel">
@@ -1354,6 +1471,10 @@ function renderTestHome(errorMessage = "") {
             <span class="test-kicker">Simulador CompTIA Security+</span>
             <h1>Tests</h1>
             <p>Practica por dominio, origen y curso. El progreso y las respuestas se conservan al cambiar de sección; puedes consultar el historial.</p>
+            <div class="test-quick-links">
+              <button id="openOfficialMockBtn" class="pbq-btn-primary" type="button">Simulacro oficial (90q / 90 min)</button>
+              <button id="reviewMissedTestsBtn" class="pbq-btn-secondary" type="button"${missedCount === 0 ? " disabled" : ""}>Repasar solo fallos (${missedCount})</button>
+            </div>
           </div>
 
           <div class="test-selector">
@@ -1520,6 +1641,30 @@ function renderTestHome(errorMessage = "") {
   originPicker?.addEventListener("change", () => {
     syncGroupsFromOrigins();
     applySelectionChange();
+  });
+  document.querySelector("#openOfficialMockBtn")?.addEventListener("click", () => {
+    loadSummariesView(true, "resumen-simulacro-sy0-701");
+  });
+  document.querySelector("#reviewMissedTestsBtn")?.addEventListener("click", () => {
+    const tp = readTestProgress();
+    const missedKeys = Object.keys(tp.missed);
+    if (!missedKeys.length) return;
+    const byId = new Map(testBatteries.map((b) => [b.id, b]));
+    const missedQuestions = [];
+    missedKeys.forEach((k) => {
+      const entry = tp.missed[k];
+      const bat = byId.get(entry.batteryId);
+      const q = bat?.preguntas?.[entry.index];
+      if (q) missedQuestions.push(q);
+    });
+    if (!missedQuestions.length) return;
+    startBattery({
+      id: "missed-review",
+      titulo: `Repaso de fallos (${missedQuestions.length})`,
+      descripcion: "Preguntas falladas anteriormente en Tests o Simulacros.",
+      procedencia: "Banco local de fallos",
+      preguntas: missedQuestions
+    });
   });
   groupPicker?.addEventListener("change", () => {
     syncOriginsFromGroups();
@@ -1716,7 +1861,12 @@ function renderCurrentQuestion() {
   const score = scoreSnapshot(currentTestRun);
   const questionDomainLabel = TEST_DOMAIN_OPTIONS.find((domain) => domain.id === question.dominio)?.label || "";
 
-  const options = question.opciones.map((option, optionIndex) => {
+  const isEn = testLang === "en" && Boolean(question.en);
+  const qText = isEn ? question.en.pregunta : question.pregunta;
+  const qOptions = isEn ? question.en.opciones : question.opciones;
+  const qExp = isEn ? question.en.explicacion : question.explicacion;
+
+  const options = qOptions.map((option, optionIndex) => {
     let optionClass = "";
     if (answered && optionIndex === correctIndex) optionClass = " correct";
     if (answered && optionIndex === currentAnswer && optionIndex !== correctIndex) optionClass = " incorrect";
@@ -1734,8 +1884,8 @@ function renderCurrentQuestion() {
   const feedback = answered ? `
     <p class="question-feedback">
       <strong>${isCorrect ? "Correcto." : "Incorrecto."}</strong>
-      La respuesta correcta es <strong>${escapeHtml(question.opciones[correctIndex])}</strong>.
-      ${question.explicacion ? `<br>${escapeHtml(question.explicacion)}` : ""}
+      La respuesta correcta es <strong>${escapeHtml(qOptions[correctIndex])}</strong>.
+      ${qExp ? `<br>${escapeHtml(qExp)}` : ""}
     </p>
   ` : "";
 
@@ -1760,8 +1910,9 @@ function renderCurrentQuestion() {
             <span class="question-chip">Sesión activa</span>
             ${questionDomainLabel ? `<span class="question-chip muted">${escapeHtml(questionDomainLabel)}</span>` : ""}
             ${battery.descripcion ? `<span class="question-chip muted">${escapeHtml(battery.descripcion)}</span>` : ""}
+            ${question.en ? `<span class="pbq-inline-lang"><button type="button" class="pbq-lang-btn${testLang === "es" ? " active" : ""}" data-test-lang="es">ES</button><button type="button" class="pbq-lang-btn${testLang === "en" ? " active" : ""}" data-test-lang="en">EN</button></span>` : ""}
           </div>
-          <p class="question-title">${escapeHtml(question.pregunta)}</p>
+          <p class="question-title">${escapeHtml(qText)}</p>
           <div class="option-list">${options}</div>
           ${feedback}
           <div class="test-actions">
@@ -1798,6 +1949,12 @@ function renderCurrentQuestion() {
   mount.querySelectorAll('input[name="currentQuestion"]').forEach((input) => {
     input.addEventListener("change", () => answerCurrentQuestion(Number(input.value)));
   });
+  mount.querySelectorAll("[data-test-lang]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      testLang = btn.dataset.testLang === "en" ? "en" : "es";
+      renderCurrentQuestion();
+    });
+  });
   mount.querySelector("#nextQuestionButton")?.addEventListener("click", nextQuestion);
   mount.querySelector("#restartTestButton")?.addEventListener("click", () => startBattery(battery));
 }
@@ -1815,6 +1972,13 @@ function answerCurrentQuestion(optionIndex) {
   });
 
   if (isCorrect) currentTestRun.correct += 1;
+  recordTestAnswer(question.batteryId, question.sourceIndex, question, isCorrect);
+  const reviewBtn = document.querySelector("#reviewMissedTestsBtn");
+  if (reviewBtn) {
+    const cnt = Object.keys(readTestProgress().missed).length;
+    reviewBtn.textContent = `Repasar solo fallos (${cnt})`;
+    reviewBtn.disabled = cnt === 0;
+  }
   renderCurrentQuestion();
 }
 
@@ -2375,6 +2539,71 @@ async function downloadEpub() {
   }
 }
 
+function showToast(message, isError = false) {
+  let toast = document.querySelector("#appToast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "appToast";
+    toast.className = "app-toast";
+    toast.setAttribute("role", "status");
+    document.body.append(toast);
+  }
+  toast.textContent = message;
+  toast.classList.toggle("is-error", isError);
+  toast.classList.add("is-visible");
+  window.clearTimeout(toast._timer);
+  toast._timer = window.setTimeout(() => toast.classList.remove("is-visible"), 3500);
+}
+
+function exportProgressJson() {
+  const storage = {};
+  for (let i = 0; i < localStorage.length; i += 1) {
+    const key = localStorage.key(i);
+    if (key && key.startsWith("secplus_")) {
+      storage[key] = localStorage.getItem(key);
+    }
+  }
+  const payload = {
+    app: "comptia-security-plus",
+    schemaVersion: 1,
+    exportedAt: new Date().toISOString(),
+    storage
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  downloadBlob(blob, "comptia-security-plus-progreso.json");
+  closeToolsMenu();
+  showToast(`Progreso exportado (${Object.keys(storage).length} claves).`);
+}
+
+async function importProgressFile(file) {
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    if (!parsed || parsed.app !== "comptia-security-plus" || !parsed.storage || typeof parsed.storage !== "object") {
+      throw new Error("El archivo no es una copia válida de progreso de CompTIA Security+.");
+    }
+    let count = 0;
+    for (const [k, v] of Object.entries(parsed.storage)) {
+      if (k.startsWith("secplus_") && typeof v === "string") {
+        localStorage.setItem(k, v);
+        count += 1;
+      }
+    }
+    window.GlossaryEngine?.refreshStorage?.();
+    window.BoundaryEngine?.refreshStorage?.();
+    window.MockExamEngine?.refreshStorage?.();
+    const reviewBtn = document.querySelector("#reviewMissedTestsBtn");
+    if (reviewBtn) {
+      const cnt = Object.keys(readTestProgress().missed).length;
+      reviewBtn.textContent = `Repasar solo fallos (${cnt})`;
+      reviewBtn.disabled = cnt === 0;
+    }
+    showToast(`Progreso importado correctamente (${count} claves).`);
+  } catch (err) {
+    showToast(err.message || "Error al importar el archivo.", true);
+  }
+}
+
 searchInput.addEventListener("input", handleSearchInput);
 toolsMenuButton?.addEventListener("click", (event) => {
   event.stopPropagation();
@@ -2385,6 +2614,16 @@ epubButton.addEventListener("click", downloadEpub);
 printButton.addEventListener("click", () => {
   closeToolsMenu();
   window.print();
+});
+exportProgressButton?.addEventListener("click", exportProgressJson);
+importProgressButton?.addEventListener("click", () => {
+  closeToolsMenu();
+  importProgressInput?.click();
+});
+importProgressInput?.addEventListener("change", () => {
+  const file = importProgressInput.files?.[0];
+  importProgressInput.value = "";
+  importProgressFile(file);
 });
 document.addEventListener("click", (event) => {
   if (toolsMenu && !toolsMenu.hidden && !event.target.closest(".toolbar-menu")) {
@@ -2403,6 +2642,16 @@ testMenuButton.addEventListener("click", () => {
 });
 pbqMenuButton?.addEventListener("click", () => {
   loadPbqsView();
+  closeMobileMenu();
+  closeToolsMenu();
+});
+glossaryMenuButton?.addEventListener("click", () => {
+  loadGlossaryView();
+  closeMobileMenu();
+  closeToolsMenu();
+});
+boundaryMenuButton?.addEventListener("click", () => {
+  loadBoundaryView();
   closeMobileMenu();
   closeToolsMenu();
 });
@@ -2435,6 +2684,16 @@ window.addEventListener("hashchange", () => {
     return;
   }
 
+  if (hash === "glosario") {
+    loadGlossaryView(false);
+    return;
+  }
+
+  if (hash === "limites") {
+    loadBoundaryView(false);
+    return;
+  }
+
   if (hash === "resumenes" || hash.startsWith("resumen-")) {
     loadSummariesView(false, hash === "resumenes" ? "resumen-dominio-1" : hash);
     return;
@@ -2453,14 +2712,20 @@ window.addEventListener("hashchange", () => {
   loadDomain(domain.id, false, hash !== domain.id ? hash : null);
 });
 
-window.PBQEngine?.init({
+const sharedEngineDeps = {
   siteUrl,
   escapeHtml,
   normalizeSearchText,
   pluralize,
   DOMAINS,
-  content
-});
+  content,
+  loadTestBatteries,
+  recordTestAnswer
+};
+window.PBQEngine?.init(sharedEngineDeps);
+window.GlossaryEngine?.init(sharedEngineDeps);
+window.BoundaryEngine?.init(sharedEngineDeps);
+window.MockExamEngine?.init(sharedEngineDeps);
 
 renderMenu();
 const initialHash = location.hash.slice(1);
@@ -2468,6 +2733,10 @@ if (initialHash === "tests") {
   loadTestsView(false);
 } else if (initialHash === "pbqs") {
   loadPbqsView(false);
+} else if (initialHash === "glosario") {
+  loadGlossaryView(false);
+} else if (initialHash === "limites") {
+  loadBoundaryView(false);
 } else if (initialHash === "resumenes" || initialHash.startsWith("resumen-")) {
   loadSummariesView(false, initialHash === "resumenes" ? "resumen-dominio-1" : initialHash);
 } else {
