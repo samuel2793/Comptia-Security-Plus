@@ -1,4 +1,4 @@
-package com.isc2cc.app;
+package com.comptiasecurityplus.app;
 
 import com.getcapacitor.BridgeActivity;
 

@@ -87,7 +87,6 @@ let currentTestRun = null;
 let activeTestSelection = null;
 let officialMockRun = null;
 let officialMockTimer = null;
-let testPopoverOutsideHandler = null;
 let testDomainResizeHandler = null;
 const textEncoder = new TextEncoder();
 const baseUrl = new URL(".", document.baseURI);
@@ -97,7 +96,7 @@ const OFFICIAL_SCORE_MAX = 900;
 const TEST_ORIGIN_ORDER = ["oficial", "gpt-2026", "udemy", "github", "otros"];
 const TEST_ORIGIN_LABELS = {
   oficial: "Oficial",
-  "gpt-2026": "GPT · CC 2026",
+  "gpt-2026": "GPT · SY0-701",
   udemy: "Udemy",
   github: "GitHub",
   otros: "Otros"
@@ -153,10 +152,10 @@ const SUMMARIES = [
     available: true
   },
   {
-    id: "resumen-simulacro-2026",
+    id: "resumen-simulacro-sy0-701",
     number: "Examen final",
-    title: "Simulacro oficial CC 2026",
-    file: "Resumenes y chuletas/Simulacro oficial CC 2026.json",
+    title: "Simulacro oficial SY0-701",
+    file: "Resumenes y chuletas/Simulacro oficial SY0-701.json",
     type: "exam",
     available: false
   }
@@ -239,7 +238,7 @@ function renderVideoBlock(html, basePath, options = {}) {
 
   return `<video class="lesson-video" controls preload="metadata">
   <source src="${resolvedSrc}" type="${escapeHtml(type)}">${tracks}
-  Tu navegador no soporta la reproduccion de video.
+  Tu navegador no soporta la reproducción de video.
 </video>`;
 }
 
@@ -254,6 +253,18 @@ function renderMarkdown(markdown, basePath, options = {}) {
 
     if (!trimmed) {
       index += 1;
+      continue;
+    }
+
+    if (/^```/.test(trimmed)) {
+      const codeLines = [];
+      index += 1;
+      while (index < lines.length && !/^```/.test(lines[index].trim())) {
+        codeLines.push(lines[index]);
+        index += 1;
+      }
+      if (index < lines.length) index += 1;
+      blocks.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
       continue;
     }
 
@@ -308,7 +319,7 @@ function renderMarkdown(markdown, basePath, options = {}) {
     }
 
     if (/^(?:(?:\*\s*){3,}|(?:-\s*){3,}|(?:_\s*){3,})$/.test(trimmed)) {
-      blocks.push("<hr>");
+      blocks.push(options.xhtml ? "<hr />" : "<hr>");
       index += 1;
       continue;
     }
@@ -334,13 +345,23 @@ function renderMarkdown(markdown, basePath, options = {}) {
       continue;
     }
 
-    if (trimmed.startsWith("- ")) {
+    if (/^[-*]\s+/.test(trimmed)) {
       const items = [];
-      while (index < lines.length && lines[index].trim().startsWith("- ")) {
-        items.push(`<li>${parseInline(lines[index].trim().slice(2), basePath, options)}</li>`);
+      while (index < lines.length && /^[-*]\s+/.test(lines[index].trim())) {
+        items.push(`<li>${parseInline(lines[index].trim().replace(/^[-*]\s+/, ""), basePath, options)}</li>`);
         index += 1;
       }
       blocks.push(`<ul>${items.join("")}</ul>`);
+      continue;
+    }
+
+    if (/^\d+\.\s+/.test(trimmed)) {
+      const items = [];
+      while (index < lines.length && /^\d+\.\s+/.test(lines[index].trim())) {
+        items.push(`<li>${parseInline(lines[index].trim().replace(/^\d+\.\s+/, ""), basePath, options)}</li>`);
+        index += 1;
+      }
+      blocks.push(`<ol>${items.join("")}</ol>`);
       continue;
     }
 
@@ -348,7 +369,19 @@ function renderMarkdown(markdown, basePath, options = {}) {
     index += 1;
     while (index < lines.length) {
       const next = lines[index].trim();
-      if (!next || next.startsWith("#") || next.startsWith("- ") || next.startsWith("![") || /^\[!BADGE:/i.test(next) || /^<video\b/i.test(next)) {
+      if (
+        !next ||
+        next.startsWith("#") ||
+        next.startsWith("> ") ||
+        next.startsWith("|") ||
+        /^```/.test(next) ||
+        /^[-*]\s+/.test(next) ||
+        /^\d+\.\s+/.test(next) ||
+        /^(?:(?:\*\s*){3,}|(?:-\s*){3,}|(?:_\s*){3,})$/.test(next) ||
+        next.startsWith("![") ||
+        /^\[!BADGE:/i.test(next) ||
+        /^<video\b/i.test(next)
+      ) {
         break;
       }
       paragraph.push(next);
@@ -388,7 +421,7 @@ function domainFromHash(hash) {
 function setMobileMenuOpen(isOpen) {
   document.body.classList.toggle("menu-open", isOpen);
   menuToggle?.setAttribute("aria-expanded", String(isOpen));
-  menuToggle?.setAttribute("aria-label", isOpen ? "Cerrar menu" : "Abrir menu");
+  menuToggle?.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
 }
 
 function closeMobileMenu() {
@@ -452,8 +485,16 @@ async function fetchLesson(domain, file) {
   };
 }
 
+function cleanupTestListeners() {
+  if (testDomainResizeHandler) {
+    window.removeEventListener("resize", testDomainResizeHandler);
+    testDomainResizeHandler = null;
+  }
+}
+
 async function loadDomain(domainId, updateHash = true, scrollTarget = null) {
   stopOfficialMockTimer();
+  cleanupTestListeners();
   officialMockRun = null;
   const domain = DOMAINS.find((item) => item.id === domainId) || DOMAINS[0];
 
@@ -543,14 +584,26 @@ function filterLessons() {
 
   renderDomain(activeDomain, activeLessons);
 
-  const query = searchInput.value.trim().toLowerCase();
+  const rawQuery = searchInput.value.trim();
+  const query = rawQuery.toLowerCase();
   if (!query) return;
 
+  let visibleCount = 0;
   document.querySelectorAll(".lesson").forEach((lesson) => {
     const visible = lesson.dataset.search.includes(query);
     lesson.hidden = !visible;
-    if (visible) highlightText(lesson, query);
+    if (visible) {
+      visibleCount += 1;
+      highlightText(lesson, query);
+    }
   });
+
+  if (visibleCount === 0) {
+    const doc = content.querySelector(".document");
+    if (doc) {
+      doc.insertAdjacentHTML("beforeend", `<div class="empty-state">No se encontraron coincidencias para "${escapeHtml(rawQuery)}".</div>`);
+    }
+  }
 }
 
 function resolveTestPath(file) {
@@ -610,7 +663,7 @@ function normalizeBattery(raw, sourceName, group = null, origin = "otros") {
 
   const preguntas = raw.preguntas.map((question, index) => {
     if (!question || typeof question !== "object") {
-      throw new Error(`${sourceName}: la pregunta ${index + 1} no es valida`);
+      throw new Error(`${sourceName}: la pregunta ${index + 1} no es válida`);
     }
 
     const texto = question.pregunta || question.enunciado;
@@ -634,14 +687,14 @@ function normalizeBattery(raw, sourceName, group = null, origin = "otros") {
 
     const correct = answerIndex(normalized);
     if (correct < 0 || correct >= normalized.opciones.length) {
-      throw new Error(`${sourceName}: la respuesta de la pregunta ${index + 1} no coincide con ninguna opcion`);
+      throw new Error(`${sourceName}: la respuesta de la pregunta ${index + 1} no coincide con ninguna opción`);
     }
 
     return normalized;
   });
 
   return {
-    id: `${sourceName}-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+    id: sourceName,
     titulo: raw.titulo || sourceName.replace(/\.json$/i, ""),
     descripcion: raw.descripcion || "",
     procedencia: raw.procedencia,
@@ -663,7 +716,7 @@ async function loadTestBatteries() {
 
   function pushEntry(file, group = null) {
     if (typeof file !== "string" || !file.trim()) {
-      throw new Error('tests/manifest.json contiene una bateria sin ruta valida');
+      throw new Error('tests/manifest.json contiene una batería sin ruta válida');
     }
     entries.push({ file, group });
   }
@@ -825,23 +878,23 @@ function renderOfficialMockIntro(battery, mount) {
       <blockquote>${escapeHtml(battery.descripcion)}</blockquote>
       <h2>Formato</h2>
       <table>
-        <thead><tr><th>Dominio</th><th>Peso oficial</th><th>Preguntas</th></tr></thead>
+        <thead><tr><th>Dominio</th><th>Peso oficial</th></tr></thead>
         <tbody>
-          <tr><td>1. Principios de Seguridad</td><td>24%</td><td>24</td></tr>
-          <tr><td>2. Gobernanza de la Seguridad</td><td>17,3%</td><td>17</td></tr>
-          <tr><td>3. IAM</td><td>20%</td><td>20</td></tr>
-          <tr><td>4. Redes y nube</td><td>21,3%</td><td>22</td></tr>
-          <tr><td>5. Operaciones y respuesta</td><td>17,3%</td><td>17</td></tr>
+          <tr><td>1. Conceptos generales de seguridad</td><td>12%</td></tr>
+          <tr><td>2. Amenazas, vulnerabilidades y mitigaciones</td><td>22%</td></tr>
+          <tr><td>3. Arquitectura de seguridad</td><td>18%</td></tr>
+          <tr><td>4. Operaciones de seguridad</td><td>28%</td></tr>
+          <tr><td>5. Gestión y supervisión del programa de seguridad</td><td>20%</td></tr>
         </tbody>
       </table>
-      <p>El examen real es CAT: dura hasta 2 horas, presenta entre 100 y 125 \u00EDtems e incluye 25 preguntas de pretest no identificables. Este simulacro usa la longitud m\u00EDnima oficial de 100 preguntas y el redondeo entero m\u00E1s fiel de los pesos medios. No intenta fingir la adaptaci\u00F3n psicom\u00E9trica de ISC2.</p>
-      <p><a href="https://www.isc2.org/certifications/cc/cc-certification-exam-outline" target="_blank" rel="noopener noreferrer">Esquema oficial CC</a> · <a href="https://www.isc2.org/certifications/computerized-adaptive-testing" target="_blank" rel="noopener noreferrer">Funcionamiento oficial del CAT</a></p>
-      <h2>Reglas de la sesi\u00F3n</h2>
+      <p>El examen oficial CompTIA Security+ (SY0-701) tiene un máximo de 90 preguntas, una duración de 90 minutos y utiliza una escala de 100 a 900 puntos con umbral de aprobado en 750/900.</p>
+      <p><a href="https://www.comptia.org/certifications/security" target="_blank" rel="noopener noreferrer">Información oficial de CompTIA Security+</a></p>
+      <h2>Reglas de la sesión</h2>
       <ul>
-        <li>120 minutos y orden aleatorio.</li>
-        <li>Una sola respuesta por pregunta; al confirmar no se puede volver atr\u00E1s.</li>
-        <li>No hay correcci\u00F3n inmediata. Los fallos y explicaciones aparecen al finalizar.</li>
-        <li>Criterio de preparaci\u00F3n integral: al menos 80% total y 70% en cada dominio. No equivale a la puntuaci\u00F3n oficial 700/1000.</li>
+        <li>90 minutos y orden aleatorio.</li>
+        <li>Una sola respuesta por pregunta; al confirmar no se puede volver atrás.</li>
+        <li>No hay corrección inmediata. Los fallos y explicaciones aparecen al finalizar.</li>
+        <li>Criterio de preparación integral: al menos 80% total y 70% en cada dominio. No equivale a la puntuación escalada oficial 750/900.</li>
       </ul>
       <p><button id="startOfficialMockButton" class="action-button" type="button">Comenzar simulacro</button></p>
     </article>
@@ -850,13 +903,13 @@ function renderOfficialMockIntro(battery, mount) {
 }
 
 function startOfficialMock(battery, mount) {
-  const targetPositions = shuffle(battery.preguntas.map((_, index) => index % 4));
   const randomizedQuestions = battery.preguntas.map((question, questionIndex) => {
     const correctIndex = answerIndex(question);
     const correctOption = question.opciones[correctIndex];
+    const targetPosition = questionIndex % question.opciones.length;
     const opciones = shuffle(question.opciones.filter((_, optionIndex) => optionIndex !== correctIndex));
-    opciones.splice(targetPositions[questionIndex], 0, correctOption);
-    return { ...question, opciones, respuesta: targetPositions[questionIndex] };
+    opciones.splice(targetPosition, 0, correctOption);
+    return { ...question, opciones, respuesta: targetPosition };
   });
   const randomizedBattery = { ...battery, preguntas: randomizedQuestions };
   officialMockRun = {
@@ -867,7 +920,7 @@ function startOfficialMock(battery, mount) {
     selected: null,
     answers: [],
     startedAt: Date.now(),
-    endsAt: Date.now() + 120 * 60 * 1000
+    endsAt: Date.now() + 90 * 60 * 1000
   };
   stopOfficialMockTimer();
   officialMockTimer = window.setInterval(() => {
@@ -1035,6 +1088,7 @@ async function loadSummary(summaryId = "resumen-dominio-1", updateHash = true) {
 }
 
 async function loadSummariesView(updateHash = true, summaryId = "resumen-dominio-1") {
+  cleanupTestListeners();
   setSummaryViewActive(updateHash);
   renderSummaryHome();
   await loadSummary(summaryId, false);
@@ -1044,7 +1098,7 @@ async function loadTestsView(updateHash = true) {
   stopOfficialMockTimer();
   officialMockRun = null;
   setTestViewActive(updateHash);
-  content.innerHTML = '<div class="loading-state">Cargando baterias de test...</div>';
+  content.innerHTML = '<div class="loading-state">Cargando baterías de test...</div>';
 
   try {
     testBatteries = await loadTestBatteries();
@@ -1084,7 +1138,7 @@ function renderTestHome(errorMessage = "") {
       <span class="origin-toggle-icon" aria-hidden="true">${escapeHtml(origin.icon)}</span>
       <span class="origin-toggle-copy">
         <span class="origin-toggle-title">${escapeHtml(origin.title)}</span>
-        <span class="origin-toggle-meta">${origin.items.length} baterias · ${origin.questions} preguntas</span>
+        <span class="origin-toggle-meta">${origin.items.length} baterías · ${origin.questions} preguntas</span>
       </span>
       <span class="origin-toggle-check" aria-hidden="true"></span>
     </label>
@@ -1102,7 +1156,7 @@ function renderTestHome(errorMessage = "") {
           <div class="test-heading">
             <span class="test-kicker">Simulador CompTIA Security+</span>
             <h1>Tests</h1>
-            <p>Practica por dominio y origen. El progreso y las respuestas se conservan al cambiar de seccion; puedes consultar el historial.</p>
+            <p>Practica por dominio y origen. El progreso y las respuestas se conservan al cambiar de sección; puedes consultar el historial.</p>
           </div>
 
           <div class="test-selector">
@@ -1154,14 +1208,7 @@ function renderTestHome(errorMessage = "") {
   const originPicker = document.querySelector("#testOriginPicker");
   const domainFilter = document.querySelector("#testDomainFilter");
 
-  if (testPopoverOutsideHandler) {
-    document.removeEventListener("click", testPopoverOutsideHandler);
-    testPopoverOutsideHandler = null;
-  }
-  if (testDomainResizeHandler) {
-    window.removeEventListener("resize", testDomainResizeHandler);
-    testDomainResizeHandler = null;
-  }
+  cleanupTestListeners();
 
   function originInputs() {
     return [...document.querySelectorAll('input[name="testOriginOption"]')];
@@ -1195,16 +1242,17 @@ function renderTestHome(errorMessage = "") {
 
     const selectedValue = selectedTestDomain() || activeTestSelection?.domainId || "";
     const counts = selectedDomainCounts();
-    const totalSelectedQuestions = Object.values(counts).reduce((sum, count) => sum + count, 0);
+    const totalSelectedQuestions = selectedBatteries().reduce((sum, battery) => sum + battery.preguntas.length, 0);
     const useCompactLabels = window.matchMedia("(max-width: 560px)").matches;
 
     domainFilter.innerHTML = `
       <option value="">Todos los dominios (${totalSelectedQuestions})</option>
-      ${TEST_DOMAIN_OPTIONS.map((domain) => `
-        <option value="${domain.id}">${escapeHtml(useCompactLabels ? domain.shortLabel : domain.label)} (${counts[domain.id] || 0})</option>
-      `).join("")}
+      ${TEST_DOMAIN_OPTIONS.map((domain) => {
+        const count = counts[domain.id] || 0;
+        return `<option value="${domain.id}"${count === 0 ? " disabled" : ""}>${escapeHtml(useCompactLabels ? domain.shortLabel : domain.label)} (${count})</option>`;
+      }).join("")}
     `;
-    domainFilter.value = selectedValue;
+    domainFilter.value = selectedValue && (counts[selectedValue] || 0) > 0 ? selectedValue : "";
   }
 
   function updateOriginCards() {
@@ -1285,12 +1333,12 @@ function combineBatteries(batteries, domainId = "") {
 
   return {
     id: batteries.map((battery) => battery.id).join("+"),
-    titulo: batteries.length === 1 && !domainId ? batteries[0].titulo : `Bateria combinada (${batteries.length})`,
+    titulo: batteries.length === 1 && !domainId ? batteries[0].titulo : `Batería combinada (${batteries.length})`,
     descripcion: domainLabel
       ? `Preguntas filtradas por ${domainLabel}.`
       : batteries.length === 1
       ? batteries[0].descripcion
-      : "Union de varias baterias seleccionadas.",
+      : "Unión de varias baterías seleccionadas.",
     procedencia: batteries.map((battery) => battery.procedencia).join(" | "),
     dominioFiltro: domainId || null,
     preguntas: questions
@@ -1310,7 +1358,7 @@ function startSelectedBatteries() {
   if (!batteries.length) {
     const mount = document.querySelector("#testMount");
     if (mount) {
-      mount.innerHTML = '<div class="empty-state">Selecciona al menos una bateria para empezar el test.</div>';
+      mount.innerHTML = '<div class="empty-state">Selecciona al menos una batería para empezar el test.</div>';
     }
     currentTestRun = null;
     return;
@@ -1320,34 +1368,13 @@ function startSelectedBatteries() {
   if (!combined.preguntas.length) {
     const mount = document.querySelector("#testMount");
     if (mount) {
-      mount.innerHTML = `<div class="empty-state">No hay preguntas etiquetadas para ${escapeHtml(domainLabel)} en las baterias seleccionadas.</div>`;
+      mount.innerHTML = `<div class="empty-state">No hay preguntas etiquetadas para ${escapeHtml(domainLabel)} en las baterías seleccionadas.</div>`;
     }
     currentTestRun = null;
     return;
   }
 
   startBattery(combined);
-}
-
-function setAllBatterySelections(checked) {
-  batteryInputs().forEach((input) => {
-    input.checked = checked;
-  });
-  startSelectedBatteries();
-}
-
-function setBatterySelectionsByOrigin(originId, checked) {
-  batteryInputs().forEach((input) => {
-    if (input.dataset.originId === originId) input.checked = checked;
-  });
-  startSelectedBatteries();
-}
-
-function setBatterySelectionsByGroup(groupId, checked) {
-  batteryInputs().forEach((input) => {
-    if (input.dataset.groupId === groupId) input.checked = checked;
-  });
-  startSelectedBatteries();
 }
 
 function currentQuestion() {
@@ -1537,7 +1564,7 @@ function renderTestResult() {
   mount.innerHTML = `
     <section class="test-stage">
       <div class="test-statusbar">
-        <span class="test-badge">Sesion completada</span>
+        <span class="test-badge">Sesión completada</span>
         <span class="test-badge ${score.passStatus ? "success" : "error"}">${score.passStatus ? "Apto" : "No apto"}</span>
       </div>
       <div class="test-main">
@@ -1730,6 +1757,12 @@ async function fetchBinary(path) {
   return new Uint8Array(await response.arrayBuffer());
 }
 
+async function tryFetchBinary(path) {
+  const response = await fetch(siteUrl(path));
+  if (!response.ok) return null;
+  return new Uint8Array(await response.arrayBuffer());
+}
+
 function epubDocument(title, body) {
   return `<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE html>
@@ -1758,9 +1791,9 @@ function buildNav(chapters) {
     return `<li><a href="${chapter.href}">${escapeHtml(chapter.title)}</a><ol>${lessons}</ol></li>`;
   }).join("");
 
-  return epubDocument("Indice", `
+  return epubDocument("Índice", `
     <nav epub:type="toc" id="toc">
-      <h1>Indice</h1>
+      <h1>Índice</h1>
       <ol>
         <li><a href="cover.xhtml">Portada</a></li>
         ${items}
@@ -1793,18 +1826,18 @@ function buildNcx(chapters) {
   return `<?xml version="1.0" encoding="utf-8"?>
 <ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1">
   <head>
-    <meta name="dtb:uid" content="urn:uuid:isc2-cc-es" />
+    <meta name="dtb:uid" content="urn:uuid:comptia-security-plus-es" />
     <meta name="dtb:depth" content="2" />
     <meta name="dtb:totalPageCount" content="0" />
     <meta name="dtb:maxPageNumber" content="0" />
   </head>
-  <docTitle><text>ISC2 CC - Contenido completo</text></docTitle>
+  <docTitle><text>CompTIA Security+ - Contenido completo</text></docTitle>
   <navMap>${navPoints}
   </navMap>
 </ncx>`;
 }
 
-function buildOpf(chapters, imageItems) {
+function buildOpf(chapters, imageItems, hasCoverImage = false) {
   const modified = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
   const chapterItems = chapters.map((chapter) => (
     `<item id="${chapter.id}" href="${chapter.href}" media-type="application/xhtml+xml" />`
@@ -1813,20 +1846,22 @@ function buildOpf(chapters, imageItems) {
     `<item id="${image.id}" href="${image.href}" media-type="${image.mediaType}" />`
   )).join("\n    ");
   const spineItems = chapters.map((chapter) => `<itemref idref="${chapter.id}" />`).join("\n    ");
+  const coverItem = hasCoverImage
+    ? '\n    <item id="cover-image" href="cover.jpg" media-type="image/jpeg" properties="cover-image" />'
+    : "";
 
   return `<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="book-id">
   <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
-    <dc:identifier id="book-id">urn:uuid:isc2-cc-es</dc:identifier>
-    <dc:title>ISC2 CC - Contenido completo</dc:title>
+    <dc:identifier id="book-id">urn:uuid:comptia-security-plus-es</dc:identifier>
+    <dc:title>CompTIA Security+ - Contenido completo</dc:title>
     <dc:language>es</dc:language>
     <meta property="dcterms:modified">${modified}</meta>
   </metadata>
   <manifest>
     <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav" />
     <item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml" />
-    <item id="style" href="styles.css" media-type="text/css" />
-    <item id="cover-image" href="cover.jpg" media-type="image/jpeg" properties="cover-image" />
+    <item id="style" href="styles.css" media-type="text/css" />${coverItem}
     <item id="cover-page" href="cover.xhtml" media-type="application/xhtml+xml" />
     ${chapterItems}
     ${manifestImages}
@@ -1852,8 +1887,10 @@ async function buildEpub() {
     }
   ];
 
-  const cover = await fetchBinary("portada.jpg");
-  entries.push({ name: "OEBPS/cover.jpg", data: cover });
+  const cover = await tryFetchBinary("portada.jpg");
+  if (cover) {
+    entries.push({ name: "OEBPS/cover.jpg", data: cover });
+  }
 
   const imageItems = [];
   const imageData = new Map();
@@ -1921,9 +1958,15 @@ async function buildEpub() {
 
   entries.push({
     name: "OEBPS/cover.xhtml",
-    data: epubDocument("Portada", `
+    data: epubDocument("Portada", cover
+      ? `
     <section class="cover">
       <img src="cover.jpg" alt="Portada" />
+    </section>`
+      : `
+    <section class="cover">
+      <h1>CompTIA Security+</h1>
+      <p>SY0-701 · Guía de estudio completa</p>
     </section>`)
   });
   entries.push({
@@ -1954,6 +1997,55 @@ h1 {
   color: #8f2028;
 }
 
+blockquote {
+  border-left: 3px solid #8f2028;
+  margin: 1em 0;
+  padding: 0.4em 0.9em;
+  background: #f7eeee;
+}
+
+ol,
+ul {
+  margin: 0.5em 0 1em 1.4em;
+  padding: 0;
+}
+
+pre {
+  background: #f3eaea;
+  border: 1px solid #dfd7d6;
+  overflow-x: auto;
+  padding: 0.75em;
+  font-size: 0.9em;
+}
+
+code {
+  background: #f3eaea;
+  padding: 0.08em 0.25em;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;
+  margin: 1em 0;
+  width: 100%;
+}
+
+th,
+td {
+  border: 1px solid #dfd7d6;
+  padding: 0.4em 0.6em;
+  text-align: left;
+}
+
+th {
+  background: #f3eaea;
+  color: #8f2028;
+}
+
 img {
   display: block;
   height: auto;
@@ -1962,6 +2054,7 @@ img {
 }
 
 .cover {
+  margin-top: 25vh;
   text-align: center;
 }
 
@@ -1971,7 +2064,7 @@ img {
   });
   entries.push({
     name: "OEBPS/content.opf",
-    data: buildOpf(chapters, imageItems)
+    data: buildOpf(chapters, imageItems, Boolean(cover))
   });
 
   return new Blob([createZip(entries)], { type: "application/epub+zip" });
@@ -1994,7 +2087,7 @@ async function downloadEpub() {
 
   try {
     const epub = await buildEpub();
-    downloadBlob(epub, "isc2-cc-completo.epub");
+    downloadBlob(epub, "comptia-security-plus-completo.epub");
   } catch (error) {
     content.innerHTML = `<div class="error-state">${escapeHtml(error.message)}</div>`;
   } finally {

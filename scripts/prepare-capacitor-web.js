@@ -6,6 +6,7 @@ const webRoot = path.join(projectRoot, "www");
 const webFiles = new Set(["app.js", "index.html", "styles.css"]);
 const excludedDirectories = new Set([".git", "android", "node_modules", "scripts", "www"]);
 
+fs.rmSync(webRoot, { recursive: true, force: true });
 fs.mkdirSync(webRoot, { recursive: true });
 
 for (const entry of fs.readdirSync(projectRoot, { withFileTypes: true })) {

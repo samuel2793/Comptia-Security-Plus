@@ -154,6 +154,10 @@
         text-align: left;
       }
 
+      .sidebar-action + .sidebar-action {
+        margin-top: 8px;
+      }
+
       .domain-button:hover,
       .domain-button:focus-visible,
       .sidebar-action:hover,
@@ -320,6 +324,11 @@
         outline: 3px solid rgba(196, 59, 67, 0.16);
       }
 
+      .search:disabled {
+        cursor: not-allowed;
+        opacity: 0.65;
+      }
+
       .action-button {
         min-height: 42px;
         border: 1px solid var(--accent);
@@ -342,6 +351,10 @@
         border-color: var(--line);
         background: var(--panel-soft);
         color: var(--muted);
+        cursor: not-allowed;
+      }
+
+      #epubButton:disabled {
         cursor: wait;
       }
 
@@ -418,7 +431,8 @@
         margin: 0 0 14px;
       }
 
-      .markdown ul {
+      .markdown ul,
+      .markdown ol {
         margin: 0 0 16px 22px;
         padding: 0;
       }
@@ -493,6 +507,22 @@
         padding: 0.08em 0.28em;
       }
 
+      .markdown pre {
+        margin: 0 0 18px;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel-soft);
+        padding: 14px 16px;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+
+      .markdown pre code {
+        background: transparent;
+        padding: 0;
+      }
+
       .markdown .content-badge {
         display: inline-flex;
         align-items: center;
@@ -564,7 +594,7 @@
 
       .summary-grid {
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 10px;
         margin-bottom: 30px;
       }
@@ -1293,7 +1323,12 @@
           background: rgba(255, 255, 255, 0.88);
         }
 
-        .action-button {
+        .search:disabled {
+        cursor: not-allowed;
+        opacity: 0.65;
+      }
+
+      .action-button {
           min-height: 46px;
           border-color: #bca9a8;
           border-radius: 6px;
@@ -1568,7 +1603,12 @@
           min-height: 40px;
         }
 
-        .action-button {
+        .search:disabled {
+        cursor: not-allowed;
+        opacity: 0.65;
+      }
+
+      .action-button {
           width: 100%;
           min-height: 40px;
           padding: 0 10px;
@@ -1634,7 +1674,8 @@
           font-size: 1.08rem;
         }
 
-        .markdown ul {
+        .markdown ul,
+        .markdown ol {
           margin-left: 18px;
         }
 
@@ -1722,4 +1763,3 @@
           page-break-inside: avoid;
         }
       }
-    
