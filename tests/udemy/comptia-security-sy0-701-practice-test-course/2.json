@@ -1,0 +1,128 @@
+{
+  "titulo": "CompTIA Security+ SY0-701 Practice Test Course — Test 2",
+  "procedencia": "Udemy — CompTIA Security+ SY0-701 Practice Test Course",
+  "descripcion": "Batería de práctica 2 para la preparación del examen CompTIA Security+ SY0-701.",
+  "preguntas": [
+    {
+      "pregunta": "A web browser displays a warning that a website's certificate is not fully verified. What element of Public Key Infrastructure (PKI) is likely missing to establish trust?",
+      "opciones": [
+        "A. Certificate Revocation List (CRL)",
+        "B. Intermediate Certificate Authority",
+        "C. Cipher suite negotiation",
+        "D. Digital signature by the end-entity"
+      ],
+      "respuesta": 1,
+      "explicacion": "Certificate chains in PKI establish trust by linking a website's certificate to a trusted root CA through one or more intermediate CAs. A missing intermediate CA breaks the chain, preventing the browser from verifying the website's certificate.\nIncorrect Answers Explained:A. A Certificate Revocation List (CRL) is used to check if a certificate has been revoked but does not directly establish the chain of trust.\nC. Cipher suite negotiation influences secure communication but not certificate trust.\nD. The end-entity's digital signature is important but relies on the chain of trust for validation."
+    },
+    {
+      "pregunta": "During a vulnerability assessment, a security analyst discovers a hidden script within a company's sales reporting application. The script could modify sales figures but requires a specific product code and the end of the fiscal quarter to activate. What type of malware does this describe?",
+      "opciones": [
+        "A. Logic bomb",
+        "B. Remote Access Trojan (RAT)",
+        "C. Keyloggers",
+        "D. Adware"
+      ],
+      "respuesta": 0,
+      "explicacion": "This scenario depicts a Logic bomb. Its key characteristics are:Conditional Trigger: The script's activation depends on two specific conditions: - the product code and - the end of the fiscal quarter. This aligns with the behavior of a logic bomb.Malicious Intent: The ability to modify sales figures indicates a potentially harmful payload, which could be used for fraudulent purposes.Dormancy: The script is hidden and lies inactive until the trigger conditions are met, characteristic of a logic bomb.\nIncorrect Answers Explained:B. Remote Access Trojan (RAT) primarily focuses on establishing remote control and data exfiltration. The scenario doesn't describe actions associated with remote control.\nC. Keyloggers are designed to capture keystrokes, not execute specific actions based on conditional triggers.\nD. Adware primarily delivers unwanted advertisements. The scenario involves targeted data manipulation rather than intrusive advertisements."
+    },
+    {
+      "pregunta": "A web application allows users to submit orders for limited-edition products. A security audit reveals that multiple users can sometimes purchase more items than the available inventory by sending simultaneous purchase requests. What type of vulnerability does this situation demonstrate?",
+      "opciones": [
+        "A. SQL injection",
+        "B. Cross-Site Scripting (XSS)",
+        "C. Race condition",
+        "D. Insufficient input validation"
+      ],
+      "respuesta": 2,
+      "explicacion": "This scenario highlights a race condition where the limited inventory acts as a shared resource accessed concurrently by multiple users. When purchase requests arrive simultaneously, the application might incorrectly process orders exceeding the available inventory, demonstrating a time-dependent outcome. This emphasizes the need for proper synchronization mechanisms to prevent this timing-based exploit.\nIncorrect Answers Explained:A. SQL injection focuses on manipulating database queries, not concurrency problems, and doesn't address the timing-based vulnerability allowing multiple users to exceed inventory limits.\nB. Cross-Site Scripting (XSS) involves injecting malicious scripts into websites, not exploiting timing issues in resource handling, and is unrelated to the race condition that allows multiple users to bypass inventory checks by exploiting timing issues.\nD. Insufficient Input Validation is important for overall security, but it wouldn't directly address the race condition present in this scenario. The core issue lies in the application failing to properly synchronize simultaneous requests for the limited inventory, allowing multiple purchases to exceed available stock."
+    },
+    {
+      "pregunta": "After a major power outage in the area, a company's primary data center fails. Within minutes, critical operations are seamlessly transferred to a fully-equipped, geographically separate location with up-to-date copies of all essential data. What type of disaster recovery site enabled this rapid failover?",
+      "opciones": [
+        "A. Warm site",
+        "B. Cloud-based backup",
+        "C. Cold site",
+        "D. Hot site"
+      ],
+      "respuesta": 3,
+      "explicacion": "This scenario describes a hot site. Key indicators include the seamless failover, which suggests a high level of readiness, and the presence of up-to-date data. Hot sites are designed for rapid failover and typically maintain full mirroring of the primary data center to ensure minimal downtime.\nIncorrect Answers Explained:A. Warm site has some infrastructure but may take longer to become operational.\nB. While cloud backups are crucial, they don't represent a fully-equipped physical site.\nC. Cold site lacks the infrastructure and data for rapid failover."
+    },
+    {
+      "pregunta": "A company wants to quickly adopt a new customer relationship management (CRM) solution without investing in hardware or software licenses. They prioritize minimizing their IT department's ongoing maintenance responsibilities. Which cloud service model best aligns with their needs?",
+      "opciones": [
+        "A. Infrastructure as a Service (IaaS)",
+        "B. Platform as a Service (PaaS)",
+        "C. Software as a Service (SaaS)",
+        "D. On-premises deployment"
+      ],
+      "respuesta": 2,
+      "explicacion": "Software as a Service (SaaS) offers the highest level of abstraction and minimizes IT management responsibilities. The cloud provider handles everything from infrastructure to the application itself, allowing the company to access and use the CRM solution through the internet without needing to worry about underlying infrastructure or software management. This aligns perfectly with the company's requirement for a quick, turnkey solution with minimal ongoing maintenance.\nIncorrect Answers Explained:A. Infrastructure as a Service (IaaS) provides virtualized infrastructure but still requires managing operating systems and applications.\nB. Platform as a Service (PaaS) offers a platform for development but doesn't eliminate application management tasks.\nD. On-premises deployment would involve the greatest level of responsibility which is the opposite of the company's goal."
+    },
+    {
+      "pregunta": "During peak traffic hours, a company's e-commerce website has frequent downtime. To ensure continuous service availability, even if a web server fails, which technology should the company implement?",
+      "opciones": [
+        "A. Data replication",
+        "B. Server clustering",
+        "C. Virtualization",
+        "D. Load balancing"
+      ],
+      "respuesta": 1,
+      "explicacion": "Server clustering addresses this scenario by linking multiple servers to act as a single unit. If one server fails, others in the cluster seamlessly take over, preventing downtime. This ensures high availability, crucial for an e-commerce website.\nIncorrect Answers Explained:A. Data replication is for backups and recovery, not preventing downtime during server failures.\nC. Virtualization enables resource optimization but doesn't directly address the need for continuous availability in case of server failure.\nD. Load balancing optimizes performance by distributing traffic across multiple servers, but it does not inherently ensure continuous uptime in the event of a server failure."
+    },
+    {
+      "pregunta": "During the initial stages of a potential business partnership, executives from two companies want to formalize their shared goals, intended contributions, and general expectations without creating a legally binding contract. What type of document would best serve this purpose?",
+      "opciones": [
+        "A. Business Continuity Plan (BCP)",
+        "B. Service Level Agreement (SLA)",
+        "C. Non-Disclosure Agreement (NDA)",
+        "D. Memorandum of Understanding (MOU)"
+      ],
+      "respuesta": 3,
+      "explicacion": "A Memorandum of Understanding (MOU) is suitable for this scenario. It outlines a framework for collaboration in the early stages, focusing on mutual goals and expectations. The non-binding nature of an MOU allows flexibility while providing structure to the potential partnership.\nIncorrect Answers Explained:A. Business Continuity Plan (BCP) outlines how an organization will maintain operations during disruptions, not for outlining partnership terms.\nB. Service Level Agreement (SLA) typically defines service expectations between a service provider and a client, which is not directly applicable to outlining partnership terms in this scenario.\nC. Non-Disclosure Agreement (NDA) focuses on protecting confidential information, not establishing collaborative goals."
+    },
+    {
+      "pregunta": "A security analyst at a multinational company notices frequent alerts for login attempts to corporate accounts, originating from vastly different geographic locations, within short timeframes. To proactively address this potential account compromise issue, which security control should they implement?",
+      "opciones": [
+        "A. Account lockout after multiple failed attempts",
+        "B. Password complexity requirements",
+        "C. Impossible travel time",
+        "D. IP Address Whitelisting"
+      ],
+      "respuesta": 2,
+      "explicacion": "The concept of impossible travel time focuses on a policy or mechanism that detects and flags geographically implausible login patterns. It analyzes logins and identifies situations where a single account logs in from locations that are physically impossible to travel between within the given timeframe.\nIncorrect Answers Explained:A. Account lockout can help after several failed attempts, but it doesn't proactively address login from geographically impossible locations.\nB. Password complexity requirements help with strong passwords but don't mitigate geographically suspicious logins.\nD. IP Address Whitelisting can help control access, but it doesn't directly address the core issue of rapid logins from vastly different locations, which indicates potential account compromise."
+    },
+    {
+      "pregunta": "A cybersecurity analyst is reviewing recent industry reports on malware trends targeting organizations similar to their organization. They notice a sharp increase in successful ransomware attacks against companies that use a specific operating system known to also be in use within their organization. Which step of the risk assessment process does this activity represent?",
+      "opciones": [
+        "A. Vulnerability assessment",
+        "B. Risk mitigation planning",
+        "C. Likelihood determination",
+        "D. Impact analysis"
+      ],
+      "respuesta": 2,
+      "explicacion": "This activity directly maps to likelihood determination. By analyzing industry reports, the analyst is gauging the probability of a similar ransomware attack succeeding against his organization, particularly due to the shared use of the same operating system.\nIncorrect Answers Explained:A. Vulnerability assessment involves identifying weaknesses within the organization, not analyzing external trends.\nB. Risk mitigation planning focuses on developing strategies to reduce or address identified risks.\nD. Impact analysis assesses the potential consequences of the threat, not its probability of occurring."
+    },
+    {
+      "pregunta": "After deploying a new database server to support a critical web application, you receive an alert from your SIEM solution about abnormal network traffic patterns originating from the database server. Concerned about a potential compromise, which of the following tools would be your first choice for investigation?",
+      "opciones": [
+        "A. Nmap",
+        "B. Netcat",
+        "C. Wireshark",
+        "D. Nessus"
+      ],
+      "respuesta": 3,
+      "explicacion": "In this scenario, the priority is to quickly determine if the database server has been compromised. Nessus is ideal for this. It performs vulnerability scans to identify known vulnerabilities, misconfigurations, and missing patches that could have been exploited, providing a comprehensive assessment of the potential attack surface and supporting the investigation of the potential compromise.\nIncorrect Answers Explained:A. Nmap is primarily for network discovery and port scanning, not deep vulnerability analysis of a specific server.\nB. Netcat is a versatile network utility but lacks the comprehensive vulnerability scanning capabilities of a dedicated tool like Nessus.\nC. Wireshark is a powerful tool for analyzing network packets. However, while it can be helpful for deeper investigation of suspicious traffic, it lacks the automated vulnerability scanning capabilities of Nessus, making it less suitable for quickly identifying the potential root cause of the compromise in this scenario."
+    },
+    {
+      "pregunta": "Which of the following represents the primary benefit of implementing Software Defined Networking (SDN)?",
+      "opciones": [
+        "A. It prevents session hijacking.",
+        "B. It detects intrusions.",
+        "C. It provides scalability.",
+        "D. It blocks malware infections."
+      ],
+      "respuesta": 2,
+      "explicacion": "SDN can improve network scalability by separating the control plane from the data plane. This allows administrators to centrally and programmatically manage network devices, automate network configuration, and dynamically provision or adjust network resources as demand changes. As a result, networks can be expanded and managed more efficiently.\nIncorrect Answers Explained:A. Preventing session hijacking requires security mechanisms such as secure session management, encryption, and authentication.\nB. Detecting intrusions is primarily the function of IDS solutions.\nD. Blocking malware infections is primarily the function of antimalware and endpoint security solutions."
+    }
+  ]
+}
