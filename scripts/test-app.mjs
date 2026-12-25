@@ -292,17 +292,43 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     await cdp.send("Page.navigate", { url: `${baseUrl}/` });
     await cdp.waitFor('document.querySelectorAll(".lesson").length === 4', 10000, "Initial Dominio 1 load");
 
-    // 1. All 5 domains load cleanly
+    // 1. All 5 domains load cleanly (with consistent tables and nested lists)
     const expectedLessons = { "dominio-1": 4, "dominio-2": 5, "dominio-3": 4, "dominio-4": 9, "dominio-5": 6 };
     for (const [domainId, count] of Object.entries(expectedLessons)) {
       await cdp.eval(`document.querySelector('[data-domain="${domainId}"]').click()`);
       await cdp.waitFor(`document.querySelectorAll(".lesson").length === ${count} && document.querySelector(".domain-header h1")`, 10000, `${domainId} render`);
       const tocCount = await cdp.eval('document.querySelectorAll("#tocList li").length');
       assert.equal(tocCount, count, `Expected ${count} TOC entries for ${domainId}, got ${tocCount}`);
+      const domAudit = await cdp.eval(`(() => {
+        const errors = document.querySelectorAll(".error-state").length;
+        const badTables = [...document.querySelectorAll("#content table")].filter((t) => {
+          const cols = t.querySelectorAll("thead th").length;
+          return [...t.querySelectorAll("tbody tr")].some((tr) => tr.querySelectorAll("td").length !== cols);
+        }).length;
+        return { errors, badTables };
+      })()`);
+      assert.equal(domAudit.errors, 0, `Unexpected .error-state in ${domainId}`);
+      assert.equal(domAudit.badTables, 0, `Mismatched table columns in ${domainId}`);
+      if (domainId === "dominio-4") {
+        const nestedChecks = await cdp.eval(`["dominio-4-05", "dominio-4-06", "dominio-4-07"].map((id) => {
+          const art = document.getElementById(id);
+          const ols = art ? [...art.querySelectorAll("ol")] : [];
+          const lastOl = ols[ols.length - 1];
+          return {
+            id,
+            directLis: lastOl ? lastOl.querySelectorAll(":scope > li").length : 0,
+            nestedUls: lastOl ? lastOl.querySelectorAll(":scope > li > ul").length : 0
+          };
+        })`);
+        for (const check of nestedChecks) {
+          assert.equal(check.directLis, 6, `Expected single <ol> with 6 items in ${check.id}, got ${check.directLis}`);
+          assert.equal(check.nestedUls, 6, `Expected 6 nested <ul> items inside <ol> in ${check.id}, got ${check.nestedUls}`);
+        }
+      }
     }
-    logPass("All 5 domains (28 lessons + TOC) loaded and rendered in Chromium");
+    logPass("All 5 domains (28 lessons + TOC, tables, nested Autoevaluación lists) loaded and rendered in Chromium");
 
-    // 2. Search in Dominio 1 (with accents, without accents, no matches, clear)
+    // 2. Search in Dominio 1, 2, 4 (with accents, without accents, ñ->n, cross-bold phrase, status banner, no matches, clear)
     await cdp.eval('document.querySelector(\'[data-domain="dominio-1"]\').click()');
     await cdp.waitFor('document.querySelectorAll(".lesson").length === 4', 10000, "Reload Dominio 1");
 
@@ -315,9 +341,10 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     assert.ok(accentedMarks > 0, "Expected <mark> highlights for 'criptografía'");
 
     await setSearch("criptografia");
-    const unaccentedInfo = await cdp.eval('({ marks: document.querySelectorAll(".lesson:not([hidden]) mark").length, first: document.querySelector(".lesson:not([hidden]) mark")?.textContent || "" })');
+    const unaccentedInfo = await cdp.eval('({ marks: document.querySelectorAll(".lesson:not([hidden]) mark").length, first: document.querySelector(".lesson:not([hidden]) mark")?.textContent || "", status: document.querySelector(".document .summary-search-status")?.textContent || "" })');
     assert.ok(unaccentedInfo.marks > 0, "Expected <mark> highlights for accent-free 'criptografia'");
     assert.ok(/criptograf/i.test(unaccentedInfo.first), `Unexpected highlight text: ${unaccentedInfo.first}`);
+    assert.ok(unaccentedInfo.status.includes("coincidencia"), `Expected search status banner, got: ${unaccentedInfo.status}`);
 
     await setSearch("zzzznoexiste999");
     const noMatchState = await cdp.eval('({ visible: document.querySelectorAll(".lesson:not([hidden])").length, empty: document.querySelector(".document .empty-state")?.textContent || "" })');
@@ -325,17 +352,53 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     assert.ok(noMatchState.empty.includes("No se encontraron coincidencias"), `Missing empty-state message: ${noMatchState.empty}`);
 
     await setSearch("");
-    const restoredLessons = await cdp.eval('document.querySelectorAll(".lesson:not([hidden])").length');
-    assert.equal(restoredLessons, 4, "Expected all 4 lessons restored after clearing search");
-    logPass("Domain search verified (accented, accent-free, no matches, clear)");
+    const clearedState = await cdp.eval('({ visible: document.querySelectorAll(".lesson:not([hidden])").length, marks: document.querySelectorAll("mark").length, banner: document.querySelectorAll(".document .summary-search-status").length })');
+    assert.equal(clearedState.visible, 4, "Expected all 4 lessons restored after clearing search");
+    assert.equal(clearedState.marks, 0, "Expected 0 <mark> elements after clearing search");
+    assert.equal(clearedState.banner, 0, "Expected no search status banner after clearing search");
 
-    // 3. Summaries view + Search in summaries (5 chuletas + 1 Simulacro oficial = 6 cards)
+    // Cross-bold phrase in Dominio 2
+    await cdp.eval('document.querySelector(\'[data-domain="dominio-2"]\').click()');
+    await cdp.waitFor('document.querySelectorAll(".lesson").length === 5', 10000, "Load Dominio 2 for cross-bold search");
+    await setSearch("funcionalidad minima configura");
+    const crossBold = await cdp.eval('({ visible: document.querySelectorAll(".lesson:not([hidden])").length, status: document.querySelector(".document .summary-search-status")?.textContent || "" })');
+    assert.ok(crossBold.visible >= 1, "Expected cross-bold phrase 'funcionalidad minima configura' to match in Dominio 2");
+    assert.ok(crossBold.status.includes("Coincidencia"), `Expected status banner for cross-bold match, got: ${crossBold.status}`);
+    await setSearch("");
+
+    // ñ-insensitive search in Dominio 4
+    await cdp.eval('document.querySelector(\'[data-domain="dominio-4"]\').click()');
+    await cdp.waitFor('document.querySelectorAll(".lesson").length === 9', 10000, "Load Dominio 4 for ñ search");
+    await setSearch("contrasena");
+    const eneMatch = await cdp.eval('({ marks: document.querySelectorAll(".lesson:not([hidden]) mark").length, first: document.querySelector(".lesson:not([hidden]) mark")?.textContent || "" })');
+    assert.ok(eneMatch.marks > 0, "Expected 'contrasena' to match 'contraseña' in Dominio 4");
+    assert.ok(/contrase[nñ]a/i.test(eneMatch.first), `Unexpected highlight for 'contrasena': ${eneMatch.first}`);
+    await setSearch("");
+    logPass("Domain search verified (accented, accent-free, ñ-insensitive, cross-bold phrase, status banner, no matches, clear)");
+
+    // 3. Summaries view + tables/nested lists/hard breaks + Search in summaries (5 chuletas + 1 Simulacro oficial = 6 cards)
     await cdp.eval('document.querySelector("#summaryMenuButton").click()');
     await cdp.waitFor('document.querySelectorAll("[data-summary]").length === 6 && document.querySelector("#summaryDocument .markdown")', 10000, "Summaries view");
 
     for (let i = 1; i <= 5; i += 1) {
       await cdp.eval(`document.querySelector('[data-summary="resumen-dominio-${i}"]').click()`);
       await cdp.waitFor(`document.querySelector('[data-summary="resumen-dominio-${i}"].active') && document.querySelector("#summaryDocument .markdown")`, 10000, `Summary ${i}`);
+      const sumAudit = await cdp.eval(`(() => {
+        const errors = document.querySelectorAll("#summaryDocument .error-state").length;
+        const badTables = [...document.querySelectorAll("#summaryDocument table")].filter((t) => {
+          const cols = t.querySelectorAll("thead th").length;
+          return [...t.querySelectorAll("tbody tr")].some((tr) => tr.querySelectorAll("td").length !== cols);
+        }).length;
+        const nestedUls = document.querySelectorAll("#summaryDocument li > ul").length;
+        const brs = document.querySelectorAll("#summaryDocument p br").length;
+        return { errors, badTables, nestedUls, brs };
+      })()`);
+      assert.equal(sumAudit.errors, 0, `Unexpected .error-state in summary ${i}`);
+      assert.equal(sumAudit.badTables, 0, `Mismatched table columns in summary ${i}`);
+      if (i === 3) {
+        assert.ok(sumAudit.nestedUls >= 1, "Expected nested <ul> inside VPN item in resumen-dominio-3");
+        assert.ok(sumAudit.brs >= 2, `Expected <br> hard breaks in resumen-dominio-3, got ${sumAudit.brs}`);
+      }
     }
     const summarySearchEnabled = await cdp.eval('!document.querySelector("#searchInput").disabled');
     assert.equal(summarySearchEnabled, true, "Search input should be enabled in Summaries view");
@@ -343,17 +406,20 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     await cdp.eval('document.querySelector(\'[data-summary="resumen-dominio-4"]\').click()');
     await cdp.waitFor('document.querySelector(\'[data-summary="resumen-dominio-4"].active\') && document.querySelector("#summaryDocument .markdown")', 10000, "Summary 4 active");
     await setSearch("autenticacion");
-    const summaryMarks = await cdp.eval('document.querySelectorAll("#summaryDocument mark").length');
-    assert.ok(summaryMarks > 0, "Expected <mark> highlights for 'autenticacion' in Dominio 4 summary");
+    const summaryInfo = await cdp.eval('({ marks: document.querySelectorAll("#summaryDocument mark").length, status: document.querySelector("#summaryDocument .summary-search-status")?.textContent || "" })');
+    assert.ok(summaryInfo.marks > 0, "Expected <mark> highlights for 'autenticacion' in Dominio 4 summary");
+    assert.ok(summaryInfo.status.includes("coincidencia"), `Expected summary search status banner, got: ${summaryInfo.status}`);
 
     await setSearch("zzzznoexiste999");
     const summaryEmpty = await cdp.eval('document.querySelector("#summaryDocument .empty-state")?.textContent || ""');
     assert.ok(summaryEmpty.includes("No se encontraron coincidencias"), `Expected summary empty state, got: ${summaryEmpty}`);
 
     await setSearch("");
-    const summaryRestored = await cdp.eval('Boolean(document.querySelector("#summaryDocument .markdown"))');
-    assert.equal(summaryRestored, true, "Expected summary markdown restored after clearing search");
-    logPass("All 5 summaries loaded and accent-insensitive summary search verified");
+    const summaryRestored = await cdp.eval('({ hasMd: Boolean(document.querySelector("#summaryDocument .markdown")), marks: document.querySelectorAll("#summaryDocument mark").length, banner: document.querySelectorAll("#summaryDocument .summary-search-status").length })');
+    assert.equal(summaryRestored.hasMd, true, "Expected summary markdown restored after clearing search");
+    assert.equal(summaryRestored.marks, 0, "Expected 0 marks after clearing summary search");
+    assert.equal(summaryRestored.banner, 0, "Expected no status banner after clearing summary search");
+    logPass("All 5 summaries loaded (tables, nested VPN list, <br> breaks) and accent-insensitive summary search verified");
 
     // 4. Gear menu dropdown (desktop + mobile) + Print + EPUB export
     await cdp.eval(`(() => {

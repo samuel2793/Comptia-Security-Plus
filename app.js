@@ -293,6 +293,78 @@ function renderVideoBlock(html, basePath, options = {}) {
 </video>`;
 }
 
+function getLineIndent(line) {
+  let indent = 0;
+  for (let i = 0; i < line.length; i += 1) {
+    if (line[i] === " ") indent += 1;
+    else if (line[i] === "\t") indent += 2;
+    else break;
+  }
+  return indent;
+}
+
+function parseListBlock(lines, startIndex, baseIndent, listType, basePath, options = {}) {
+  const itemRegex = listType === "ol" ? /^\d+\.\s+(.*)$/ : /^[-*]\s+(.*)$/;
+  const anyListRegex = /^(?:[-*]|\d+\.)\s+/;
+  const items = [];
+  let index = startIndex;
+
+  while (index < lines.length) {
+    const raw = lines[index];
+    const trimmed = raw.trim();
+    if (!trimmed) {
+      let lookahead = index + 1;
+      while (lookahead < lines.length && !lines[lookahead].trim()) lookahead += 1;
+      if (
+        lookahead < lines.length &&
+        getLineIndent(lines[lookahead]) === baseIndent &&
+        itemRegex.test(lines[lookahead].trim())
+      ) {
+        index = lookahead;
+        continue;
+      }
+      break;
+    }
+
+    const indent = getLineIndent(raw);
+    if (indent !== baseIndent) break;
+
+    const match = trimmed.match(itemRegex);
+    if (!match) break;
+
+    let itemHtml = parseInline(match[1], basePath, options);
+    index += 1;
+
+    while (index < lines.length) {
+      let lookahead = index;
+      while (lookahead < lines.length && !lines[lookahead].trim()) lookahead += 1;
+      if (lookahead >= lines.length) {
+        index = lookahead;
+        break;
+      }
+      const nextRaw = lines[lookahead];
+      const nextTrimmed = nextRaw.trim();
+      const nextIndent = getLineIndent(nextRaw);
+
+      if (nextIndent > baseIndent && anyListRegex.test(nextTrimmed)) {
+        const subType = /^\d+\.\s+/.test(nextTrimmed) ? "ol" : "ul";
+        const sub = parseListBlock(lines, lookahead, nextIndent, subType, basePath, options);
+        itemHtml += sub.html;
+        index = sub.nextIndex;
+        continue;
+      }
+      break;
+    }
+
+    items.push(`<li>${itemHtml}</li>`);
+  }
+
+  return {
+    html: `<${listType}>${items.join("")}</${listType}>`,
+    nextIndex: index
+  };
+}
+
 function renderMarkdown(markdown, basePath, options = {}) {
   const lines = markdown.replace(/\r\n/g, "\n").split("\n");
   const blocks = [];
@@ -397,29 +469,24 @@ function renderMarkdown(markdown, basePath, options = {}) {
     }
 
     if (/^[-*]\s+/.test(trimmed)) {
-      const items = [];
-      while (index < lines.length && /^[-*]\s+/.test(lines[index].trim())) {
-        items.push(`<li>${parseInline(lines[index].trim().replace(/^[-*]\s+/, ""), basePath, options)}</li>`);
-        index += 1;
-      }
-      blocks.push(`<ul>${items.join("")}</ul>`);
+      const list = parseListBlock(lines, index, getLineIndent(line), "ul", basePath, options);
+      blocks.push(list.html);
+      index = list.nextIndex;
       continue;
     }
 
     if (/^\d+\.\s+/.test(trimmed)) {
-      const items = [];
-      while (index < lines.length && /^\d+\.\s+/.test(lines[index].trim())) {
-        items.push(`<li>${parseInline(lines[index].trim().replace(/^\d+\.\s+/, ""), basePath, options)}</li>`);
-        index += 1;
-      }
-      blocks.push(`<ol>${items.join("")}</ol>`);
+      const list = parseListBlock(lines, index, getLineIndent(line), "ol", basePath, options);
+      blocks.push(list.html);
+      index = list.nextIndex;
       continue;
     }
 
-    const paragraph = [trimmed];
+    const paragraphLines = [line];
     index += 1;
     while (index < lines.length) {
-      const next = lines[index].trim();
+      const nextRaw = lines[index];
+      const next = nextRaw.trim();
       if (
         !next ||
         next.startsWith("#") ||
@@ -435,10 +502,20 @@ function renderMarkdown(markdown, basePath, options = {}) {
       ) {
         break;
       }
-      paragraph.push(next);
+      paragraphLines.push(nextRaw);
       index += 1;
     }
-    blocks.push(`<p>${parseInline(paragraph.join(" "), basePath, options)}</p>`);
+    const brTag = options.xhtml ? "<br />" : "<br>";
+    const paragraphHtml = paragraphLines
+      .map((rawLine, lineIdx) => {
+        const rendered = parseInline(rawLine.trim(), basePath, options);
+        if (lineIdx < paragraphLines.length - 1) {
+          return rendered + (/ {2,}$/.test(rawLine) ? brTag : " ");
+        }
+        return rendered;
+      })
+      .join("");
+    blocks.push(`<p>${paragraphHtml}</p>`);
   }
 
   return blocks.join("\n");
@@ -619,7 +696,7 @@ async function loadDomain(domainId, updateHash = true, scrollTarget = null) {
 
 function renderDomain(domain, lessons) {
   const body = lessons.map((lesson) => `
-    <article id="${lessonId(domain.id, lesson.file)}" class="lesson markdown" data-search="${escapeHtml(normalizeSearchText(titleFromFile(lesson.file) + " " + lesson.markdown))}">
+    <article id="${lessonId(domain.id, lesson.file)}" class="lesson markdown" data-title-search="${escapeHtml(normalizeSearchText(titleFromFile(lesson.file)))}">
       ${renderMarkdown(lesson.markdown, domain.path)}
     </article>
   `).join("");
@@ -706,21 +783,29 @@ function filterLessons() {
   if (!query) return;
 
   let visibleCount = 0;
+  let totalMarks = 0;
   document.querySelectorAll(".lesson").forEach((lesson) => {
-    const visible = lesson.dataset.search.includes(query);
+    const haystack = normalizeSearchText(`${lesson.dataset.titleSearch || ""} ${lesson.textContent || ""}`);
+    const visible = haystack.includes(query);
     lesson.hidden = !visible;
     if (visible) {
       visibleCount += 1;
-      highlightText(lesson, rawQuery);
+      totalMarks += highlightText(lesson, rawQuery);
     }
   });
 
+  const doc = content.querySelector(".document");
+  if (!doc) return;
+
   if (visibleCount === 0) {
-    const doc = content.querySelector(".document");
-    if (doc) {
-      doc.insertAdjacentHTML("beforeend", `<div class="empty-state">No se encontraron coincidencias para "${escapeHtml(rawQuery)}".</div>`);
-    }
+    doc.insertAdjacentHTML("beforeend", `<div class="empty-state">No se encontraron coincidencias para "${escapeHtml(rawQuery)}" en este dominio.</div>`);
+    return;
   }
+
+  const statusText = totalMarks > 0
+    ? `${pluralize(totalMarks, "coincidencia encontrada", "coincidencias encontradas")} en ${pluralize(visibleCount, "sección", "secciones")} para "${escapeHtml(rawQuery)}".`
+    : `Coincidencia encontrada en ${pluralize(visibleCount, "sección", "secciones")} para "${escapeHtml(rawQuery)}".`;
+  doc.insertAdjacentHTML("afterbegin", `<p class="summary-search-status" role="status">${statusText}</p>`);
 }
 
 function filterSummary() {
@@ -738,6 +823,14 @@ function filterSummary() {
   const matches = article ? highlightText(article, rawQuery) : 0;
 
   if (matches === 0) {
+    const plainMatch = Boolean(article && normalizeSearchText(article.textContent || "").includes(normQuery));
+    if (plainMatch) {
+      mount.insertAdjacentHTML(
+        "afterbegin",
+        `<p class="summary-search-status" role="status">Coincidencia encontrada en esta chuleta para "${escapeHtml(rawQuery)}".</p>`
+      );
+      return;
+    }
     mount.innerHTML = `<div class="empty-state">No se encontraron coincidencias para "${escapeHtml(rawQuery)}" en esta chuleta.</div>`;
     return;
   }
@@ -2452,6 +2545,11 @@ ul {
   padding: 0;
 }
 
+li > ul,
+li > ol {
+  margin: 0.35em 0 0.45em 1.2em;
+}
+
 pre {
   background: #f3eaea;
   border: 1px solid #dfd7d6;
@@ -2605,6 +2703,9 @@ async function importProgressFile(file) {
 }
 
 searchInput.addEventListener("input", handleSearchInput);
+searchInput.addEventListener("search", () => {
+  if (!searchInput.value) handleSearchInput();
+});
 toolsMenuButton?.addEventListener("click", (event) => {
   event.stopPropagation();
   const isOpen = toolsMenu?.hidden ?? true;
@@ -2664,6 +2765,11 @@ tocList.addEventListener("click", (event) => {
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
+    if (document.activeElement === searchInput && searchInput.value) {
+      searchInput.value = "";
+      handleSearchInput();
+      return;
+    }
     closeMobileMenu();
     closeToolsMenu();
   }
