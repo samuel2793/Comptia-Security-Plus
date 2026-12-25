@@ -25,10 +25,10 @@ function logPass(msg) {
 }
 
 function runSyntaxAndStaticChecks() {
-  for (const rel of ["app.js", "scripts/prepare-capacitor-web.js", "scripts/classify-test-domains.mjs"]) {
+  for (const rel of ["app.js", "pbq.js", "scripts/prepare-capacitor-web.js", "scripts/classify-test-domains.mjs"]) {
     execFileSync(process.execPath, ["--check", path.join(projectRoot, rel)], { stdio: "pipe" });
   }
-  logPass("Syntax check (node --check) for app.js and scripts");
+  logPass("Syntax check (node --check) for app.js, pbq.js, and scripts");
 
   const manifest = JSON.parse(fs.readFileSync(path.join(projectRoot, "tests/manifest.json"), "utf8"));
   const domainIndex = JSON.parse(fs.readFileSync(path.join(projectRoot, "tests/domain-index.json"), "utf8"));
@@ -89,13 +89,17 @@ function startStaticServer() {
 }
 
 async function runHttpChecks(baseUrl, allFiles) {
+  const pbqManifest = JSON.parse(fs.readFileSync(path.join(projectRoot, "pbqs/manifest.json"), "utf8"));
+  const pbqFiles = ["pbqs/manifest.json", "pbqs/metodologia.json", ...pbqManifest.domains.map((d) => d.file)];
   const staticTargets = [
     "/",
     "/index.html",
     "/app.js",
+    "/pbq.js",
     "/styles.css",
     "/tests/manifest.json",
     "/tests/domain-index.json",
+    ...pbqFiles.map((f) => "/" + f),
     ...allFiles.map((f) => "/" + f)
   ];
   for (const d of fs.readdirSync(projectRoot)) {
@@ -457,6 +461,74 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     assert.equal(afterRestart, `Pregunta 1/${expectedTotal}`, `Unexpected badge after restart: ${afterRestart}`);
     logPass("Tests view verified (domain counts, D1 filter, Solo SY0-701, None/All, answer, singular notice, restart)");
 
+    // 6. PBQ Lab view: load, methodology guide, ES/EN toggle preserving answers, filters, search, grading & localStorage persistence
+    await cdp.eval('document.querySelector("#pbqMenuButton").click()');
+    await cdp.waitFor('Boolean(document.querySelector(".pbq-card")) && document.querySelectorAll("#pbqPicker option").length === 231', 15000, "PBQ view load");
+
+    // Methodology guide toggles ES <-> EN
+    await cdp.eval('document.querySelector("#pbqGuideToggle").click()');
+    const guideEsTitle = await cdp.eval('document.querySelector(".pbq-guide-head h2")?.textContent || ""');
+    assert.ok(guideEsTitle.includes("Guía rápida"), `Expected ES guide title, got: ${guideEsTitle}`);
+
+    // Open a matching PBQ, select one answer in ES, switch to EN, assert prompt changes & selection preserved!
+    await cdp.eval('(() => { const s = document.querySelector("#pbqTypeFilter"); s.value = "matching"; s.dispatchEvent(new Event("change", { bubbles: true })); })()');
+    await cdp.waitFor('document.querySelector(".pbq-card select.pbq-select")', 5000, "Matching PBQ rendered");
+    const firstSelectInfo = await cdp.eval(`(() => {
+      const sel = document.querySelector(".pbq-card select.pbq-select");
+      const val = sel.options[1].value;
+      sel.value = val;
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      return { id: sel.id, val, promptEs: document.querySelector(".pbq-card-prompt").textContent };
+    })()`);
+
+    await cdp.eval('document.querySelector("#pbqLangEn").click()');
+    const afterEn = await cdp.eval(`({
+      promptEn: document.querySelector(".pbq-card-prompt").textContent,
+      guideEnTitle: document.querySelector(".pbq-guide-head h2")?.textContent || "",
+      keptVal: document.getElementById(${JSON.stringify(firstSelectInfo.id)})?.value || ""
+    })`);
+    assert.notEqual(afterEn.promptEn, firstSelectInfo.promptEs, "ES/EN toggle must switch PBQ prompt to original English");
+    assert.ok(afterEn.guideEnTitle.includes("PBQ Quick Guide"), `Expected EN guide title, got: ${afterEn.guideEnTitle}`);
+    assert.equal(afterEn.keptVal, firstSelectInfo.val, "ES/EN toggle must preserve in-progress user selection");
+
+    await cdp.eval('document.querySelector("#pbqLangEs").click()');
+    const afterBackEs = await cdp.eval(`({
+      promptEs: document.querySelector(".pbq-card-prompt").textContent,
+      keptVal: document.getElementById(${JSON.stringify(firstSelectInfo.id)})?.value || ""
+    })`);
+    assert.equal(afterBackEs.promptEs, firstSelectInfo.promptEs, "Switching back to ES must restore Spanish prompt");
+    assert.equal(afterBackEs.keptVal, firstSelectInfo.val, "Switching back to ES must preserve in-progress user selection");
+
+    // Grade the matching PBQ & verify result banner + explanation + localStorage persistence
+    await cdp.eval('document.querySelector("#pbqCheckBtn").click()');
+    await cdp.waitFor('Boolean(document.querySelector(".pbq-result-banner"))', 5000, "PBQ result banner");
+    const hasProgress = await cdp.eval('Object.keys(JSON.parse(localStorage.getItem("secplus_pbq_progress_v1") || "{}")).length === 1');
+    assert.equal(hasProgress, true, "PBQ progress should persist in localStorage");
+
+    // Verify search filter & clear
+    await cdp.eval('(() => { const s = document.querySelector("#pbqTypeFilter"); s.value = ""; s.dispatchEvent(new Event("change", { bubbles: true })); })()');
+    await setSearch("firewall");
+    const fwCount = await cdp.eval('document.querySelectorAll("#pbqPicker option").length');
+    assert.ok(fwCount > 0 && fwCount < 231, `Expected filtered firewall PBQs, got ${fwCount}`);
+    await setSearch("");
+
+    // Smoke-test rendering across ALL 10 PBQ types
+    for (const tp of ["matching", "configuration", "ordering", "sort", "evidence", "word-bank", "choice", "hotspot", "slider", "multi-step"]) {
+      await cdp.eval(`(() => { const s = document.querySelector("#pbqTypeFilter"); s.value = "${tp}"; s.dispatchEvent(new Event("change", { bubbles: true })); })()`);
+      const rendered = await cdp.eval('Boolean(document.querySelector(".pbq-card .pbq-interactive-area")?.innerHTML.trim())');
+      assert.equal(rendered, true, `PBQ type ${tp} failed to render`);
+    }
+    await cdp.eval('document.querySelector("#pbqResetProgressBtn").click()');
+    await cdp.eval('(() => { const s = document.querySelector("#pbqTypeFilter"); s.value = ""; s.dispatchEvent(new Event("change", { bubbles: true })); })()');
+
+    // Mobile layout smoke check on #pbqs
+    await cdp.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+    await new Promise((r) => setTimeout(r, 80));
+    const pbqMobileOk = await cdp.eval('document.querySelector(".pbq-card").offsetWidth > 280');
+    assert.equal(pbqMobileOk, true, "PBQ card should render properly on mobile (390x844)");
+    await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+    logPass("PBQ Lab verified (231 PBQs, all 10 types, methodology guide, ES/EN preserving answers, grading, localStorage, search, mobile)");
+
     // Ensure zero console/runtime errors
     const errors = cdp.events.filter((e) =>
       e.method === "Runtime.exceptionThrown" ||
@@ -476,13 +548,13 @@ function verifyWwwOutput() {
   if (!fs.existsSync(wwwRoot)) {
     throw new Error("www/ directory missing — run `npm run sync:android` first");
   }
-  for (const rel of ["index.html", "app.js", "styles.css", "tests/manifest.json", "tests/domain-index.json"]) {
+  for (const rel of ["index.html", "app.js", "pbq.js", "styles.css", "tests/manifest.json", "tests/domain-index.json", "pbqs/manifest.json", "pbqs/metodologia.json", "pbqs/dominio-1.json", "pbqs/dominio-2.json", "pbqs/dominio-3.json", "pbqs/dominio-4.json", "pbqs/dominio-5.json"]) {
     assert.ok(fs.existsSync(path.join(wwwRoot, rel)), `Missing in www/: ${rel}`);
     const srcContent = fs.readFileSync(path.join(projectRoot, rel));
     const wwwContent = fs.readFileSync(path.join(wwwRoot, rel));
     assert.ok(srcContent.equals(wwwContent), `www/${rel} is out of sync with root`);
   }
-  logPass("www/ matches root source files (index.html, app.js, styles.css, tests/manifest.json, tests/domain-index.json)");
+  logPass("www/ matches root source files (web assets, tests index, and all PBQ datasets)");
 }
 
 async function main() {

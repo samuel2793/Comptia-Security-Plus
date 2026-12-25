@@ -1,0 +1,2916 @@
+{
+  "dominio": "dominio-5",
+  "count": 31,
+  "items": [
+    {
+      "id": "pbq-d5-001",
+      "sourceId": "pbq-5-001",
+      "dominio": "dominio-5",
+      "objetivo": "5.2",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Multi-step Scenario (5.2)",
+        "prompt": "Quantify the risk for the customer database server: compute the annual loss expectancy, weigh an EDR control's net benefit, then classify how remaining risk is handled.",
+        "context": "The database holds PII for 50,000 customers and is valued at $50,000 for hardware and $200,000 for data recovery. The company saw three breaches this year at $20,000 each.",
+        "hint": "Work the chain in order: loss per occurrence times occurrences per year gives expected annual loss, then compare that baseline against the cost and effect of a control, and finally classify how remaining risk is handled.",
+        "explanation": "ALE = SLE x ARO. Net control benefit = (ALE before - ALE after) - control cost. Residual risk is handled by transfer, avoidance, acceptance, mitigation, or sharing."
+      },
+      "es": {
+        "title": "Escenario multipaso (5.2)",
+        "prompt": "Cuantifica el riesgo para el servidor de base de datos de clientes: calcula la pérdida anual esperada (ALE), evalúa el beneficio neto de un control EDR y clasifica cómo se gestiona el riesgo residual.",
+        "context": "La base de datos almacena PII de 50,000 clientes y está valorada en $50,000 para hardware y $200,000 para recuperación de datos. La empresa sufrió tres brechas de seguridad este año a $20,000 cada una.",
+        "hint": "Sigue la cadena en orden: la pérdida por incidente multiplicada por los incidentes al año da la pérdida anual esperada; luego compara esa línea base con el costo y el efecto de un control, y finalmente clasifica cómo se trata el riesgo restante.",
+        "explanation": "ALE = SLE x ARO. Beneficio neto del control = (ALE antes - ALE después) - costo del control. El riesgo residual se gestiona mediante transferencia, evitación, aceptación, mitigación o compartición."
+      },
+      "tipo": "multi-step",
+      "steps": [
+        {
+          "id": "step-9-1",
+          "prompt": "The company experienced three breaches this fiscal year, each costing $20,000. What is the annualized loss expectancy (ALE)?",
+          "explanation": "ALE = SLE x ARO = $20,000 x 3 = $60,000.",
+          "tipo": "choice",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "a",
+              "text": "$60,000",
+              "rationale": "ALE = SLE x ARO = $20,000 x 3 = $60,000."
+            },
+            {
+              "id": "b",
+              "text": "$20,000",
+              "rationale": "That is the SLE for one breach; multiply by the ARO of 3."
+            },
+            {
+              "id": "c",
+              "text": "$180,000",
+              "rationale": "Treats three breaches as three years of loss rather than one year."
+            },
+            {
+              "id": "d",
+              "text": "$40,000",
+              "rationale": "Uses an ARO of 2; observed frequency this year is 3."
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "step-9-2",
+          "prompt": "An EDR solution costs $15,000/year and is expected to reduce annual loss from $60,000 to $10,000. What is its annual net benefit?",
+          "explanation": "Net benefit = (ALE_before - ALE_after) - control_cost = ($60,000 - $10,000) - $15,000 = $35,000.",
+          "tipo": "choice",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "a",
+              "text": "$50,000 - the gross reduction in expected loss",
+              "rationale": "This is the gross reduction, not the net benefit after subtracting the control cost."
+            },
+            {
+              "id": "b",
+              "text": "$35,000 - the net benefit after subtracting the control cost",
+              "rationale": "($60,000 - $10,000) - $15,000 = $35,000 net benefit."
+            },
+            {
+              "id": "c",
+              "text": "$25,000 - the annual control cost only",
+              "rationale": "This ignores the loss reduction entirely."
+            },
+            {
+              "id": "d",
+              "text": "$10,000 - the new expected annual loss",
+              "rationale": "This is the ALE after the control, not its benefit."
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "step-9-3",
+          "prompt": "Match each residual risk strategy to its correct category. Each target is used once.",
+          "explanation": "Insurance transfers risk to the carrier. Discontinuing a program avoids the risk. Formal acceptance is a management decision. EDR/AV mitigates by reducing likelihood. Outsourcing shares risk with a qualified partner.",
+          "tipo": "matching",
+          "options": [
+            {
+              "id": "t1",
+              "text": "Risk transfer"
+            },
+            {
+              "id": "t2",
+              "text": "Risk avoidance"
+            },
+            {
+              "id": "t3",
+              "text": "Risk acceptance"
+            },
+            {
+              "id": "t4",
+              "text": "Risk mitigation"
+            },
+            {
+              "id": "t5",
+              "text": "Risk sharing"
+            },
+            {
+              "id": "t6",
+              "text": "Risk ignorance"
+            },
+            {
+              "id": "t7",
+              "text": "Risk deferral"
+            }
+          ],
+          "rows": [
+            {
+              "id": "p1",
+              "label": "Buying cyber insurance to cover breach-related costs up to $5 million",
+              "correctOptionId": "t1"
+            },
+            {
+              "id": "p2",
+              "label": "Discontinuing a customer loyalty program that stores PII but is not needed for operations",
+              "correctOptionId": "t2"
+            },
+            {
+              "id": "p3",
+              "label": "Management formally accepting the residual risk after all mitigations are applied",
+              "correctOptionId": "t3"
+            },
+            {
+              "id": "p4",
+              "label": "Installing EDR on all endpoints to reduce the likelihood of malware infection",
+              "correctOptionId": "t4"
+            },
+            {
+              "id": "p5",
+              "label": "Outsourcing payment processing to a PCI-compliant third party",
+              "correctOptionId": "t5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-002",
+      "sourceId": "pbq-5-002",
+      "dominio": "dominio-5",
+      "objetivo": "5.2",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Scenario Question (5.2)",
+        "prompt": "A database server is valued at $50,000 and has an exposure factor of 0.4 in a disaster scenario. What is the single loss expectancy (SLE)?",
+        "context": "Asset value $50,000; exposure factor 0.4 (40 percent of the asset's value is lost in one occurrence).",
+        "hint": "Single loss expectancy is asset value times exposure factor - the expected loss from one occurrence, before any annual frequency is applied.",
+        "explanation": "SLE = AV x EF = $50,000 x 0.40 = $20,000, the expected loss from one occurrence before any annual frequency is applied."
+      },
+      "es": {
+        "title": "Pregunta de escenario (5.2)",
+        "prompt": "Un servidor de base de datos está valorado en $50,000 y tiene un factor de exposición (EF) de 0.4 en un escenario de desastre. ¿Cuál es la expectativa de pérdida única (SLE)?",
+        "context": "Valor del activo (AV): $50,000; factor de exposición (EF): 0.4 (se pierde el 40 por ciento del valor del activo en un solo incidente).",
+        "hint": "La expectativa de pérdida única (SLE) es el valor del activo multiplicado por el factor de exposición: la pérdida esperada de un solo incidente, antes de aplicar ninguna frecuencia anual.",
+        "explanation": "SLE = AV x EF = $50,000 x 0.40 = $20,000, que es la pérdida esperada de un solo incidente antes de aplicar cualquier frecuencia anual."
+      },
+      "tipo": "choice",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "$20,000",
+          "rationale": "SLE = AV x EF = $50,000 x 0.4 = $20,000."
+        },
+        {
+          "id": "b",
+          "text": "$50,000",
+          "rationale": "That is the asset value, not the expected loss from one occurrence."
+        },
+        {
+          "id": "c",
+          "text": "$125,000",
+          "rationale": "Divides instead of multiplies; AV / EF is not SLE."
+        },
+        {
+          "id": "d",
+          "text": "$80,000",
+          "rationale": "Treats the exposure factor as 1.6; it is 0.4."
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    {
+      "id": "pbq-d5-003",
+      "sourceId": "pbq-5-003",
+      "dominio": "dominio-5",
+      "objetivo": "5.2",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Metric Calculation (5.2)",
+        "prompt": "An online banking platform has a mean time between failures (MTBF) of 99 hours and a mean time to repair (MTTR) of 1 hour. What is the availability percentage?",
+        "context": "Availability = MTBF / (MTBF + MTTR) x 100. Drag the slider to the nearest whole percent.",
+        "hint": "Availability from reliability figures is uptime divided by total time - the sum of time between failures and time to repair. Convert the ratio to a percentage.",
+        "explanation": "Availability = 99 / (99 + 1) x 100 = 99%."
+      },
+      "es": {
+        "title": "Cálculo de métricas (5.2)",
+        "prompt": "Una plataforma de banca en línea tiene un tiempo medio entre fallos (MTBF) de 99 horas y un tiempo medio de reparación (MTTR) de 1 hora. ¿Cuál es el porcentaje de disponibilidad?",
+        "context": "Disponibilidad = MTBF / (MTBF + MTTR) x 100. Arrastra el control deslizante al porcentaje entero más cercano.",
+        "hint": "La disponibilidad a partir de cifras de confiabilidad es el tiempo operativo dividido entre el tiempo total (la suma del tiempo entre fallos y el tiempo de reparación). Convierte la razón a porcentaje.",
+        "explanation": "Disponibilidad = 99 / (99 + 1) x 100 = 99%."
+      },
+      "tipo": "slider",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "percent",
+      "correctValue": 99,
+      "tolerance": 1
+    },
+    {
+      "id": "pbq-d5-004",
+      "sourceId": "pbq-5-004",
+      "dominio": "dominio-5",
+      "objetivo": "5.6",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Category Classification (5.6)",
+        "prompt": "Classify each security awareness activity by the program objective it BEST supports. Drag each activity into the right bucket.",
+        "context": "The awareness program has several goals: changing behavior, meeting compliance, and building a positive culture. Some items are technical controls, not awareness.",
+        "hint": "Ask whether the activity changes behavior, satisfies a regulation, or shapes culture.",
+        "explanation": "Phishing simulations and passphrase training reduce risky behavior; HIPAA and GDPR courses meet compliance; posters and gamified reporting build culture. None of these are technical controls, so the 'technical control' bucket stays empty as a distractor."
+      },
+      "es": {
+        "title": "Clasificación por categorías (5.6)",
+        "prompt": "Clasifica cada actividad de concienciación de seguridad según el objetivo del programa que MEJOR respalda. Arrastra cada actividad al contenedor correcto.",
+        "context": "El programa de concienciación tiene varios objetivos: cambiar el comportamiento, cumplir con la normativa y fomentar una cultura positiva. Algunos elementos son controles técnicos, no de concienciación.",
+        "hint": "Pregúntate si la actividad cambia el comportamiento, satisface una regulación o moldea la cultura organizacional.",
+        "explanation": "Las simulaciones de phishing y la capacitación sobre frases de contraseña reducen comportamientos de riesgo; los cursos de HIPAA y GDPR cumplen con la normativa; los carteles y las clasificaciones gamificadas para reportar incidentes fomentan la cultura. Ninguno de estos es un control técnico, por lo que el contenedor de 'control técnico' permanece vacío como distractor."
+      },
+      "tipo": "sort",
+      "buckets": [
+        {
+          "id": "b1",
+          "label": "Reduce risky behavior"
+        },
+        {
+          "id": "b2",
+          "label": "Meet compliance training"
+        },
+        {
+          "id": "b3",
+          "label": "Build a security culture"
+        },
+        {
+          "id": "b4",
+          "label": "Technical control (not awareness - distractor)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Phishing simulation training for staff",
+          "correctBucketId": "b1"
+        },
+        {
+          "id": "i2",
+          "text": "Annual HIPAA compliance course",
+          "correctBucketId": "b2"
+        },
+        {
+          "id": "i3",
+          "text": "Posters encouraging incident reporting",
+          "correctBucketId": "b3"
+        },
+        {
+          "id": "i4",
+          "text": "Lunch-and-learn on strong passphrases",
+          "correctBucketId": "b1"
+        },
+        {
+          "id": "i5",
+          "text": "GDPR training for new hires",
+          "correctBucketId": "b2"
+        },
+        {
+          "id": "i6",
+          "text": "Gamified 'report a phish' leaderboard",
+          "correctBucketId": "b3"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-005",
+      "sourceId": "pbq-5-005",
+      "dominio": "dominio-5",
+      "objetivo": "5.4",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "An auditor is reviewing the company's control framework",
+        "prompt": "An auditor is reviewing the company's control framework. Classify each control by type and function, then choose compensating controls for constraints where the primary control cannot be applied.",
+        "context": "The company has physical, technical, and administrative controls and several legacy systems that cannot be patched.",
+        "hint": "Classify each control twice - what type it is and what function it serves - then substitute alternative protection when a primary control cannot be used, confining the exposure without removing the constraint.",
+        "explanation": "Controls are classified by type (physical, technical, administrative) and function (preventive, detective, corrective). Compensating controls substitute alternative protection when a primary control is infeasible, such as isolating an unpatchable device."
+      },
+      "es": {
+        "title": "Un auditor está revisando el marco de controles de la empresa",
+        "prompt": "Un auditor está revisando el marco de controles de la empresa. Clasifica cada control por tipo y función, y luego elige controles compensatorios para las restricciones en las que no se puede aplicar el control primario.",
+        "context": "La empresa cuenta con controles físicos, técnicos y administrativos, además de varios sistemas heredados que no pueden recibir parches.",
+        "hint": "Clasifica cada control dos veces —qué tipo es y qué función cumple— y luego sustituye por una protección alternativa cuando un control primario no pueda usarse, confinando la exposición sin eliminar la restricción.",
+        "explanation": "Los controles se clasifican por tipo (físico, técnico, administrativo) y función (preventivo, detectivo, correctivo). Los controles compensatorios sustituyen una protección alternativa cuando un control primario no es viable, como aislar un dispositivo que no admite parches."
+      },
+      "tipo": "multi-step",
+      "steps": [
+        {
+          "id": "step-10-1",
+          "prompt": "Match each security control to its correct classification. Each target is used once.",
+          "explanation": "Bollards prevent vehicle access (physical preventive). Cameras detect activity (physical detective). Generators correct power loss (physical corrective). Training preventively educates staff (administrative preventive). Fire suppression manages environmental threats (physical environmental).",
+          "tipo": "matching",
+          "options": [
+            {
+              "id": "t1",
+              "text": "Physical preventive control"
+            },
+            {
+              "id": "t2",
+              "text": "Physical detective control"
+            },
+            {
+              "id": "t3",
+              "text": "Physical corrective control"
+            },
+            {
+              "id": "t4",
+              "text": "Administrative preventive control"
+            },
+            {
+              "id": "t5",
+              "text": "Physical environmental control"
+            },
+            {
+              "id": "t6",
+              "text": "Technical detective control"
+            },
+            {
+              "id": "t7",
+              "text": "Administrative detective control"
+            }
+          ],
+          "rows": [
+            {
+              "id": "p1",
+              "label": "Bollards rated for 15,000 lbs protecting the data center entrance from vehicle attacks",
+              "correctOptionId": "t1"
+            },
+            {
+              "id": "p2",
+              "label": "Security camera system with 90-day retention monitoring the server room door",
+              "correctOptionId": "t2"
+            },
+            {
+              "id": "p3",
+              "label": "Backup diesel generator providing failover power within 30 seconds of outage",
+              "correctOptionId": "t3"
+            },
+            {
+              "id": "p4",
+              "label": "Security awareness training required annually for all employees",
+              "correctOptionId": "t4"
+            },
+            {
+              "id": "p5",
+              "label": "Fire suppression system automatically releasing inert gas when smoke is detected",
+              "correctOptionId": "t5"
+            }
+          ]
+        },
+        {
+          "id": "step-10-2",
+          "prompt": "Select the appropriate compensating control for each constraint where the primary control cannot be applied.",
+          "explanation": "Unpatchable legacy systems are isolated via segmentation. A reverse proxy terminates legacy TLS and re-encrypts with modern protocols. An unpatchable embedded device is isolated on a VLAN as a compensating control. Cloud data at rest is encrypted with customer-managed keys.",
+          "tipo": "configuration",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "Legacy OS that cannot be patched (end-of-life system)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Network segmentation restricting traffic to and from the legacy system"
+                },
+                {
+                  "id": "b",
+                  "text": "Leave as-is because legacy systems are low risk"
+                },
+                {
+                  "id": "c",
+                  "text": "Force an immediate OS upgrade"
+                },
+                {
+                  "id": "d",
+                  "text": "Deploy a host-based IPS on the legacy system"
+                }
+              ],
+              "correctOptionId": "a"
+            },
+            {
+              "id": "f2",
+              "label": "Application requires deprecated TLS 1.0 for legacy clients",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Place a TLS-terminating reverse proxy in front of the application"
+                },
+                {
+                  "id": "b",
+                  "text": "Disable TLS 1.0 and break legacy clients"
+                },
+                {
+                  "id": "c",
+                  "text": "Allow TLS 1.0 because it is still widely used"
+                },
+                {
+                  "id": "d",
+                  "text": "Require a VPN with strong ciphers for all connections"
+                }
+              ],
+              "correctOptionId": "a"
+            },
+            {
+              "id": "f3",
+              "label": "Vendor no longer provides security patches for an embedded device",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Replace the device with a supported model"
+                },
+                {
+                  "id": "b",
+                  "text": "Accept the risk without further action"
+                },
+                {
+                  "id": "c",
+                  "text": "Connect the device directly to the internet"
+                },
+                {
+                  "id": "d",
+                  "text": "Isolate it on a separate VLAN with strict ACLs"
+                }
+              ],
+              "correctOptionId": "d"
+            },
+            {
+              "id": "f4",
+              "label": "Cloud storage holding unencrypted customer data at rest",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Enable server-side encryption with customer-managed keys"
+                },
+                {
+                  "id": "b",
+                  "text": "No action because the cloud provider is responsible"
+                },
+                {
+                  "id": "c",
+                  "text": "Migrate the data to a different cloud provider"
+                },
+                {
+                  "id": "d",
+                  "text": "Use client-side encryption before upload"
+                }
+              ],
+              "correctOptionId": "a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-006",
+      "sourceId": "pbq-5-006",
+      "dominio": "dominio-5",
+      "objetivo": "5.3",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Multi-select Scenario (5.3)",
+        "prompt": "A financial firm is onboarding a third-party payment processor that will access customer transaction data. Which TWO controls minimize third-party risk? (Select TWO.)",
+        "context": "The processor exposes an API that reads customer transaction data. The firm must apply due diligence and least privilege.",
+        "hint": "Think about which two controls reduce the chance and size of a breach with a third party: independent evidence of the processor's controls, and narrowing exactly what the processor can reach. Reject anything that widens access or relies on unverified claims.",
+        "explanation": "SOC 2 Type II review (a) provides independent assurance of the processor's controls. Minimum-necessary API access (b) enforces least privilege. Options c, d, and e increase risk; insurance (f) transfers financial risk but does not reduce breach likelihood or impact."
+      },
+      "es": {
+        "title": "Escenario de selección múltiple (5.3)",
+        "prompt": "Una empresa financiera está incorporando a un procesador de pagos externo que accederá a los datos de transacciones de los clientes. ¿Qué DOS controles minimizan el riesgo de terceros? (Selecciona DOS.)",
+        "context": "El procesador expone una API que lee los datos de transacciones de los clientes. La empresa debe aplicar Due Diligence y mínimo privilegio.",
+        "hint": "Piensa en qué dos controles reducen la probabilidad y el alcance de una brecha con un tercero: evidencia independiente de los controles del procesador y limitar exactamente a qué puede acceder. Descarta cualquier opción que amplíe el acceso o dependa de afirmaciones no verificadas.",
+        "explanation": "La revisión del informe SOC 2 Type II (a) proporciona aseguramiento independiente de los controles del procesador. El acceso a la API limitado al mínimo necesario (b) aplica el mínimo privilegio. Las opciones c, d y e aumentan el riesgo; el seguro (f) transfiere el riesgo financiero, pero no reduce la probabilidad ni el impacto de una brecha."
+      },
+      "tipo": "choice",
+      "selectCount": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Review the processor's SOC 2 Type II report before granting access",
+          "rationale": "SOC 2 Type II gives independent audit evidence of the processor's security and confidentiality controls."
+        },
+        {
+          "id": "b",
+          "text": "Limit API access to only the minimum necessary transaction data fields",
+          "rationale": "Data minimization through scoped API access enforces least privilege, reducing exposure if compromised."
+        },
+        {
+          "id": "c",
+          "text": "Allow unrestricted network access for integration efficiency",
+          "rationale": "Unrestricted access violates least privilege and greatly increases risk."
+        },
+        {
+          "id": "d",
+          "text": "Accept the processor's self-attestation without independent verification",
+          "rationale": "Self-attestation without audit is insufficient for a processor handling sensitive financial data."
+        },
+        {
+          "id": "e",
+          "text": "Grant full administrative credentials to all systems",
+          "rationale": "Admin access to a third party creates excessive risk."
+        },
+        {
+          "id": "f",
+          "text": "Require the processor to carry at least $5 million in cyber liability insurance",
+          "rationale": "Insurance transfers financial risk but does not prevent data exposure or reduce breach likelihood."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "pbq-d5-007",
+      "sourceId": "pbq-5-007",
+      "dominio": "dominio-5",
+      "objetivo": "5.2",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Scenario Question (5.2)",
+        "prompt": "A manufacturing firm plans to integrate a third-party SaaS platform that will process customer PII. Which control BEST reduces the risk introduced by this integration?",
+        "context": "The vendor will host a copy of regulated customer data and connect to the corporate network.",
+        "hint": "Identify the option that best matches the security goal in the scenario.",
+        "explanation": "A SOC 2 Type II report provides independent evidence of the vendor's controls, and a signed DPA makes data-handling obligations contractually enforceable - the core of third-party risk management."
+      },
+      "es": {
+        "title": "Pregunta de escenario (5.2)",
+        "prompt": "Una empresa manufacturera planea integrar una plataforma SaaS de terceros que procesará PII de clientes. ¿Qué control reduce MEJOR el riesgo introducido por esta integración?",
+        "context": "El proveedor alojará una copia de datos de clientes regulados y se conectará a la red corporativa.",
+        "hint": "Identifica la opción que mejor responde al objetivo de seguridad planteado en el escenario.",
+        "explanation": "Un informe SOC 2 Type II proporciona evidencia independiente de los controles del proveedor, y un DPA firmado hace que las obligaciones de tratamiento de datos sean exigibles contractualmente, lo cual es la base de la gestión de riesgos de terceros."
+      },
+      "tipo": "choice",
+      "selectCount": 1,
+      "options": [
+        {
+          "id": "o1",
+          "text": "Require the vendor to complete a SOC 2 Type II audit and sign a Data Processing Agreement before onboarding.",
+          "rationale": "Independent assurance plus a contractual data-protection obligation directly addresses third-party risk."
+        },
+        {
+          "id": "o2",
+          "text": "Disable all logging on the integration to reduce the vendor's storage cost.",
+          "rationale": "Removing logs blinds the organization to misuse and harms detection."
+        },
+        {
+          "id": "o3",
+          "text": "Share the company's root CA private key so the vendor can issue internal certificates.",
+          "rationale": "Handing over a root private key is a catastrophic trust violation."
+        },
+        {
+          "id": "o4",
+          "text": "Grant the vendor full administrative access to the production network for fastest deployment.",
+          "rationale": "Excess privilege dramatically increases blast radius."
+        }
+      ],
+      "correctOptionIds": [
+        "o1"
+      ]
+    },
+    {
+      "id": "pbq-d5-008",
+      "sourceId": "pbq-5-008",
+      "dominio": "dominio-5",
+      "objetivo": "5.1",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Matching (5.1)",
+        "prompt": "Match each core risk-management term to the definition that describes it.",
+        "context": "Risk management uses a consistent vocabulary to classify and treat risk.",
+        "hint": "Match each term to the definition that names its role in the risk equation.",
+        "explanation": "Risk is the product of threat and vulnerability; a threat is an adverse event, a vulnerability a weakness, exposure the degree of openness, and residual risk what remains after mitigation."
+      },
+      "es": {
+        "title": "Emparejamiento (5.1)",
+        "prompt": "Empareja cada término fundamental de gestión de riesgos con la definición que lo describe.",
+        "context": "La gestión de riesgos utiliza un vocabulario coherente para clasificar y tratar el riesgo.",
+        "hint": "Asocia cada término con la definición que indica su papel en la ecuación del riesgo.",
+        "explanation": "El riesgo (Risk) es el producto de la amenaza y la vulnerabilidad; una amenaza (Threat) es un evento adverso, una vulnerabilidad (Vulnerability) es una debilidad, la exposición (Exposure) es el grado de apertura y el riesgo residual (Residual risk) es lo que permanece después de aplicar la mitigación."
+      },
+      "tipo": "matching",
+      "options": [
+        {
+          "id": "t1",
+          "text": "The potential for loss when a threat exploits a vulnerability."
+        },
+        {
+          "id": "t2",
+          "text": "Any circumstance or event with the potential to adversely affect operations."
+        },
+        {
+          "id": "t3",
+          "text": "A weakness that can be exploited by a threat."
+        },
+        {
+          "id": "t4",
+          "text": "The degree to which an asset is open to a threat."
+        },
+        {
+          "id": "t5",
+          "text": "Risk that remains after controls have been applied."
+        },
+        {
+          "id": "e1",
+          "text": "A control that lowers the likelihood or impact of a risk."
+        }
+      ],
+      "rows": [
+        {
+          "id": "p1",
+          "label": "Risk",
+          "correctOptionId": "t1"
+        },
+        {
+          "id": "p2",
+          "label": "Threat",
+          "correctOptionId": "t2"
+        },
+        {
+          "id": "p3",
+          "label": "Vulnerability",
+          "correctOptionId": "t3"
+        },
+        {
+          "id": "p4",
+          "label": "Exposure",
+          "correctOptionId": "t4"
+        },
+        {
+          "id": "p5",
+          "label": "Residual risk",
+          "correctOptionId": "t5"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-009",
+      "sourceId": "pbq-5-009",
+      "dominio": "dominio-5",
+      "objetivo": "5.2",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Sequence Ordering (5.2)",
+        "prompt": "A company is bringing on a new cloud vendor that will store customer data. Place the vendor-risk lifecycle steps in the correct order.",
+        "context": "Third-party risk management is a continuous lifecycle, not a one-time check.",
+        "hint": "Start with why the vendor is needed and end with how you leave the relationship.",
+        "explanation": "Lifecycle order is: define need, assess risk, contract controls, provision and monitor, review continuously, and finally offboard with access revocation."
+      },
+      "es": {
+        "title": "Ordenamiento de secuencia (5.2)",
+        "prompt": "Una empresa está incorporando a un nuevo proveedor en la nube que almacenará datos de clientes. Ordena correctamente las etapas del ciclo de vida del riesgo de proveedores.",
+        "context": "La gestión de riesgos de terceros es un ciclo de vida continuo, no una verificación única.",
+        "hint": "Comienza por el motivo por el que se necesita al proveedor y termina con cómo se cierra la relación.",
+        "explanation": "El orden del ciclo de vida es: definir la necesidad, evaluar el riesgo, contratar los controles, aprovisionar y monitorear, revisar de forma continua y finalmente desincorporar (offboarding) con revocación de accesos."
+      },
+      "tipo": "ordering",
+      "items": [
+        {
+          "id": "i1",
+          "text": "Identify the business need and the data the vendor will access"
+        },
+        {
+          "id": "i2",
+          "text": "Perform a vendor risk assessment and review certifications (e.g., SOC 2)"
+        },
+        {
+          "id": "i3",
+          "text": "Negotiate contractual controls (DPA, SLA, right-to-audit)"
+        },
+        {
+          "id": "i4",
+          "text": "Provision least-privilege access and monitor the integration"
+        },
+        {
+          "id": "i5",
+          "text": "Conduct ongoing periodic reviews and re-assessment"
+        },
+        {
+          "id": "i6",
+          "text": "Offboard and revoke access when the relationship ends"
+        }
+      ],
+      "correctOrder": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6"
+      ]
+    },
+    {
+      "id": "pbq-d5-010",
+      "sourceId": "pbq-5-010",
+      "dominio": "dominio-5",
+      "objetivo": "5.3",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Configure the third-party vendor assessment settings",
+        "prompt": "Configure the third-party vendor assessment settings. Choose the BEST option for each field to reduce supply-chain risk.",
+        "context": "A new cloud vendor will handle customer data. The procurement and security teams must set pre-engagement, contractual, monitoring, data-handling, and offboarding controls.",
+        "hint": "Think about what you require before, during, and after the relationship - and how you keep control of the data.",
+        "explanation": "Vendor risk is reduced by due diligence up front, contractual right-to-audit and SLAs, continuous monitoring, enforced encryption with a subprocessor list, and a clear offboarding clause requiring data return/deletion. Skipping any of these leaves supply-chain exposure."
+      },
+      "es": {
+        "title": "Configura los ajustes de evaluación de proveedores externos",
+        "prompt": "Configura los ajustes de evaluación de proveedores externos. Elige la MEJOR opción para cada campo con el fin de reducir el riesgo de la cadena de suministro.",
+        "context": "Un nuevo proveedor en la nube manejará datos de clientes. Los equipos de compras y seguridad deben establecer controles previos a la contratación, contractuales, de monitoreo, de manejo de datos y de desincorporación.",
+        "hint": "Piensa en lo que debes exigir antes, durante y después de la relación comercial, y en cómo mantienes el control sobre los datos.",
+        "explanation": "El riesgo de proveedores se reduce mediante Due Diligence previa, cláusulas contractuales de Right to Audit y SLA, monitoreo continuo, cifrado obligatorio con lista de subprocesadores y una cláusula clara de desincorporación que exija la devolución o eliminación de los datos. Omitir cualquiera de estos pasos deja exposición en la cadena de suministro."
+      },
+      "tipo": "configuration",
+      "fields": [
+        {
+          "id": "f1",
+          "label": "Pre-engagement review",
+          "options": [
+            {
+              "id": "a",
+              "text": "Due diligence and risk assessment"
+            },
+            {
+              "id": "b",
+              "text": "Trust the sales deck"
+            },
+            {
+              "id": "c",
+              "text": "Skip review"
+            },
+            {
+              "id": "d",
+              "text": "Verbal assurance only"
+            }
+          ],
+          "correctOptionId": "a"
+        },
+        {
+          "id": "f2",
+          "label": "Contract clauses",
+          "options": [
+            {
+              "id": "a",
+              "text": "Right-to-audit and SLA with penalties"
+            },
+            {
+              "id": "b",
+              "text": "NDA only"
+            },
+            {
+              "id": "c",
+              "text": "MSA only"
+            },
+            {
+              "id": "d",
+              "text": "No clauses"
+            }
+          ],
+          "correctOptionId": "a"
+        },
+        {
+          "id": "f3",
+          "label": "Ongoing monitoring",
+          "options": [
+            {
+              "id": "a",
+              "text": "Continuous monitoring and scorecard"
+            },
+            {
+              "id": "b",
+              "text": "Annual only"
+            },
+            {
+              "id": "c",
+              "text": "Ad-hoc"
+            },
+            {
+              "id": "d",
+              "text": "None"
+            }
+          ],
+          "correctOptionId": "a"
+        },
+        {
+          "id": "f4",
+          "label": "Data protection",
+          "options": [
+            {
+              "id": "a",
+              "text": "Encryption plus a subprocessor list"
+            },
+            {
+              "id": "b",
+              "text": "Plaintext allowed"
+            },
+            {
+              "id": "c",
+              "text": "Trust the vendor"
+            },
+            {
+              "id": "d",
+              "text": "Minimal controls"
+            }
+          ],
+          "correctOptionId": "a"
+        },
+        {
+          "id": "f5",
+          "label": "Offboarding",
+          "options": [
+            {
+              "id": "a",
+              "text": "Data return/deletion and exit clause"
+            },
+            {
+              "id": "b",
+              "text": "Keep access indefinitely"
+            },
+            {
+              "id": "c",
+              "text": "Ignore"
+            },
+            {
+              "id": "d",
+              "text": "Verbal agreement"
+            }
+          ],
+          "correctOptionId": "a"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-011",
+      "sourceId": "pbq-5-011",
+      "dominio": "dominio-5",
+      "objetivo": "5.2",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Word Bank (5.2)",
+        "prompt": "Complete each statement about managing third-party and supply-chain risk. Select the correct term from the bank and use each word once.\n1. Requiring a vendor's ____ report verifies that independent controls testing occurred.\n2. A ____ assesses the likelihood and impact a supplier introduces before onboarding.\n3. A ____ contract clause lets you audit the supplier's security posture.\n4. Mapping all suppliers and their access to systems is ____.",
+        "context": "Third-party risk is managed with evidence, assessment, contractual rights, and visibility.",
+        "hint": "Apply the principle that most directly satisfies the requirement described.",
+        "explanation": "SOC 2 reports give independent assurance, a vendor risk assessment quantifies pre-onboarding risk, a right-to-audit clause preserves oversight, and supply-chain mapping provides the inventory needed for continuous monitoring."
+      },
+      "es": {
+        "title": "Banco de palabras (5.2)",
+        "prompt": "Completa cada enunciado sobre la gestión de riesgos de terceros y de la cadena de suministro. Selecciona el término correcto del banco y usa cada palabra una sola vez.\n1. Exigir el informe ____ de un proveedor verifica que se realizó una evaluación independiente de controles.\n2. Una ____ evalúa la probabilidad y el impacto que introduce un proveedor antes de su incorporación.\n3. Una cláusula contractual de ____ te permite auditar la postura de seguridad del proveedor.\n4. Mapear a todos los proveedores y su acceso a los sistemas es ____.",
+        "context": "El riesgo de terceros se gestiona con evidencia, evaluación, derechos contractuales y visibilidad.",
+        "hint": "Aplica el principio que satisfaga de forma más directa el requisito descrito.",
+        "explanation": "Los informes SOC 2 ofrecen aseguramiento independiente, una evaluación de riesgo de proveedores cuantifica el riesgo previo a la incorporación, una cláusula Right to Audit preserva la supervisión y el mapeo de la cadena de suministro proporciona el inventario necesario para el monitoreo continuo."
+      },
+      "tipo": "word-bank",
+      "bank": [
+        {
+          "id": "w1",
+          "text": "SOC 2"
+        },
+        {
+          "id": "w2",
+          "text": "vendor risk assessment"
+        },
+        {
+          "id": "w3",
+          "text": "right-to-audit"
+        },
+        {
+          "id": "w4",
+          "text": "supply-chain mapping"
+        },
+        {
+          "id": "w5",
+          "text": "MTTR"
+        },
+        {
+          "id": "w6",
+          "text": "penetration test"
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "label": "Independent controls report",
+          "correctOptionId": "w1"
+        },
+        {
+          "id": "b2",
+          "label": "Pre-onboarding assessment",
+          "correctOptionId": "w2"
+        },
+        {
+          "id": "b3",
+          "label": "Contractual audit right",
+          "correctOptionId": "w3"
+        },
+        {
+          "id": "b4",
+          "label": "Supplier visibility",
+          "correctOptionId": "w4"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-012",
+      "sourceId": "pbq-5-012",
+      "dominio": "dominio-5",
+      "objetivo": "5.1",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Complete each statement about risk treatment",
+        "prompt": "Complete each statement about risk treatment. Select the correct term from the bank and use each word once.\n1. ____ is the possibility of something bad happening, expressed as likelihood times impact.\n2. Transferring risk to another party, such as via insurance, is ____.\n3. Implementing a control to lower impact is ____.\n4. Accepting the consequence because the cost to fix exceeds the benefit is ____.",
+        "context": "Organizations choose among treatment strategies based on cost and tolerance.",
+        "hint": "Apply the principle that most directly satisfies the requirement described.",
+        "explanation": "Risk = likelihood x impact; transference shifts it (e.g., insurance); mitigation reduces it with controls; acceptance tolerates it when remediation cost exceeds benefit. Threat and vulnerability are inputs, not treatments."
+      },
+      "es": {
+        "title": "Completa cada enunciado sobre el tratamiento del riesgo",
+        "prompt": "Completa cada enunciado sobre el tratamiento del riesgo. Selecciona el término correcto del banco y usa cada palabra una sola vez.\n1. ____ es la posibilidad de que ocurra algo adverso, expresada como probabilidad por impacto.\n2. Trasladar el riesgo a otra parte, por ejemplo mediante un seguro, es ____.\n3. Implementar un control para reducir el impacto es ____.\n4. Asumir la consecuencia porque el costo de corregir supera el beneficio es ____.",
+        "context": "Las organizaciones eligen entre estrategias de tratamiento según el costo y la tolerancia al riesgo.",
+        "hint": "Aplica el principio que satisfaga de forma más directa el requisito descrito.",
+        "explanation": "Riesgo = probabilidad x impacto; la transferencia (transference) lo traslada (p. ej., un seguro); la mitigación (mitigation) lo reduce mediante controles; la aceptación (acceptance) lo tolera cuando el costo de remediación supera el beneficio. Amenaza y vulnerabilidad son entradas del análisis, no tratamientos."
+      },
+      "tipo": "word-bank",
+      "bank": [
+        {
+          "id": "w1",
+          "text": "risk"
+        },
+        {
+          "id": "w2",
+          "text": "risk transference"
+        },
+        {
+          "id": "w3",
+          "text": "risk mitigation"
+        },
+        {
+          "id": "w4",
+          "text": "risk acceptance"
+        },
+        {
+          "id": "w5",
+          "text": "threat"
+        },
+        {
+          "id": "w6",
+          "text": "vulnerability"
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "label": "Possibility of loss",
+          "correctOptionId": "w1"
+        },
+        {
+          "id": "b2",
+          "label": "Shift risk to another",
+          "correctOptionId": "w2"
+        },
+        {
+          "id": "b3",
+          "label": "Lower impact with a control",
+          "correctOptionId": "w3"
+        },
+        {
+          "id": "b4",
+          "label": "Tolerate the cost",
+          "correctOptionId": "w4"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-013",
+      "sourceId": "pbq-5-013",
+      "dominio": "dominio-5",
+      "objetivo": "5.2",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Matching (5.2)",
+        "prompt": "Connect each risk management action to the risk response strategy it represents. Each strategy is used once.",
+        "context": "The risk committee decides how to handle identified risks.",
+        "hint": "Match each action to whether it shifts, reduces, ends, tolerates, or splits the risk.",
+        "explanation": "Insurance transfers risk, patching mitigates it, decommissioning avoids it, documenting-and-monitoring accepts it, and outsourcing shares it. Risk denial is not a valid strategy."
+      },
+      "es": {
+        "title": "Emparejamiento (5.2)",
+        "prompt": "Relaciona cada acción de gestión de riesgos con la estrategia de respuesta al riesgo que representa. Cada estrategia se usa una sola vez.",
+        "context": "El comité de riesgos decide cómo gestionar los riesgos identificados.",
+        "hint": "Asocia cada acción según si traslada, reduce, elimina, tolera o comparte el riesgo.",
+        "explanation": "El seguro transfiere el riesgo, la aplicación de parches lo mitiga, el retiro de servicio lo evita, documentar y monitorear lo acepta y la externalización lo comparte. La negación del riesgo no es una estrategia válida."
+      },
+      "tipo": "matching",
+      "options": [
+        {
+          "id": "t1",
+          "text": "Risk transfer"
+        },
+        {
+          "id": "t2",
+          "text": "Risk mitigation"
+        },
+        {
+          "id": "t3",
+          "text": "Risk avoidance"
+        },
+        {
+          "id": "t4",
+          "text": "Risk acceptance"
+        },
+        {
+          "id": "t5",
+          "text": "Risk sharing"
+        },
+        {
+          "id": "t6",
+          "text": "Risk denial"
+        }
+      ],
+      "rows": [
+        {
+          "id": "p1",
+          "label": "Buy cyber insurance to cover potential loss",
+          "correctOptionId": "t1"
+        },
+        {
+          "id": "p2",
+          "label": "Apply a patch to remove the underlying weakness",
+          "correctOptionId": "t2"
+        },
+        {
+          "id": "p3",
+          "label": "Decommission the risky service entirely",
+          "correctOptionId": "t3"
+        },
+        {
+          "id": "p4",
+          "label": "Document and monitor because the cost to fix exceeds the impact",
+          "correctOptionId": "t4"
+        },
+        {
+          "id": "p5",
+          "label": "Contract a third party to perform the function",
+          "correctOptionId": "t5"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-014",
+      "sourceId": "pbq-5-014",
+      "dominio": "dominio-5",
+      "objetivo": "5.3",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Matching (5.3)",
+        "prompt": "A procurement team is negotiating with a new cloud vendor that will process customer data. Match each agreement or document to the purpose it BEST serves. Each agreement is used once; three extra agreements are distractors.",
+        "context": "The exam distinguishes MOU, NDA, SLA, BAA, and DPA by their purpose and the law or obligation that creates them.",
+        "hint": "Match each purpose to the document built for it: a cooperative statement of intent, protection of confidential information, quantified performance commitments, the health-data contract, and the rules for a processor handling personal data on the controller's behalf.",
+        "explanation": "MOU = non-binding intent to cooperate; NDA = confidentiality of shared information; SLA = measurable service levels; BAA = the HIPAA contract required when a business associate handles PHI; DPA = the GDPR contract governing how a processor handles personal data for a controller. SOW, MSA, and MOA are real documents but do not match these five purposes."
+      },
+      "es": {
+        "title": "Emparejamiento (5.3)",
+        "prompt": "Un equipo de compras está negociando con un nuevo proveedor en la nube que procesará datos de clientes. Empareja cada acuerdo o documento con el propósito que MEJOR cumple. Cada acuerdo se usa una vez; tres acuerdos adicionales son distractores.",
+        "context": "El examen distingue entre MOU, NDA, SLA, BAA y DPA según su propósito y la ley u obligación que los origina.",
+        "hint": "Asocia cada propósito con el documento diseñado para ello: una declaración cooperativa de intención, protección de información confidencial, compromisos cuantificados de desempeño, el contrato de datos de salud y las reglas para un procesador que maneja datos personales por cuenta del responsable.",
+        "explanation": "MOU = intención no vinculante de cooperar; NDA = confidencialidad de la información compartida; SLA = niveles de servicio medibles; BAA = el contrato de HIPAA exigido cuando un asociado de negocio maneja PHI; DPA = el contrato de GDPR que rige cómo un procesador maneja datos personales para un responsable. SOW, MSA y MOA son documentos reales, pero no corresponden a estos cinco propósitos."
+      },
+      "tipo": "matching",
+      "options": [
+        {
+          "id": "t1",
+          "text": "MOU (Memorandum of Understanding)"
+        },
+        {
+          "id": "t2",
+          "text": "NDA (Non-disclosure Agreement)"
+        },
+        {
+          "id": "t3",
+          "text": "SLA (Service Level Agreement)"
+        },
+        {
+          "id": "t4",
+          "text": "BAA (Business Associate Agreement)"
+        },
+        {
+          "id": "t5",
+          "text": "DPA (Data Processing Agreement)"
+        },
+        {
+          "id": "x1",
+          "text": "SOW (Statement of Work)"
+        },
+        {
+          "id": "x2",
+          "text": "MSA (Master Service Agreement)"
+        },
+        {
+          "id": "x3",
+          "text": "MOA (Memorandum of Agreement)"
+        }
+      ],
+      "rows": [
+        {
+          "id": "p1",
+          "label": "States intent to cooperate between parties; generally non-binding",
+          "correctOptionId": "t1"
+        },
+        {
+          "id": "p2",
+          "label": "Prohibits disclosure of confidential information shared during the engagement",
+          "correctOptionId": "t2"
+        },
+        {
+          "id": "p3",
+          "label": "Defines measurable service levels such as uptime and response times",
+          "correctOptionId": "t3"
+        },
+        {
+          "id": "p4",
+          "label": "HIPAA-required contract between a covered entity and a business associate handling PHI",
+          "correctOptionId": "t4"
+        },
+        {
+          "id": "p5",
+          "label": "Governs how a processor may handle personal data on behalf of a controller (GDPR)",
+          "correctOptionId": "t5"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-015",
+      "sourceId": "pbq-5-015",
+      "dominio": "dominio-5",
+      "objetivo": "5.4",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "A data steward is documenting how each type of data must be handled",
+        "prompt": "A data steward is documenting how each type of data must be handled. Match each data example to its classification. Each classification is used once.",
+        "context": "The classification scheme drives encryption, retention, and access decisions.",
+        "hint": "Match each example to the regulation or sensitivity that governs it.",
+        "explanation": "Health records are PHI, card numbers are PCI, name+SSN is PII, a marketing brochure is public, and an internal salary sheet is confidential. Proprietary is a valid class but does not match these examples."
+      },
+      "es": {
+        "title": "Un data steward está documentando cómo debe manejarse cada tipo de dato",
+        "prompt": "Un data steward está documentando cómo debe manejarse cada tipo de dato. Empareja cada ejemplo de dato con su clasificación. Cada clasificación se usa una sola vez.",
+        "context": "El esquema de clasificación determina las decisiones de cifrado, retención y acceso.",
+        "hint": "Asocia cada ejemplo con la regulación o nivel de sensibilidad que lo rige.",
+        "explanation": "Los historiales médicos son PHI, los números de tarjeta son PCI, el nombre + SSN es PII, un folleto de marketing es público y una hoja interna de salarios es confidencial. 'Proprietary' es una clase válida, pero no corresponde a estos ejemplos."
+      },
+      "tipo": "matching",
+      "options": [
+        {
+          "id": "t1",
+          "text": "PHI"
+        },
+        {
+          "id": "t2",
+          "text": "PCI"
+        },
+        {
+          "id": "t3",
+          "text": "PII"
+        },
+        {
+          "id": "t4",
+          "text": "Public"
+        },
+        {
+          "id": "t5",
+          "text": "Confidential"
+        },
+        {
+          "id": "t6",
+          "text": "Proprietary"
+        }
+      ],
+      "rows": [
+        {
+          "id": "p1",
+          "label": "Customer health records",
+          "correctOptionId": "t1"
+        },
+        {
+          "id": "p2",
+          "label": "Primary account number (PAN) from a credit card",
+          "correctOptionId": "t2"
+        },
+        {
+          "id": "p3",
+          "label": "Name combined with Social Security number",
+          "correctOptionId": "t3"
+        },
+        {
+          "id": "p4",
+          "label": "Public marketing brochure",
+          "correctOptionId": "t4"
+        },
+        {
+          "id": "p5",
+          "label": "Internal salary spreadsheet",
+          "correctOptionId": "t5"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-016",
+      "sourceId": "pbq-5-016",
+      "dominio": "dominio-5",
+      "objetivo": "5.6",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "An organization is strengthening its security awareness program",
+        "prompt": "An organization is strengthening its security awareness program. Match EACH awareness-program activity to the outcome it is designed to support. Each activity is used once; three extra outcomes are distractors.",
+        "context": "The program combines campaigns that test employee behavior with training and reporting channels that support employees every day. Each activity is intended to produce a specific security outcome.",
+        "hint": "Think about what each activity is meant to achieve: testing and building detection habits, giving employees somewhere to send their suspicions, preparing specific groups for the attacks most likely to target them, protecting workspaces and portable storage, and helping people spot concerning behavior in themselves and coworkers. Match the activity to the outcome it serves.",
+        "explanation": "A simulated phishing campaign measures susceptibility and reinforces the habit of verifying before clicking (p1). Giving employees a straightforward way to report suspicious messages turns individual suspicions into early warnings the security team can investigate (p2). Privileged users are high-value targets, so role-based training is tailored to the attacks most likely to hit them (p3). Clean-desk and removable-media guidance keeps sensitive documents and portable storage from being exposed or lost (p4). Insider-threat awareness helps employees recognize risky, unexpected, or unintentional behavior by people with legitimate access (p5). Downtime targets, vendor approvals, and certificate renewals are continuity, third-party risk, and PKI tasks — not awareness outcomes (x1–x3)."
+      },
+      "es": {
+        "title": "Una organización está fortaleciendo su programa de concienciación de seguridad",
+        "prompt": "Una organización está fortaleciendo su programa de concienciación de seguridad. Empareja CADA actividad del programa de concienciación con el resultado que está diseñada para respaldar. Cada actividad se usa una vez; tres resultados adicionales son distractores.",
+        "context": "El programa combina campañas que ponen a prueba el comportamiento de los empleados con capacitación y canales de reporte que los apoyan cada día. Cada actividad busca producir un resultado específico de seguridad.",
+        "hint": "Piensa en lo que busca lograr cada actividad: probar y reforzar hábitos de detección, dar a los empleados un canal donde enviar sus sospechas, preparar a grupos específicos para los ataques con mayor probabilidad de dirigirlos, proteger los espacios de trabajo y los medios portátiles, y ayudar a las personas a detectar comportamientos preocupantes en sí mismas y en sus compañeros. Empareja la actividad con el resultado al que sirve.",
+        "explanation": "Una campaña simulada de phishing mide la susceptibilidad y refuerza el hábito de verificar antes de hacer clic (p1). Dar a los empleados una vía sencilla para reportar mensajes sospechosos convierte las sospechas individuales en alertas tempranas que el equipo de seguridad puede investigar (p2). Los usuarios privilegiados son objetivos de alto valor, por lo que la capacitación basada en roles se adapta a los ataques más probables contra ellos (p3). Las guías de escritorio limpio y medios extraíbles evitan que documentos sensibles y almacenamiento portátil queden expuestos o se pierdan (p4). La concienciación sobre amenazas internas (insider threat) ayuda a los empleados a reconocer comportamientos riesgosos, inesperados o involuntarios de personas con acceso legítimo (p5). Los objetivos de tiempo de inactividad, aprobaciones de proveedores y renovaciones de certificados son tareas de continuidad, riesgo de terceros y PKI, no resultados de concienciación (x1–x3)."
+      },
+      "tipo": "matching",
+      "options": [
+        {
+          "id": "t1",
+          "text": "Measures how many employees fall for realistic social-engineering lures and builds the habit of checking before clicking"
+        },
+        {
+          "id": "t2",
+          "text": "Gives employees a clear channel to forward suspected scams and the security team a chance to verify and warn others"
+        },
+        {
+          "id": "t3",
+          "text": "Reduces the chance that accounts with elevated access are compromised through targeted attacks"
+        },
+        {
+          "id": "t4",
+          "text": "Keeps sensitive documents and portable storage from being left where unauthorized people can see or take them"
+        },
+        {
+          "id": "t5",
+          "text": "Helps employees recognize risky, unexpected, or unintentional behavior that may indicate a threat from inside the organization"
+        },
+        {
+          "id": "x1",
+          "text": "Sets the maximum acceptable downtime for critical systems after an outage"
+        },
+        {
+          "id": "x2",
+          "text": "Determines which vendors are permitted to process regulated data"
+        },
+        {
+          "id": "x3",
+          "text": "Defines the schedule for renewing the organization's digital certificates"
+        }
+      ],
+      "rows": [
+        {
+          "id": "p1",
+          "label": "Running a simulated phishing campaign",
+          "correctOptionId": "t1"
+        },
+        {
+          "id": "p2",
+          "label": "Recognizing and reporting a suspicious message",
+          "correctOptionId": "t2"
+        },
+        {
+          "id": "p3",
+          "label": "Role-based training for privileged users",
+          "correctOptionId": "t3"
+        },
+        {
+          "id": "p4",
+          "label": "Clean-desk and removable-media guidance",
+          "correctOptionId": "t4"
+        },
+        {
+          "id": "p5",
+          "label": "Insider-threat awareness training",
+          "correctOptionId": "t5"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-017",
+      "sourceId": "pbq-5-801",
+      "dominio": "dominio-5",
+      "objetivo": "5.5",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Category Classification (5.5)",
+        "prompt": "Classify each activity by the type of audit or assessment it represents. Drag each item into the correct category; one category will remain empty.",
+        "context": "The organization tracks its assurance activities so stakeholders understand who performs them and what kind of evidence they produce. Some activities are performed internally, some by independent parties, and some are authorized simulations of real attacks.",
+        "hint": "Think about who performs the activity and what it produces: a team inside the organization reviewing its own controls, an outside party providing an independent opinion or regulatory examination, or an authorized attempt to break security controls. One bucket is not represented by any item.",
+        "explanation": "Internal audits are performed by the organization's own team — including self-assessments against internal checklists — and report to the audit committee (i1, i5). External audits are performed by independent parties: regulators, examiners, or third-party firms issuing attestation reports (i2, i3). Penetration testing is an authorized attack simulation that exploits weaknesses, including physical social-engineering tests of badge enforcement (i4, i6). Compliance reporting is submitting required status reports to regulators, which none of these activities is."
+      },
+      "es": {
+        "title": "Clasificación por categorías (5.5)",
+        "prompt": "Clasifica cada actividad según el tipo de auditoría o evaluación que representa. Arrastra cada elemento a la categoría correcta; una categoría quedará vacía.",
+        "context": "La organización realiza seguimiento de sus actividades de aseguramiento para que las partes interesadas entiendan quién las ejecuta y qué tipo de evidencia producen. Algunas actividades se ejecutan internamente, otras por partes independientes y otras son simulaciones autorizadas de ataques reales.",
+        "hint": "Piensa en quién ejecuta la actividad y qué produce: un equipo dentro de la organización que revisa sus propios controles, una parte externa que emite una opinión independiente o examen regulatorio, o un intento autorizado de vulnerar controles de seguridad. Un contenedor no corresponde a ningún elemento.",
+        "explanation": "Las auditorías internas las realiza el propio equipo de la organización —incluidas las autoevaluaciones frente a listas de verificación internas— y reportan al comité de auditoría (i1, i5). Las auditorías externas las realizan partes independientes: reguladores, examinadores o firmas externas que emiten informes de atestación (i2, i3). Las pruebas de penetración son simulaciones autorizadas de ataque que explotan debilidades, incluidas las pruebas físicas de ingeniería social sobre el control de credenciales de acceso (i4, i6). El reporte de cumplimiento consiste en enviar informes de estado obligatorios a los reguladores, lo cual no corresponde a ninguna de estas actividades."
+      },
+      "tipo": "sort",
+      "buckets": [
+        {
+          "id": "b1",
+          "label": "Internal audit"
+        },
+        {
+          "id": "b2",
+          "label": "External audit"
+        },
+        {
+          "id": "b3",
+          "label": "Penetration testing"
+        },
+        {
+          "id": "b4",
+          "label": "Compliance reporting"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "An in-house team reviews access-management controls and reports findings to the audit committee",
+          "correctBucketId": "b1"
+        },
+        {
+          "id": "i2",
+          "text": "A regulatory examiner inspects records to verify compliance with financial reporting requirements",
+          "correctBucketId": "b2"
+        },
+        {
+          "id": "i3",
+          "text": "An independent third-party firm tests controls and issues an attestation report",
+          "correctBucketId": "b2"
+        },
+        {
+          "id": "i4",
+          "text": "Authorized testers attempt to exploit weaknesses in a web application from an unknown-environment perspective",
+          "correctBucketId": "b3"
+        },
+        {
+          "id": "i5",
+          "text": "A business unit completes a self-assessment against an internal control checklist",
+          "correctBucketId": "b1"
+        },
+        {
+          "id": "i6",
+          "text": "Testers use physical social engineering to assess whether badge enforcement works",
+          "correctBucketId": "b3"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-018",
+      "sourceId": "pbq-5-017",
+      "dominio": "dominio-5",
+      "objetivo": "5.5",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Word Bank (5.5)",
+        "prompt": "A governance team is clarifying the language of audits and assessments. Complete each statement by placing the correct term in the blank. Click a word chip, then click the blank to assign it. Each word is used once; two extra words are distractors.\n\n1. ____ is a regulatory agency's formal review of an organization's records, processes, and controls.\n\n2. ____ is an independent party's signed statement that specified controls were in place and operating effectively.\n\n3. ____ is a structured review of security controls against a framework that identifies gaps and priorities.\n\n4. ____ is an authorized engagement that actively attempts to exploit discovered vulnerabilities.\n\n5. ____ is the phase of a penetration test that gathers information about a target without directly interacting with it.",
+        "context": "Click a word, then click the blank where it belongs. Two extra words are distractors.",
+        "hint": "Distinguish each activity by who performs it and what it produces: a formal examination by an outside party, a signed conclusion, a baseline comparison, active exploitation, and a passive observation phase.",
+        "explanation": "An audit is a formal, independent examination of records and controls, often by a regulator or third-party firm. An attestation is a signed declaration that specified controls were in place and operating effectively. An assessment measures controls against a framework to identify gaps and priorities. A penetration test actively exploits vulnerabilities to demonstrate real-world impact, and passive reconnaissance gathers information without interacting with the target. Compliance is the state of meeting requirements, and due diligence is pre-contract vendor vetting — neither describes these activities."
+      },
+      "es": {
+        "title": "Banco de palabras (5.5)",
+        "prompt": "Un equipo de gobernanza está aclarando la terminología de auditorías y evaluaciones. Completa cada enunciado colocando el término correcto en el espacio en blanco. Haz clic en una ficha de palabra y luego en el espacio en blanco para asignarla. Cada palabra se usa una vez; dos palabras adicionales son distractores.\n\n1. ____ es la revisión formal por parte de una agencia reguladora de los registros, procesos y controles de una organización.\n\n2. ____ es la declaración firmada de una parte independiente que confirma que los controles especificados estaban implementados y operando eficazmente.\n\n3. ____ es una revisión estructurada de los controles de seguridad frente a un marco de referencia que identifica brechas y prioridades.\n\n4. ____ es un ejercicio autorizado que intenta explotar activamente las vulnerabilidades descubiertas.\n\n5. ____ es la fase de una prueba de penetración que recopila información sobre un objetivo sin interactuar directamente con él.",
+        "context": "Haz clic en una palabra y luego en el espacio en blanco correspondiente. Dos palabras adicionales son distractores.",
+        "hint": "Distingue cada actividad según quién la ejecuta y qué produce: un examen formal por una parte externa, una conclusión firmada, una comparación contra una línea base, explotación activa y una fase de observación pasiva.",
+        "explanation": "Una auditoría (audit) es un examen formal e independiente de registros y controles, a menudo realizado por un regulador o una firma externa. Una atestación (attestation) es una declaración firmada de que los controles especificados estaban implementados y operando eficazmente. Una evaluación (assessment) mide los controles frente a un marco para identificar brechas y prioridades. Una prueba de penetración (penetration test) explota activamente vulnerabilidades para demostrar el impacto real, y el reconocimiento pasivo (passive reconnaissance) recopila información sin interactuar con el objetivo. Cumplimiento (compliance) es el estado de satisfacer requisitos, y Due Diligence es la verificación de proveedores previa al contrato; ninguno describe estas actividades."
+      },
+      "tipo": "word-bank",
+      "bank": [
+        {
+          "id": "w1",
+          "text": "Audit"
+        },
+        {
+          "id": "w2",
+          "text": "Attestation"
+        },
+        {
+          "id": "w3",
+          "text": "Assessment"
+        },
+        {
+          "id": "w4",
+          "text": "Penetration test"
+        },
+        {
+          "id": "w5",
+          "text": "Reconnaissance"
+        },
+        {
+          "id": "w6",
+          "text": "Compliance"
+        },
+        {
+          "id": "w7",
+          "text": "Due diligence"
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "label": "1. Regulator's formal review",
+          "correctOptionId": "w1"
+        },
+        {
+          "id": "b2",
+          "label": "2. Independent signed statement",
+          "correctOptionId": "w2"
+        },
+        {
+          "id": "b3",
+          "label": "3. Gap review against a framework",
+          "correctOptionId": "w3"
+        },
+        {
+          "id": "b4",
+          "label": "4. Active exploitation attempt",
+          "correctOptionId": "w4"
+        },
+        {
+          "id": "b5",
+          "label": "5. Passive information gathering",
+          "correctOptionId": "w5"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-019",
+      "sourceId": "ib-pbq15",
+      "dominio": "dominio-5",
+      "objetivo": "",
+      "tipo": "matching",
+      "origen": "interactive-bank",
+      "origenLabel": "Banco interactivo",
+      "en": {
+        "title": "Risk strategy",
+        "prompt": "Match each business action to the risk-handling strategy it represents.",
+        "context": "",
+        "hint": "",
+        "explanation": "Insurance = transfer · stop the activity = avoid · add controls = mitigate · knowingly do nothing = accept."
+      },
+      "es": {
+        "title": "Estrategia de riesgo",
+        "prompt": "Empareja cada acción empresarial con la estrategia de manejo de riesgos que representa.",
+        "context": "",
+        "hint": "",
+        "explanation": "Seguro = transferir (transfer) · detener la actividad = evitar (avoid) · agregar controles = mitigar (mitigate) · no hacer nada deliberadamente = aceptar (accept)."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "text": "Accept"
+        },
+        {
+          "id": "o2",
+          "text": "Avoid"
+        },
+        {
+          "id": "o3",
+          "text": "Transfer"
+        },
+        {
+          "id": "o4",
+          "text": "Mitigate"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "label": "Purchase cyber insurance",
+          "correctOptionId": "o3"
+        },
+        {
+          "id": "r2",
+          "label": "Discontinue a risky product feature",
+          "correctOptionId": "o2"
+        },
+        {
+          "id": "r3",
+          "label": "Deploy a WAF and patch the app",
+          "correctOptionId": "o4"
+        },
+        {
+          "id": "r4",
+          "label": "Document a low risk and take no action",
+          "correctOptionId": "o1"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-020",
+      "sourceId": "ib-pbq28",
+      "dominio": "dominio-5",
+      "objetivo": "",
+      "tipo": "matching",
+      "origen": "interactive-bank",
+      "origenLabel": "Banco interactivo",
+      "en": {
+        "title": "Vulnerability management lifecycle",
+        "prompt": "A security team is establishing a formal vulnerability management program. Assign the correct position (1 = first, 6 = last) to each phase of the vulnerability management lifecycle.\n\nKey constraints: you cannot scan what you have not inventoried; you cannot prioritize findings you have not discovered; you cannot verify what you have not yet remediated; the final report reflects verified outcomes.",
+        "context": "",
+        "hint": "",
+        "explanation": "Step 1 — Scope and asset inventory: you cannot manage risk for assets you do not know exist — shadow IT and forgotten servers are often the entry point for breaches. A complete and accurate asset inventory is the prerequisite for every subsequent step. | Step 2 — Scanning: authenticated scans (using credentials to inspect installed software, patch level, and configuration) find significantly more vulnerabilities than unauthenticated scans — both should be used where possible. | Step 3 — Prioritization: NOT every CVSS Critical finding is equally urgent — a CVSS 9.8 vulnerability on an isolated test server with no internet exposure may be lower priority than a CVSS 7.5 vulnerability on a public-facing payment server with active exploitation in the wild. Effective prioritization uses CVSS + asset criticality + threat intel on active exploitation (CISA KEV catalog). | Step 4 — Remediation: patches address root causes; compensating controls (network segmentation, WAF rules, access restrictions) reduce exposure when patching is not immediately feasible. Compensating controls must be documented and tracked until the root-cause patch is applied. | Step 5 — Verification: a patch applied incorrectly, a compensating control misconfigured, or a system that missed the patch deployment are common — verification confirms the fix actually worked before marking the finding closed. Closing findings without verification creates false assurance in the program. | Step 6 — Reporting LAST: the report should reflect verified outcomes, not preliminary scan findings. Reporting before verification means stakeholders see unresolved items as resolved, creating compliance and risk posture misrepresentation. The report also feeds back into the next cycle's scope definition (Step 1), making vulnerability management a continuous loop rather than a one-time project."
+      },
+      "es": {
+        "title": "Ciclo de vida de la gestión de vulnerabilidades",
+        "prompt": "Un equipo de seguridad está estableciendo un programa formal de gestión de vulnerabilidades. Asigna la posición correcta (1 = primero, 6 = último) a cada fase del ciclo de vida de gestión de vulnerabilidades.\n\nRestricciones clave: no puedes escanear lo que no has inventariado; no puedes priorizar hallazgos que no has descubierto; no puedes verificar lo que aún no has remediado; el informe final refleja resultados verificados.",
+        "context": "",
+        "hint": "",
+        "explanation": "Paso 1 — Alcance e inventario de activos: no puedes gestionar el riesgo de activos cuya existencia desconoces; el shadow IT y los servidores olvidados suelen ser el punto de entrada de las brechas. Un inventario completo y preciso de activos es el requisito previo para cada paso posterior. | Paso 2 — Escaneo: los escaneos autenticados (que usan credenciales para inspeccionar software instalado, nivel de parches y configuración) detectan significativamente más vulnerabilidades que los escaneos no autenticados; ambos deben usarse siempre que sea posible. | Paso 3 — Priorización: NO todo hallazgo con CVSS Crítico tiene la misma urgencia; una vulnerabilidad CVSS 9.8 en un servidor de pruebas aislado sin exposición a internet puede tener menor prioridad que una vulnerabilidad CVSS 7.5 en un servidor de pagos expuesto al público con explotación activa en curso. Una priorización eficaz combina CVSS + criticidad del activo + inteligencia de amenazas sobre explotación activa (catálogo CISA KEV). | Paso 4 — Remediación: los parches corrigen las causas raíz; los controles compensatorios (segmentación de red, reglas WAF, restricciones de acceso) reducen la exposición cuando no es viable aplicar parches de inmediato. Los controles compensatorios deben documentarse y monitorearse hasta que se aplique el parche definitivo. | Paso 5 — Verificación: es común que un parche se aplique de forma incorrecta, que un control compensatorio quede mal configurado o que un sistema no reciba el despliegue del parche; la verificación confirma que la corrección realmente funcionó antes de cerrar el hallazgo. Cerrar hallazgos sin verificación genera una falsa sensación de seguridad en el programa. | Paso 6 — Reporte AL FINAL: el informe debe reflejar resultados verificados, no hallazgos preliminares de escaneo. Reportar antes de verificar hace que las partes interesadas vean elementos sin resolver como resueltos, distorsionando el cumplimiento y la postura de riesgo. El informe también retroalimenta la definición del alcance del siguiente ciclo (Paso 1), convirtiendo la gestión de vulnerabilidades en un ciclo continuo y no en un proyecto único."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "text": "1"
+        },
+        {
+          "id": "o2",
+          "text": "2"
+        },
+        {
+          "id": "o3",
+          "text": "3"
+        },
+        {
+          "id": "o4",
+          "text": "4"
+        },
+        {
+          "id": "o5",
+          "text": "5"
+        },
+        {
+          "id": "o6",
+          "text": "6"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "label": "Define scope and build a complete asset inventory — identify all systems, applications, and network segments that fall within the vulnerability management program's coverage",
+          "correctOptionId": "o1"
+        },
+        {
+          "id": "r2",
+          "label": "Scan assets for vulnerabilities using authenticated and unauthenticated scanning tools against the defined scope",
+          "correctOptionId": "o2"
+        },
+        {
+          "id": "r3",
+          "label": "Prioritize discovered vulnerabilities using CVSS base scores, asset business criticality, threat intelligence on active exploitation, and compensating control context",
+          "correctOptionId": "o3"
+        },
+        {
+          "id": "r4",
+          "label": "Remediate vulnerabilities in priority order: apply patches, harden configurations, or implement compensating controls where patching is not immediately feasible",
+          "correctOptionId": "o4"
+        },
+        {
+          "id": "r5",
+          "label": "Verify remediation success: perform targeted rescans or manual validation on each remediated finding to confirm the vulnerability no longer exists or that the compensating control is effective",
+          "correctOptionId": "o5"
+        },
+        {
+          "id": "r6",
+          "label": "Report findings, remediation status, and residual risk to stakeholders — including risk owners, management, and compliance teams — to close the cycle and inform the next scan scope",
+          "correctOptionId": "o6"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-021",
+      "sourceId": "ib-pbq29",
+      "dominio": "dominio-5",
+      "objetivo": "",
+      "tipo": "matching",
+      "origen": "interactive-bank",
+      "origenLabel": "Banco interactivo",
+      "en": {
+        "title": "Continuity metrics",
+        "prompt": "A business continuity planner is documenting recovery targets for the order-processing system. Match each metric to what it measures.",
+        "context": "",
+        "hint": "",
+        "explanation": "RTO looks FORWARD from the outage — how long until we are running again. RPO looks BACKWARD — how much data can we afford to lose, which directly sets backup frequency (a 4-hour RPO requires backups at least every 4 hours). WRT is the often-forgotten gap AFTER technical restoration: reconciling manual records and clearing backlog; RTO + WRT = Maximum Tolerable Downtime. MTTR measures repair speed and MTBF measures reliability between failures — both are hardware/service metrics, not recovery targets. SLE (asset value x exposure factor) is the loss from one event; multiply by ARO to get ALE, the annualized figure."
+      },
+      "es": {
+        "title": "Métricas de continuidad",
+        "prompt": "Un planificador de continuidad del negocio está documentando los objetivos de recuperación para el sistema de procesamiento de pedidos. Empareja cada métrica con lo que mide.",
+        "context": "",
+        "hint": "",
+        "explanation": "El RTO mira hacia ADELANTE desde la interrupción: cuánto tiempo pasa hasta volver a operar. El RPO mira hacia ATRÁS: cuántos datos podemos permitirnos perder, lo que determina directamente la frecuencia de copias de seguridad (un RPO de 4 horas exige respaldos al menos cada 4 horas). El WRT es la brecha frecuentemente olvidada DESPUÉS de la restauración técnica: conciliar registros manuales y procesar la cola acumulada; RTO + WRT = Maximum Tolerable Downtime. El MTTR mide la velocidad de reparación y el MTBF mide la confiabilidad entre fallos; ambos son métricas de hardware o servicio, no objetivos de recuperación. SLE (asset value x exposure factor) es la pérdida de un solo evento; multiplícala por ARO para obtener ALE, la cifra anualizada."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "text": "RTO"
+        },
+        {
+          "id": "o2",
+          "text": "RPO"
+        },
+        {
+          "id": "o3",
+          "text": "WRT"
+        },
+        {
+          "id": "o4",
+          "text": "MTTR"
+        },
+        {
+          "id": "o5",
+          "text": "MTBF"
+        },
+        {
+          "id": "o6",
+          "text": "SLE"
+        },
+        {
+          "id": "o7",
+          "text": "ALE"
+        },
+        {
+          "id": "o8",
+          "text": "ARO"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "label": "The maximum acceptable time to restore a system to service after an outage",
+          "correctOptionId": "o1"
+        },
+        {
+          "id": "r2",
+          "label": "The maximum acceptable amount of data loss, measured backward from the moment of failure",
+          "correctOptionId": "o2"
+        },
+        {
+          "id": "r3",
+          "label": "The additional time needed after technical restoration to reconcile data and clear backlog before normal business resumes",
+          "correctOptionId": "o3"
+        },
+        {
+          "id": "r4",
+          "label": "The average time required to repair a failed component and return it to service",
+          "correctOptionId": "o4"
+        },
+        {
+          "id": "r5",
+          "label": "The average time a repairable system operates between failures",
+          "correctOptionId": "o5"
+        },
+        {
+          "id": "r6",
+          "label": "The expected monetary loss from a single occurrence of a risk event",
+          "correctOptionId": "o6"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-022",
+      "sourceId": "ib-pbq30",
+      "dominio": "dominio-5",
+      "objetivo": "",
+      "tipo": "matching",
+      "origen": "interactive-bank",
+      "origenLabel": "Banco interactivo",
+      "en": {
+        "title": "Agreement types",
+        "prompt": "A vendor manager is assembling the contract file for a new managed service provider. Match each document to its purpose.",
+        "context": "",
+        "hint": "",
+        "explanation": "The exam tests the binding-versus-non-binding distinction hardest. An MOU expresses intent and is generally NOT enforceable — an MOA is its more definite cousin that does create obligations. The MSA is signed once and sets the legal framework; each individual project then rides on a SOW or Work Order rather than renegotiating the master terms. An SLA is where availability and response commitments live along with the remedy when they are breached, which is why SLA remedies must be negotiated BEFORE an incident, not after. An NDA protects confidentiality and typically survives termination of the engagement."
+      },
+      "es": {
+        "title": "Tipos de acuerdos",
+        "prompt": "Un gestor de proveedores está integrando el expediente contractual para un nuevo proveedor de servicios gestionados (MSP). Empareja cada documento con su propósito.",
+        "context": "",
+        "hint": "",
+        "explanation": "El examen evalúa con mayor énfasis la distinción entre vinculante y no vinculante. Un MOU expresa intención y por lo general NO es exigible legalmente; un MOA es su equivalente más definido que sí crea obligaciones. El MSA se firma una sola vez y establece el marco legal; luego cada proyecto individual se apoya en un SOW o Work Order en lugar de renegociar los términos maestros. Un SLA es donde se estipulan los compromisos de disponibilidad y respuesta junto con la compensación cuando se incumplen, razón por la cual los remedios del SLA deben negociarse ANTES de un incidente, no después. Un NDA protege la confidencialidad y normalmente sobrevive a la terminación del contrato."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "text": "SLA"
+        },
+        {
+          "id": "o2",
+          "text": "MOU"
+        },
+        {
+          "id": "o3",
+          "text": "MSA"
+        },
+        {
+          "id": "o4",
+          "text": "SOW / WO"
+        },
+        {
+          "id": "o5",
+          "text": "NDA"
+        },
+        {
+          "id": "o6",
+          "text": "BPA"
+        },
+        {
+          "id": "o7",
+          "text": "MOA"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "label": "Defines measurable service commitments such as 99.9% uptime, along with remedies like service credits when they are missed",
+          "correctOptionId": "o1"
+        },
+        {
+          "id": "r2",
+          "label": "A non-binding statement of intent describing how two parties plan to cooperate, with no enforceable obligations",
+          "correctOptionId": "o2"
+        },
+        {
+          "id": "r3",
+          "label": "The overarching contract establishing legal terms, liability, and payment conditions governing all future work between the parties",
+          "correctOptionId": "o3"
+        },
+        {
+          "id": "r4",
+          "label": "Authorizes and scopes one specific piece of work — deliverables, hours, and price — under the terms of an existing master contract",
+          "correctOptionId": "o4"
+        },
+        {
+          "id": "r5",
+          "label": "Legally binds the parties to protect confidential information disclosed during the engagement",
+          "correctOptionId": "o5"
+        },
+        {
+          "id": "r6",
+          "label": "Governs the terms of an ongoing business partnership, including each partner’s responsibilities and profit sharing",
+          "correctOptionId": "o6"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-023",
+      "sourceId": "ib-pbq31",
+      "dominio": "dominio-5",
+      "objetivo": "",
+      "tipo": "matching",
+      "origen": "interactive-bank",
+      "origenLabel": "Banco interactivo",
+      "en": {
+        "title": "Data governance roles",
+        "prompt": "A privacy program is assigning accountability for a customer database. Match each responsibility to the correct role.",
+        "context": "",
+        "hint": "",
+        "explanation": "Accountability versus implementation is the core distinction: the OWNER decides classification and access and cannot delegate accountability, while the CUSTODIAN (usually IT) implements those decisions technically. The STEWARD sits between them, governing data quality and appropriate use within a business domain. The GDPR pair is a favorite exam trap — the CONTROLLER decides why and how data is processed and carries primary legal responsibility, while the PROCESSOR acts only on the controller’s documented instructions. A cloud provider hosting your customer data is typically a processor; you remain the controller. The DPO is an independent oversight role, not the decision-maker for individual access requests."
+      },
+      "es": {
+        "title": "Roles de gobernanza de datos",
+        "prompt": "Un programa de privacidad está asignando responsabilidades para una base de datos de clientes. Empareja cada responsabilidad con el rol correcto.",
+        "context": "",
+        "hint": "",
+        "explanation": "La distinción central es responsabilidad frente a implementación: el Data Owner decide la clasificación y el acceso y no puede delegar la rendición de cuentas, mientras que el Data Custodian (generalmente TI) implementa técnicamente esas decisiones. El Data Steward se sitúa entre ambos, gobernando la calidad de los datos y su uso adecuado dentro de un dominio de negocio. El par del GDPR es una trampa clásica de examen: el Controller decide por qué y cómo se procesan los datos y asume la responsabilidad legal primaria, mientras que el Processor actúa únicamente siguiendo las instrucciones documentadas del Controller. Un proveedor en la nube que aloja tus datos de clientes suele ser un Processor; tú sigues siendo el Controller. El DPO es un rol de supervisión independiente, no quien decide sobre solicitudes individuales de acceso."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "text": "Data owner"
+        },
+        {
+          "id": "o2",
+          "text": "Data custodian"
+        },
+        {
+          "id": "o3",
+          "text": "Data steward"
+        },
+        {
+          "id": "o4",
+          "text": "Data controller"
+        },
+        {
+          "id": "o5",
+          "text": "Data processor"
+        },
+        {
+          "id": "o6",
+          "text": "DPO"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "label": "The senior business official accountable for the data, who sets its classification and approves access",
+          "correctOptionId": "o1"
+        },
+        {
+          "id": "r2",
+          "label": "The technical role that implements storage, backup, encryption, and access enforcement as directed",
+          "correctOptionId": "o2"
+        },
+        {
+          "id": "r3",
+          "label": "Manages data quality, definitions, and appropriate use within a business domain",
+          "correctOptionId": "o3"
+        },
+        {
+          "id": "r4",
+          "label": "Under GDPR, the entity that determines the purposes and means of processing personal data",
+          "correctOptionId": "o4"
+        },
+        {
+          "id": "r5",
+          "label": "Under GDPR, the entity that processes personal data on behalf of another party, following its instructions",
+          "correctOptionId": "o5"
+        },
+        {
+          "id": "r6",
+          "label": "Oversees the privacy program and serves as the contact point for regulators and data subjects",
+          "correctOptionId": "o6"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-024",
+      "sourceId": "pbq_mix_03",
+      "dominio": "dominio-5",
+      "objetivo": "",
+      "tipo": "multi-step",
+      "origen": "advanced-labs",
+      "origenLabel": "Escenarios avanzados",
+      "en": {
+        "title": "Risk Register Prioritization and Treatment",
+        "prompt": "Analyze the scenario below and answer every step.",
+        "context": "Six risks identified in the annual security risk assessment. Risk Score = Likelihood x Impact (1–5 scale).\n\n  R1: Unpatched EOL ERP system with known exploitable CVEs. Processes payroll/AP for 2,000 staff.\n      Likelihood: 4 | Impact: 4 | Control: Annual vuln scan only; patches deferred\n\n  R2: Ransomware encrypts all production servers and backup copies; 5-7 day recovery from offline tapes.\n      Likelihood: 3 | Impact: 5 | Control: Weekly offline tape backups; EDR on endpoints only; no network segmentation\n\n  R3: Volumetric DDoS makes corporate website/customer portal unavailable 4-8 hours.\n      Likelihood: 3 | Impact: 3 | Control: Web server rate limiting (interim while DDoS mitigation service is being procured)\n\n  R4: APT compromises executive email accounts; gains M&A strategy, board comms, MNPI.\n      Likelihood: 2 | Impact: 5 | Control: Standard email filtering; no executive-specific controls\n\n  R5: Credential stuffing on low-criticality collaboration tools lacking SSO; exposes internal project data.\n      Likelihood: 3 | Impact: 2 | Control: AD password complexity policy; collaboration tools use separate local credentials\n\n  R6: Physical flooding of primary data center (FEMA flood zone) destroys all on-prem hardware.\n      Likelihood: 1 | Impact: 5 | Control: Daily offsite cloud backup (AWS S3 Glacier); no secondary DC",
+        "hint": "",
+        "explanation": "Review each step's explanation for the architectural and operational reasoning."
+      },
+      "es": {
+        "title": "Priorización y tratamiento del registro de riesgos",
+        "prompt": "Analiza el siguiente escenario y responde cada paso.",
+        "context": "Seis riesgos identificados en la evaluación anual de riesgos de seguridad. Risk Score = Likelihood x Impact (escala 1–5).\n\n  R1: Sistema ERP EOL sin parches con CVEs explotables conocidas. Procesa nómina y cuentas por pagar de 2,000 empleados.\n      Likelihood: 4 | Impact: 4 | Control: Solo escaneo anual de vulnerabilidades; parches diferidos\n\n  R2: Ransomware cifra todos los servidores de producción y copias de respaldo; recuperación de 5 a 7 días desde cintas fuera de línea.\n      Likelihood: 3 | Impact: 5 | Control: Respaldos semanales en cinta fuera de línea; EDR solo en endpoints; sin segmentación de red\n\n  R3: DDoS volumétrico deja inaccesible el sitio web corporativo y el portal de clientes durante 4 a 8 horas.\n      Likelihood: 3 | Impact: 3 | Control: Limitación de tasa en el servidor web (medida provisional mientras se adquiere un servicio de mitigación DDoS)\n\n  R4: Un APT compromete cuentas de correo ejecutivo; obtiene estrategia de M&A, comunicaciones de la junta directiva y MNPI.\n      Likelihood: 2 | Impact: 5 | Control: Filtrado de correo estándar; sin controles específicos para ejecutivos\n\n  R5: Credential stuffing en herramientas de colaboración de baja criticidad sin SSO; expone datos internos de proyectos.\n      Likelihood: 3 | Impact: 2 | Control: Política de complejidad de contraseñas en AD; las herramientas de colaboración usan credenciales locales separadas\n\n  R6: Inundación física del centro de datos principal (zona inundable FEMA) destruye todo el hardware on-prem.\n      Likelihood: 1 | Impact: 5 | Control: Respaldo diario en la nube fuera del sitio (AWS S3 Glacier); sin centro de datos secundario",
+        "hint": "",
+        "explanation": "Revisa la explicación de cada paso para consultar el razonamiento arquitectónico y operativo."
+      },
+      "steps": [
+        {
+          "id": "q1",
+          "tipo": "choice",
+          "prompt": "Using Risk Score = Likelihood x Impact, which sequence correctly ranks the six risks from HIGHEST to LOWEST?",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "A",
+              "text": "R1 (16) > R2 (15) > R4 (10) > R3 (9) > R5 (6) > R6 (5)",
+              "rationale": ""
+            },
+            {
+              "id": "B",
+              "text": "R1 (16) > R2 (15) > R3 (9) > R4 (10) > R5 (6) > R6 (5)",
+              "rationale": ""
+            },
+            {
+              "id": "C",
+              "text": "R2 (15) > R4 (10) > R6 (5) > R1 (16) > R3 (9) > R5 (6)",
+              "rationale": ""
+            },
+            {
+              "id": "D",
+              "text": "R1 (16) > R2 (15) > R4 (10) > R5 (6) > R3 (9) > R6 (5)",
+              "rationale": ""
+            },
+            {
+              "id": "E",
+              "text": "R6 (5) > R5 (6) > R3 (9) > R4 (10) > R2 (15) > R1 (16)",
+              "rationale": ""
+            }
+          ],
+          "correctOptionIds": [
+            "A"
+          ],
+          "explanation": "A is correct: R1: 4×4=16 | R2: 3×5=15 | R3: 3×3=9 | R4: 2×5=10 | R5: 3×2=6 | R6: 1×5=5. Ranked: R1>R2>R4>R3>R5>R6. | The key trap is R4 vs R3: R4 scores 10 (2×5) and ranks ABOVE R3 which scores 9 (3×3), even though R3 has higher likelihood. Candidates who sort by likelihood alone choose B (placing R3 before R4) — but 3×3=9 is mathematically less than 2×5=10. A low-probability catastrophic event (APT gaining MNPI with irreversible espionage impact) represents more total expected risk than a moderate-probability moderate-impact event (DDoS with bounded availability impact). Risk scoring exists precisely to prevent this intuitive error — humans overweight likelihood and underweight catastrophic tail-risk impacts. | C: Sorts by impact alone (all Impact=5 risks first) — ignores likelihood. | D: Inverts R5 and R3 (R5 scores 6, R3 scores 9 — R3 must rank above R5). | E: Reversed."
+        },
+        {
+          "id": "q2",
+          "tipo": "choice",
+          "prompt": "R1 (unpatched EOL ERP, score 16) is the highest-priority risk. Which treatment is MOST appropriate as the PRIMARY response?",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "A",
+              "text": "Accept — the ERP's business criticality and 2-hour downtime limit makes remediation too disruptive; document and accept with management sign-off",
+              "rationale": ""
+            },
+            {
+              "id": "B",
+              "text": "Avoid — decommission the ERP system immediately to eliminate the vulnerability",
+              "rationale": ""
+            },
+            {
+              "id": "C",
+              "text": "Mitigate — schedule a patching window, deploy WAF and network-layer compensating controls during the patch cycle, and implement continuous vulnerability monitoring",
+              "rationale": ""
+            },
+            {
+              "id": "D",
+              "text": "Transfer — purchase a cyber insurance policy covering ERP system compromise to shift the financial liability",
+              "rationale": ""
+            },
+            {
+              "id": "E",
+              "text": "Accept with conditions — place the system behind a VPN and revisit patching in the next annual budget cycle",
+              "rationale": ""
+            }
+          ],
+          "correctOptionIds": [
+            "C"
+          ],
+          "explanation": "C is correct: A score of 16/25 cannot be accepted without exhausting mitigation options first. Mitigation steps: (1) schedule an emergency patch window during a low-traffic period even if limited to 2 hours; (2) deploy network segmentation and WAF as compensating controls during the patch cycle to reduce exploitability; (3) implement continuous vulnerability scanning for the ERP subnet; (4) engage the vendor for an emergency patch or workaround. The 2-hour downtime constraint is an operational challenge, not a justification for leaving a known-exploitable payroll system unpatched. For a financial services firm, accepting unpatched known vulnerabilities may also violate regulatory requirements (NYDFS 23 NYCRR 500, GLBA Safeguards Rule). | A: Accepting a score-16 risk without first exhausting mitigation is not defensible. | B: Decommissioning is theoretically clean but not feasible if the system processes payroll for 2,000 employees with no identified replacement. Avoid requires eliminating the activity — here payroll cannot be eliminated. | D: Insurance covers financial impact but does not remediate the vulnerability. A known-exploitable system may also void insurance coverage. | E: VPN restricts network access but does not remediate the exploitable vulnerability; deferring 12 months is unacceptable for a score-16 risk."
+        },
+        {
+          "id": "q3",
+          "tipo": "choice",
+          "prompt": "Strong technical mitigations for R2 (ransomware) are now in place: server-side EDR, network segmentation, and daily immutable offline backups. Residual risk remains because ransomware TTPs evolve faster than defenses. Which treatment is MOST appropriate for the RESIDUAL risk?",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "A",
+              "text": "Accept — no controls can eliminate ransomware risk entirely; board acknowledges the residual risk in writing",
+              "rationale": ""
+            },
+            {
+              "id": "B",
+              "text": "Mitigate further — add application allowlisting, PAM, and zero trust segmentation to continue reducing the score",
+              "rationale": ""
+            },
+            {
+              "id": "C",
+              "text": "Transfer — obtain cyber insurance covering ransomware payment, business interruption, and IR expenses to shift the financial impact of the residual risk",
+              "rationale": ""
+            },
+            {
+              "id": "D",
+              "text": "Avoid — prohibit all email attachments and external USB connections to eliminate ransomware delivery vectors",
+              "rationale": ""
+            },
+            {
+              "id": "E",
+              "text": "Accept with compensating controls — add monitoring and require CISO approval before any ransom payment decision",
+              "rationale": ""
+            }
+          ],
+          "correctOptionIds": [
+            "C"
+          ],
+          "explanation": "C is correct: Transfer via cyber insurance is the most appropriate treatment for residual ransomware risk after strong technical mitigations. Risk transfer is designed for scenarios where: (1) the risk cannot be fully eliminated (ransomware TTPs evolve faster than defenses — even the best-defended organizations get hit); (2) the financial impact is catastrophic (R2 Impact=5: full rebuild, 5-7 day outage, potential ransom payment, regulatory notification costs); (3) all cost-effective mitigations are already in place. The model: mitigate what you can, transfer what remains at reasonable cost. | A: Accepting a catastrophic-impact residual risk without financial protection is irresponsible for a financial services firm. Acceptance is appropriate for LOW-score residual risks, not Impact=5. | B: Additional technical controls will reduce likelihood further, but Impact remains 5 regardless — ransomware always has catastrophic potential if any attack succeeds. At some point marginal mitigation investment has diminishing returns vs. the cost-effective residual transfer. | D: Prohibiting email attachments would cause severe business disruption — not a viable business decision. | E: CISO approval for ransom payment is governance, not risk treatment. The financial exposure is not addressed by an approval workflow."
+        },
+        {
+          "id": "q4",
+          "tipo": "choice",
+          "prompt": "One of the six risks has a COMPENSATING control listed rather than a primary control. Which risk is it, and what identifies the control as compensating?",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "A",
+              "text": "R1 — Annual vulnerability scanning is compensating because continuous monitoring would be the primary control",
+              "rationale": ""
+            },
+            {
+              "id": "B",
+              "text": "R2 — Offline tape backups are compensating because real-time replication to a secondary site is the primary control",
+              "rationale": ""
+            },
+            {
+              "id": "C",
+              "text": "R3 — Web server rate limiting is compensating: explicitly deployed as an interim measure while the primary control (dedicated DDoS mitigation service) is being procured",
+              "rationale": ""
+            },
+            {
+              "id": "D",
+              "text": "R4 — Standard email filtering is compensating because executive-specific DMARC enforcement would be the primary control",
+              "rationale": ""
+            },
+            {
+              "id": "E",
+              "text": "R6 — Offsite cloud backup is compensating because a geographically redundant secondary DC would be the primary control for physical DR",
+              "rationale": ""
+            }
+          ],
+          "correctOptionIds": [
+            "C"
+          ],
+          "explanation": "C is correct: R3's web server rate limiting meets the precise definition of a compensating control — it is deployed IN PLACE OF the primary control (dedicated DDoS mitigation service) because the primary cannot yet be implemented (procurement is pending), and it provides only partial protection until the primary control is available. Three defining characteristics are met: (1) labeled as \"interim measure\" — temporary, not permanent; (2) substitutes for a specific identified primary control (DDoS mitigation service contract); (3) provides only partial protection — rate limiting blocks simple single-source attacks but cannot absorb large volumetric distributed attacks. The register text itself signals its compensating nature: \"deployed as interim measure while dedicated DDoS mitigation service contract is finalized.\" | A: Annual vuln scanning for R1 is a detective/assessment control with a gap (no continuous monitoring), but it is not labeled as compensating and does not substitute for a specific identified primary control. | B: Offline tape backups for R2 are a primary recovery control — they are not substituting for a different primary control. | D: Standard email filtering for R4 is an existing primary control with gaps — not designated as interim or as a substitute. | E: Offsite cloud backup for R6 is a primary DR control; the absence of a secondary DC is a gap, not a compensating control arrangement."
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-025",
+      "sourceId": "pbq_mix_04",
+      "dominio": "dominio-5",
+      "objetivo": "",
+      "tipo": "multi-step",
+      "origen": "advanced-labs",
+      "origenLabel": "Escenarios avanzados",
+      "en": {
+        "title": "Data Classification and Handling Controls",
+        "prompt": "Analyze the scenario below and answer every step.",
+        "context": "A data governance team reviews six data types from an enterprise data inventory.\n\nClassification Taxonomy:\n  Public:       Approved for unrestricted external distribution. No harm if disclosed.\n  Internal:     For internal use only. Limited impact if disclosed.\n  Confidential: Sensitive business or personal data. Significant harm if disclosed.\n  Restricted:   Highest sensitivity. Severe or irreversible harm if disclosed. Regulatory/legal obligations govern access.\n  Restricted (Critical Infra): Air-gapped storage; MFA for all access; full audit logging; need-to-know enforced by policy.\n\nData Types:\n  A: Employee salary, bonus, and compensation data (individual-level figures for all 2,000 employees)\n  B: Approved press releases and marketing materials published on the company's public website\n  C: Customer PII including full names, addresses, dates of birth, and Social Security Numbers (SSNs)\n  D: Internal meeting notes from a weekly project status meeting (5 developers; topics: sprint velocity, blockers, resource requests)\n  E: Source code for the organization's proprietary trading algorithm — primary competitive advantage\n  F: Access credentials (username, PIN, certificate) for a nuclear power plant's ICS safety shutdown relay",
+        "hint": "",
+        "explanation": "Review each step's explanation for the architectural and operational reasoning."
+      },
+      "es": {
+        "title": "Clasificación de datos y controles de manejo",
+        "prompt": "Analiza el siguiente escenario y responde cada paso.",
+        "context": "Un equipo de gobernanza de datos revisa seis tipos de datos de un inventario empresarial.\n\nTaxonomía de clasificación:\n  Public:       Aprobado para distribución externa sin restricciones. Sin daño si se divulga.\n  Internal:     Solo para uso interno. Impacto limitado si se divulga.\n  Confidential: Datos empresariales o personales sensibles. Daño significativo si se divulgan.\n  Restricted:   Máxima sensibilidad. Daño grave o irreversible si se divulga. Obligaciones legales o regulatorias rigen el acceso.\n  Restricted (Critical Infra): Almacenamiento aislado (air-gapped); MFA para todo acceso; registro de auditoría completo; necesidad de saber (need-to-know) aplicada por política.\n\nTipos de datos:\n  A: Datos de salario, bonos y compensación de empleados (cifras individuales de los 2,000 empleados)\n  B: Comunicados de prensa aprobados y materiales de marketing publicados en el sitio web público de la empresa\n  C: PII de clientes que incluye nombres completos, direcciones, fechas de nacimiento y números de Seguro Social (SSN)\n  D: Notas internas de una reunión semanal de estado de proyecto (5 desarrolladores; temas: velocidad del sprint, bloqueos, solicitudes de recursos)\n  E: Código fuente del algoritmo propietario de negociación de la organización — principal ventaja competitiva\n  F: Credenciales de acceso (usuario, PIN, certificado) para el relé de apagado de seguridad ICS de una central nuclear",
+        "hint": "",
+        "explanation": "Revisa la explicación de cada paso para consultar el razonamiento arquitectónico y operativo."
+      },
+      "steps": [
+        {
+          "id": "q1",
+          "tipo": "choice",
+          "prompt": "Which TWO data types are correctly classified as RESTRICTED — the highest sensitivity tier? (Select TWO)",
+          "selectCount": 2,
+          "options": [
+            {
+              "id": "A",
+              "text": "A — Employee salary and compensation data",
+              "rationale": ""
+            },
+            {
+              "id": "B",
+              "text": "B — Approved press releases",
+              "rationale": ""
+            },
+            {
+              "id": "C",
+              "text": "C — Customer PII including SSNs",
+              "rationale": ""
+            },
+            {
+              "id": "D",
+              "text": "D — Internal project meeting notes",
+              "rationale": ""
+            },
+            {
+              "id": "E",
+              "text": "E — Proprietary trading algorithm source code",
+              "rationale": ""
+            },
+            {
+              "id": "F",
+              "text": "F — Nuclear ICS safety shutdown relay credentials",
+              "rationale": ""
+            }
+          ],
+          "correctOptionIds": [
+            "C",
+            "F"
+          ],
+          "explanation": "C is correct (Restricted): Customer SSNs meet the Restricted threshold because: (1) SSNs are specifically identified as sensitive personal information in federal law (Privacy Act, GLBA, FTC Safeguards Rule) and every state breach notification statute — unauthorized disclosure triggers mandatory breach notification; (2) SSNs cannot be changed once disclosed — exposure causes irreversible, long-term harm (identity theft, credit fraud, tax fraud for the victim's lifetime); (3) financial services firms are subject to GLBA, CCPA, and state financial privacy laws mandating Restricted-equivalent handling with encryption in transit and at rest plus access controls. | F is correct (Restricted — Critical Infrastructure): Nuclear ICS credentials are the most sensitive category — compromise directly enables manipulation of physical safety systems at a nuclear facility. Consequences include facility shutdown, radiation release, or catastrophic failure — irreversible, life-safety impacts affecting populations beyond the organization. NRC regulations and NERC CIP mandate the highest available classification for cyber assets that could adversely impact nuclear safety. | A (Salary — Confidential, not Restricted): Individual compensation data requires Confidential handling (encryption at rest, access controls) but does not reach Restricted because the harm of disclosure is significant but not catastrophic or irreversible at the organizational level. | E (Source code — Confidential, not Restricted): A trade secret requiring strong protection but not Restricted because: harm is competitive and financial (not safety-critical or irreversible to individuals); legal remedies exist (trade secret misappropriation); source code cannot cause physical harm."
+        },
+        {
+          "id": "q2",
+          "tipo": "choice",
+          "prompt": "Which data type is most commonly OVER-classified — assigned a HIGHER level than its actual sensitivity warrants?",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "A",
+              "text": "A — Employee salary data",
+              "rationale": ""
+            },
+            {
+              "id": "B",
+              "text": "B — Approved press releases",
+              "rationale": ""
+            },
+            {
+              "id": "C",
+              "text": "C — Customer PII including SSNs",
+              "rationale": ""
+            },
+            {
+              "id": "D",
+              "text": "D — Internal project meeting notes",
+              "rationale": ""
+            },
+            {
+              "id": "E",
+              "text": "E — Proprietary trading algorithm source code",
+              "rationale": ""
+            },
+            {
+              "id": "F",
+              "text": "F — Nuclear ICS credentials",
+              "rationale": ""
+            }
+          ],
+          "correctOptionIds": [
+            "D"
+          ],
+          "explanation": "D is correct: Internal project meeting notes (sprint velocity, blockers, resource requests from a dev team) are routinely over-classified as Confidential when the correct level is Internal. Why analysts over-classify: (1) the word \"internal\" in the classification name feels inadequate for \"real business documents\"; (2) meeting notes may reference sensitive-sounding topics (budget, personnel, architecture) prompting analysts to classify up out of caution; (3) organizations fail to provide sufficient classification examples. Correct analysis: internal meeting notes about sprint velocity do not contain PII, financial data, IP, or information causing significant harm if disclosed to a general business audience. The impact of disclosure is \"limited\" — correctly Internal. Over-classifying Internal as Confidential triggers disproportionate handling requirements (encryption at rest, access logging), creates workflow friction, and contributes to classification fatigue where employees stop respecting the system. | A (Salary): Already correctly classified at Confidential — not commonly over-classified. | B (Press releases): Already at Public — no misclassification risk. | C (SSNs): Sometimes UNDER-classified as Confidential rather than Restricted. | E (Source code): Commonly UNDER-classified as Internal by developers who treat \"our codebase\" as routine internal info."
+        },
+        {
+          "id": "q3",
+          "tipo": "choice",
+          "prompt": "What is the MINIMUM set of handling controls required for customer PII including SSNs (Data Type C)?",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "A",
+              "text": "No special controls — customer data handled by authorized employees with valid system access requires no additional controls",
+              "rationale": ""
+            },
+            {
+              "id": "B",
+              "text": "Encryption at rest only — SSNs must be protected in storage; transmission between internal systems does not require encryption",
+              "rationale": ""
+            },
+            {
+              "id": "C",
+              "text": "Encryption in transit only — SSNs must be protected when transmitted; at-rest encryption is optional if the database is behind a firewall",
+              "rationale": ""
+            },
+            {
+              "id": "D",
+              "text": "Encryption in transit AND at rest — SSNs must be encrypted both when stored and when transmitted, with audit logging of all access",
+              "rationale": ""
+            },
+            {
+              "id": "E",
+              "text": "Air-gapped storage with MFA and full audit logging — SSNs require the same controls as critical infrastructure credentials",
+              "rationale": ""
+            }
+          ],
+          "correctOptionIds": [
+            "D"
+          ],
+          "explanation": "D is correct: Restricted PII including SSNs requires encryption in transit AND at rest — both controls address different threat vectors: (1) Encryption at rest (AES-256 minimum) protects SSNs if storage media is physically stolen, database backups are intercepted, or an attacker gains raw storage layer access without application authentication; (2) Encryption in transit (TLS 1.2 minimum, TLS 1.3 preferred) protects SSNs from interception while they move between application servers, database servers, client devices, and partner systems. A network eavesdropper who cannot see data at rest can still see it in transit if transit encryption is absent — both vectors must be closed independently. Regulatory requirements: GLBA Safeguards Rule (updated 2023) explicitly requires encryption of customer financial information in transit and at rest. | B: Transmission is just as important as at-rest — internal network traffic is not inherently protected from insider threats, misconfigured taps, or attackers who have already gained lateral access. | C: At-rest encryption is equally required — \"behind a firewall\" does not protect the data if the firewall is bypassed, the database server is compromised, or a backup tape is stolen. | E: Air-gapped storage is required for Critical Infrastructure Restricted data (Type F). SSNs, while Restricted, are handled in transactional financial systems requiring network connectivity for real-time processing — air-gapping makes the data operationally inaccessible."
+        },
+        {
+          "id": "q4",
+          "tipo": "choice",
+          "prompt": "Nuclear ICS credentials (Data Type F) require air-gapped storage rather than standard Restricted handling. What is the PRIMARY reason?",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "A",
+              "text": "Nuclear credentials are much longer and more complex than standard passwords, requiring physically isolated storage to prevent format-related vulnerabilities",
+              "rationale": ""
+            },
+            {
+              "id": "B",
+              "text": "Air-gapped storage is mandated by PCI-DSS for credentials used to access industrial control systems",
+              "rationale": ""
+            },
+            {
+              "id": "C",
+              "text": "Air-gapped storage eliminates the network as an attack vector entirely — for data where credential compromise could enable manipulation of physical safety systems with potentially catastrophic and irreversible consequences, removing the network attack surface is warranted even at significant operational cost",
+              "rationale": ""
+            },
+            {
+              "id": "D",
+              "text": "Encryption in transit and at rest is technically insufficient for any Restricted data — all Restricted data should use air-gapped storage",
+              "rationale": ""
+            },
+            {
+              "id": "E",
+              "text": "Nuclear facility credentials rotate on a 24-hour cycle, making encrypted database storage impractical",
+              "rationale": ""
+            }
+          ],
+          "correctOptionIds": [
+            "C"
+          ],
+          "explanation": "C is correct: The distinguishing factor for nuclear ICS credentials is the nature and reversibility of harm from credential compromise. Encryption at rest + in transit reduces the probability of compromise but does not eliminate it — network-connected systems remain vulnerable to zero-days, supply chain attacks, nation-state actors, and insider threats regardless of encryption. For nuclear safety systems, even a single successful credential compromise could enable manipulation of a safety shutdown relay with potentially catastrophic, irreversible consequences. When the consequence of failure is irreversible catastrophic harm (not merely financial loss or PII exposure), eliminating the attack vector entirely — air-gapping — is justified at significant operational cost. This is the principle behind NERC CIP and NRC cybersecurity requirements for nuclear critical assets. | A: Credential length/complexity does not drive the air-gap requirement. Standard encryption handles any length. | B: PCI-DSS governs payment card data, not nuclear/ICS credentials. NRC regulations and NERC CIP govern nuclear facility cybersecurity. | D: Encryption in transit and at rest is fully appropriate for financial Restricted data (like SSNs). The air-gap is specific to Critical Infrastructure designations where network attack vectors must be eliminated. | E: Credential rotation frequency has no bearing on storage medium; air-gapped systems support rotation via physically controlled processes (removable media, dual-person integrity)."
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-026",
+      "sourceId": "pbq_mix_05",
+      "dominio": "dominio-5",
+      "objetivo": "",
+      "tipo": "multi-step",
+      "origen": "advanced-labs",
+      "origenLabel": "Escenarios avanzados",
+      "en": {
+        "title": "Compliance Framework Mapping",
+        "prompt": "Analyze the scenario below and answer every step.",
+        "context": "A compliance manager maps eight specific requirements to the correct framework. Each requirement is worded as it appears in or is directly derived from the source framework. Two options are distractors.\n\nRequirements:\n  R1: \"The organization shall define and apply an information security risk assessment process that identifies, analyzes, and evaluates information security risks.\"\n  R2: \"A covered entity must provide an individual with access to the protected health information about them within 30 days of a request.\"\n  R3: \"Primary account numbers must be rendered unreadable anywhere they are stored using one-way hashes, truncation, index tokens, or strong cryptography.\"\n  R4: \"In the case of a personal data breach, the controller shall notify the competent supervisory authority without undue delay and, where feasible, not later than 72 hours after having become aware of it.\"\n  R5: \"Agencies shall employ the concept of least privilege, allowing only authorized accesses for users that are necessary to accomplish assigned tasks in accordance with organizational missions and business functions.\"\n  R6: \"Service organization management must provide a description of the service organization's system and assert that controls are suitably designed and operating effectively based on the applicable trust service criteria.\"\n  R7: \"Responsible Entities must implement methods for authentication of individuals, hardware, or software; multi-factor authentication; or other methods providing equivalent security.\"\n  R8: \"The Framework provides a common language for understanding, managing, and expressing cybersecurity risk to internal and external stakeholders. It consists of the Framework Core, Implementation Tiers, and Framework Profiles.\"\n\nFramework options (2 are distractors):\n  ISO/IEC 27001 | HIPAA | PCI DSS | GDPR | NIST SP 800-53 | SOC 2 | NERC CIP | NIST CSF | SOX [DISTRACTOR] | CMMC [DISTRACTOR]",
+        "hint": "",
+        "explanation": "Review each step's explanation for the architectural and operational reasoning."
+      },
+      "es": {
+        "title": "Mapeo de marcos de cumplimiento",
+        "prompt": "Analiza el siguiente escenario y responde cada paso.",
+        "context": "Un responsable de cumplimiento mapea ocho requisitos específicos al marco correcto. Cada requisito está redactado tal como aparece en el marco de origen o derivado directamente de él. Dos opciones son distractores.\n\nRequisitos:\n  R1: \"La organización deberá definir y aplicar un proceso de evaluación de riesgos de seguridad de la información que identifique, analice y evalúe los riesgos de seguridad de la información.\"\n  R2: \"Una entidad cubierta debe proporcionar a una persona acceso a la información de salud protegida sobre ella dentro de los 30 días posteriores a una solicitud.\"\n  R3: \"Los números de cuenta primarios (PAN) deben hacerse ilegibles en cualquier lugar donde se almacenen mediante hashes unidireccionales, truncamiento, tokens de índice o criptografía robusta.\"\n  R4: \"En caso de una violación de datos personales, el responsable del tratamiento notificará a la autoridad de control competente sin dilación indebida y, de ser posible, a más tardar 72 horas después de haber tenido constancia de ella.\"\n  R5: \"Las agencias emplearán el concepto de mínimo privilegio, permitiendo solo los accesos autorizados para los usuarios que sean necesarios para cumplir las tareas asignadas de acuerdo con las misiones organizacionales y funciones de negocio.\"\n  R6: \"La dirección de la organización de servicios debe proporcionar una descripción del sistema de la organización de servicios y afirmar que los controles están adecuadamente diseñados y operando con eficacia según los criterios de servicios de confianza aplicables.\"\n  R7: \"Las Entidades Responsables deben implementar métodos para la autenticación de personas, hardware o software; autenticación multifactor (MFA); u otros métodos que proporcionen una seguridad equivalente.\"\n  R8: \"El Marco proporciona un lenguaje común para comprender, gestionar y expresar el riesgo de ciberseguridad a las partes interesadas internas y externas. Consta de Framework Core, Implementation Tiers y Framework Profiles.\"\n\nOpciones de marcos (2 son distractores):\n  ISO/IEC 27001 | HIPAA | PCI DSS | GDPR | NIST SP 800-53 | SOC 2 | NERC CIP | NIST CSF | SOX [DISTRACTOR] | CMMC [DISTRACTOR]",
+        "hint": "",
+        "explanation": "Revisa la explicación de cada paso para consultar el razonamiento arquitectónico y operativo."
+      },
+      "steps": [
+        {
+          "id": "q1",
+          "tipo": "choice",
+          "prompt": "Requirement R4 states that organizations must notify supervisory authorities within 72 hours of a personal data breach. Which framework mandates this, and why do candidates commonly — but incorrectly — map this to HIPAA?",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "A",
+              "text": "HIPAA — the Breach Notification Rule requires covered entities to notify HHS within 72 hours of discovering a breach affecting more than 500 individuals",
+              "rationale": ""
+            },
+            {
+              "id": "B",
+              "text": "GDPR — Article 33 requires controllers to notify the competent supervisory authority within 72 hours; HIPAA uses entirely different timelines (60 days to individuals; 60 days to HHS for smaller breaches; immediate media notice for large state-level breaches)",
+              "rationale": ""
+            },
+            {
+              "id": "C",
+              "text": "PCI DSS — requirement 12.10 mandates notifying card brands and acquirers within 72 hours of a suspected cardholder data breach",
+              "rationale": ""
+            },
+            {
+              "id": "D",
+              "text": "NIST SP 800-53 — IR-6 requires federal agencies to report security incidents to US-CERT including 72-hour windows",
+              "rationale": ""
+            },
+            {
+              "id": "E",
+              "text": "SOC 2 — Type II reports must be delivered to customers within 72 hours of a material control failure",
+              "rationale": ""
+            }
+          ],
+          "correctOptionIds": [
+            "B"
+          ],
+          "explanation": "B is correct (GDPR, Article 33): The 72-hour breach notification requirement is one of GDPR's most distinctive provisions. Article 33 explicitly states notification must occur \"without undue delay and, where feasible, not later than 72 hours\" to the supervisory authority (e.g., ICO in the UK, CNIL in France). GDPR also requires separate notification to affected individuals under Article 34 \"without undue delay\" when high risk to individuals exists. | Why HIPAA is the common wrong answer: HIPAA Breach Notification Rule (45 CFR 164.400-414) uses entirely different timelines — notification to affected individuals: within 60 days of discovering the breach; notification to HHS Secretary: within 60 days for smaller breaches, 60 days of discovery for breaches affecting 500+ individuals; media notification (for 500+ in a state): within 60 days. HIPAA has no 72-hour requirement — 72 hours is definitively GDPR. | C (PCI DSS): PCI DSS requires notification \"immediately\" (interpreted as within 24 hours) for confirmed breaches — not 72 hours. | D (NIST 800-53): IR-6 addresses incident reporting but the 72-hour window in R4 is not NIST language; NIST references US-CERT timelines that vary by incident category."
+        },
+        {
+          "id": "q2",
+          "tipo": "choice",
+          "prompt": "Requirement R8 describes a framework with a Framework Core, Implementation Tiers, and Framework Profiles that provides a \"common language\" for cybersecurity risk. Which framework is this, and how does it differ from NIST SP 800-53?",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "A",
+              "text": "NIST SP 800-53 — the catalog of security and privacy controls for federal information systems, organized into control families (Access Control, Incident Response, etc.)",
+              "rationale": ""
+            },
+            {
+              "id": "B",
+              "text": "NIST Cybersecurity Framework (CSF) — a voluntary risk management framework originally developed for critical infrastructure, featuring five core functions (Identify, Protect, Detect, Respond, Recover) plus Govern added in CSF 2.0",
+              "rationale": ""
+            },
+            {
+              "id": "C",
+              "text": "ISO/IEC 27001 — an international standard for establishing and continually improving an ISMS using Plan-Do-Check-Act",
+              "rationale": ""
+            },
+            {
+              "id": "D",
+              "text": "CMMC — a DoD framework with five maturity levels assessing cybersecurity practices of defense contractors",
+              "rationale": ""
+            },
+            {
+              "id": "E",
+              "text": "SOC 2 — a reporting framework with five Trust Services Criteria: Security, Availability, Processing Integrity, Confidentiality, and Privacy",
+              "rationale": ""
+            }
+          ],
+          "correctOptionIds": [
+            "B"
+          ],
+          "explanation": "B is correct (NIST CSF): Framework Core, Implementation Tiers, and Framework Profiles are the three defining structural components of the NIST Cybersecurity Framework (CSF, v1.1 / 2.0). The \"common language for communicating cybersecurity risk\" is also definitively CSF language — designed as a communication tool for organizations to describe their current and target security posture to stakeholders and boards. CSF 2.0 (February 2024) added a sixth core function (GOVERN) to the original five. | How CSF differs from NIST SP 800-53 (which maps to R5): SP 800-53 is a comprehensive catalog of 1,000+ specific controls (AC-1, IR-6, SC-28, etc.) used by federal agencies to meet FISMA and by FedRAMP cloud service providers. It is prescriptive and mandatory for federal systems. CSF is a voluntary FRAMEWORK with a high-level structure for thinking about risk — it deliberately avoids prescribing specific controls and instead maps to other frameworks (800-53, ISO 27001, CIS Controls) via crosswalk tables. CSF is aspirational (\"what should we do?\"); 800-53 is prescriptive (\"here are the required controls\"). R5's \"least privilege\" language (allowing \"only authorized accesses necessary to accomplish assigned tasks\") maps to NIST SP 800-53 control AC-6."
+        },
+        {
+          "id": "q3",
+          "tipo": "choice",
+          "prompt": "Requirement R7 mandates that Responsible Entities implement MFA or equivalent for access to systems affecting critical infrastructure. Which framework contains this, and why is NIST SP 800-53 an incorrect mapping despite also requiring MFA?",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "A",
+              "text": "NIST SP 800-53 — IA-2 requires MFA for federal information systems; \"Responsible Entities\" is NIST's term for federal agencies",
+              "rationale": ""
+            },
+            {
+              "id": "B",
+              "text": "NERC CIP — specifically CIP-005 and CIP-007, governing Electronic Security Perimeters and systems security management for the bulk electric system; \"Responsible Entities\" is NERC CIP's defined term for utilities subject to these standards",
+              "rationale": ""
+            },
+            {
+              "id": "C",
+              "text": "CMMC — Level 2 and Level 3 require MFA for privileged accounts; defense contractors are called \"Responsible Entities\"",
+              "rationale": ""
+            },
+            {
+              "id": "D",
+              "text": "FedRAMP — Moderate baseline requires MFA for privileged accounts; \"Responsible Entities\" refers to cloud service providers under FedRAMP authorization",
+              "rationale": ""
+            },
+            {
+              "id": "E",
+              "text": "HIPAA — Security Rule 164.312(d) mandates authentication procedures; covered entities are the \"Responsible Entities\" under HIPAA terminology",
+              "rationale": ""
+            }
+          ],
+          "correctOptionIds": [
+            "B"
+          ],
+          "explanation": "B is correct (NERC CIP): \"Responsible Entities\" is a defined term specific to NERC CIP standards, referring to transmission owners, transmission operators, generation owners, generation operators, load-serving entities, and other organizations subject to NERC reliability standards. CIP-006-6 and CIP-007-6 contain the MFA requirement for access to Electronic Security Perimeters (ESPs) around Bulk Electric System (BES) Cyber Systems. NERC CIP is the mandatory reliability standard for the North American power grid, enforced by FERC with fines up to $1 million per day per violation. | Why NIST SP 800-53 is wrong despite also requiring MFA: NIST 800-53 AC-2, IA-2, and IA-3 require MFA for federal systems, but (1) NIST uses \"organizations\" or \"agencies,\" not \"Responsible Entities\"; (2) NIST 800-53 applies to federal information systems, not electric utilities; (3) the requirement text \"systems that can affect critical infrastructure\" maps to NERC CIP's BES Cyber System terminology, not NIST's federal agency framing. The terminology \"Responsible Entities\" combined with \"critical infrastructure\" uniquely identifies NERC CIP. | A/C/D/E: All contain MFA requirements but none use \"Responsible Entities\" terminology and none specifically address the bulk electric system or North American grid reliability context."
+        },
+        {
+          "id": "q4",
+          "tipo": "choice",
+          "prompt": "SOX and CMMC are included as distractors. Which statement BEST explains why neither maps to any of the eight requirements listed?",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "A",
+              "text": "SOX and CMMC are outdated frameworks superseded by NIST SP 800-53 and GDPR respectively",
+              "rationale": ""
+            },
+            {
+              "id": "B",
+              "text": "SOX governs financial reporting accuracy and internal controls over financial reporting (not information security frameworks); CMMC governs cybersecurity maturity for DoD contractors (not general enterprise privacy, data protection, or critical infrastructure requirements). Neither maps to the categories described in R1 through R8",
+              "rationale": ""
+            },
+            {
+              "id": "C",
+              "text": "SOX and CMMC are valid frameworks but use proprietary terminology that cannot appear in a compliance mapping exercise",
+              "rationale": ""
+            },
+            {
+              "id": "D",
+              "text": "SOX and CMMC requirements are classified as government-sensitive and cannot appear in commercial compliance mapping exercises",
+              "rationale": ""
+            },
+            {
+              "id": "E",
+              "text": "SOX and CMMC require government-issued certifications that make them incompatible with private-sector compliance mapping",
+              "rationale": ""
+            }
+          ],
+          "correctOptionIds": [
+            "B"
+          ],
+          "explanation": "B is correct: SOX and CMMC are real and important frameworks but govern different scopes than R1-R8. | SOX (Sarbanes-Oxley Act, 2002): Primarily governs financial statement accuracy and internal controls over financial reporting for public companies. SOX Section 302 requires executive certification of financial statements; Section 404 requires management assessment of internal controls. SOX ITGC (IT General Controls) — access controls, change management, backup/recovery — are relevant to information security, but SOX does not define the specific risk assessment processes, PHI access rights, cardholder data encryption, breach notification timelines, or critical infrastructure requirements described in R1-R8. | CMMC (Cybersecurity Maturity Model Certification): DoD-specific framework assessing defense contractor cybersecurity practices. CMMC requirements map closely to NIST SP 800-171 and 800-53 controls, but scoped to organizations handling Controlled Unclassified Information (CUI) on behalf of the DoD. The requirements R1-R8 describe general enterprise, healthcare, payment card, EU data subject, federal agency, cloud service, and electric utility contexts — not DoD contractor CUI protection. | Key exam principle: knowing what a framework does NOT cover is as important as knowing what it covers. SOX failure = financial audit finding. CMMC failure = loss of DoD contract eligibility. Neither = breach notification, PHI access rights, or bulk electric system control."
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-027",
+      "sourceId": "ops-11",
+      "dominio": "dominio-5",
+      "objetivo": "",
+      "tipo": "sort",
+      "origen": "firewall-ops-labs",
+      "origenLabel": "Labs Firewall / Cloud / Ops",
+      "en": {
+        "title": "Risk Treatment",
+        "prompt": "Assign each item to the correct category.",
+        "context": "",
+        "hint": "Drag each decision to the risk management strategy it represents.",
+        "explanation": "Four strategies only: avoid = stop it. Transfer = someone else carries the cost. Mitigate = control it. Accept = live with it, in writing. Exceptions and exemptions both live under acceptance."
+      },
+      "es": {
+        "title": "Tratamiento del riesgo",
+        "prompt": "Asigna cada elemento a la categoría correcta.",
+        "context": "",
+        "hint": "Arrastra cada decisión hacia la estrategia de gestión de riesgos que representa.",
+        "explanation": "Solo cuatro estrategias: evitar (avoid) = detenerlo. Transferir (transfer) = que otro asuma el costo. Mitigar (mitigate) = controlarlo. Aceptar (accept) = convivir con ello, por escrito. Tanto las excepciones como las exenciones pertenecen a la aceptación."
+      },
+      "buckets": [
+        {
+          "id": "b0",
+          "label": "Avoid"
+        },
+        {
+          "id": "b1",
+          "label": "Transfer"
+        },
+        {
+          "id": "b2",
+          "label": "Mitigate"
+        },
+        {
+          "id": "b3",
+          "label": "Accept"
+        }
+      ],
+      "items": [
+        {
+          "id": "a",
+          "text": "Discontinue the product line because regulatory exposure is unacceptable",
+          "correctBucketId": "b0",
+          "rationale": "Avoidance ends the activity that creates the risk. It is the only strategy that removes the risk entirely."
+        },
+        {
+          "id": "b",
+          "text": "Purchase cyber insurance covering breach response costs",
+          "correctBucketId": "b1",
+          "rationale": "Transference moves the financial consequence to a third party. The breach still happens and reputation is not transferred."
+        },
+        {
+          "id": "c",
+          "text": "Deploy MFA on all remote access",
+          "correctBucketId": "b2",
+          "rationale": "Mitigation reduces likelihood or impact while continuing the activity. Most controls you implement are mitigation."
+        },
+        {
+          "id": "d",
+          "text": "Document and sign off that a low-impact legacy report will remain unpatched",
+          "correctBucketId": "b3",
+          "rationale": "Formal, documented acceptance by an appropriate owner. Undocumented acceptance is simply negligence."
+        },
+        {
+          "id": "e",
+          "text": "Outsource card processing to a compliant payment provider",
+          "correctBucketId": "b1",
+          "rationale": "The obligation and much of the exposure move to the provider. Still verify them — transference is not abdication."
+        },
+        {
+          "id": "f",
+          "text": "Grant a department a permanent release from the encryption standard for one internal system",
+          "correctBucketId": "b3",
+          "rationale": "An exemption sits under ACCEPTANCE. Permanent release = exemption; temporary deviation = exception. Both are accepted risk."
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-028",
+      "sourceId": "term-10",
+      "dominio": "dominio-5",
+      "objetivo": "",
+      "tipo": "configuration",
+      "origen": "terminal-labs",
+      "origenLabel": "Labs de configuración / consola",
+      "en": {
+        "title": "Lab 10: Security Governance and Policy",
+        "prompt": "Navigate the governance document hierarchy, map major compliance frameworks to regulated industries, and apply privacy principles to a real compliance scenario. You classify governance documents and align frameworks to sectors.",
+        "context": "Host: acme-gov01",
+        "hint": "Distinguish policies, standards, procedures, and guidelines.",
+        "explanation": "- Distinguish policies, standards, procedures, and guidelines.\n- Identify security governance roles.\n- Map frameworks (PCI DSS, HIPAA, SOX, GDPR, CMMC, NIST CSF) to sectors and apply privacy principles.\nCommand `list roles`: [GOV] Data Owner, Data Custodian, Data Steward, Privacy Officer, DPO\nCommand `list frameworks`: [GOV] PCI DSS, HIPAA, SOX, GDPR, CMMC, NIST CSF\nCommand `show status`: Governance console nominal."
+      },
+      "es": {
+        "title": "Laboratorio 10: Gobernanza y políticas de seguridad",
+        "prompt": "Navega por la jerarquía documental de gobernanza, mapea los principales marcos de cumplimiento con las industrias reguladas y aplica principios de privacidad a un escenario real de cumplimiento. Clasificas documentos de gobernanza y alineas marcos por sector.",
+        "context": "Host: acme-gov01",
+        "hint": "Distingue entre políticas, estándares, procedimientos y guías (guidelines).",
+        "explanation": "- Distinguir políticas, estándares, procedimientos y guías.\n- Identificar roles de gobernanza de seguridad.\n- Mapear marcos (PCI DSS, HIPAA, SOX, GDPR, CMMC, NIST CSF) con sectores y aplicar principios de privacidad.\nComando `list roles`: [GOV] Data Owner, Data Custodian, Data Steward, Privacy Officer, DPO\nComando `list frameworks`: [GOV] PCI DSS, HIPAA, SOX, GDPR, CMMC, NIST CSF\nComando `show status`: Governance console nominal."
+      },
+      "artifact": {
+        "label": "Console (acme-gov01)",
+        "format": "log",
+        "lines": [
+          {
+            "id": "b1",
+            "text": "[SYS] Governance console online."
+          },
+          {
+            "id": "b2",
+            "text": "[SYS] Document library and framework catalog loaded."
+          },
+          {
+            "id": "c1",
+            "text": "$ list roles\n[GOV] Data Owner, Data Custodian, Data Steward, Privacy Officer, DPO"
+          },
+          {
+            "id": "c2",
+            "text": "$ list frameworks\n[GOV] PCI DSS, HIPAA, SOX, GDPR, CMMC, NIST CSF"
+          },
+          {
+            "id": "c3",
+            "text": "$ show status\nGovernance console nominal."
+          }
+        ]
+      },
+      "fields": [
+        {
+          "id": "c1",
+          "label": "Document type giving exact step-by-step instructions",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Policy"
+            },
+            {
+              "id": "o1",
+              "text": "Standard"
+            },
+            {
+              "id": "o2",
+              "text": "Procedure"
+            },
+            {
+              "id": "o3",
+              "text": "Guideline"
+            }
+          ],
+          "correctOptionId": "o2"
+        },
+        {
+          "id": "c2",
+          "label": "Framework for payment card data",
+          "options": [
+            {
+              "id": "o0",
+              "text": "HIPAA"
+            },
+            {
+              "id": "o1",
+              "text": "PCI DSS"
+            },
+            {
+              "id": "o2",
+              "text": "SOX"
+            },
+            {
+              "id": "o3",
+              "text": "GDPR"
+            }
+          ],
+          "correctOptionId": "o1"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-029",
+      "sourceId": "term-11",
+      "dominio": "dominio-5",
+      "objetivo": "",
+      "tipo": "configuration",
+      "origen": "terminal-labs",
+      "origenLabel": "Labs de configuración / consola",
+      "en": {
+        "title": "Lab 11: Risk Management and Analysis",
+        "prompt": "Calculate risk scores, compare treatment strategies, build a risk register, and apply BIA metrics (RTO, RPO, MTTR, MTBF) to an organizational risk scenario. You quantify risk and select treatment options.",
+        "context": "Host: acme-risk1",
+        "hint": "Calculate a risk score using likelihood times impact.",
+        "explanation": "- Calculate a risk score using likelihood times impact.\n- Compare Accept, Avoid, Transfer, and Mitigate.\n- Explain the risk register and BIA and apply to a scenario.\nCommand `calc-risk 3 4`: [RISK] Likelihood 3 x Impact 4 = Score 12 (High).\nCommand `show bia`: [BIA] RTO 4h, RPO 1h, MTTR 2h, MTBF 900h.\nCommand `show status`: Risk engine nominal."
+      },
+      "es": {
+        "title": "Laboratorio 11: Gestión y análisis de riesgos",
+        "prompt": "Calcula puntuaciones de riesgo, compara estrategias de tratamiento, construye un registro de riesgos y aplica métricas de BIA (RTO, RPO, MTTR, MTBF) a un escenario de riesgo organizacional. Cuantificas riesgos y seleccionas opciones de tratamiento.",
+        "context": "Host: acme-risk1",
+        "hint": "Calcula la puntuación de riesgo multiplicando probabilidad por impacto.",
+        "explanation": "- Calcular la puntuación de riesgo multiplicando probabilidad por impacto.\n- Comparar Accept, Avoid, Transfer y Mitigate.\n- Explicar el registro de riesgos y el BIA y aplicarlos a un escenario.\nComando `calc-risk 3 4`: [RISK] Likelihood 3 x Impact 4 = Score 12 (High).\nComando `show bia`: [BIA] RTO 4h, RPO 1h, MTTR 2h, MTBF 900h.\nComando `show status`: Risk engine nominal."
+      },
+      "artifact": {
+        "label": "Console (acme-risk1)",
+        "format": "log",
+        "lines": [
+          {
+            "id": "b1",
+            "text": "[SYS] Risk analysis engine online."
+          },
+          {
+            "id": "b2",
+            "text": "[SYS] Risk register initialized: 0 entries."
+          },
+          {
+            "id": "c1",
+            "text": "$ calc-risk 3 4\n[RISK] Likelihood 3 x Impact 4 = Score 12 (High)."
+          },
+          {
+            "id": "c2",
+            "text": "$ show bia\n[BIA] RTO 4h, RPO 1h, MTTR 2h, MTBF 900h."
+          },
+          {
+            "id": "c3",
+            "text": "$ show status\nRisk engine nominal."
+          }
+        ]
+      },
+      "fields": [
+        {
+          "id": "c1",
+          "label": "Treatment that shifts risk via insurance",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Accept"
+            },
+            {
+              "id": "o1",
+              "text": "Avoid"
+            },
+            {
+              "id": "o2",
+              "text": "Transfer"
+            },
+            {
+              "id": "o3",
+              "text": "Mitigate"
+            }
+          ],
+          "correctOptionId": "o2"
+        },
+        {
+          "id": "c2",
+          "label": "Metric for maximum tolerable data loss",
+          "options": [
+            {
+              "id": "o0",
+              "text": "RTO"
+            },
+            {
+              "id": "o1",
+              "text": "RPO"
+            },
+            {
+              "id": "o2",
+              "text": "MTTR"
+            },
+            {
+              "id": "o3",
+              "text": "MTBF"
+            }
+          ],
+          "correctOptionId": "o1"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-030",
+      "sourceId": "term-20",
+      "dominio": "dominio-5",
+      "objetivo": "",
+      "tipo": "configuration",
+      "origen": "terminal-labs",
+      "origenLabel": "Labs de configuración / consola",
+      "en": {
+        "title": "Lab 20: Business Continuity and Disaster Recovery Drill",
+        "prompt": "Run a disaster recovery drill from plan to validation: select a recovery site strategy, execute failover, and verify recovery objectives are met. You test backups and confirm the organization meets its RTO and RPO.",
+        "context": "Host: acme-dr01",
+        "hint": "Differentiate hot, warm, and cold recovery sites.",
+        "explanation": "- Differentiate hot, warm, and cold recovery sites.\n- Execute backup and failover and validate against RTO and RPO.\n- Explain BCP versus DRP and tabletop versus full-interruption testing.\nCommand `validate rto rpo`: [DR] RTO target 1h, actual 38m: PASS [DR] RPO target 15m, actual 12m: PASS [DR] Drill objectives met.\nCommand `show backups`: [DR] Last full backup 02:00, incrementals every 15m, verified.\nCommand `show status`: DR console nominal."
+      },
+      "es": {
+        "title": "Laboratorio 20: Simulacro de continuidad del negocio y recuperación ante desastres",
+        "prompt": "Ejecuta un simulacro de recuperación ante desastres desde el plan hasta la validación: selecciona una estrategia de sitio de recuperación, ejecuta la conmutación por error (failover) y verifica que se cumplan los objetivos de recuperación. Pruebas copias de seguridad y confirmas que la organización cumple su RTO y RPO.",
+        "context": "Host: acme-dr01",
+        "hint": "Diferencia entre sitios de recuperación hot, warm y cold.",
+        "explanation": "- Diferenciar entre sitios de recuperación hot, warm y cold.\n- Ejecutar respaldo y failover y validar frente a RTO y RPO.\n- Explicar BCP frente a DRP y pruebas de mesa (tabletop) frente a interrupción total (full-interruption).\nComando `validate rto rpo`: [DR] RTO target 1h, actual 38m: PASS [DR] RPO target 15m, actual 12m: PASS [DR] Drill objectives met.\nComando `show backups`: [DR] Last full backup 02:00, incrementals every 15m, verified.\nComando `show status`: DR console nominal."
+      },
+      "artifact": {
+        "label": "Console (acme-dr01)",
+        "format": "log",
+        "lines": [
+          {
+            "id": "b1",
+            "text": "[SYS] DR orchestration console online."
+          },
+          {
+            "id": "b2",
+            "text": "[SYS] Drill scenario: primary datacenter outage."
+          },
+          {
+            "id": "c1",
+            "text": "$ validate rto rpo\n[DR] RTO target 1h, actual 38m: PASS\n[DR] RPO target 15m, actual 12m: PASS\n[DR] Drill objectives met."
+          },
+          {
+            "id": "c2",
+            "text": "$ show backups\n[DR] Last full backup 02:00, incrementals every 15m, verified."
+          },
+          {
+            "id": "c3",
+            "text": "$ show status\nDR console nominal."
+          }
+        ]
+      },
+      "fields": [
+        {
+          "id": "c1",
+          "label": "Site enabling near-instant failover",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Cold site"
+            },
+            {
+              "id": "o1",
+              "text": "Warm site"
+            },
+            {
+              "id": "o2",
+              "text": "Hot site"
+            },
+            {
+              "id": "o3",
+              "text": "Mobile site"
+            }
+          ],
+          "correctOptionId": "o2"
+        },
+        {
+          "id": "c2",
+          "label": "Lowest-impact DR test method",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Full-interruption test"
+            },
+            {
+              "id": "o1",
+              "text": "Tabletop exercise"
+            },
+            {
+              "id": "o2",
+              "text": "Parallel test"
+            },
+            {
+              "id": "o3",
+              "text": "Live cutover"
+            }
+          ],
+          "correctOptionId": "o1"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d5-031",
+      "sourceId": "tax-12",
+      "dominio": "dominio-5",
+      "objetivo": "",
+      "tipo": "sort",
+      "origen": "taxonomy",
+      "origenLabel": "Taxonomía NIST / Controles",
+      "en": {
+        "title": "Business Impact Analysis Metrics",
+        "prompt": "Match availability and recovery parameters to their industry term.",
+        "context": "",
+        "hint": "Classify each item by its primary function or category.",
+        "explanation": "Correct distribution across: Max Data Loss (RPO), Max Downtime (RTO), Reliability (MTBF), Repair Time (MTTR)."
+      },
+      "es": {
+        "title": "Métricas de análisis de impacto al negocio (BIA)",
+        "prompt": "Empareja los parámetros de disponibilidad y recuperación con su término de la industria.",
+        "context": "",
+        "hint": "Clasifica cada elemento por su función o categoría principal.",
+        "explanation": "Distribución correcta entre: Pérdida máxima de datos (RPO), Tiempo máximo de inactividad (RTO), Confiabilidad (MTBF), Tiempo de reparación (MTTR)."
+      },
+      "buckets": [
+        {
+          "id": "rpo",
+          "label": "Max Data Loss (RPO)"
+        },
+        {
+          "id": "rto",
+          "label": "Max Downtime (RTO)"
+        },
+        {
+          "id": "mtbf",
+          "label": "Reliability (MTBF)"
+        },
+        {
+          "id": "mttr",
+          "label": "Repair Time (MTTR)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Acceptable lost data window",
+          "correctBucketId": "rpo"
+        },
+        {
+          "id": "i2",
+          "text": "Backup frequency requirement",
+          "correctBucketId": "rpo"
+        },
+        {
+          "id": "i3",
+          "text": "Last good restore point",
+          "correctBucketId": "rpo"
+        },
+        {
+          "id": "i4",
+          "text": "Tolerable transaction loss",
+          "correctBucketId": "rpo"
+        },
+        {
+          "id": "i5",
+          "text": "Target restoration deadline",
+          "correctBucketId": "rto"
+        },
+        {
+          "id": "i6",
+          "text": "Maximum tolerable outage",
+          "correctBucketId": "rto"
+        },
+        {
+          "id": "i7",
+          "text": "Time to resume service",
+          "correctBucketId": "rto"
+        },
+        {
+          "id": "i8",
+          "text": "Recovery completion target",
+          "correctBucketId": "rto"
+        },
+        {
+          "id": "i9",
+          "text": "Average uptime between failures",
+          "correctBucketId": "mtbf"
+        },
+        {
+          "id": "i10",
+          "text": "Expected component lifespan",
+          "correctBucketId": "mtbf"
+        },
+        {
+          "id": "i11",
+          "text": "Hardware failure interval",
+          "correctBucketId": "mtbf"
+        },
+        {
+          "id": "i12",
+          "text": "Reliability prediction metric",
+          "correctBucketId": "mtbf"
+        },
+        {
+          "id": "i13",
+          "text": "Average fix duration",
+          "correctBucketId": "mttr"
+        },
+        {
+          "id": "i14",
+          "text": "Time to restore component",
+          "correctBucketId": "mttr"
+        },
+        {
+          "id": "i15",
+          "text": "Mean repair turnaround",
+          "correctBucketId": "mttr"
+        },
+        {
+          "id": "i16",
+          "text": "Maintainability measurement",
+          "correctBucketId": "mttr"
+        }
+      ]
+    }
+  ]
+}

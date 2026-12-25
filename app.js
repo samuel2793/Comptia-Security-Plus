@@ -79,6 +79,7 @@ const epubButton = document.querySelector("#epubButton");
 const printButton = document.querySelector("#printButton");
 const summaryMenuButton = document.querySelector("#summaryMenuButton");
 const testMenuButton = document.querySelector("#testMenuButton");
+const pbqMenuButton = document.querySelector("#pbqMenuButton");
 const menuToggle = document.querySelector("#menuToggle");
 const menuBackdrop = document.querySelector("#menuBackdrop");
 
@@ -474,6 +475,7 @@ function setActiveButton(domainId) {
   });
   summaryMenuButton.classList.remove("active");
   testMenuButton.classList.remove("active");
+  pbqMenuButton?.classList.remove("active");
 }
 
 async function fetchLesson(domain, file) {
@@ -520,6 +522,7 @@ function cleanupTestListeners() {
 async function loadDomain(domainId, updateHash = true, scrollTarget = null) {
   stopOfficialMockTimer();
   cleanupTestListeners();
+  window.PBQEngine?.close();
   officialMockRun = null;
   activeSummary = null;
   const domain = DOMAINS.find((item) => item.id === domainId) || DOMAINS[0];
@@ -686,7 +689,9 @@ function filterSummary() {
 }
 
 function handleSearchInput() {
-  if (activeDomain) {
+  if (window.PBQEngine?.isOpen()) {
+    window.PBQEngine.setSearchQuery(searchInput.value);
+  } else if (activeDomain) {
     filterLessons();
   } else if (activeSummary) {
     filterSummary();
@@ -891,6 +896,7 @@ async function loadTestBatteries() {
 }
 
 function setTestViewActive(updateHash = true) {
+  window.PBQEngine?.close();
   activeDomain = null;
   activeLessons = [];
   activeSummary = null;
@@ -899,10 +905,11 @@ function setTestViewActive(updateHash = true) {
   });
   summaryMenuButton.classList.remove("active");
   testMenuButton.classList.add("active");
+  pbqMenuButton?.classList.remove("active");
   tocList.innerHTML = "";
   searchInput.value = "";
   searchInput.disabled = true;
-  searchInput.placeholder = "Busca dentro de un dominio o chuleta";
+  searchInput.placeholder = "Busca dentro de un dominio, chuleta o PBQ";
 
   if (updateHash) {
     history.replaceState(null, "", "#tests");
@@ -910,17 +917,43 @@ function setTestViewActive(updateHash = true) {
 }
 
 function setSummaryViewActive(updateHash = true) {
+  window.PBQEngine?.close();
   activeDomain = null;
   activeLessons = [];
   document.querySelectorAll(".domain-button").forEach((button) => button.classList.remove("active"));
   summaryMenuButton.classList.add("active");
   testMenuButton.classList.remove("active");
+  pbqMenuButton?.classList.remove("active");
   tocList.innerHTML = "";
   searchInput.value = "";
   searchInput.disabled = false;
   searchInput.placeholder = "Buscar en la chuleta actual";
 
   if (updateHash) history.replaceState(null, "", "#resumenes");
+}
+
+function setPbqViewActive(updateHash = true) {
+  stopOfficialMockTimer();
+  cleanupTestListeners();
+  officialMockRun = null;
+  activeDomain = null;
+  activeLessons = [];
+  activeSummary = null;
+  document.querySelectorAll(".domain-button").forEach((button) => button.classList.remove("active"));
+  summaryMenuButton.classList.remove("active");
+  testMenuButton.classList.remove("active");
+  pbqMenuButton?.classList.add("active");
+  tocList.innerHTML = "";
+  searchInput.value = "";
+  searchInput.disabled = false;
+  searchInput.placeholder = "Buscar PBQ por título, tema o término";
+
+  if (updateHash) history.replaceState(null, "", "#pbqs");
+}
+
+async function loadPbqsView(updateHash = true) {
+  setPbqViewActive(updateHash);
+  await window.PBQEngine?.open();
 }
 
 function renderSummaryHome(errorMessage = "", activeSummaryId = "resumen-dominio-1") {
@@ -2368,6 +2401,11 @@ testMenuButton.addEventListener("click", () => {
   closeMobileMenu();
   closeToolsMenu();
 });
+pbqMenuButton?.addEventListener("click", () => {
+  loadPbqsView();
+  closeMobileMenu();
+  closeToolsMenu();
+});
 menuToggle.addEventListener("click", () => {
   setMobileMenuOpen(!document.body.classList.contains("menu-open"));
 });
@@ -2392,6 +2430,11 @@ window.addEventListener("hashchange", () => {
     return;
   }
 
+  if (hash === "pbqs") {
+    loadPbqsView(false);
+    return;
+  }
+
   if (hash === "resumenes" || hash.startsWith("resumen-")) {
     loadSummariesView(false, hash === "resumenes" ? "resumen-dominio-1" : hash);
     return;
@@ -2410,10 +2453,21 @@ window.addEventListener("hashchange", () => {
   loadDomain(domain.id, false, hash !== domain.id ? hash : null);
 });
 
+window.PBQEngine?.init({
+  siteUrl,
+  escapeHtml,
+  normalizeSearchText,
+  pluralize,
+  DOMAINS,
+  content
+});
+
 renderMenu();
 const initialHash = location.hash.slice(1);
 if (initialHash === "tests") {
   loadTestsView(false);
+} else if (initialHash === "pbqs") {
+  loadPbqsView(false);
 } else if (initialHash === "resumenes" || initialHash.startsWith("resumen-")) {
   loadSummariesView(false, initialHash === "resumenes" ? "resumen-dominio-1" : initialHash);
 } else {
