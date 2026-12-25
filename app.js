@@ -2687,6 +2687,7 @@ async function importProgressFile(file) {
         count += 1;
       }
     }
+    window.PBQEngine?.refreshStorage?.();
     window.GlossaryEngine?.refreshStorage?.();
     window.BoundaryEngine?.refreshStorage?.();
     window.MockExamEngine?.refreshStorage?.();

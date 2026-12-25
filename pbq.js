@@ -1136,6 +1136,11 @@
     setSearchQuery(query) {
       searchQuery = String(query || "");
       if (isActive) render();
+    },
+    refreshStorage() {
+      progress = readStoredProgress();
+      lang = readStoredLang();
+      if (isActive) render();
     }
   };
 })();
