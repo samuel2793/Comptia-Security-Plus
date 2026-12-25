@@ -1,0 +1,909 @@
+{
+  "titulo": "CompTIA Security+ SY0-701 Practice Exams — Test 1",
+  "procedencia": "Udemy — CompTIA Security+ SY0-701 Practice Exams",
+  "descripcion": "Batería de práctica 1 para la preparación del examen CompTIA Security+ SY0-701.",
+  "preguntas": [
+    {
+      "pregunta": "Following the standard incident response lifecycle, which sequence correctly orders the phases that follow Preparation?",
+      "opciones": [
+        "Containment, detection and analysis, recovery, eradication, lessons learned",
+        "Detection and analysis, containment, eradication, recovery, lessons learned",
+        "Detection and analysis, eradication, containment, lessons learned, recovery",
+        "Lessons learned, detection and analysis, containment, eradication, recovery"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Detection and analysis, containment, eradication, recovery, lessons learned\n\nAfter Preparation, an incident is first detected and analyzed, then contained to stop the spread, eradicated to remove the cause, recovered to restore normal operations, and finally reviewed in lessons learned to improve the program.\n\nIncorrect Answers:\nA. Containment cannot precede detection — you cannot contain what you have not identified.\nC. Eradicating before containing lets the incident keep spreading while you clean; lessons learned is always last.\nD. Lessons learned is the closing review, never the opening move.\n\nExam tip: IR order mnemonic: Prepare, Detect, Contain, Eradicate, Recover, Learn. Ordering PBQs reward knowing WHY each phase needs the previous one: find it, stop it, remove it, restore it, learn from it.\n\n(Course ref: Incident Response | Exam objective 4.8)"
+    },
+    {
+      "pregunta": "A security administrator is issuing laptops to a mobile sales team that travels constantly. The primary concern is that a device will be lost or stolen and an unauthorized person will remove the drive to read its contents. Which control most directly addresses this threat?",
+      "opciones": [
+        "Full-disk encryption (FDE)",
+        "TLS",
+        "File-level encryption",
+        "Database encryption"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Full-disk encryption (FDE)\n\nFull-disk encryption renders every sector of the drive — operating system, page file, temporary files, and user data alike — unreadable without the pre-boot authentication key. If the drive is removed and mounted in another machine, it yields nothing but ciphertext.\n\nIncorrect Answers:\nB. TLS protects data in transit across a network.\nC. File-level encryption does encrypt data at rest, but only the files explicitly selected — temporary files, swap space, cached credentials.\nD. Database encryption protects records inside a database engine.\n\nExam tip: Match the encryption scope to the threat named in the stem. Lost or stolen device, drive removed, powered-off hardware → full-disk encryption.\n\n(Course ref: Cryptographic Solutions | Exam objective 1.4)"
+    },
+    {
+      "pregunta": "A security engineer is hardening a password database. Each password is already stored as a hash with a unique random value appended before hashing. An audit still warns that if the hash file were stolen, commodity GPUs could test billions of candidate passwords per second against it. Which technique directly addresses this specific finding?",
+      "opciones": [
+        "Hashing",
+        "Two-factor authentication",
+        "Key stretching",
+        "Tokenization"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Key stretching\n\nKey stretching deliberately makes each individual hash computation expensive. Algorithms such as PBKDF2, bcrypt, scrypt, and Argon2 apply thousands of iterations, and some also demand large amounts of memory.\n\nIncorrect Answers:\nA. A general-purpose hash such as SHA-256 is designed to be fast, and that speed is the vulnerability.\nB. Two-factor authentication strengthens the interactive login path.\nD. Tokenization replaces a sensitive value with a surrogate that maps back through a secure lookup table.\n\nExam tip: Salting and key stretching appear together in stems and solve different attacks. Salting defeats precomputation — rainbow tables, and the ability to spot two users with identical passwords.\n\n(Course ref: Cryptographic Solutions | Exam objective 1.4)"
+    },
+    {
+      "pregunta": "An IT manager is revising the department's change management procedure. She wants every approved change to include a documented method for returning the system to its previous working state if the change causes problems in production. What should the procedure require?",
+      "opciones": [
+        "Maintenance window",
+        "Backout plan",
+        "Post-implementation review",
+        "Risk assessment"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Backout plan\n\nA backout plan is the pre-written, tested procedure for reversing a change and restoring the prior known-good state. It is written before the change is approved, precisely so that nobody is improvising under pressure when a deployment fails at 2 a.m.\n\nIncorrect Answers:\nA. A maintenance window defines when work may occur; it says nothing about how to reverse it.\nC. A post-implementation review happens after the change has settled and asks whether it achieved its goal.\nD. A risk assessment happens before the change and evaluates what could go wrong.\n\nExam tip: Change management questions turn on when in the change lifecycle the item lives. Before: impact analysis, risk assessment, approval, stakeholder identification, test results.\n\n(Course ref: Change Management | Exam objective 1.3)"
+    },
+    {
+      "pregunta": "A distribution centre wants to discourage trespassers from attempting entry in the first place, rather than detect them after they are inside. Which pair of controls best serves that goal?",
+      "opciones": [
+        "Firewall rules and bollards",
+        "Warning signage and perimeter lighting",
+        "Security audits and fencing",
+        "Motion sensors and an intrusion detection system"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Warning signage and perimeter lighting\n\nDeterrent controls work on the decision an adversary makes before acting. Signage advertises that the site is monitored and that consequences follow; lighting removes the concealment an intruder is counting on.\n\nIncorrect Answers:\nA. Firewall rules and bollards are both preventive. A firewall blocks traffic and a bollard physically stops a vehicle — but blocking is not deterring.\nC. Security audits and fencing is a mixed pair, which is the trap.\nD. Motion sensors and an IDS are both detective controls.\n\nExam tip: Separate deterrent from preventive by asking who the control acts on. A deterrent targets the attacker's mind and works only if the attacker notices it — signs, visible cameras, lighting, warning banners.\n\n(Course ref: Security Controls | Exam objective 1.1)"
+    },
+    {
+      "pregunta": "An online retailer sees light traffic most of the month and enormous spikes during flash sales, after which demand collapses again within hours. Management wants capacity to expand and contract automatically with actual demand so it is not paying for idle servers. Which cloud characteristic should be relied on?",
+      "opciones": [
+        "A content delivery network (CDN)",
+        "Upgrading server hardware",
+        "Scalability",
+        "Elasticity"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Elasticity\n\nElasticity is automatic, bidirectional adjustment of resources in response to live demand — provisioning during the spike and, critically, releasing afterwards. The stem's requirement that capacity contract again and that idle servers not be paid for is what makes elasticity the answer rather than any of the others.\n\nIncorrect Answers:\nA. A CDN caches static content near users, reducing latency and origin load.\nB. Upgrading server hardware is vertical scaling. It raises the ceiling permanently and cannot contract, which is precisely the cost problem management raised.\nC. Scalability is the capacity to grow to meet increased load: generally planned, often manual, and typically one-directional.\n\nExam tip: Scalability and elasticity are the most confused pair in cloud questions. Scalability answers \"can it grow?\" — planned capacity increase, often one-way.\n\n(Course ref: Architecture Models | Exam objective 3.1)"
+    },
+    {
+      "pregunta": "A web administrator needs to secure blog.mysite.com, store.mysite.com, and several additional subdomains that will be created later, using one certificate that will not need reissuing each time a subdomain is added. Which certificate type fits?",
+      "opciones": [
+        "Extended Validation (EV) certificate",
+        "Standard single-domain TLS certificate",
+        "Wildcard TLS certificate",
+        "Multi-domain (SAN) TLS certificate"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Wildcard TLS certificate\n\nA wildcard certificate is issued to *.mysite.com and secures every first-level subdomain of that domain, including ones that do not exist yet. The stem's requirement that future subdomains be covered without reissuing is what makes wildcard the only fit.\n\nIncorrect Answers:\nA. Extended Validation describes the vetting level the CA performed on the organization, not the scope of names covered.\nB. A standard single-domain certificate covers exactly one fully qualified name, so each subdomain would need its own certificate.\nD. A multi-domain (SAN) certificate can absolutely list multiple subdomains — but each must be named explicitly at issuance.\n\nExam tip: Certificate questions usually separate along two independent axes, and CompTIA mixes them deliberately. Scope: single-domain, wildcard (*.domain.com, one level only), or SAN/multi-domain (explicitly listed names, can span unrelated domains).\n\n(Course ref: Cryptographic Solutions | Exam objective 1.4)"
+    },
+    {
+      "pregunta": "A security analyst reviewing firewall logs for the company's e-commerce web server notices several requests with unusual query parameters, as shown in the exhibit. Which attack is most likely being attempted?",
+      "opciones": [
+        "SQL injection",
+        "Distributed denial of service (DDoS)",
+        "Cross-site scripting (XSS)",
+        "Cross-site request forgery (CSRF)"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. SQL injection\n\nBoth requests place database syntax into a parameter the application will pass to a query. ' OR '1'='1 closes the intended string and appends a condition that is always true, making a WHERE clause match every row. DROP TABLE users attempts to append a destructive statement outright.\n\nIncorrect Answers:\nB. A distributed denial of service aims to exhaust capacity through volume.\nC. Cross-site scripting would show script content aimed at another user's browser — script tags, event handlers, javascript: URIs.\nD. Cross-site request forgery abuses a victim's authenticated session to make their browser issue an unwanted request.\n\nExam tip: Read the payload, not the log format — all web attacks arrive as HTTP requests. Quotes, OR 1=1, UNION SELECT, --, or SQL keywords point to SQL injection. Script tags, onerror=, alert(, or javascript: point to XSS.\n\n(Course ref: Malicious Activity Indicators | Exam objective 2.4)"
+    },
+    {
+      "pregunta": "A payment processor must stop storing raw card numbers in its order database, but the customer service application still needs a stable reference value to look up each order, and authorized staff must be able to retrieve the original number through a secure service. Which technique meets both requirements?",
+      "opciones": [
+        "Tokenization",
+        "Steganography",
+        "Data masking",
+        "Hashing"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Tokenization\n\nTokenization substitutes a randomly generated surrogate value for the sensitive data and stores the mapping in a separate, tightly controlled vault. The token is meaningless if the order database is breached, yet it remains a stable reference, and an authorized service can reverse the mapping.\n\nIncorrect Answers:\nB. Steganography conceals the existence of data inside another medium such as an image or audio file.\nC. Data masking shows a partial or altered version of a value, such as displaying only the last four digits.\nD. Hashing is one-way by design — no authorized party can recover the original card number from the digest, which fails the stem's second requirement.\n\nExam tip: Sort obfuscation techniques by reversibility and by what they hide. Tokenization: reversible through a secure vault, replaces the stored value.\n\n(Course ref: Cryptographic Solutions | Exam objective 1.4)"
+    },
+    {
+      "pregunta": "An organization is deploying 802.1X on its wireless network. It wants user credentials protected inside an encrypted TLS tunnel, but it does not want to deploy and manage a client certificate on every laptop and phone. Which EAP method fits?",
+      "opciones": [
+        "WPA3",
+        "PEAP",
+        "LEAP",
+        "EAP"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. PEAP\n\nPEAP builds a TLS tunnel using a certificate on the authentication server only, then carries an inner authentication method — typically MSCHAPv2 — safely inside it. The client trusts the server's certificate but presents none of its own.\n\nIncorrect Answers:\nA. WPA3 is a wireless security standard governing encryption and the handshake for the link itself.\nC. LEAP is a legacy Cisco method that predates tunnelled approaches.\nD. EAP is a framework, not a method.\n\nExam tip: The distinction CompTIA tests most is certificates on which side. EAP-TLS: certificates on both the server and every client — strongest, and the answer whenever a stem says mutual authentication or client certificates.\n\n(Course ref: Securing Computing Resources | Exam objective 4.1)"
+    },
+    {
+      "pregunta": "A company is standing up an internal PKI. During design, the team debates which responsibilities belong to the certificate authority itself. Which of the following is the CA's primary function?",
+      "opciones": [
+        "Encrypting and decrypting data transmitted between hosts",
+        "Performing scheduled security audits of the network",
+        "Issuing digital certificates that bind a public key to a verified identity, and managing them through their lifecycle",
+        "Generating and distributing private keys to every user in the organization on their behalf"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Issuing digital certificates that bind a public key to a verified identity, and managing them through their lifecycle\n\nA CA vouches for identity. It verifies that a requester is who they claim to be, signs a certificate binding that identity to their public key, and then manages that certificate's lifecycle — renewal, and revocation through CRL or OCSP.\n\nIncorrect Answers:\nA. Encrypting and decrypting data is performed by the communicating parties using their keys, not by the CA.\nB. Performing security audits is a governance and assurance activity carried out by internal or external auditors, unrelated to certificate issuance.\nD. The private key is generated by the subject and never leaves their control — that is what makes a signature non-repudiable.\n\nExam tip: Trace what actually moves in a certificate request and the PKI roles sort themselves out. The subject generates the key pair and keeps the private key.\n\n(Course ref: Cryptographic Solutions | Exam objective 1.4)"
+    },
+    {
+      "pregunta": "A domain controller's logs show a single failed authentication attempt against each of roughly 900 user accounts within ten minutes, using the same handful of common seasonal words taken from a public wordlist. No account reached its lockout threshold. Which attack does this pattern BEST indicate?",
+      "opciones": [
+        "Rainbow table attack",
+        "Brute force",
+        "Dictionary attack",
+        "Password spraying"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Password spraying\n\nPassword spraying inverts the usual approach: few passwords tried across many accounts, rather than many passwords against one. Keeping attempts per account below the lockout threshold is the entire point — the attack is designed to stay quiet under account-level defenses.\n\nIncorrect Answers:\nA. A rainbow table attack is an offline attack that reverses stolen password hashes using precomputed tables.\nB. Brute force tries many candidate passwords against a single account, exhaustively.\nC. A dictionary attack draws candidate passwords from a wordlist.\n\nExam tip: Password attacks separate on two axes: online versus offline, and breadth versus depth. Online, many passwords against one account → brute force or dictionary.\n\n(Course ref: Malicious Activity Indicators | Exam objective 2.4)"
+    },
+    {
+      "pregunta": "A well-resourced group operates ransomware-as-a-service, runs an affiliate program, negotiates payments in cryptocurrency, and also sells stolen customer records on criminal marketplaces. Which threat actor category does this describe?",
+      "opciones": [
+        "Unskilled attacker",
+        "Hacktivist",
+        "Nation-state actor",
+        "Organized crime"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Organized crime\n\nOrganized crime groups are structured, well-funded, and motivated by profit. Ransomware operations, affiliate models, and data resale are business lines — the strategy is whatever maximises revenue, which distinguishes them from actors pursuing a cause or a state objective.\n\nIncorrect Answers:\nA. An unskilled attacker has low sophistication and typically runs tools written by others.\nB. A hacktivist is motivated by a political, social, or ideological cause, and actions are usually public by design — defacement, leaks.\nC. The motivation is espionage, strategic advantage, or disruption of a rival state.\n\nExam tip: CompTIA profiles threat actors on attributes as much as identity: internal versus external, resources and funding, and level of sophistication. Then match the motivation.\n\n(Course ref: Threat Actors & Motivations | Exam objective 2.1)"
+    },
+    {
+      "pregunta": "An IT manager at an online retailer discovers that the domain onlinestorez.com has been registered by an unknown party, closely resembling the company's own onlinestore.com. Which technique does this indicate?",
+      "opciones": [
+        "DNS hijacking",
+        "Typosquatting",
+        "Rootkit",
+        "Ransomware"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Typosquatting\n\nTyposquatting registers domains that are near-misses for a legitimate name — transposed letters, an added or dropped character, a different TLD — to capture users who mistype the address or skim a link without reading it closely. Nothing on the legitimate infrastructure is compromised; the attacker…\n\nIncorrect Answers:\nA. Hijacking alters resolution for the legitimate domain by compromising DNS records, a registrar account, or a hosts file.\nC. A rootkit is malware that hides itself and maintains privileged access on a compromised host. Again, unrelated to owning a domain name.\nD. Ransomware is malware that encrypts data and demands payment. It has no relationship to domain registration.\n\nExam tip: Several attacks end with a user on the wrong site, so identify the mechanism. Attacker registers a lookalike name and waits for a typo → typosquatting.\n\n(Course ref: Threat Vectors & Attack Surfaces | Exam objective 2.2)"
+    },
+    {
+      "pregunta": "An accounts-payable manager receives an email that appears to come from the chief executive. It says a confidential acquisition requires a same-day wire transfer to a new counterparty and instructs the manager not to contact finance or legal until Monday. Which social engineering technique BEST describes this attack?",
+      "opciones": [
+        "Business email compromise (BEC)",
+        "Whaling — an email attack targeting a senior executive",
+        "Smishing",
+        "Vishing"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Business email compromise (BEC)\n\nBEC uses a trusted business identity—often an executive, supplier, or finance employee—to induce a fraudulent payment or disclosure. The decisive details are the executive impersonation, urgent wire request, new counterparty, secrecy, and instruction to bypass normal verification.\n\nIncorrect Answers:\nB. Whaling — an email attack targeting a senior executive is targeted phishing involving senior executives, usually with the executive as the high-value target.\nC. Smishing is phishing delivered by SMS or another text-messaging service. The vector here is email.\nD. Vishing is voice-based phishing conducted by telephone or voice messaging. No voice channel is involved.\n\nExam tip: When an attacker impersonates an executive or vendor and asks for a wire transfer, invoice change, gift-card purchase, or payroll update, choose BEC when it is available. Use whaling when the senior executive is the targeted victim rather than the identity being used to manipulate a business transaction.\n\n(Course ref: Threat Vectors & Attack Surfaces | Exam objective 2.2)"
+    },
+    {
+      "pregunta": "A user installs a free PDF utility from a download site. Afterwards, an unfamiliar browser toolbar is present, the default search engine has changed, and two additional applications appear in the programs list that the user did not select. The utility itself works as advertised and no credential theft or encryption is observed. What best describes the unwanted software?",
+      "opciones": [
+        "Worm",
+        "Fileless virus",
+        "Bloatware / PUPs",
+        "Rootkit"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Bloatware / PUPs\n\nBloatware, also called potentially unwanted programs, is bundled alongside software the user genuinely wanted, usually accepted through a pre-ticked box in the installer. It degrades performance and hijacks browser settings, and it expands the attack surface — but it does not conceal itself.\n\nIncorrect Answers:\nA. A worm self-replicates across a network without user interaction.\nB. A fileless virus executes in memory, typically through PowerShell, WMI, or a script host, and deliberately avoids writing to disk.\nD. A rootkit's defining characteristic is concealment at a privileged level, and this software is plainly visible in the browser and the programs list.\n\nExam tip: When several malware types could plausibly fit, the discriminator is usually visibility and propagation. Visible, bundled, annoying, no concealment → bloatware/PUP.\n\n(Course ref: Malicious Activity Indicators | Exam objective 2.4)"
+    },
+    {
+      "pregunta": "A security analyst finds the request shown in the exhibit in a web server log. Which attack is indicated, and which file is being targeted?",
+      "opciones": [
+        "Denial of service, config.txt",
+        "SQL injection, config.txt",
+        "Directory traversal, config.txt",
+        "Cross-site scripting, app.php"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Directory traversal, config.txt\n\nThe repeated ./ sequences attempt to move upward through the server's directory structure and access a file outside the application's intended content directory. That pattern is directory traversal, also called path traversal.\n\nIncorrect Answers:\nA. Denial of service attempts to exhaust resources or make a service unavailable. This request is trying to retrieve a specific file.\nB. SQL injection manipulates a database query using SQL syntax such as quotes, operators, or query keywords. The payload manipulates a filesystem path instead.\nD. Cross-site scripting injects executable client-side content into a web page.\n\nExam tip: Repeated ./ sequences—or encoded equivalents such as %2e%2e%2f—are the primary indicator of directory traversal. Identify both the attack type and the resource named after the final path separator.\n\n(Course ref: Malicious Activity Indicators | Exam objective 2.4)"
+    },
+    {
+      "pregunta": "A customer is logged into their online banking session in one browser tab. In another tab they open a link from a forum post, and a funds transfer is submitted from their account without any action on their part. Which attack has occurred?",
+      "opciones": [
+        "Spear phishing",
+        "Cross-site request forgery (CSRF)",
+        "Cross-site scripting (XSS)",
+        "Buffer overflow"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Cross-site request forgery (CSRF)\n\nCSRF abuses the fact that a browser automatically attaches the user's session cookie to any request sent to a site. The malicious page causes the browser to issue a transfer request to the bank; the bank sees a properly authenticated request and honours it.\n\nIncorrect Answers:\nA. Spear phishing would require the user to be deceived into entering credentials or performing the transfer themselves.\nC. XSS executes attacker script within the vulnerable site's origin, letting the attacker read data such as cookies or page content.\nD. A buffer overflow is a memory-corruption flaw where input exceeds an allocated buffer. It concerns application memory handling, not browser session behavior.\n\nExam tip: The cleanest split is what the attacker gains. XSS runs script inside the trusted site's origin and can read — session tokens, page contents, keystrokes.\n\n(Course ref: Malicious Activity Indicators | Exam objective 2.4)"
+    },
+    {
+      "pregunta": "A blog allows readers to post comments. An attacker submits a comment containing a script tag. Every subsequent visitor who loads that page executes the script in their own browser, and their session cookies are sent to an attacker-controlled server. Which attack does this describe?",
+      "opciones": [
+        "SQL injection",
+        "Denial of service",
+        "Clickjacking",
+        "Cross-site scripting (XSS)"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Cross-site scripting (XSS)\n\nCross-site scripting occurs when an application stores or reflects attacker-supplied input into a page without encoding it, so the browser treats it as executable script. Because the script runs inside the blog's own origin.\n\nIncorrect Answers:\nA. SQL injection manipulates database queries by sending SQL syntax to the backend.\nB. A denial of service attack disrupts availability by exhausting capacity.\nC. Clickjacking overlays an invisible frame so a victim's click lands on something other than what they see.\n\nExam tip: Identify web attacks by whose interpreter runs the payload and what the attacker gains. Script executing in another user's browser, inside the trusted site's origin, reading cookies or page content → XSS.\n\n(Course ref: Vulnerability Types | Exam objective 2.3)"
+    },
+    {
+      "pregunta": "During a TLS handshake, an attacker positioned on the network strips the client's list of supported cipher suites down to a single obsolete option. The server accepts it, and the session proceeds using a protocol version with publicly known weaknesses. Which attack is this?",
+      "opciones": [
+        "Downgrade attack",
+        "Password spraying",
+        "On-path attack",
+        "Replay attack"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Downgrade attack\n\nA downgrade attack forces two parties to negotiate a weaker protocol version or cipher than both actually support, so the attacker can then exploit a known flaw in the older option. Interfering with negotiation to strip strong ciphers is the defining behavior.\n\nIncorrect Answers:\nB. Password spraying tries a few common passwords across many accounts to stay under lockout thresholds.\nC. An on-path attack describes the attacker's position between two parties, which is how a downgrade is usually delivered.\nD. A replay attack captures valid authentication data and resends it unchanged to impersonate a legitimate party.\n\nExam tip: Distinguish the attacker's position from the attacker's action. On-path describes where they sit; downgrade, replay, and session hijacking describe what they do from there.\n\n(Course ref: Malicious Activity Indicators | Exam objective 2.4)"
+    },
+    {
+      "pregunta": "A security architect is selecting controls whose purpose is to stop an incident from occurring at all, rather than to record it after the fact or to discourage an attacker from trying. Which pair fits that requirement?",
+      "opciones": [
+        "Firewalls and warning signage",
+        "Sandboxing and log monitoring",
+        "Encryption and sandboxing",
+        "Encryption and an intrusion detection system"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Encryption and sandboxing\n\nPreventive controls block the unwanted outcome directly. Encryption prevents an interceptor from reading data even when they obtain it, and sandboxing prevents untrusted code from reaching the host by confining it to an isolated environment.\n\nIncorrect Answers:\nA. Firewalls are preventive, but warning signage is deterrent — it works only on an attacker who notices it and decides not to proceed.\nB. Sandboxing is preventive, but log monitoring is detective. It surfaces evidence of events after they occur and blocks nothing.\nD. Encryption is preventive, but an intrusion detection system is detective — it raises an alert about activity that has already happened.\n\nExam tip: CompTIA frequently offers pairs where exactly one member fits, so check both before selecting. Preventive stops the event (encryption, firewall rules, sandboxing, access control vestibules).\n\n(Course ref: Security Controls | Exam objective 1.1)"
+    },
+    {
+      "pregunta": "An organization is breached after installing a routine update to its third-party accounting software. The update was digitally signed by the vendor and downloaded from the vendor's official channel, but it contained code that opened unauthorized access to the network. The organization's own systems were never directly attacked. Which attack does this illustrate?",
+      "opciones": [
+        "Supply chain attack",
+        "Spear phishing",
+        "Insider threat",
+        "Privilege escalation"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Supply chain attack\n\nA supply chain attack compromises a trusted upstream provider so that its legitimate distribution channel delivers the attacker's code to every downstream customer. The victim's own perimeter is never breached directly — the malicious code arrives through a channel the organization deliberately trusts.\n\nIncorrect Answers:\nB. Spear phishing is a targeted deceptive message that tricks a specific recipient into acting.\nC. An insider threat originates with someone inside the organization who has legitimate access.\nD. Privilege escalation is what an attacker does after gaining a foothold, to obtain higher rights.\n\nExam tip: When a breach arrives through something the organization deliberately trusts — a vendor update, a managed service provider, a hardware component, or an open-source dependency — the answer is a supply chain attack.\n\n(Course ref: Threat Vectors & Attack Surfaces | Exam objective 2.2)"
+    },
+    {
+      "pregunta": "A network administrator is hardening a newly installed wireless router that is currently running its factory configuration. Which action should be taken first?",
+      "opciones": [
+        "Configure the wireless encryption settings",
+        "Enable traffic logging",
+        "Create a separate guest network",
+        "Change the default admin credentials"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Change the default admin credentials\n\nFactory administrator credentials are published in vendor documentation and indexed in public default-password databases. Until they are changed, any other setting applied to the device can simply be reversed by an attacker who logs in as administrator.\n\nIncorrect Answers:\nA. Configuring WPA3 or WPA2 encryption is essential and will be done, but it is not first.\nB. Traffic logging is a detective measure that records what happened. It provides evidence after an event and prevents no unauthorized configuration change.\nC. A guest network is sound segmentation practice, but it addresses how traffic is separated once the device is trusted.\n\nExam tip: When a question asks what to do first, look for the step that protects all the others. Default credentials sit at the top of that order for any new device — they are publicly documented.\n\n(Course ref: Mitigation Techniques | Exam objective 2.5)"
+    },
+    {
+      "pregunta": "A development team is remediating findings from a code review that identified both SQL injection and cross-site scripting flaws in a customer-facing form. They want a single practice applied at the point where user-supplied data enters the application. Which should they implement?",
+      "opciones": [
+        "TLS",
+        "Input validation",
+        "Role-based access control",
+        "Data encryption"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Input validation\n\nInput validation checks incoming data against an expected type, length, format, and range — ideally against an allow list — and rejects anything that does not conform before the application acts on it. Because both injection and scripting flaws stem from untrusted input reaching an interpreter, validating at the entry point reduces both risks. It is not a complete defense on its own, however: full remediation pairs it with parameterized queries against SQL injection and contextual output encoding so injected content cannot execute in the browser.\n\nIncorrect Answers:\nA. TLS secures the channel between browser and server, preventing interception and tampering in transit.\nC. Role-based access control governs who may perform an action.\nD. Encryption protects the confidentiality of data at rest or in transit.\n\nExam tip: Control applied where input ENTERS = input validation; pair it with parameterized queries (SQLi) and output encoding (XSS) for defense in depth. Encryption and access control protect data and identity; input validation protects the interpreter. If a stem mentions injection, scripting, or malformed input reaching a backend, the answer is validation or output encoding.\n\n(Course ref: Securing Computing Resources | Exam objective 4.1)"
+    },
+    {
+      "pregunta": "Two systems already share a secret key. They need each message to carry proof that it was not altered in transit and that it originated from the holder of that shared key. No third party needs to verify the messages, and no certificates are in use. Which construction meets this requirement?",
+      "opciones": [
+        "AES",
+        "TLS",
+        "RSA",
+        "HMAC"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. HMAC\n\nHMAC combines a cryptographic hash function with a shared secret key to produce a tag that travels with the message. A recipient who holds the same key recomputes the tag; a match proves both that the content is unaltered and that the sender possessed the key.\n\nIncorrect Answers:\nA. AES is a symmetric block cipher providing confidentiality.\nB. TLS is a protocol that secures a channel, and it uses HMAC internally among other primitives.\nC. RSA is an asymmetric algorithm.\n\nExam tip: Match the primitive to the exact property required. Integrity alone → a hash.\n\n(Course ref: Cryptographic Solutions | Exam objective 1.4)"
+    },
+    {
+      "pregunta": "A systems team audits its servers and disables every listening service and network protocol not required for the server's role, removing dozens of open ports across the estate. What is the primary security benefit of this work?",
+      "opciones": [
+        "Stronger password security",
+        "Encrypted data transmission",
+        "A reduced attack surface",
+        "Segregated network traffic"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. A reduced attack surface\n\nEvery listening service is a potential entry point that must be patched, monitored, and configured correctly. Removing services that serve no business purpose eliminates those entry points entirely — the strongest possible outcome.\n\nIncorrect Answers:\nA. Password strength concerns credential quality and is addressed by policy, complexity requirements, and MFA.\nB. Encrypted transmission is achieved by adopting protocols such as TLS or SSH for the services that remain.\nD. Traffic segregation is achieved through VLANs, subnets, and firewall zoning, which control where traffic may flow.\n\nExam tip: Attack surface is the sum of all points where an attacker could interact with a system. Anything that removes an interaction point reduces it — disabling unused ports and protocols, uninstalling unnecessary software, removing default accounts.\n\n(Course ref: Threat Vectors & Attack Surfaces | Exam objective 2.2)"
+    },
+    {
+      "pregunta": "A vulnerability scan returns hundreds of findings and the team must decide what to remediate first. They need a standardized numeric severity rating, comparable across vendors, that reflects factors such as exploitability and potential impact. Which system provides this?",
+      "opciones": [
+        "CVSS",
+        "CVE",
+        "NIST",
+        "OWASP"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. CVSS\n\nThe Common Vulnerability Scoring System produces a 0.0 to 10.0 severity score from defined metrics covering attack vector, complexity, required privileges, and impact to confidentiality, integrity, and availability. Because the metrics are standardized, scores are comparable across vendors and products, which is what makes prioritisation possible.\n\nIncorrect Answers:\nB. Common Vulnerabilities and Exposures assigns a unique identifier to each publicly disclosed vulnerability, such as CVE-2024-12345.\nC. The National Institute of Standards and Technology publishes frameworks and standards and operates the National Vulnerability Database.\nD. The Open Worldwide Application Security Project publishes guidance and awareness material, most notably the OWASP Top 10 categories of web application risk.\n\nExam tip: Keep the vulnerability acronyms distinct: CVE names it, CVSS scores it, CWE classifies the underlying weakness type, and the NVD is the database where they are published. The judgement point CompTIA tests most is that a CVSS score alone should not set remediation order — a medium-severity flaw on an internet-facing system with a known exploit in the wild outranks a critical-severity flaw on an isolated internal host.\n\n(Course ref: Vulnerability Management | Exam objective 4.3)"
+    },
+    {
+      "pregunta": "A company signs its software releases so that customers can verify who built each installer, and retains the signing key in a hardware security module that logs every use. A developer later denies having authorized a particular release. Which security property allows the company to refute that denial?",
+      "opciones": [
+        "Confidentiality",
+        "Non-repudiation",
+        "Integrity",
+        "Availability"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Non-repudiation\n\nNon-repudiation prevents a party from credibly denying an action they took. A digital signature created with a private key that only one party controls provides it: verifying the signature proves the holder of that key produced the artefact.\n\nIncorrect Answers:\nA. Confidentiality restricts who can read information, and encryption is its usual control.\nC. Integrity alone is satisfied by a plain hash, which anyone can compute — it establishes that content is unchanged without establishing who produced it.\nD. Availability ensures authorized users can reach a resource when needed, served by redundancy and backups. It is unrelated to attribution of an action.\n\nExam tip: Work up the ladder of what each primitive proves. A hash proves content is unchanged — integrity only, and anyone can recompute it.\n\n(Course ref: Fundamental Security Concepts | Exam objective 1.2)"
+    },
+    {
+      "pregunta": "During business continuity planning, a company determines that its order-processing system must be restored and serving customers within four hours of an outage, or contractual penalties begin to accrue. Transaction logs are backed up every fifteen minutes. Which metric does the four-hour figure BEST express?",
+      "opciones": [
+        "The maximum acceptable amount of data loss, measured in time",
+        "The maximum time allowed to detect a system failure",
+        "The interval between scheduled system backups",
+        "The maximum acceptable time to restore operations after a failure"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. The maximum acceptable time to restore operations after a failure\n\nRecovery time objective is the maximum tolerable duration between an outage beginning and service being restored. It drives investment in recovery capability — hot sites, clustering, failover — because meeting a shorter RTO requires standby capacity that can take over quickly.\n\nIncorrect Answers:\nA. Acceptable data loss defines the recovery point objective, and the fifteen-minute backup interval in the stem is the figure that speaks to it.\nB. Detection time concerns how quickly monitoring notices a problem, and relates to mean time to detect.\nC. Backup frequency is an operational setting chosen to satisfy the RPO. It is an input to recovery planning rather than the objective itself.\n\nExam tip: Fix the direction of each metric relative to the outage. RPO looks backward: how much data can we afford to lose, which sets backup frequency.\n\n(Course ref: Risk Management | Exam objective 5.2)"
+    },
+    {
+      "pregunta": "Analysts report that the intrusion detection system generates dozens of daily alerts for a nightly backup job that transfers large volumes of data between two internal servers. Investigation confirms the traffic is legitimate and expected every time. What are these alerts?",
+      "opciones": [
+        "True positives",
+        "False negatives",
+        "False positives",
+        "True negatives"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. False positives\n\nA false positive is an alert raised on activity that turns out to be benign. The IDS flagged the behavior as malicious, but the underlying event was legitimate.\n\nIncorrect Answers:\nA. A true positive is an alert correctly raised on activity that really was malicious.\nB. A false negative is malicious activity that generates no alert — the most dangerous outcome, because the attack proceeds unseen.\nD. A true negative is benign activity that correctly generates no alert.\n\nExam tip: Read the two words separately. The first word says whether the system was right: true means correct, false means mistaken.\n\n(Course ref: Vulnerability Management | Exam objective 4.3)"
+    },
+    {
+      "pregunta": "An organization maintains an alternate facility with network connectivity and servers already racked and powered, Configuration files and system images are replicated to it continuously, but the application database must be restored from the previous night's backup before operations can resume. Bringing the site online takes roughly a day. Which type of recovery site does this BEST describe?",
+      "opciones": [
+        "Mobile site",
+        "Warm site",
+        "Cold site",
+        "Hot site"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Warm site\n\nA warm site occupies the middle of the recovery spectrum: infrastructure and connectivity are in place, but data is not continuously replicated. Recovery therefore requires a restore step, which is why activation is measured in hours to days rather than minutes.\n\nIncorrect Answers:\nA. A mobile site is a transportable facility such as a trailer, defined by portability rather than readiness level.\nC. A cold site provides space, power, and cooling but no installed equipment.\nD. A hot site maintains a fully configured duplicate with application data replicated continuously, allowing failover in minutes.\n\nExam tip: Order recovery sites by what is already present and how long activation takes. Cold: space only, days to weeks, cheapest.\n\n(Course ref: Resilience & Recovery | Exam objective 3.4)"
+    },
+    {
+      "pregunta": "Department managers and the incident response team gather in a conference room and talk through their roles in a hypothetical ransomware scenario, following the written plan step by step. No systems are touched and no failover occurs. Which type of test is this?",
+      "opciones": [
+        "Tabletop exercise",
+        "Simulation",
+        "Failover test",
+        "Parallel processing test"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Tabletop exercise\n\nA tabletop exercise is discussion-based. Participants walk through their responsibilities against a scenario to validate that the plan is understood, that roles are clear, and that gaps are identified — all without touching production systems.\n\nIncorrect Answers:\nB. A simulation stages a realistic scenario in which participants actually perform their response actions, such as a mock phishing campaign or a staged incident.\nC. A failover test redirects live operations to the recovery environment, so production genuinely runs from the alternate site.\nD. A parallel processing test brings recovery systems online and runs them alongside production to confirm they can carry the workload.\n\nExam tip: Rank continuity tests by how much really happens. Tabletop: talk only, no systems touched.\n\n(Course ref: Resilience & Recovery | Exam objective 3.4)"
+    },
+    {
+      "pregunta": "An authentication service loses its connection to the identity provider. Rather than admitting users while the link is down, it rejects every login attempt until the connection is restored. Which design principle is the service following?",
+      "opciones": [
+        "Fail-soft",
+        "Fail-closed",
+        "Fail-open",
+        "Failover"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Fail-closed\n\nA fail-closed design denies access when the control cannot function, prioritising security over availability. For authentication this is normally the correct posture: a system unable to verify identity should admit nobody rather than admit everybody.\n\nIncorrect Answers:\nA. Fail-soft describes a system that continues operating in a degraded but functional state after a partial failure.\nC. A fail-open design permits traffic or access when the control fails, prioritising availability over security.\nD. Failover is the transfer of operations to a redundant standby system when the primary fails.\n\nExam tip: Fail-open versus fail-closed is a deliberate trade between availability and security, and neither is universally correct. Security controls — authentication, firewalls, access control — normally fail-closed.\n\n(Course ref: Enterprise Infrastructure Security | Exam objective 3.2)"
+    },
+    {
+      "pregunta": "Before applying a major patch to a virtual machine, an administrator captures the VM's exact state so that a failed patch can be reversed in seconds. The capture completes almost immediately and consumes little additional storage at first. Which technique is this?",
+      "opciones": [
+        "Incremental backup",
+        "Full backup",
+        "Differential backup",
+        "Snapshot"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Snapshot\n\nA snapshot records the state of a virtual machine or filesystem at an instant, then tracks subsequent changes separately so the original state can be restored almost immediately. Its speed and low initial storage cost make it the standard safeguard before a risky change.\n\nIncorrect Answers:\nA. An incremental backup copies only data changed since the last backup of any type.\nB. A full backup copies all data to separate media.\nC. A differential backup copies everything changed since the last full backup.\n\nExam tip: Snapshots and backups solve different problems, and CompTIA tests the distinction. A snapshot is a fast, local, short-term rollback point that usually depends on the original storage — if that storage fails.\n\n(Course ref: Resilience & Recovery | Exam objective 3.4)"
+    },
+    {
+      "pregunta": "A firewall rule set explicitly permits several types of traffic and lists no other rules. Traffic arriving that matches none of the permit statements is dropped. Which principle produces that outcome?",
+      "opciones": [
+        "Denying all traffic unless specifically allowed",
+        "Permitting traffic only during specified time windows",
+        "Automatically denying traffic from unknown sources",
+        "Allowing all traffic unless specifically denied"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Denying all traffic unless specifically allowed\n\nImplicit deny means that anything not explicitly permitted is refused by default. It sits at the end of an access control list as an unwritten catch-all, so administrators define what is allowed rather than attempting to enumerate everything that should be blocked — an impossible task.\n\nIncorrect Answers:\nB. Time-based restriction is a scheduling condition that some rules can include.\nC. Denying only unknown sources is narrower than implicit deny, which applies to all unmatched traffic regardless of whether the source is recognized.\nD. Allowing everything not explicitly denied is a default-allow posture, the exact inverse of implicit deny.\n\nExam tip: Implicit deny is the default-final rule on firewalls and ACLs, and it pairs with two other ideas CompTIA tests together. Rules are evaluated top-down and the first match wins.\n\n(Course ref: Mitigation Techniques | Exam objective 2.5)"
+    },
+    {
+      "pregunta": "A company allows employees to use approved Bluetooth headsets with corporate smartphones. A security review finds that the phones remain discoverable at all times and automatically accept pairing requests. Which change BEST reduces the Bluetooth attack surface while preserving the approved business use?",
+      "opciones": [
+        "Increase Bluetooth transmit power so approved headsets connect more reliably",
+        "Disable Wi-Fi whenever Bluetooth is enabled",
+        "Use non-discoverable mode and require authenticated pairing for approved devices",
+        "Allow all pairing requests while devices remain discoverable, relying on device logs to detect misuse"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Use non-discoverable mode and require authenticated pairing for approved devices\n\nNon-discoverable mode reduces unsolicited device discovery, while authenticated pairing ensures that a nearby device cannot connect without an approved exchange. This preserves the legitimate headset use while reducing exposure to unauthorized Bluetooth connections.\n\nIncorrect Answers:\nA. Increasing transmit power expands the physical range from which an attacker might detect or target the device, increasing rather than reducing the attack surface.\nB. Wi-Fi and Bluetooth are separate wireless technologies. Disabling Wi-Fi does not correct insecure Bluetooth discovery or pairing settings.\nD. Logging is detective, not preventive. Automatically accepting pairing requests allows unauthorized devices to connect before monitoring can respond.\n\nExam tip: For wireless hardening questions, prefer controls that reduce exposure without eliminating required functionality: disable unused radios, use non-discoverable mode, require authenticated pairing, remove stale pairings, and enforce settings through MDM.\n\n(Course ref: Threat Vectors & Attack Surfaces | Exam objective 2.2)"
+    },
+    {
+      "pregunta": "A network technician configures an access switch so that each port accepts frames only from a specific hardware address recorded during setup. A visitor plugs a personal laptop into a wall jack in the lobby and receives no connectivity. Which control MOST directly produced that outcome?",
+      "opciones": [
+        "Redirection of all port traffic through a central firewall",
+        "Traffic prioritization based on hardware address",
+        "Port security using a MAC allow list",
+        "Automatic IP assignment to approved devices"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Port security using a MAC allow list\n\nPort security binds a switch port to one or more approved MAC addresses. Frames from any other address are dropped, and depending on the violation mode the port may also be shut down or generate an alert.\n\nIncorrect Answers:\nA. Redirecting traffic to a firewall inspects and filters flows after they reach the network.\nB. Traffic prioritization is a quality-of-service function that decides which frames are forwarded first under congestion.\nD. Automatic IP assignment describes DHCP with reservations, which maps addresses to known hosts for convenience.\n\nExam tip: Port security is MAC-based and easy to defeat by spoofing an approved address, so treat it as a basic control rather than strong authentication. When a stem asks for robust port-level access control.\n\n(Course ref: Enterprise Infrastructure Security | Exam objective 3.2)"
+    },
+    {
+      "pregunta": "An employee uploads a folder of contract documents from a laptop to a cloud storage service. While the upload is running, how should the data be classified, and which control most directly protects it in that state?",
+      "opciones": [
+        "Data in use, protected by memory isolation",
+        "Data in transit, protected by TLS",
+        "Data at rest, protected by full-disk encryption",
+        "Data archived, protected by retention policy"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Data in transit, protected by TLS\n\nData in transit is data moving across a network between systems. It is exposed to interception and tampering along the path, so the control that matches the state is transport encryption — TLS for most application traffic, or IPsec at the network layer.\n\nIncorrect Answers:\nA. Data in use is data loaded into memory and being actively processed by an application.\nC. Data at rest is data stored on media and not currently moving.\nD. Archived data is a long-term storage category governed by retention schedules.\n\nExam tip: The three data states each pair with a distinct control, and CompTIA tests the pairing directly. At rest, on disk → encryption of the storage, such as full-disk or database encryption.\n\n(Course ref: Data Protection | Exam objective 3.3)"
+    },
+    {
+      "pregunta": "An organization wants a cloud provider to supply virtual machines, storage, and networking, while the organization itself retains responsibility for the guest operating systems, patching, middleware, and applications running on them. Which service model matches that division of responsibility?",
+      "opciones": [
+        "Software as a Service (SaaS)",
+        "On-premises hosting",
+        "Platform as a Service (PaaS)",
+        "Infrastructure as a Service (IaaS)"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Infrastructure as a Service (IaaS)\n\nInfrastructure as a Service provides the virtualized compute, storage, and network layer. The provider secures the physical facility, hardware, and hypervisor; everything from the guest operating system upward — patching, configuration, applications, and data — remains the customer's responsibility.\n\nIncorrect Answers:\nA. Software as a Service delivers a finished application, with the provider managing everything except the customer's data, user accounts, and access configuration.\nB. On-premises hosting means the organization owns and operates the physical hardware and facility itself.\nC. Platform as a Service supplies a managed runtime and development environment.\n\nExam tip: Work down the stack to place the boundary: IaaS gives you the virtual machine and you manage the OS upward; PaaS gives you the runtime and you manage only your code and data; SaaS gives you the finished application and you manage only your data and access.\n\n(Course ref: Architecture Models | Exam objective 3.1)"
+    },
+    {
+      "pregunta": "An e-commerce site runs on six identical web servers. The operations team wants incoming requests distributed across all six so that no single server becomes a bottleneck, and wants traffic automatically diverted away from any server that stops responding to health checks. Which device provides this capability?",
+      "opciones": [
+        "Load balancer",
+        "VPN gateway",
+        "Web application firewall",
+        "Network access control appliance"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Load balancer\n\nA load balancer distributes incoming connections across a pool of backend servers and checks whether each member is healthy. A server that fails its health check is removed from service automatically, satisfying both the performance and availability requirements in the scenario.\n\nIncorrect Answers:\nB. A VPN gateway terminates encrypted tunnels for remote users or sites. It does not distribute requests among application servers.\nC. A web application firewall inspects HTTP and HTTPS traffic for attacks such as injection and malicious requests.\nD. A network access control appliance evaluates devices or users before permitting network access. It does not schedule client requests across a server pool.\n\nExam tip: Look for the combination of server pools, request distribution, health checks, and automatic removal of failed nodes. Those clues identify a load balancer.\n\n(Course ref: Enterprise Infrastructure Security | Exam objective 3.2)"
+    },
+    {
+      "pregunta": "Two branch offices must exchange all traffic — not just web traffic — over the public internet, with every IP packet authenticated and encrypted regardless of which application generated it. Which protocol suite provides this?",
+      "opciones": [
+        "IPsec",
+        "SNMP",
+        "SSL",
+        "TLS"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. IPsec\n\nIPsec operates at the network layer, so it protects every packet between the two endpoints irrespective of the application above it. Its Authentication Header provides integrity and origin authentication, while Encapsulating Security Payload adds confidentiality.\n\nIncorrect Answers:\nB. SNMP is a management protocol for monitoring and configuring network devices.\nC. SSL is the deprecated predecessor to TLS, with all versions considered insecure and withdrawn from use.\nD. TLS operates above the transport layer and secures individual application sessions, such as HTTPS or SMTPS.\n\nExam tip: Choose the protocol by the layer the stem implies. All traffic between two networks or hosts, application-independent → IPsec at the network layer.\n\n(Course ref: Enterprise Infrastructure Security | Exam objective 3.2)"
+    },
+    {
+      "pregunta": "A security engineer audits the firewall protecting a public web server. Policy states the server should accept web traffic only. The current rule set is shown in the exhibit. Which change best aligns the configuration with the stated requirement?",
+      "opciones": [
+        "Add a rule permitting port 23 (Telnet)",
+        "Remove all rules and permit only port 8080",
+        "Add a rule permitting port 22 (SSH)",
+        "Remove rule 3, retaining rules 1, 2, and 4"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Remove rule 3, retaining rules 1, 2, and 4\n\nRule 3 permits FTP, which is neither web traffic nor encrypted, so it exceeds the stated policy and transmits credentials in cleartext. Removing it leaves HTTP and HTTPS permitted and the final deny-all intact, which is precisely the requirement.\n\nIncorrect Answers:\nA. Permitting Telnet is the worst available choice.\nB. Removing all rules and permitting 8080 would break both HTTP and HTTPS, denying the legitimate traffic the server exists to serve.\nC. Permitting SSH opens remote administration to the internet.\n\nExam tip: Firewall questions usually reward removing a permit rather than adding one, because least privilege means opening only what the stated requirement demands. Two mechanics are tested alongside this: rules evaluate top-down and the first match wins.\n\n(Course ref: Enterprise Security Capabilities | Exam objective 4.5)"
+    },
+    {
+      "pregunta": "An organization discovers that departments have independently signed up for a dozen cloud file-sharing and collaboration services without IT approval, and corporate data is being stored in them. Management wants visibility into which cloud services are in use and the ability to apply consistent policy across them. Which solution fits?",
+      "opciones": [
+        "VPN concentrator",
+        "Host-based data loss prevention agent with cloud upload blocking",
+        "Cloud access security broker (CASB)",
+        "Network firewall"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Cloud access security broker (CASB)\n\nA cloud access security broker sits between users and cloud providers, discovering which services are being consumed, applying access and data policy consistently across them, and reporting on activity. Discovery of unsanctioned services plus uniform policy enforcement across many providers is the problem CASBs exist to solve.\n\nIncorrect Answers:\nA. A VPN concentrator terminates encrypted tunnels for remote users connecting to the corporate network.\nB. A data loss prevention agent inspects content to stop sensitive data leaving an endpoint, and is a genuine partial answer here.\nD. A network firewall permits or denies traffic by address, port, and sometimes application.\n\nExam tip: The scenario in this question is shadow IT — staff adopting services outside the approval process — and the answer is almost always a CASB. Worth knowing for the real exam: CASB appears in the SY0-701…\n\n(Course ref: Architecture Models | Exam objective 3.1)"
+    },
+    {
+      "pregunta": "An employee authenticates to the corporate network by inserting a smart card and entering a PIN. Considering the digital certificate stored on the card, which statement BEST describes what that certificate contributes to the authentication?",
+      "opciones": [
+        "It holds the user's private key so the card can sign",
+        "It presents the user's public key bound to their verified identity",
+        "It carries a digital signature used for email encryption",
+        "It stores the user's password in encrypted form"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. It presents the user's public key bound to their verified identity\n\nA certificate is a signed statement binding a public key to an identity. During authentication the card signs a challenge using the private key held in its secure element.\n\nIncorrect Answers:\nA. Password storage is not what certificate-based authentication does.\nC. A signature on the certificate does exist, but it is the issuing CA's signature vouching for the binding.\nD. It resides in the card's protected secure element, deliberately non-exportable — it is not inside the certificate.\n\nExam tip: Keep the card and the certificate distinct, because this is exactly where the question turns. The smart card holds the private key in tamper-resistant hardware and performs the signing operation itself.\n\n(Course ref: Identity & Access Management | Exam objective 4.6)"
+    },
+    {
+      "pregunta": "A security analyst executes a newly built application in an instrumented environment, feeding it malformed and unexpected inputs while observing crashes, memory behavior, and error handling at runtime. Which technique is being used?",
+      "opciones": [
+        "Penetration testing",
+        "Static analysis",
+        "Dynamic analysis",
+        "Input validation"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Dynamic analysis\n\nDynamic analysis examines an application while it is running. Because the code is executing, it reveals runtime-only behavior — memory faults, unhandled exceptions, race conditions — that inspecting source code cannot surface.\n\nIncorrect Answers:\nA. Penetration testing is a broader authorized engagement that attempts to exploit weaknesses across systems and often people and processes, to demonstrate real impact.\nB. Static analysis inspects source code or binaries without executing them, catching insecure patterns and coding errors early.\nD. Input validation is a defensive control implemented inside the application to reject malformed data.\n\nExam tip: The discriminator is whether the code executes. Static analysis reads code without running it — early in development, cheap, catches insecure patterns, but produces false positives and misses runtime behavior.\n\n(Course ref: Vulnerability Management | Exam objective 4.3)"
+    },
+    {
+      "pregunta": "A risk assessment values a data centre at 2,000,000. Analysts estimate that a serious flood would destroy 30 percent of its value. Which metric does the resulting 600,000 figure represent?",
+      "opciones": [
+        "Single loss expectancy (SLE)",
+        "Annualized loss expectancy (ALE)",
+        "Exposure factor (EF)",
+        "Annualized rate of occurrence (ARO)"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Single loss expectancy (SLE)\n\nSingle loss expectancy is the monetary loss expected from one occurrence of a threat, calculated as asset value multiplied by exposure factor. Here 2,000,000 multiplied by 0.30 gives 600,000 — the cost of a single flood event, before any consideration of how often floods occur.\n\nIncorrect Answers:\nB. Annualized loss expectancy is the expected yearly cost, found by multiplying SLE by ARO.\nC. Exposure factor is the proportion of asset value lost in a single event, expressed as a percentage.\nD. Annualized rate of occurrence is how many times a threat is expected to materialise per year.\n\nExam tip: Learn the chain and the questions become arithmetic. Exposure factor is the percentage lost per event.\n\n(Course ref: Risk Management | Exam objective 5.2)"
+    },
+    {
+      "pregunta": "An audit finds that most staff passwords are short dictionary words with a single trailing digit, and several are cracked within minutes during testing. The security officer wants the change with the greatest direct effect on resistance to offline cracking. Which policy should be introduced?",
+      "opciones": [
+        "Force a password change every 30 days",
+        "Require a substantially longer minimum length, supported by a password manager",
+        "Lock accounts for thirty minutes after five consecutive failed login attempts",
+        "Prohibit reuse of the previous three passwords"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Require a substantially longer minimum length, supported by a password manager\n\nCracking resistance scales with the size of the search space, and length increases that space far more sharply than any other single property. Current NIST guidance therefore prioritizes length and screening against known-breached passwords, with a password manager making long unique credentials practical for staff.\n\nIncorrect Answers:\nA. Frequent forced rotation is now discouraged by NIST and most modern guidance.\nC. Account lockout is a worthwhile control against online guessing, and it also creates a denial-of-service opportunity if set too aggressively.\nD. Password history prevents immediate recycling of recent credentials.\n\nExam tip: Distinguish online from offline attacks, because the effective control differs. Online guessing against a live login is countered by lockout, throttling, and MFA.\n\n(Course ref: Identity & Access Management | Exam objective 4.6)"
+    },
+    {
+      "pregunta": "Users who access the company portal through the internal network are redirected to a convincing replica, while external DNS records at the registrar remain unchanged. An administrator inspects the internal DNS server and finds the zone records shown in the exhibit. The company's legitimate web server is 10.10.10.12. Which incident does this indicate?",
+      "opciones": [
+        "DNS poisoning",
+        "Routine misconfiguration",
+        "Domain hijacking",
+        "Domain reputation issue"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. DNS poisoning\n\nThe internal www record has been changed so that the legitimate hostname resolves to an attacker-controlled address. Because the registrar and external authoritative records are unchanged, the compromise is confined to internal DNS resolution.\n\nIncorrect Answers:\nB. A routine misconfiguration could produce a wrong address, but the destination hosts a convincing replica of the portal.\nC. Domain hijacking involves unauthorized control of the domain registration or authoritative DNS configuration. The scenario explicitly states that the registrar records are unchanged.\nD. A domain reputation issue causes browsers, mail systems, or security services to warn about or block a domain.\n\nExam tip: Identify where the resolution data changed. A poisoned DNS server or resolver cache points to DNS poisoning.\n\n(Course ref: Malicious Activity Indicators | Exam objective 2.4)"
+    },
+    {
+      "pregunta": "A corporation wants employees to authenticate once against the corporate identity provider and then reach dozens of internal and external enterprise applications without re-entering credentials. The applications must receive assertions confirming identity and group membership. Which standard is designed for this?",
+      "opciones": [
+        "OAuth",
+        "SAML",
+        "LDAP",
+        "Kerberos"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. SAML\n\nSAML exchanges XML assertions between an identity provider and service providers. After a single authentication, the identity provider issues signed assertions carrying identity and attribute data, which each service provider trusts.\n\nIncorrect Answers:\nA. OAuth is an authorization framework that grants an application scoped access to a resource on the user's behalf.\nC. LDAP is a directory access protocol for querying and modifying a central identity store such as Active Directory.\nD. Kerberos provides ticket-based authentication and is the backbone of single sign-on inside a Windows domain.\n\nExam tip: Match the protocol to the boundary being crossed. Inside a Windows domain → Kerberos tickets.\n\n(Course ref: Identity & Access Management | Exam objective 4.6)"
+    },
+    {
+      "pregunta": "An administrator needs a central directory that stores user accounts, groups, and organizational attributes in a hierarchical structure, and that applications across the network can query to look up and verify user information. Which protocol serves this purpose?",
+      "opciones": [
+        "RADIUS",
+        "Kerberos",
+        "LDAP",
+        "TACACS+"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. LDAP\n\nLDAP is the standard protocol for accessing and maintaining a hierarchical directory service. Applications bind to the directory to search for users, read group membership and attributes, and verify credentials, which makes it the central identity repository for an enterprise network.\n\nIncorrect Answers:\nA. RADIUS provides centralized authentication, authorization, and accounting for network access such as wireless, VPN, and 802.1X.\nB. Kerberos is an authentication protocol that issues time-limited tickets to prove identity without transmitting passwords.\nD. TACACS+ is a Cisco-developed AAA protocol used chiefly for administrative access to network devices, and it separates authentication, authorization, and accounting into distinct functions.\n\nExam tip: Separate the store from the protocols that consult it. LDAP is the directory — where accounts, groups, and attributes live, in a hierarchy.\n\n(Course ref: Identity & Access Management | Exam objective 4.6)"
+    },
+    {
+      "pregunta": "An administrator is configuring a new corporate wireless network and must select the most secure available encryption standard. The existing estate runs WPA2 with AES-CCMP, and the requirement is to resist offline dictionary attacks against captured handshakes. Which standard BEST meets the requirement?",
+      "opciones": [
+        "WPA",
+        "WEP",
+        "WPA2",
+        "WPA3"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. WPA3\n\nWPA3 replaces the pre-shared key handshake with Simultaneous Authentication of Equals, a dragonfly key exchange that provides forward secrecy and prevents an attacker from mounting an offline dictionary attack against a captured handshake. It also mandates stronger cryptography and protected management frames.\n\nIncorrect Answers:\nA. WPA was the interim replacement for WEP and relies on TKIP, which retains the weak RC4 cipher and has since been broken.\nB. WEP is the original and weakest standard, undermined by a short initialisation vector and flawed RC4 usage.\nC. Its four-way handshake can be captured and attacked offline with a dictionary.\n\nExam tip: Order the wireless standards and know why each fell: WEP broken by initialisation vector flaws, WPA weakened by TKIP and RC4, WPA2 strong with AES-CCMP but exposed to offline handshake attacks and KRACK, WPA3 current with SAE and forward secrecy.\n\n(Course ref: Securing Computing Resources | Exam objective 4.1)"
+    },
+    {
+      "pregunta": "An organization deploys 802.1X on its wireless network and needs a central server to authenticate users, apply authorization policy such as VLAN assignment, and log session start and stop times for reporting. The same team separately administers its switches and routers using a different AAA server. Which protocol is the BEST choice for the wireless deployment?",
+      "opciones": [
+        "RADIUS",
+        "Kerberos",
+        "TACACS+",
+        "CHAP"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. RADIUS\n\nRADIUS provides authentication, authorization, and accounting in a single protocol and is the standard back end for 802.1X deployments. It authenticates the supplicant, returns attributes that place the session on the correct VLAN, and records accounting records covering session duration.\n\nIncorrect Answers:\nB. Kerberos is a ticket-based authentication protocol used for single sign-on inside a domain.\nC. TACACS+ is used predominantly for administrative access to network devices with command-level authorization, whereas 802.1X deployments for end-user network access conventionally use RADIUS.\nD. CHAP is a challenge-response authentication method used within link protocols such as PPP.\n\nExam tip: For AAA questions, read who is being authenticated. End users joining a wireless network or VPN, with 802.1X in the stem → RADIUS.\n\n(Course ref: Securing Computing Resources | Exam objective 4.1)"
+    },
+    {
+      "pregunta": "A security analyst suspects that unauthorized web servers have been stood up on workstations inside the corporate network. Which measure is most effective for *identifying* these hosts?",
+      "opciones": [
+        "Deploy a vulnerability scanner to all company desktops",
+        "Configure firewalls to block inbound traffic on port 80",
+        "Enforce stricter password complexity for all accounts",
+        "Run routine network scans to enumerate active systems and their open ports"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Run routine network scans to enumerate active systems and their open ports\n\nA network scan sweeps address ranges and probes ports, producing an inventory of live hosts and the services each is listening on. An unauthorized web server reveals itself as an unexpected host answering on port 80 or 443, which is precisely the discovery the analyst needs.\n\nIncorrect Answers:\nA. A vulnerability scanner assesses known weaknesses on hosts it is pointed at.\nB. Blocking inbound port 80 is a preventive control that may limit external reach.\nC. Password complexity governs credential strength for accounts.\n\nExam tip: Read the verb carefully: identify, detect, and discover call for a detective control, while block and prevent call for a preventive one. For finding unknown hosts and services, the tool is a network or port scan…\n\n(Course ref: Asset Management | Exam objective 4.2)"
+    },
+    {
+      "pregunta": "An organization moves a business application to a Software as a Service provider. During contract review, the security team asks which security obligations remain with the organization rather than transferring to the provider. Which statement BEST describes the division?",
+      "opciones": [
+        "Responsibility is determined solely by the provider's certifications",
+        "The organization becomes responsible for patching the provider's operating systems",
+        "The organization remains responsible for its data, user account management, and access configuration",
+        "The provider assumes all security responsibility once the service is live"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. The organization remains responsible for its data, user account management, and access configuration\n\nUnder the shared responsibility model, obligations divide according to the service model, but data and identity never transfer. In SaaS the provider secures the application, platform, and infrastructure, while the customer retains responsibility for the data placed in the service, who holds accounts.\n\nIncorrect Answers:\nA. Certifications such as SOC 2 or ISO 27001 offer assurance that a provider operates certain controls.\nB. Patching underlying operating systems is the provider's obligation in SaaS, and the customer has no access to those systems.\nD. Total transfer of responsibility never occurs in any cloud model.\n\nExam tip: Remember that the customer always owns the data and the identities, in every model. Beyond that the boundary moves: in IaaS the customer manages the guest OS upward.\n\n(Course ref: Architecture Models | Exam objective 3.1)"
+    },
+    {
+      "pregunta": "An organization's records show that a particular server model has failed and required replacement roughly twice per year for the past three years, and planners expect that pattern to continue. Each replacement costs approximately 8,000 in parts and labour. Which risk metric does the figure of two per year represent?",
+      "opciones": [
+        "Recovery point objective (RPO)",
+        "Annualized rate of occurrence (ARO)",
+        "Single loss expectancy (SLE)",
+        "Annualized loss expectancy (ALE)"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Annualized rate of occurrence (ARO)\n\nAnnualized rate of occurrence expresses how often a given event is expected within one year. It is a frequency rather than a cost, and it is the multiplier applied to single loss expectancy to arrive at the annual figure used in cost-benefit decisions.\n\nIncorrect Answers:\nA. Recovery point objective is the maximum tolerable data loss measured in time, which determines how frequently backups must run.\nC. Single loss expectancy is the monetary loss from one occurrence, and the 8,000 replacement cost in the stem is exactly that figure.\nD. Annualized loss expectancy is the monetary cost expected per year.\n\nExam tip: Check the units before choosing between these metrics. A frequency such as \"twice a year\" or 0.5 → ARO.\n\n(Course ref: Risk Management | Exam objective 5.2)"
+    },
+    {
+      "pregunta": "An organization with a largely remote workforce wants to retire its VPN concentrators and instead deliver networking and security controls — secure web gateway, cloud access controls, zero trust access, and firewall policy — from a single cloud-delivered platform applied wherever the user connects. Which architecture describes this?",
+      "opciones": [
+        "Network access control (NAC)",
+        "Unified threat management (UTM) secure appliance",
+        "Cloud-based identity and access management (IAM)",
+        "Secure access service edge (SASE)"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Secure access service edge (SASE)\n\nSecure access service edge converges wide-area networking with security services — secure web gateway, cloud access security broker, zero trust network access, and firewall as a service — into one cloud-delivered platform. Policy follows the user rather than the office, which is what removes the need…\n\nIncorrect Answers:\nA. Network access control decides whether a device may join a network, often checking posture before admitting it.\nB. Unified threat management combines several security functions into a single appliance, typically at a physical perimeter.\nC. Identity and access management governs accounts, authentication, and entitlements.\n\nExam tip: Sort these by scope and location. UTM consolidates security functions into one on-premises box.\n\n(Course ref: Enterprise Infrastructure Security | Exam objective 3.2)"
+    },
+    {
+      "pregunta": "A development team needs to run several applications on shared host infrastructure so that each application carries its own dependencies and libraries, starts in seconds, and cannot read the filesystem or processes of the others. Full virtual machines are considered too heavy for the workload. Which technology fits?",
+      "opciones": [
+        "Data encryption",
+        "Containerization",
+        "Network segmentation with VLANs",
+        "Access control lists"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Containerization\n\nContainers package an application with its dependencies and run isolated from one another on a shared operating system kernel, using namespaces and control groups to separate filesystems, processes, and resources. Because they share the kernel rather than emulating hardware.\n\nIncorrect Answers:\nA. Data encryption protects confidentiality of information at rest or in transit.\nC. VLAN segmentation separates traffic at the network layer so hosts in different segments cannot communicate directly.\nD. Access control lists define which subjects may access which resources, on a filesystem or a network device.\n\nExam tip: Match the isolation technology to the layer being separated. Separate execution environments on one kernel, lightweight and fast → containers.\n\n(Course ref: Architecture Models | Exam objective 3.1)"
+    },
+    {
+      "pregunta": "A hospital contracts an external analytics firm to process patient records. The hospital decides what data is collected and the purposes for which it may be used; the analytics firm performs the processing strictly according to the hospital's written instructions. Which role does the analytics firm hold?",
+      "opciones": [
+        "Data owner",
+        "Data controller",
+        "Data processor",
+        "Data custodian"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Data processor\n\nA data processor handles personal data on behalf of another party and acts only on that party's documented instructions. The analytics firm has no authority to decide why the data is used or what is collected, which is precisely what confines it to the processor role.\n\nIncorrect Answers:\nA. The data owner is a senior individual inside the organization accountable for a data set — its classification, its acceptable uses.\nB. The data controller determines the purposes and means of processing, which is the decision-making role.\nD. The data custodian, sometimes called a steward, implements and maintains the controls the owner specifies — backups, access provisioning, and day-to-day technical protection.\n\nExam tip: Separate these by who decides and who does. Controller decides the purposes and means.\n\n(Course ref: Security Governance | Exam objective 5.1)"
+    },
+    {
+      "pregunta": "A user types a username at a login prompt, then supplies the matching password. The system compares the password against the stored credential and confirms the claim is genuine. Which step in the AAA sequence does the password check represent?",
+      "opciones": [
+        "Authentication",
+        "Accounting",
+        "Identification",
+        "Authorization"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Authentication\n\nAuthentication is the step that verifies a claimed identity by testing evidence the claimant supplies. The username makes the claim; the password is the proof, and validating it against the stored credential is authentication.\n\nIncorrect Answers:\nB. Accounting records what the authenticated identity did — session start and stop times, resources accessed, commands issued.\nC. Identification is the claim itself — entering a username, presenting a card, or supplying an account number.\nD. Authorization determines what a verified identity is permitted to do, evaluating permissions and roles.\n\nExam tip: Walk the sequence in order and the answer is usually obvious: identification claims it, authentication proves it, authorization permits it, accounting records it. The most common exam trap is confusing the first two — a username alone is identification.\n\n(Course ref: Identity & Access Management | Exam objective 4.6)"
+    },
+    {
+      "pregunta": "A privileged access management program includes a quarterly review in which every administrative account is compared against the duties its holder currently performs. Several accounts are found to retain rights from previous roles the holders left years ago. The findings are also filed as evidence for the organization's annual regulatory examination. Which outcome does the review MOST directly aim to achieve?",
+      "opciones": [
+        "Tracking system performance and resource usage",
+        "Monitoring administrator activity in real time",
+        "Identifying and removing accumulated excess privilege",
+        "Demonstrating compliance with regulatory standards"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Identifying and removing accumulated excess privilege\n\nPrivilege creep is the gradual accumulation of entitlements as people change roles, because new rights are granted while old ones are rarely revoked. A periodic account review compares entitlements against current duties and strips what is no longer justified, restoring least privilege.\n\nIncorrect Answers:\nA. Performance and capacity tracking is an operations function concerned with system health. It has no relationship to entitlements or account rights.\nB. Real-time activity monitoring is session recording and alerting, which privileged access management platforms also provide.\nD. That is what the review produces for an auditor.\n\nExam tip: Privilege creep is what happens when a control is missing at the transfer point — rights follow people between roles because deprovisioning only happens at exit. The controls CompTIA pairs with it: least privilege as the…\n\n(Course ref: Identity & Access Management | Exam objective 4.6)"
+    },
+    {
+      "pregunta": "Staff report that the office wireless network becomes completely unusable for periods of thirty to ninety minutes, then recovers on its own. During the outages, wireless clients see the network but cannot associate, wired connectivity is unaffected, and a spectrum analyzer shows a strong continuous signal across the entire 2.4 GHz band. A wireless survey run the same week also identified an unauthorized access point in an adjacent unit. Which attack MOST likely explains the outages?",
+      "opciones": [
+        "Initialization vector attack",
+        "Evil twin",
+        "Rogue wireless access point",
+        "Wireless jamming"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Wireless jamming\n\nJamming floods the radio spectrum with interference so legitimate clients cannot transmit or associate. The signature is availability loss confined strictly to the wireless medium — wired networking is untouched — combined with broadband interference visible on a spectrum analyzer.\n\nIncorrect Answers:\nA. An initialization vector attack exploits weak or repeated IVs to recover an encryption key, historically against WEP.\nB. An evil twin impersonates a legitimate SSID to lure clients into connecting to the attacker instead.\nC. A rogue access point is an unauthorized AP attached to the network.\n\nExam tip: Classify wireless attacks by which security property they hit. Availability destroyed, interference across the band → jamming, sometimes paired with deauthentication frames to force clients off.\n\n(Course ref: Malicious Activity Indicators | Exam objective 2.4)"
+    },
+    {
+      "pregunta": "A security team writes scripts that create accounts, assign group membership, and provision workstation software automatically whenever HR marks a new hire as started, and that revoke all of it the moment HR records a termination. Beyond saving staff time, which security benefit does this most directly deliver?",
+      "opciones": [
+        "It eliminates the need to review access permissions periodically",
+        "It enforces a consistent baseline, so no account is created or removed inconsistently",
+        "It removes the requirement for multifactor authentication on new accounts",
+        "It guarantees that no misconfiguration can occur in the environment"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. It enforces a consistent baseline, so no account is created or removed inconsistently\n\nAutomated provisioning and deprovisioning apply the same defined baseline every time. Manual account creation drifts — an administrator grants an extra group \"just for now,\" or a leaver's account is missed for weeks.\n\nIncorrect Answers:\nA. Eliminating access reviews would be unsafe.\nC. Removing multifactor authentication confuses how an account is created with how it is authenticated.\nD. Guaranteeing no misconfiguration overstates the case badly.\n\nExam tip: For automation and orchestration questions, know both halves of the ledger. Benefits: efficiency, enforcing baselines, standard infrastructure configurations, scaling securely, faster reaction time, and acting as a workforce multiplier.\n\n(Course ref: Automation & Orchestration | Exam objective 4.7)"
+    },
+    {
+      "pregunta": "An employee removes the manufacturer's software restrictions from a company-issued mobile device so that applications from outside the official store can be installed. Which security consequence follows most directly?",
+      "opciones": [
+        "The device may bypass vendor and MDM security controls, increasing exposure to untrusted applications and delayed updates",
+        "The device receives security patches sooner than centrally managed corporate devices",
+        "The change affects only warranty status and has no security impact",
+        "The device becomes immune to malware because the user controls all installed applications"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. The device may bypass vendor and MDM security controls, increasing exposure to untrusted applications and delayed updates\n\nJailbreaking or rooting weakens the vendor's security model and can allow applications that have not passed official code-signing and store-review controls. It may also interfere with MDM enforcement and normal update behavior, increasing the likelihood of unmanaged software, delayed patches, and compromise.\n\nIncorrect Answers:\nB. Removing platform restrictions does not guarantee faster patching. It can disrupt official update paths or cause updates to fail until the device is restored.\nC. Warranty impact may occur, but the more important consequence is reduced enforcement of application, isolation, and management controls.\nD. Allowing untrusted applications increases malware exposure. User control does not make the software trustworthy or restore the protections that were removed.\n\nExam tip: CompTIA treats jailbreaking, rooting, and sideloading as mobile-device risks because they can bypass code signing, application isolation, and centralized management. A common enterprise response is for MDM or NAC to detect noncompliant devices and block access to corporate resources.\n\n(Course ref: Vulnerability Types | Exam objective 2.3)"
+    },
+    {
+      "pregunta": "A hospital is retiring several hundred hard drives that held patient records. Regulators require documented evidence that the data cannot be recovered, and the drives will not be reused. Which approach best satisfies both the data protection requirement and the evidentiary requirement?",
+      "opciones": [
+        "Reformat each drive using the operating system's quick format",
+        "Physically destroy the drives and obtain a certificate of destruction for each",
+        "Delete the files and empty the recycle bin on each drive",
+        "Store the drives indefinitely in a locked room"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Physically destroy the drives and obtain a certificate of destruction for each\n\nPhysical destruction — shredding, degaussing, or pulverising — makes recovery infeasible, and a certificate of destruction supplies the auditable record regulators require. Because the drives will not be reused, destruction is preferable to sanitisation, and the certificate is what turns a technical act into documented compliance.\n\nIncorrect Answers:\nA. A quick format rewrites the filesystem structures without overwriting the data area, so the contents remain recoverable by forensic tools.\nC. Deleting files removes directory pointers while the underlying data remains on the platters until overwritten.\nD. Indefinite storage defers the problem rather than resolving it.\n\nExam tip: Match the disposal method to whether the media will be reused. Reuse intended → sanitisation by overwriting or cryptographic erase.\n\n(Course ref: Asset Management | Exam objective 4.2)"
+    },
+    {
+      "pregunta": "A company is beginning a long-term relationship with an IT services vendor. It first signs one overarching contract setting the general legal terms — liability, payment, and confidentiality — that will govern every future project. Each individual project's deliverables and deadlines will then be documented separately. Which agreement establishes the overarching terms?",
+      "opciones": [
+        "Memorandum of understanding (MOU)",
+        "Statement of work (SOW)",
+        "Service level agreement (SLA)",
+        "Master service agreement (MSA)"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Master service agreement (MSA)\n\nA master service agreement sets the standing legal and commercial framework once, so that subsequent engagements inherit those terms without renegotiation. Individual pieces of work are then commissioned under it, which is exactly the two-tier structure described.\n\nIncorrect Answers:\nA. A memorandum of understanding records a mutual intent to cooperate and is typically non-binding.\nB. A statement of work defines the deliverables, timelines, and acceptance criteria for one specific project.\nC. A service level agreement specifies measurable performance commitments — uptime, response times, resolution targets — and the remedies for missing them.\n\nExam tip: Order the agreement types by what each one settles. MSA sets the standing legal framework.\n\n(Course ref: Third-Party Risk | Exam objective 5.3)"
+    },
+    {
+      "pregunta": "A hospital's continuity planners must decide which systems to restore first after a disruption. They document each process, how long it can be unavailable before patient care is compromised, and which systems each process depends on. Which activity does this BEST describe?",
+      "opciones": [
+        "A vendor due diligence review",
+        "A cost-benefit analysis of proposed security controls",
+        "A business impact analysis",
+        "A penetration test of clinical systems"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. A business impact analysis\n\nA business impact analysis identifies critical processes, quantifies the consequence of their loss over time, and maps the dependencies each relies on. Its outputs set recovery priorities and feed the RTO and RPO targets that continuity planning is built around.\n\nIncorrect Answers:\nA. Vendor due diligence evaluates a third party's security posture and reliability before or during engagement.\nB. A cost-benefit analysis compares the expense of a control against the loss it avoids, typically using the annualized loss expectancy.\nD. A penetration test attempts to exploit weaknesses to demonstrate real-world impact.\n\nExam tip: The business impact analysis is the input that makes recovery planning possible — it determines what matters most and how long each process can be down, which is where RTO and RPO come from.\n\n(Course ref: Risk Management | Exam objective 5.2)"
+    },
+    {
+      "pregunta": "An analyst builds a profile of an organization's likely attack surface using search engine results, public DNS and certificate transparency records, job postings describing internal technologies, and employee details published on social networks. No system is probed and no credential is used. Which discipline is this?",
+      "opciones": [
+        "Operational security (OPSEC)",
+        "Proprietary network traffic monitoring",
+        "Open-source intelligence (OSINT)",
+        "Structured threat information exchange (STIX)"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Open-source intelligence (OSINT)\n\nOpen-source intelligence collects and analyzes information from publicly available sources to build a picture of a target. Its defining characteristic is that nothing is accessed without authorization — all the material is already public, which is what makes it both legal and invisible to the target.\n\nIncorrect Answers:\nA. Operational security is the defensive discipline of identifying what information could reveal your own intentions or capabilities, and restricting it.\nB. Traffic monitoring inspects flows on a network the analyst already has access to. It is an internal detective capability and involves no public sources.\nD. STIX is a standardised format for describing and sharing threat intelligence between organizations and tools, usually transported by TAXII.\n\nExam tip: Distinguish the intelligence terms by their function: OSINT is collection from public sources, STIX and TAXII are the format and transport for sharing it, and threat feeds are the delivered product.\n\n(Course ref: Vulnerability Management | Exam objective 4.3)"
+    },
+    {
+      "pregunta": "A company is served with a legal request in a lawsuit and must locate, preserve, and hand over all relevant emails, documents, and chat records. A legal hold is issued to prevent routine deletion. Which process governs this activity?",
+      "opciones": [
+        "Discovering new forensic analysis tools",
+        "E-discovery",
+        "Finding and remediating system vulnerabilities",
+        "Recovering hidden or encrypted files"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. E-discovery\n\nE-discovery is the identification, preservation, collection, and production of electronically stored information in response to a legal request. The legal hold in the stem is its signature control, suspending normal retention and deletion so that potentially relevant material survives.\n\nIncorrect Answers:\nA. Tool discovery is a procurement or research activity. It has no connection to the legal obligation to produce evidence, despite sharing the word.\nC. Vulnerability discovery and remediation is the vulnerability management cycle, driven by scanning and patching.\nD. Recovery of concealed or encrypted data is a forensic technique that might be applied during an investigation.\n\nExam tip: E-discovery is where legal obligation meets incident response, and CompTIA tests the surrounding vocabulary. Legal hold suspends routine deletion the moment litigation is anticipated.\n\n(Course ref: Incident Response | Exam objective 4.8)"
+    },
+    {
+      "pregunta": "After analysis, a company determines that a particular risk has very low likelihood and minor potential impact, well within the level of risk leadership is willing to tolerate. It formally documents the decision to take no further action and to absorb any loss if it occurs. Which risk treatment is this?",
+      "opciones": [
+        "Risk mitigation",
+        "Risk transference",
+        "Risk avoidance",
+        "Risk acceptance"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Risk acceptance\n\nRisk acceptance is the deliberate, documented decision to retain a risk without further treatment, taken when the exposure sits within the organization's risk appetite. The formal documentation is what distinguishes acceptance from simply ignoring a risk.\n\nIncorrect Answers:\nA. Mitigation reduces likelihood or impact by applying controls — patching, segmentation, monitoring.\nB. Transference shifts the financial consequence to another party, typically through insurance or a contractual clause.\nC. Avoidance eliminates the risk by not undertaking the activity that creates it — discontinuing a service or declining a project.\n\nExam tip: Four treatments, four distinct actions: accept and retain it, mitigate and reduce it, transfer and shift it to someone else, avoid and stop doing the activity. Two related terms are worth keeping straight — risk appetite is how much risk the organization is willing to take.\n\n(Course ref: Risk Management | Exam objective 5.2)"
+    },
+    {
+      "pregunta": "An organization receives an email impersonating a supplier and attempting to induce a fraudulent payment. Considering only this email itself, which risk term does it represent?",
+      "opciones": [
+        "A threat",
+        "An exploit",
+        "A vulnerability",
+        "A risk"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. A threat\n\nA threat is a potential cause of harm — an actor, event, or circumstance capable of exploiting a weakness. The email is an attempt originating outside the organization, so it is the threat.\n\nIncorrect Answers:\nB. An exploit is the specific technique or code used to take advantage of a vulnerability.\nC. A vulnerability is a weakness that a threat could exploit — here it would be untrained staff or the absence of payment verification controls.\nD. Risk is the combination of a threat exploiting a vulnerability, together with the likelihood and the impact.\n\nExam tip: Hold the chain in order: a threat exploits a vulnerability, producing a risk with a measurable likelihood and impact. Threats are usually external and cannot be eliminated, only anticipated.\n\n(Course ref: Risk Management | Exam objective 5.2)"
+    },
+    {
+      "pregunta": "On learning of a critical flaw in a public-facing application, a company immediately develops and deploys a patch, and adds a web application firewall rule to block exploitation attempts while the fix is rolled out. Which risk treatment is this?",
+      "opciones": [
+        "Risk mitigation",
+        "Risk acceptance",
+        "Risk transference",
+        "Risk avoidance"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Risk mitigation\n\nMitigation applies controls that reduce likelihood or impact. Patching removes the underlying weakness while the firewall rule blocks exploitation in the interim — both are reductions in exposure, which is mitigation by definition.\n\nIncorrect Answers:\nB. Acceptance means documenting the exposure and taking no further action.\nC. Transference moves the financial consequence to a third party through insurance or contract.\nD. Avoidance eliminates the risk by ceasing the activity — taking the application permanently offline would qualify.\n\nExam tip: Read the action to identify the treatment. Applying a control that reduces likelihood or impact → mitigation, by far the most common answer.\n\n(Course ref: Risk Management | Exam objective 5.2)"
+    },
+    {
+      "pregunta": "Twelve months after launching security awareness training, a company wants to know whether the program has actually changed behavior rather than merely been completed. Which measure provides the most meaningful evidence?",
+      "opciones": [
+        "The percentage of staff who finished the training module",
+        "The number of training hours delivered across the organization",
+        "The reporting rate and click rate observed in ongoing simulated phishing campaigns",
+        "Average staff satisfaction scores for the training content"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. The reporting rate and click rate observed in ongoing simulated phishing campaigns\n\nSimulated phishing measures behavior under realistic conditions. A falling click rate shows staff are recognising attacks, and a rising reporting rate shows they are escalating them — which is the outcome that actually helps defenders.\n\nIncorrect Answers:\nA. Completion rate records that people opened and finished the content.\nB. Hours delivered measures input volume rather than output effect.\nD. Satisfaction scores capture whether staff enjoyed the training.\n\nExam tip: For awareness program questions, distinguish activity metrics from effectiveness metrics. Completion rates, hours delivered, and satisfaction scores measure that training happened.\n\n(Course ref: Security Awareness | Exam objective 5.6)"
+    },
+    {
+      "pregunta": "An analyst investigating an alert on an office workstation finds an unrecognized executable, sync_tool.exe, running in the background, and a scheduled task that runs the batch file shown in the exhibit every hour. The executable is not part of any approved software build and communicates regularly with external addresses. Which type of malware is most likely present?",
+      "opciones": [
+        "Ransomware",
+        "Remote access trojan (RAT)",
+        "Worm",
+        "Rootkit"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Remote access trojan (RAT)\n\nThe combination is characteristic of a remote access trojan: hourly scheduled execution for persistence, retrieval of a payload from a remote share using embedded credentials, and regular outbound communication to external addresses acting as command and control. The mapped drive is deleted after each run to reduce visible traces.\n\nIncorrect Answers:\nA. Ransomware encrypts files and demands payment, producing unmistakable indicators — renamed files, inaccessible shares, a ransom note.\nC. A worm self-replicates across a network without user interaction, spreading to additional hosts.\nD. A rootkit hides its presence by subverting the operating system, often at kernel level.\n\nExam tip: Read persistence and communication together to identify malware from an artefact. Scheduled or recurring execution plus outbound traffic to an external host → remote access trojan and command-and-control.\n\n(Course ref: Malicious Activity Indicators | Exam objective 2.4)"
+    },
+    {
+      "pregunta": "An organization commissions a penetration test in which the testers are given no network diagrams, no credentials, and no inventory of systems. They must discover the attack surface themselves, exactly as an external attacker would. Which type of engagement is this?",
+      "opciones": [
+        "Known environment",
+        "Partially known environment",
+        "Defensive engagement",
+        "Unknown environment"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Unknown environment\n\nAn unknown environment test, historically called black box, withholds all internal information from the testers. It produces the most realistic simulation of an external attacker, because reconnaissance and discovery are part of the exercise rather than being handed over in advance.\n\nIncorrect Answers:\nA. A known environment test, historically white box, supplies testers with full documentation, source code, architecture diagrams, and credentials.\nB. A partially known environment test, historically grey box, provides limited information such as a standard user account or a network range.\nC. A defensive engagement describes the blue team perspective — detecting and responding to simulated attacks.\n\nExam tip: SY0-701 tests two independent axes for penetration testing, and mixes them in the options. Information provided: known (white box), partially known (grey box), unknown (black box).\n\n(Course ref: Audits & Assessments | Exam objective 5.5)"
+    },
+    {
+      "pregunta": "A company runs an exercise in which the attacking team and the defending team work in the same room, sharing findings continuously so that detection gaps are identified and closed during the engagement rather than reported afterwards. Which arrangement is this?",
+      "opciones": [
+        "A physical penetration test of the facility",
+        "An integrated engagement, with red and blue teams collaborating",
+        "A defensive engagement, run by the blue team alone",
+        "An offensive engagement, run by the red team alone"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. An integrated engagement, with red and blue teams collaborating\n\nAn integrated engagement — commonly called purple teaming — has the offensive and defensive teams collaborate in real time. Attacks are executed, detection is checked immediately, and controls are tuned within the exercise, which converts a point-in-time report into continuous improvement.\n\nIncorrect Answers:\nA. A physical penetration test attempts to defeat physical controls such as locks, badge readers, and reception procedures.\nC. A defensive engagement exercises the detection and response side — monitoring, triage, containment. It does not include an attacking team generating the activity collaboratively.\nD. An offensive engagement has the attacking team work independently, usually without the defenders' knowledge, to test detection realistically.\n\nExam tip: Learn the team colors as roles rather than job titles: red attacks, blue defends, purple integrates the two, and white manages the exercise and sets rules of engagement. The exam cue for integrated or purple is always collaboration during the engagement — shared findings.\n\n(Course ref: Audits & Assessments | Exam objective 5.5)"
+    },
+    {
+      "pregunta": "A regulator requires an independent examination of an organization's security controls, performed by a party outside the organization, resulting in a formal opinion on whether the controls meet a defined standard. Which activity is this?",
+      "opciones": [
+        "An external audit",
+        "A penetration test",
+        "A vulnerability assessment",
+        "An internal self-assessment"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. An external audit\n\nAn external audit is a formal, independent examination against a defined standard, conducted by a party outside the organization and producing an opinion or certification. The independence requirement and the formal opinion are what distinguish it from every internal activity.\n\nIncorrect Answers:\nB. A penetration test attempts to exploit weaknesses to demonstrate real-world impact.\nC. A vulnerability assessment identifies technical weaknesses in systems, usually through scanning.\nD. An internal self-assessment is performed by the organization's own staff to check its posture before external scrutiny.\n\nExam tip: Separate these by who performs the work and what the output is. Internal audit: own staff or internal audit function, reporting to management or the board.\n\n(Course ref: Audits & Assessments | Exam objective 5.5)"
+    },
+    {
+      "pregunta": "An analyst is asked to write a document giving the exact sequence of steps for configuring a firewall rule on the organization's edge devices, including the commands to run and the approval to obtain at each stage. Which type of governance document is this?",
+      "opciones": [
+        "Standard",
+        "Policy",
+        "Guideline",
+        "Procedure"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Procedure\n\nA procedure is the step-by-step instruction for carrying out a specific task. It is the most granular and operational document in the governance hierarchy, telling a named role exactly how to perform the work.\n\nIncorrect Answers:\nA. A standard defines mandatory specific requirements that support a policy, such as which firewall platform and which minimum ruleset must be used.\nB. A policy is a high-level statement of intent and mandate, approved by leadership, saying what must be achieved and why.\nC. A guideline offers recommended practice and is advisory rather than mandatory. The stem describes required steps with approval gates, which is compulsory instruction.\n\nExam tip: Order the hierarchy from broad to specific: policy states intent and is mandatory, standard states specific mandatory requirements, procedure states the step-by-step how, and guideline offers optional recommended practice.\n\n(Course ref: Security Governance | Exam objective 5.1)"
+    },
+    {
+      "pregunta": "A financial services firm fails a regulatory examination of its data protection controls. Beyond the immediate monetary penalty, which additional consequence of non-compliance should leadership MOST expect to plan for?",
+      "opciones": [
+        "The regulator assumes responsibility for remediating the deficient controls",
+        "Non-compliance findings remain confidential and carry no external effect",
+        "Loss of license or contractual standing, alongside reputational damage",
+        "Existing cyber insurance automatically absorbs all regulatory penalties"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Loss of license or contractual standing, alongside reputational damage\n\nNon-compliance consequences extend well past the fine. Regulated firms can face suspension or loss of license to operate, customers may invoke contractual termination or right-to-audit clauses, and public findings damage reputation — often the most expensive element and the hardest to reverse.\n\nIncorrect Answers:\nA. Regulators examine and enforce; they never take over remediation.\nB. Confidentiality of findings cannot be assumed.\nD. Insurance rarely covers regulatory fines, and in several jurisdictions covering them is prohibited as against public policy.\n\nExam tip: CompTIA lists the consequences of non-compliance as fines, sanctions, reputational damage, loss of license, and contractual impacts — plan on more than one appearing in the options. The principle underneath is that compliance obligations cannot be outsourced or insured away.\n\n(Course ref: Compliance | Exam objective 5.4)"
+    },
+    {
+      "pregunta": "A customer service application must let agents confirm a caller's identity by reading back the last four digits of a stored payment card, while ensuring no agent can view or export the full number. The application must continue to process refunds against the original card. Which technique fits?",
+      "opciones": [
+        "Hashing the card number in the database",
+        "Encrypting the database at rest only",
+        "Masking the card number in the interface",
+        "Applying geographic restrictions to the database"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Masking the card number in the interface\n\nMasking displays a partial value — typically the last four digits — while the full number remains protected in storage and is never rendered to the user. It satisfies both requirements simultaneously: agents get enough to verify identity.\n\nIncorrect Answers:\nA. Hashing is one-way, so the original number could never be recovered to process a refund.\nB. At-rest encryption protects the stored file against theft of the media, but the application decrypts records to use them.\nD. Geographic restrictions limit where data may be stored or accessed from, addressing data sovereignty and residency obligations.\n\nExam tip: Pick the data-protection technique by what the stem needs to survive. Full value must be recoverable and the stored value replaced → tokenization.\n\n(Course ref: Data Protection | Exam objective 3.3)"
+    },
+    {
+      "pregunta": "Unable to reduce the residual risk of a major breach to zero, an organization purchases a cyber liability policy so that a third party bears the financial cost of incident response, notification, and legal claims if a breach occurs. Which risk treatment is this?",
+      "opciones": [
+        "Risk avoidance",
+        "Risk transference",
+        "Risk mitigation",
+        "Risk acceptance"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Risk transference\n\nTransference shifts the financial consequence of a risk to another party. Insurance is its most common form, and contractual indemnity clauses are another.\n\nIncorrect Answers:\nA. Avoidance eliminates the risk by discontinuing the activity that creates it. The organization continues operating exactly as before, so the risk remains in place.\nC. Mitigation reduces likelihood or impact through controls such as patching, segmentation, or monitoring.\nD. Acceptance means documenting the exposure and absorbing any loss internally.\n\nExam tip: Remember the limit that makes transference a favourite exam trap: you can transfer financial consequence, but never accountability. Insurance pays for a breach; it does not satisfy a regulator, restore customer trust.\n\n(Course ref: Risk Management | Exam objective 5.2)"
+    },
+    {
+      "pregunta": "An analyst must determine whether a workstation suspected of compromise made outbound connections to a known malicious IP address, and if so, exactly how much data left the network. Endpoint logs on the machine may have been tampered with. Which data source is most appropriate?",
+      "opciones": [
+        "The asset inventory record for the workstation",
+        "The workstation's local application logs",
+        "The organization's vulnerability scan reports",
+        "Firewall and network flow logs from the perimeter"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Firewall and network flow logs from the perimeter\n\nPerimeter firewall and flow logs are recorded independently of the endpoint, so they survive tampering on the host itself. They capture source and destination addresses, ports, timestamps, and byte counts — which answers both halves of the question: whether the connection occurred.\n\nIncorrect Answers:\nA. The asset inventory identifies the device, its owner, and its configuration.\nB. Local application logs sit on the host under investigation, which the stem states may have been tampered with.\nC. Vulnerability scan reports describe weaknesses present on systems at scan time.\n\nExam tip: Choose the investigative source by what it records and whether it can be tampered with. Connections, addresses, ports, and volumes → firewall and network flow logs.\n\n(Course ref: Log Data Sources | Exam objective 4.9)"
+    },
+    {
+      "pregunta": "A security operations team collects logs from firewalls, servers, endpoints, and cloud services into one system that normalizes the formats, correlates events across sources, and raises a single alert when a failed login on a VPN is followed by privileged access on a server. Which capability is described?",
+      "opciones": [
+        "A security information and event management platform",
+        "A vulnerability scanner",
+        "A data loss prevention system",
+        "A network intrusion prevention system"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. A security information and event management platform\n\nA SIEM aggregates log data from many sources, normalizes differing formats into a common schema, and applies correlation rules across them. Detecting a pattern that spans a VPN device and a server is only possible once both feeds sit in one place — correlation across sources is the defining SIEM function.\n\nIncorrect Answers:\nB. A vulnerability scanner probes systems for known weaknesses and reports what needs patching.\nC. A data loss prevention system inspects content to stop sensitive information leaving the organization, watching email, endpoints, and web traffic.\nD. A network intrusion prevention system inspects traffic in line and blocks recognized attacks as they pass.\n\nExam tip: The distinction CompTIA tests most is SIEM versus SOAR. SIEM aggregates, normalizes, and correlates log data, then alerts — its output is a human investigating.\n\n(Course ref: Alerting & Monitoring | Exam objective 4.4)"
+    }
+  ]
+}
