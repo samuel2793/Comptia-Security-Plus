@@ -1,0 +1,590 @@
+{
+  "titulo": "CompTIA Security+ SY0-701 Practice Tests Explanations 2026 — Test 4",
+  "procedencia": "Udemy — CompTIA Security+ SY0-701 Practice Tests Explanations 2026",
+  "descripcion": "Batería de práctica 4 para la preparación del examen CompTIA Security+ SY0-701.",
+  "preguntas": [
+    {
+      "pregunta": "A web application was updated at 10:00. At 10:05, the SIEM reports a sharp rise in HTTP 500 errors and WAF blocks from the same source range. The application owner says customers are seeing failures only on the new checkout page. What is the best next step?",
+      "opciones": [
+        "Close the incident because the WAF is blocking the suspicious traffic.",
+        "Correlate deployment, WAF, and application logs to determine whether the release or an attack caused the failures.",
+        "Disable all customer accounts until the failures disappear from the dashboard.",
+        "Increase the server's disk space and memory thresholds immediately."
+      ],
+      "respuesta": 1,
+      "explicacion": "The temporal correlation between the deployment at 10:00 and the spike in HTTP 500 errors and WAF blocks at 10:05 strongly suggests a causal relationship. The best next step is to correlate deployment logs, WAF logs, and application logs to determine whether the new checkout page code introduced a bug (causing 500 errors) or whether an attacker is exploiting a vulnerability in the new code (triggering WAF blocks). This diagnostic step avoids premature conclusions and ensures the root cause is identified before any remediation. Exam tip: The trap here is that candidates may assume WAF blocks always indicate an attack and choose Option A, failing to recognize that a recent deployment could introduce bugs that cause both 500 errors and false positive WAF triggers."
+    },
+    {
+      "pregunta": "A vulnerability scan reports three findings: a critical remote code execution issue on an internet-facing VPN appliance with a public exploit, a high-severity local privilege escalation on an isolated lab PC, and a medium-severity outdated browser plug-in on a workstation used for training. Which finding should be remediated first?",
+      "opciones": [
+        "The isolated lab PC, because local privilege escalation is always the highest technical severity.",
+        "The internet-facing VPN appliance, because it combines critical severity, exposure, and public exploit availability.",
+        "The training workstation, because browser plug-ins are common entry points for attackers.",
+        "None of them, because all vulnerability findings should wait for the next planned maintenance cycle."
+      ],
+      "respuesta": 1,
+      "explicacion": "The internet-facing VPN appliance should be remediated first because it combines a critical severity rating, direct exposure to the internet, and a publicly available exploit. This creates an immediate and high-probability risk of remote code execution, which could lead to full compromise of the network perimeter. In contrast, the other findings are isolated or lower severity, making them less urgent. Exam tip: The trap here is that candidates may prioritize based solely on severity score or common attack vectors (like browser plug-ins) without considering the combination of exposure, exploit availability, and the critical nature of the vulnerability."
+    },
+    {
+      "pregunta": "A monthly scan finds a critical remote-code-execution vulnerability on an internet-facing VPN appliance. The vendor has not released a patch for six weeks, but the service must stay online. Which short-term action is the best risk treatment?",
+      "opciones": [
+        "Accept the risk and wait for the next scheduled scan cycle.",
+        "Apply compensating controls such as strict access filtering, MFA, enhanced logging, and alerting.",
+        "Disable all logging so the appliance performs better under load.",
+        "Ignore the issue until the vendor confirms the vulnerability is being actively exploited."
+      ],
+      "respuesta": 1,
+      "explicacion": "When a patch is unavailable for a critical vulnerability, compensating controls reduce risk without taking the service offline. For an internet-facing VPN appliance, strict access filtering (e.g., limiting source IPs via ACLs), enforcing MFA, and enabling enhanced logging/alerting can mitigate exploitation attempts while maintaining availability. This aligns with the risk treatment strategy of risk reduction through controls rather than acceptance, avoidance, or transfer. Exam tip: The trap here is that candidates may think accepting risk (Option A) is acceptable for a critical vulnerability, but CompTIA expects you to recognize that compensating controls are the appropriate short-term treatment when a patch is unavailable and the service must remain online."
+    },
+    {
+      "pregunta": "A vulnerability scan produces these results:\n- Finding 1: High severity, internet-facing VPN appliance, known exploit available, no compensating controls\n- Finding 2: Critical severity, internal development workstation, requires authenticated local access\n- Finding 3: Medium severity, test server, no public exploit and not reachable from outside\nWhich finding should be remediated first?",
+      "opciones": [
+        "Finding 1",
+        "Finding 2",
+        "Finding 3",
+        "All findings are equal because the severity rating alone determines priority"
+      ],
+      "respuesta": 0,
+      "explicacion": "Finding 1 should be remediated first because it combines high severity with an internet-facing attack surface and a known exploit, meaning an attacker can remotely compromise the VPN appliance without authentication or compensating controls. This creates an immediate and direct risk of network breach, unlike the other findings which require local access or are isolated from external threats. Exam tip: The trap here is that candidates prioritize by severity alone (Critical > High) without considering the attack vector, exploitability, and network exposure, which are key to risk-based prioritization in the SY0-701 exam."
+    },
+    {
+      "pregunta": "A vulnerability scan finds two issues: a critical deserialization flaw on a non-production lab server behind a VPN, and a high-severity privilege escalation flaw on the production jump server that administrators use to reach the rest of the environment. Which should be remediated first?",
+      "opciones": [
+        "The lab server flaw, because critical severity always comes first",
+        "The jump server flaw, because it affects a production administrative access point",
+        "Neither issue, because VPN access reduces the need for urgent remediation",
+        "The lab server flaw, because non-production systems are always easier to patch later"
+      ],
+      "respuesta": 1,
+      "explicacion": "The jump server flaw must be remediated first because it is a high-severity privilege escalation vulnerability on a production system that administrators use as a gateway to the entire environment. Compromise of this jump server would give an attacker administrative access to all connected production systems, making the business impact far greater than the critical deserialization flaw on an isolated non-production lab server. In risk-based prioritization, severity alone is insufficient; the asset's role, exposure, and potential blast radius must be considered. Exam tip: The trap here is that candidates fixate on CVSS severity scores (critical vs. high) without considering the asset's context, such as whether it is a production system, its role in the network architecture, and the potential for lateral movement, which CompTIA emphasizes in risk management and prioritization scenarios."
+    },
+    {
+      "pregunta": "Procurement is reviewing a new payroll SaaS provider. The business wants independent evidence that the vendor's controls were designed and operating effectively over the last six months. Which document should the security team request?",
+      "opciones": [
+        "A SOC 2 Type II report from an independent auditor.",
+        "A software patch list showing recent updates installed on the vendor's servers.",
+        "A penetration test screenshot showing one web application vulnerability was fixed.",
+        "An internal email from the vendor's security manager stating that controls are mature."
+      ],
+      "respuesta": 0,
+      "explicacion": "A SOC 2 Type II report provides independent assurance that a service organization's controls are not only designed appropriately (Type I) but also operating effectively over a specified period, typically six to twelve months. This aligns directly with the procurement team's requirement for evidence of control effectiveness over the last six months, making it the correct choice for evaluating a SaaS vendor's security posture. Exam tip: The trap here is that candidates may confuse a SOC 2 Type I (design only) with Type II (design and operating effectiveness over time), or mistakenly think a patch list or pentest result provides equivalent assurance for ongoing control effectiveness."
+    },
+    {
+      "pregunta": "A scan keeps reporting the same medium-severity TLS configuration issue on a public web server. The application owner says the vendor software cannot be changed until next quarter, but they can place the service behind a reverse proxy that enforces stronger cipher settings. How should the issue be handled in the vulnerability management process?",
+      "opciones": [
+        "Close the finding as fixed because the reverse proxy reduces the risk",
+        "Record an exception, document the compensating control, and set a review or remediation date",
+        "Mark the finding as a false positive and remove it from future scans",
+        "Ignore the finding until the vendor releases a new version"
+      ],
+      "respuesta": 1,
+      "explicacion": "The vulnerability management process requires that when a vulnerability cannot be immediately remediated, compensating controls must be formally documented as an exception with a scheduled remediation date. In this scenario, the reverse proxy enforces stronger cipher settings, effectively mitigating the TLS misconfiguration at the network edge, which is a valid compensating control. Recording the exception ensures auditability and prevents the finding from being prematurely closed while the vendor software remains vulnerable. Exam tip: The trap here is that candidates assume a compensating control automatically closes the finding, when in fact vulnerability management requires an exception process with documentation and a future remediation date to ensure the root cause is eventually addressed."
+    },
+    {
+      "pregunta": "A company is evaluating a new payroll SaaS provider that will store employee tax and bank details. Before signing the contract, which action BEST supports vendor due diligence?",
+      "opciones": [
+        "Ask the vendor for a marketing brochure describing platform features and uptime claims.",
+        "Review a current independent security attestation and verify contractual security obligations.",
+        "Accept the vendor’s assurance that its customers have never experienced incidents.",
+        "Wait until after go-live and then review the security posture during the first annual audit."
+      ],
+      "respuesta": 1,
+      "explicacion": "Vendor due diligence for a SaaS provider handling sensitive employee data (tax and bank details) requires verifying independent security attestations (e.g., SOC 2 Type II, ISO 27001 certification) and ensuring contractual security obligations (e.g., data encryption, breach notification, right to audit) are explicitly defined. This provides objective, audited evidence of the vendor's security posture rather than relying on marketing claims or unverified assurances. Exam tip: The trap here is that candidates may choose Option A because marketing brochures appear to provide relevant information, but they fail to recognize that due diligence requires objective, third-party verified evidence rather than vendor-provided promotional materials."
+    },
+    {
+      "pregunta": "A customer portal runs on a single application server behind a database cluster. Leadership wants the portal to keep working if that application server fails, but the budget is tight and the team wants the simplest design that can automatically fail over. What should they add?",
+      "opciones": [
+        "A second application server configured as an active-passive failover pair with health checks.",
+        "A cold backup server that is started manually after the outage is detected.",
+        "A multi-region active-active deployment with global traffic steering.",
+        "Additional RAID storage in the application server to prevent service interruption."
+      ],
+      "respuesta": 0,
+      "explicacion": "An active-passive failover pair with health checks provides automatic failover at the lowest complexity and cost. The passive server remains on standby, and health checks (e.g., ICMP, TCP port checks, or HTTP GET requests) detect application server failure, triggering automatic IP or service takeover. This meets the requirement for automatic failover without the expense and complexity of active-active or multi-region designs. Exam tip: The trap here is that candidates often confuse high availability with disaster recovery, assuming that a cold backup or RAID storage provides automatic failover, when in fact only a hot standby with health checks meets the automatic requirement without over-engineering the solution."
+    },
+    {
+      "pregunta": "A help desk ticket confirms that a user entered corporate credentials into a fake sign-in page. Minutes later, the security team finds a new mailbox forwarding rule and evidence that the attacker added backup MFA codes. After disabling the account, what should the team do next to support containment and recovery?",
+      "opciones": [
+        "Wait for the user to confirm the behavior before taking any further steps.",
+        "Reimage the user's laptop before reviewing the account activity.",
+        "Revoke active sessions and reset the compromised credentials.",
+        "Close the ticket because MFA was enabled and should have prevented access."
+      ],
+      "respuesta": 2,
+      "explicacion": "After disabling a compromised account, the immediate next step is to revoke all active sessions and reset the credentials. This ensures the attacker cannot maintain access via existing tokens or session cookies, and the new password invalidates any cached or stolen credentials. This aligns with the NIST SP 800-61 incident response containment phase, which prioritizes cutting off active attacker access before further investigation. Exam tip: The trap here is that candidates assume MFA is a silver bullet and overlook that attackers can register their own MFA devices or use session hijacking, making credential reset alone insufficient without session revocation."
+    },
+    {
+      "pregunta": "A system administrator must run a weekly maintenance script that stops and restarts two services on 50 Linux servers. Security says the job must not use an interactive login and should have only the permissions needed for that task. What is the best approach?",
+      "opciones": [
+        "Use the root account for the scheduled job so it always succeeds.",
+        "Create a dedicated account with sudo rights limited to the required service commands.",
+        "Ask an administrator to log in manually each week and run the script.",
+        "Store the administrator password in the script so the task can authenticate automatically."
+      ],
+      "respuesta": 1,
+      "explicacion": "It follows the principle of least privilege by creating a dedicated service account with sudo rights restricted to only the specific service management commands (e.g., systemctl restart serviceA.service && systemctl restart serviceB.service). This avoids using the root account (which has unrestricted access) and eliminates the need for interactive logins or embedded credentials, while still allowing the scheduled job (e.g., via cron) to run non-interactively. Exam tip: The trap here is that candidates may assume root is necessary for service management on Linux, but sudo with carefully scoped commands provides the same functionality without granting full root privileges."
+    },
+    {
+      "pregunta": "A company is publishing an internet-facing customer portal that must also query an internal database containing order history. Security wants to reduce the chance that a compromise of the portal exposes the database directly. Which design is the best choice?",
+      "opciones": [
+        "Place the database in the same subnet as the web server and rely on host-based antivirus.",
+        "Place the portal in a DMZ and keep the database on an internal network with firewall rules allowing only required traffic.",
+        "Use NAT so the internal database does not have a public IP address.",
+        "Move both systems behind a VPN and require users to authenticate before visiting the portal."
+      ],
+      "respuesta": 1,
+      "explicacion": "Placing the portal in a DMZ and keeping the database on an internal network with firewall rules that permit only required traffic (e.g., specific ports like 1433/TCP for SQL Server or 3306/TCP for MySQL) creates a defense-in-depth architecture. This design ensures that even if the web server is compromised, the attacker cannot directly access the database from the internet, as the internal network is isolated by the firewall and only allows traffic from the DMZ to the database on necessary ports. Exam tip: The trap here is that candidates often confuse NAT with a security control, thinking it hides the database from attackers, but NAT alone provides no access control or network segmentation, so a compromised portal can still reach the database if they share a network."
+    },
+    {
+      "pregunta": "A system administrator must run a weekly patch-and-restart job on 80 Linux servers without logging in interactively. The job should be repeatable, auditable, and limited to only the required maintenance commands. What is the best approach?",
+      "opciones": [
+        "Share a root SSH key with the operations team so anyone can run the job.",
+        "Use a configuration management tool with a dedicated service account and restricted sudo permissions.",
+        "Have each administrator log in manually and run the commands from an interactive shell.",
+        "Create a local root account on every server for maintenance tasks."
+      ],
+      "respuesta": 1,
+      "explicacion": "B is correct because configuration management tools (e.g., Ansible, Puppet, or SaltStack) allow you to define a repeatable, auditable patch-and-restart job using a dedicated service account with restricted sudo permissions. This approach enforces the principle of least privilege, logs all actions via the tool's job history, and eliminates the need for interactive login, meeting all requirements for automation, auditability, and command restriction. Exam tip: The trap here is that candidates may choose Option A (shared root SSH key) because it seems convenient for automation, but they overlook the critical security and auditability requirements that make configuration management with a restricted service account the only correct choice."
+    },
+    {
+      "pregunta": "A legacy payroll application cannot support multifactor authentication yet, but the business still needs to reduce risk while the application is being modernized. The security team limits access to a hardened jump host, requires manager approval for access requests, and adds extra logging until the application can be upgraded. What type of control is this?",
+      "opciones": [
+        "Corrective control",
+        "Compensating control",
+        "Deterrent control",
+        "Preventive control"
+      ],
+      "respuesta": 1,
+      "explicacion": "Compensating controls are alternative security measures implemented when primary controls (like MFA) cannot be applied due to technical limitations. In this scenario, the jump host restriction, manager approval, and enhanced logging serve as compensating controls to reduce risk until the legacy payroll application can be modernized to support MFA. Exam tip: The trap here is that candidates may confuse compensating controls with preventive controls, mistakenly thinking that the jump host and approval process are directly preventing unauthorized access, when in fact they are alternative measures compensating for the missing MFA capability."
+    },
+    {
+      "pregunta": "Several company laptops were found to boot from a removable drive containing an untrusted pre-boot utility before the operating system loaded. The security team wants to prevent unsigned or tampered boot code from starting. Which control is the best fit?",
+      "opciones": [
+        "Enable Secure Boot in firmware and block external boot devices where possible.",
+        "Turn on screen lock after ten minutes of inactivity.",
+        "Increase the password complexity policy for user accounts.",
+        "Disable Windows Defender notifications on the endpoints."
+      ],
+      "respuesta": 0,
+      "explicacion": "Secure Boot is a UEFI firmware feature that verifies the digital signature of boot code against a trusted database before execution. By enabling Secure Boot and blocking external boot devices, the security team ensures that only signed, trusted bootloaders and drivers can run, preventing untrusted pre-boot utilities from loading. This directly addresses the scenario where laptops boot from a removable drive containing unsigned or tampered boot code. Exam tip: The trap here is that candidates may confuse endpoint security controls (like screen lock or password policies) with boot-time integrity mechanisms, failing to recognize that Secure Boot is the only option that validates code before the OS loads."
+    },
+    {
+      "pregunta": "A security analyst in the SOC observes a sudden spike in failed authentication attempts from a single external IP address targeting multiple user accounts over the last 30 minutes. After confirming the logs are accurate, which of the following actions should the analyst take FIRST according to standard incident response procedures?",
+      "opciones": [
+        "Block the IP address at the firewall immediately.",
+        "Disable all user accounts that were targeted.",
+        "Escalate the incident to the incident response team.",
+        "Capture a memory dump of all affected servers."
+      ],
+      "respuesta": 2,
+      "explicacion": "According to standard incident response procedures (NIST SP 800-61), the first step after confirming an anomaly is to escalate the incident to the incident response team. This ensures that a coordinated, documented, and legally defensible response is initiated, rather than taking unilateral action that could destroy evidence or disrupt legitimate services. The SOC analyst's role is to detect and validate, not to independently execute containment measures without authorization. Exam tip: The trap here is that candidates often confuse 'immediate containment' with 'first action,' forgetting that escalation and validation must precede any technical countermeasure to ensure proper evidence preservation and coordinated response."
+    },
+    {
+      "pregunta": "A payroll SaaS provider has passed initial review, but before contract signing it announces that customer data will be processed by a new subcontractor in another country. The business wants to keep the onboarding timeline short, but security still needs assurance that the change does not increase exposure. What is the BEST next step?",
+      "opciones": [
+        "Approve the vendor because the primary provider already passed the initial review.",
+        "Update the third-party risk assessment and require evidence of the subcontractor's controls before approval.",
+        "Wait until the first quarterly audit to review the subcontractor change.",
+        "Accept the change if the vendor provides a marketing brochure describing its security program."
+      ],
+      "respuesta": 1,
+      "explicacion": "The introduction of a new subcontractor in a different country represents a material change to the data processing environment, which invalidates the initial risk assessment. Security must update the third-party risk assessment to evaluate the subcontractor's controls, such as data protection, encryption standards, and compliance with local regulations, before approval. This ensures that the change does not increase exposure, even if the primary provider passed initial review. Exam tip: The trap here is that candidates assume passing initial review means all future changes are automatically acceptable, overlooking the need for reassessment when the data processing environment changes, especially with a new subcontractor in a different country."
+    },
+    {
+      "pregunta": "A SOC analyst confirms that a workstation is encrypting local files and attempting SMB connections to nearby hosts. The user is still logged in, and the business wants to limit spread without destroying evidence. What is the best immediate action?",
+      "opciones": [
+        "Power the workstation off immediately and leave it in place",
+        "Quarantine the workstation from the network using EDR or switch port containment",
+        "Run a full antivirus scan while the workstation remains connected",
+        "Wipe and reimage the workstation from a standard build image"
+      ],
+      "respuesta": 1,
+      "explicacion": "Quarantining the workstation via EDR or switch port containment immediately stops the SMB-based lateral movement and further encryption of network shares, while preserving the volatile evidence (memory, running processes, encryption keys) for forensic analysis. This aligns with the business requirement to limit spread without destroying evidence, as powering off or reimaging would lose critical forensic data. Exam tip: The trap here is that candidates think powering off (Option A) is the fastest way to stop spread, but CompTIA emphasizes preserving evidence and avoiding destruction of volatile data, making network quarantine the correct choice."
+    },
+    {
+      "pregunta": "A project lead needs to send a spreadsheet labeled confidential to an external auditor. The file contains employee names, salaries, and performance notes. Which handling step best protects the data while still supporting the business need?",
+      "opciones": [
+        "Email the attachment unencrypted if the auditor signed an NDA",
+        "Use an approved encrypted file-sharing portal with named recipients and access logging",
+        "Upload the spreadsheet to a public link so the auditor can access it easily",
+        "Remove the confidential label before sending it to avoid confusion"
+      ],
+      "respuesta": 1,
+      "explicacion": "Using an approved encrypted file-sharing portal with named recipients and access logging ensures data-in-transit and data-at-rest encryption, restricts access to only the intended auditor, and provides an audit trail for compliance. This approach meets the business need of securely sharing confidential employee data while supporting regulatory requirements like GDPR or HIPAA, unlike unencrypted email which exposes data to interception. Exam tip: The trap here is that candidates may think an NDA alone provides sufficient protection, overlooking that encryption and access controls are required to prevent data breaches during transmission and storage."
+    },
+    {
+      "pregunta": "Sales representatives use company-managed smartphones for email, CRM, and document access. If a phone is lost, IT must remove only the corporate apps and work data without erasing the employee's personal photos and contacts. Which control should be used?",
+      "opciones": [
+        "Perform a full factory reset remotely as soon as any device is reported lost.",
+        "Use selective wipe through a mobile device management platform.",
+        "Disable password complexity so the user can regain access more easily after replacement.",
+        "Install a VPN profile and assume corporate data is safe if the network traffic is encrypted."
+      ],
+      "respuesta": 1,
+      "explicacion": "Mobile Device Management (MDM) platforms support selective wipe, which uses management APIs (e.g., Android Enterprise Work Profile or iOS Managed Open In) to remove only corporate apps, accounts, and data while leaving personal content intact. This satisfies the requirement to protect corporate data without infringing on the employee's personal privacy. Exam tip: The trap here is that candidates often confuse full factory reset (option A) with selective wipe, assuming any remote wipe will suffice, but the exam specifically tests the distinction between wiping all data versus only corporate-managed data."
+    },
+    {
+      "pregunta": "A security analyst detects that multiple workstations in the finance department are displaying ransom notes and files are being encrypted. The analyst has disconnected the affected workstations from the network. Which of the following should the analyst do next according to the incident response procedure?",
+      "opciones": [
+        "Reimage all affected workstations immediately to restore operations.",
+        "Isolate the entire finance department network segment and preserve forensic evidence.",
+        "Run a full antivirus scan on the workstations to remove the ransomware.",
+        "Restore the encrypted files from the latest backup without further investigation."
+      ],
+      "respuesta": 1,
+      "explicacion": "The immediate next step in the incident response procedure after containment (disconnecting affected workstations) is to isolate the affected network segment to prevent lateral movement and preserve forensic evidence. This aligns with the NIST SP 800-61 incident response framework, which prioritizes containment, eradication, and recovery in that order, and emphasizes evidence preservation before any remediation actions. Exam tip: The trap here is that candidates often jump to recovery actions (reimaging or restoring backups) too early, forgetting that the incident response process requires containment and evidence preservation before eradication and recovery."
+    },
+    {
+      "pregunta": "A security manager publishes a document that tells help desk staff exactly how to verify identity, reset an admin password, record the ticket number, and close out the request during a maintenance window. What type of governance artifact is this?",
+      "opciones": [
+        "Policy",
+        "Standard",
+        "Procedure",
+        "Guideline"
+      ],
+      "respuesta": 2,
+      "explicacion": "A procedure is a step-by-step, ordered list of tasks required to perform a specific operational activity. The document describes exactly how to verify identity, reset an admin password, record the ticket number, and close out the request, which matches the definition of a procedure in governance frameworks. Exam tip: The trap here is confusing a procedure with a policy or standard, where candidates often pick 'policy' because they think any security document is a policy, but the detailed step-by-step nature uniquely identifies a procedure."
+    },
+    {
+      "pregunta": "A security analyst detects repeated outbound traffic from a single workstation to an IP address listed on a public threat intelligence feed as a known command-and-control server. The user reports that the workstation is behaving slowly and that antivirus software is up to date. According to incident response best practices, what should the analyst do FIRST?",
+      "opciones": [
+        "Disconnect the workstation from the network",
+        "Run a full antivirus scan on the workstation",
+        "Notify the user that their workstation may be compromised",
+        "Check the firewall logs to confirm the destination IP"
+      ],
+      "respuesta": 0,
+      "explicacion": "The correct first step is to disconnect the workstation from the network to immediately contain the threat and prevent further command-and-control (C2) communication. Since the traffic is already confirmed to a known C2 server via a public threat intelligence feed, the priority is to stop data exfiltration and potential lateral movement, not to gather more evidence or notify the user. Incident response best practices emphasize containment before eradication or notification to minimize damage. Exam tip: The trap here is that candidates often choose to gather more evidence (Option D) or run a scan (Option B) first, forgetting that containment is the immediate priority once a live C2 connection is confirmed, per the NIST SP 800-61 incident response lifecycle."
+    },
+    {
+      "pregunta": "A financial institution is implementing a new policy for all remote access to its payment processing system. The system will generate a unique digital signature for each administrative action, and all actions will be recorded in a tamper-evident audit log that is replicated to an immutable storage location. The primary objective of this policy is to ensure that administrators who perform sensitive operations cannot later deny having executed them. Which security goal is this policy primarily intended to enforce?",
+      "opciones": [
+        "Authorization",
+        "Non-repudiation",
+        "Authentication",
+        "Availability"
+      ],
+      "respuesta": 1,
+      "explicacion": "The policy's use of unique digital signatures for each administrative action, combined with a tamper-evident audit log replicated to immutable storage, directly enforces non-repudiation. Non-repudiation ensures that an administrator cannot deny having performed a specific action because the digital signature cryptographically binds the action to the administrator's identity, and the immutable log prevents any subsequent alteration or deletion of the record. This is the primary security goal when the objective is to prevent denial of responsibility for sensitive operations. Exam tip: The trap here is that candidates often confuse authentication (proving identity at login) with non-repudiation (proving identity for a specific action after the fact), but the question's focus on digital signatures and tamper-evident logs clearly points to non-repudiation, not just authentication."
+    },
+    {
+      "pregunta": "A small company is redesigning its network for a public web application. The web front end must be reachable from the internet, but the database should never be exposed directly to external or general user traffic. Which architecture is the best choice?",
+      "opciones": [
+        "Place both the web server and database in the same internal subnet and rely on host firewalls.",
+        "Place the web server in a DMZ and keep the database in a private internal subnet with only required application traffic allowed.",
+        "Place the database in the DMZ so the web server can query it directly without internal routing.",
+        "Keep both systems public but restrict access with NAT and strong administrator passwords."
+      ],
+      "respuesta": 1,
+      "explicacion": "It implements a layered security architecture: the web server resides in a DMZ (demilitarized zone) where it is reachable from the internet, while the database is placed in a private internal subnet with strict firewall rules that only allow the required application traffic (e.g., TCP port 3306 for MySQL or 1433 for MSSQL) from the web server. This ensures the database is never directly exposed to external or general user traffic, reducing the attack surface and preventing direct internet-based attacks on the database. Exam tip: The trap here is that candidates may think host firewalls are sufficient for internal subnet isolation (Option A) or mistakenly believe placing the database in the DMZ simplifies routing (Option C), overlooking the fundamental security principle of defense in depth and the need to keep sensitive data stores off the internet-facing network."
+    },
+    {
+      "pregunta": "A branch office uses a flat LAN, and a compromise on one user workstation could spread quickly to finance systems. Management wants finance workstations isolated from general users, but finance staff still need access to a central finance application and network printer. What is the best design change?",
+      "opciones": [
+        "Move finance devices to the guest Wi-Fi network so they are separated from employees.",
+        "Create separate VLANs for finance and user devices, then apply inter-VLAN ACLs to allow only required application and printer traffic.",
+        "Keep the flat LAN but require stronger passwords on finance PCs and shared folders.",
+        "Place all devices in one VLAN and rely on endpoint antivirus to stop spread."
+      ],
+      "respuesta": 1,
+      "explicacion": "Creating separate VLANs segments the flat LAN into isolated broadcast domains, preventing lateral movement from compromised user workstations to finance systems. Inter-VLAN ACLs then act as a stateful firewall, permitting only the specific traffic (e.g., TCP 1433 for SQL-based finance app, TCP 9100 for printer) while blocking all other inter-VLAN communication. This aligns with the principle of least privilege and network segmentation, directly addressing the requirement to isolate finance workstations without disrupting their needed access. Exam tip: The trap here is that candidates may think stronger passwords or guest Wi-Fi solve the isolation problem, but CompTIA tests the understanding that network segmentation via VLANs and ACLs is the only method that both prevents lateral movement and preserves specific required access."
+    },
+    {
+      "pregunta": "A security architect is designing the wireless network for a new branch office. The branch will have two types of users: employees who need access to internal corporate resources, and guests who need internet-only access. The architect plans to use WPA3-Enterprise for the employee SSID and WPA3-SAE for the guest SSID. Which of the following additional configurations is MOST critical to prevent guests from accessing internal corporate resources?",
+      "opciones": [
+        "Implement MAC address filtering on the guest SSID to allow only authorized guest devices.",
+        "Place the guest wireless network on a separate VLAN with a firewall rule blocking inbound traffic to the corporate VLAN.",
+        "Disable SSID broadcast for the guest network to make it less discoverable.",
+        "Require guests to accept a captive portal agreement before gaining internet access."
+      ],
+      "respuesta": 1,
+      "explicacion": "The most critical configuration is to isolate the guest network from the corporate network. Placing the guest SSID on a separate VLAN and implementing a firewall rule that blocks inbound traffic from the guest VLAN to the corporate VLAN ensures that even if a guest device is compromised or malicious, it cannot initiate connections to internal corporate resources. This leverages network segmentation and access control lists (ACLs) to enforce the principle of least privilege. Exam tip: The trap here is that candidates focus on wireless security protocols (WPA3-SAE vs. Enterprise) or SSID hiding, but the exam tests the understanding that network segmentation and firewall rules are the critical controls for preventing unauthorized access between different trust zones, regardless of the wireless encryption method used."
+    },
+    {
+      "pregunta": "A company uses a third-party expense application and wants employees to sign in with their corporate identity once, then automatically lose access in the expense app when they are terminated in the HR system. Which solution best meets both requirements?",
+      "opciones": [
+        "Create separate local usernames in the expense app and synchronize passwords weekly.",
+        "Implement federated single sign-on and automated user provisioning and deprovisioning.",
+        "Require a VPN connection before users can open the expense app.",
+        "Use a shared generic account for all employees and rotate the password monthly."
+      ],
+      "respuesta": 1,
+      "explicacion": "Federated single sign-on (SSO) allows users to authenticate once using their corporate identity (e.g., via SAML or OIDC), and automated provisioning/deprovisioning (often via SCIM) ensures that when an employee is terminated in the HR system, their access to the expense app is automatically revoked. This meets both requirements: seamless sign-in and immediate loss of access upon termination. Exam tip: The trap here is that candidates may think VPN or password synchronization provides adequate access control, but they fail to recognize that only federated SSO combined with automated provisioning/deprovisioning ensures both seamless authentication and immediate revocation tied to the corporate identity lifecycle."
+    },
+    {
+      "pregunta": "Threat intelligence reports that an adversary changes domains daily and uses disposable cloud hosting, but the malware binary hash and a unique mutex name remain unchanged across incidents. Which indicator is the best candidate for immediate detection rule creation?",
+      "opciones": [
+        "The daily domain names, because they are the easiest items to collect.",
+        "The malware file hash, because it directly identifies the reused sample.",
+        "The cloud provider name, because the attacker uses disposable infrastructure.",
+        "The time of day the campaign was observed, because the attacker is consistent."
+      ],
+      "respuesta": 1,
+      "explicacion": "The malware file hash (e.g., SHA-256) provides a static, deterministic identifier for the exact binary sample. Since the adversary reuses the same malware binary across incidents, the hash remains unchanged and can be used to create a precise detection rule (e.g., a YARA rule or hash-based IOC blocklist) that will reliably match the malicious file regardless of network-level churn like domain or IP changes. Exam tip: The trap here is that candidates often choose the 'easiest' or most visible indicator (domain names) without considering stability and false-positive risk, whereas the exam tests the principle that static, unique artifacts (like file hashes) are superior for detection rule creation."
+    },
+    {
+      "pregunta": "A development team deploys a Linux web server on an IaaS cloud VM. The cloud provider secures the datacenter, hardware, and hypervisor. Which control remains the organization's responsibility?",
+      "opciones": [
+        "Monitor physical badge access at the provider facility.",
+        "Apply OS patches and harden services running inside the virtual machine.",
+        "Replace the provider's network backbone with a private carrier circuit.",
+        "Ensure the hypervisor is updated before every release cycle."
+      ],
+      "respuesta": 1,
+      "explicacion": "In an IaaS model, the provider handles the physical infrastructure, storage, networking foundation, and hypervisor layer. The customer remains responsible for what runs on the VM, including the guest operating system, services, configuration, and application patching. Hardening the server inside the VM is therefore the correct answer because it is one of the core customer responsibilities in this cloud model.Why others are wrong: Physical badge access and hypervisor patching are provider duties in IaaS, so the customer cannot rely on those as their own control. Replacing the provider backbone is outside the scope of the customer’s operational responsibility and is not how shared responsibility works. The question asks for the organization’s remaining duty, which is securing the guest OS and its applications."
+    },
+    {
+      "pregunta": "A SOC analyst receives an EDR alert showing a finance laptop creating encrypted archives and then attempting SMB connections to several internal file shares. The user is still logged in, and the business wants to stop possible spread without destroying volatile evidence. What should the analyst do first?",
+      "opciones": [
+        "Power off the laptop immediately to stop all activity.",
+        "Isolate the endpoint from the network using the EDR containment feature.",
+        "Reimage the laptop from a gold image as soon as possible.",
+        "Disable the user account in Active Directory and wait for the malware to stop."
+      ],
+      "respuesta": 1,
+      "explicacion": "The EDR containment feature isolates the endpoint from the network while preserving all running processes, memory, and disk state. This stops the encrypted archives from being exfiltrated via SMB and prevents lateral movement, but keeps volatile evidence (e.g., active malware processes, network connections) intact for forensic analysis. Exam tip: The trap here is that candidates confuse 'stopping the spread' with 'destroying evidence,' and choose power-off or reimage, failing to recognize that containment in EDR is designed specifically to halt network propagation while preserving forensic data."
+    },
+    {
+      "pregunta": "After a phishing campaign, 18 employees entered credentials on a fake login page. Management wants a program that both reduces future click rates and provides measurable improvement over time. What should security implement?",
+      "opciones": [
+        "A one-time company email reminding employees to be careful",
+        "Simulated phishing with targeted follow-up training and metrics",
+        "An updated password complexity rule for all users",
+        "A banner that all external email is untrusted"
+      ],
+      "respuesta": 1,
+      "explicacion": "Simulated phishing campaigns directly address the human factor by providing a controlled, repeatable test that measures click rates over time. When an employee falls for the simulation, targeted follow-up training (e.g., micro-learning modules) reinforces secure behavior, and the metrics (e.g., click-through rate, reporting rate) allow management to track improvement. This aligns with the security program management goal of continuous improvement through measurable security awareness. Exam tip: The trap here is that candidates often choose a technical control (like password complexity or email banners) thinking it addresses phishing, but the question specifically asks for a program that reduces click rates and provides measurable improvement—which requires a behavioral, training-based approach with metrics, not a static technical fix."
+    },
+    {
+      "pregunta": "An administrator notices that a finance file share remained normal for weeks after a former contractor left the company. This morning, multiple PDFs and spreadsheets were deleted, and a scheduled task created months ago is now executing a script that wipes files in the shared folder. Which malware type is most consistent with this behavior?",
+      "opciones": [
+        "Logic bomb triggered by a time or condition after being planted earlier",
+        "Worm that is automatically propagating to other endpoints",
+        "Spyware that is secretly collecting keystrokes and screenshots",
+        "Rootkit that is hiding itself in the kernel to maintain stealth"
+      ],
+      "respuesta": 0,
+      "explicacion": "The behavior matches a logic bomb: malicious code planted in advance (the scheduled task created months ago) that remains dormant until triggered by a specific condition (the passage of time or a date). The file share was normal for weeks because the logic bomb had not yet met its trigger condition; once triggered, it executed the script to delete files. This contrasts with other malware types that require active propagation, continuous monitoring, or kernel-level hiding. Exam tip: The trap here is that candidates may confuse a logic bomb with a worm because both can cause widespread damage, but the key distinction is the pre-planted, dormant nature of the logic bomb versus the active self-propagation of a worm."
+    },
+    {
+      "pregunta": "A security architect is designing a defense strategy for a database containing sensitive customer records. The architect implements a network firewall to restrict inbound traffic to only the application server, enforces file-level encryption for the database files, requires multi-factor authentication for all administrative access, and deploys a database activity monitoring system to alert on unusual queries. Which security principle is the architect primarily applying?",
+      "opciones": [
+        "Least privilege",
+        "Defense in depth",
+        "Separation of duties",
+        "Fail safe"
+      ],
+      "respuesta": 1,
+      "explicacion": "The architect is applying defense in depth by layering multiple independent security controls: a network firewall, file-level encryption, multi-factor authentication, and database activity monitoring. This strategy ensures that if one control fails, others still provide protection, which is the core principle of defense in depth. Each layer addresses a different attack vector, making it significantly harder for an attacker to compromise the database. Exam tip: The trap here is that candidates often confuse defense in depth with least privilege because both involve multiple controls, but defense in depth is about layering different types of controls, not just restricting permissions."
+    },
+    {
+      "pregunta": "Based on the exhibit, what additional control is the best fit?\n\nCurrent controls on the finance share:\n- SMB signing enabled\n- Weekly access review\n- Nightly backups to immutable storage\n- Antivirus scans at 02:00\n\nIncident: a valid VPN account was used to access 40,000 files in 8 minutes and copy them to a local drive.\nGoal: detect unauthorized bulk access quickly before exfiltration completes.",
+      "opciones": [
+        "Add file access auditing with alert thresholds forwarded to the SIEM.",
+        "Increase the backup schedule from nightly to hourly.",
+        "Rename the share to a less obvious name.",
+        "Disable SMB signing so the file transfer runs faster."
+      ],
+      "respuesta": 0,
+      "explicacion": "File access auditing with alert thresholds forwarded to the SIEM directly addresses the goal of detecting unauthorized bulk access quickly. By monitoring for abnormal file access patterns—such as 40,000 files in 8 minutes—the SIEM can trigger an alert before exfiltration completes, enabling rapid response. This control complements the existing weekly access review by providing real-time detection. Exam tip: The trap here is that candidates may confuse backup frequency (a recovery control) with detection controls, or think that obscuring the share name provides meaningful security, when the question specifically asks for a control to detect unauthorized bulk access quickly."
+    },
+    {
+      "pregunta": "A Linux operations team has a standing need to restart services and edit protected configuration files on production servers, but administrators should not keep root privileges all day. Every elevation must be approved through a ticket and logged centrally. Which solution best meets this requirement?",
+      "opciones": [
+        "Create one shared root password and rotate it weekly",
+        "Use privileged access management with just-in-time elevation and session logging",
+        "Assign each administrator the server local administrator role permanently",
+        "Use single sign-on so administrators only authenticate once each morning"
+      ],
+      "respuesta": 1,
+      "explicacion": "Privileged Access Management (PAM) with just-in-time (JIT) elevation and session logging meets the requirement because it grants temporary, request-based root privileges that are automatically revoked after the task, and it centrally logs all commands executed during the elevated session. This ensures every elevation is approved via a ticket and auditable, without administrators retaining permanent root access. Exam tip: The trap here is that candidates often confuse 'single sign-on' (SSO) with 'privilege elevation control,' assuming SSO's convenience implies security control, when in fact SSO only handles authentication, not authorization or session auditing."
+    },
+    {
+      "pregunta": "Based on the exhibit, what is the best eradication decision after containment?\n\nA quarantined endpoint was found to have a malicious startup item and a scheduled task. The team has already isolated it from the network and preserved memory for analysis.",
+      "opciones": [
+        "Delete only the update.exe file and reconnect the host once the user confirms it is working.",
+        "Remove persistence artifacts and rebuild the endpoint from a known-good image before returning it to service.",
+        "Restore network connectivity now because no encryption was observed.",
+        "Change the DNS servers for the entire enterprise to block the malware domain."
+      ],
+      "respuesta": 1,
+      "explicacion": "After containment (network isolation and memory preservation), the best eradication step is to remove all persistence mechanisms (startup item and scheduled task) and rebuild the endpoint from a known-good image. This ensures that any undetected malware remnants, rootkits, or hidden artifacts are eliminated, preventing reinfection. Simply deleting files or changing DNS does not guarantee the system is clean, and reconnecting without a full rebuild risks lateral movement or data exfiltration. Exam tip: The trap here is that candidates may choose Option A, thinking that deleting the malicious file is sufficient, but CompTIA emphasizes that persistence artifacts must be removed and a system should be rebuilt from a trusted image to ensure complete eradication."
+    },
+    {
+      "pregunta": "An investigator needs a copy of a suspect laptop drive for analysis without changing the original media. What should be used?",
+      "opciones": [
+        "A simple file copy of the user folder",
+        "A full forensic image taken with a write blocker",
+        "A compressed archive of the desktop contents",
+        "The original drive mounted normally on the investigator machine"
+      ],
+      "respuesta": 1,
+      "explicacion": "A full forensic image taken with a write blocker is the correct method because it creates a bit-for-bit copy of the entire drive, including all partitions, unallocated space, and metadata, without altering the original media. The write blocker hardware or software ensures that no write commands reach the suspect drive, preserving its integrity for legal and evidentiary purposes. This approach is required by forensic standards such as NIST SP 800-86 and ensures the copy is admissible as evidence. Exam tip: The trap here is that candidates confuse a simple file copy or archive with a forensically sound image, overlooking the need for a bit-for-bit copy and write protection to preserve evidence integrity."
+    },
+    {
+      "pregunta": "A laptop is suspected of being compromised, and the responder wants to preserve useful evidence before shutting it down. What should be done first?",
+      "opciones": [
+        "Power off the laptop immediately to stop all attacker activity.",
+        "Capture volatile data such as memory and running processes if possible.",
+        "Install a new antivirus product before collecting evidence.",
+        "Reimage the laptop so the user can return to work quickly."
+      ],
+      "respuesta": 1,
+      "explicacion": "Volatile data (e.g., RAM contents, running processes, network connections) is lost when the laptop is powered off. Capturing this data first preserves critical evidence of the attacker's current activity, such as malware in memory or active network connections, which is essential for forensic analysis. This aligns with the forensic principle of order of volatility, where the most volatile data is collected first. Exam tip: The trap here is that candidates often think immediate shutdown stops the attack, but CompTIA tests the forensic principle that volatile data must be captured first to preserve evidence that disappears on power loss."
+    },
+    {
+      "pregunta": "A company laptop is collected as evidence in a suspected theft case. Which action best supports chain of custody?",
+      "opciones": [
+        "Place the laptop on a desk until the investigator is available.",
+        "Record each transfer with date, time, handler name, and signatures.",
+        "Reset the laptop so the legal team can access it more easily.",
+        "Remove the hard drive and connect it to a personal workstation."
+      ],
+      "respuesta": 1,
+      "explicacion": "Chain of custody requires documenting every transfer of evidence with date, time, handler name, and signatures to maintain a verifiable record of who had possession of the laptop at all times. This ensures the evidence is admissible in court by proving it has not been tampered with or altered since collection. Without this documentation, the defense could argue the evidence was compromised, undermining the entire case. Exam tip: CompTIA often tests the misconception that preserving evidence means making it easier to access (like resetting or removing components), when in fact the priority is maintaining the original state and documenting every touchpoint to ensure legal admissibility."
+    },
+    {
+      "pregunta": "A user reports that their laptop is suddenly encrypting files and showing a ransom note. What should the incident response team do first?",
+      "opciones": [
+        "Immediately restore the laptop from backup before collecting any information.",
+        "Isolate the laptop from the network to limit spread and preserve evidence.",
+        "Return the laptop to the user and monitor for additional alerts.",
+        "Apply all pending software updates to the laptop while it remains online."
+      ],
+      "respuesta": 1,
+      "explicacion": "When a laptop suddenly encrypts files and displays a ransom note, it indicates an active ransomware infection. The incident response team's first priority is to isolate the laptop from the network to prevent the ransomware from spreading laterally to other systems and to preserve volatile evidence (e.g., memory contents, running processes) that could be lost if the system is powered off or reconnected. This aligns with the NIST SP 800-61 incident response guidelines, which emphasize containment before eradication or recovery. Exam tip: The trap here is that candidates may confuse incident response phases and choose a recovery action (like restoring from backup) before containment, or they may mistakenly think applying updates is a valid response to an active infection, when in fact isolation is the mandatory first step per the NIST framework."
+    },
+    {
+      "pregunta": "A company wants to make sure it can recover quickly after ransomware, even if the production network is unavailable. Which backup approach is the best choice?",
+      "opciones": [
+        "Store backups only on the same file server so they are easy to access.",
+        "Keep an offline copy of backups that is disconnected from production systems.",
+        "Use a single monthly backup and never test restores to save time.",
+        "Save backups in the same cloud account using the same admin credentials."
+      ],
+      "respuesta": 1,
+      "explicacion": "An offline (air-gapped) backup, such as a tape stored in a safe or a disconnected external drive, ensures that ransomware cannot encrypt or delete the backup data. This approach guarantees recoverability even when the production network is completely compromised or unavailable, aligning with the 3-2-1 backup rule (three copies, two media types, one offsite/offline). Exam tip: The trap here is that candidates may think 'offline' means simply not connected to the internet, but the key is physical or logical disconnection from the production network to prevent ransomware from reaching the backup during an active attack."
+    },
+    {
+      "pregunta": "After a server rebuild, a Windows administrator notices several unneeded services are still enabled, including Remote Registry and Print Spooler on a server that only hosts a database. What should the administrator do to reduce attack surface and keep the build consistent?",
+      "opciones": [
+        "Install additional endpoint monitoring agents to compensate for the extra services.",
+        "Apply the approved secure baseline and disable unnecessary services.",
+        "Increase the disk encryption key size to protect the running services.",
+        "Move the server to a different subnet and leave the configuration unchanged."
+      ],
+      "respuesta": 1,
+      "explicacion": "Applying an approved secure baseline and disabling unnecessary services (Option B) directly reduces the attack surface by removing potential entry points like Remote Registry (which allows remote modification of the registry) and Print Spooler (which has known privilege escalation vulnerabilities, e.g., CVE-2021-34527). This also ensures build consistency by enforcing a standardized configuration across all servers, which is critical for compliance and manageability in a Windows environment. Exam tip: The trap here is that candidates may think adding monitoring or moving subnets compensates for insecure configurations, but the SY0-701 exam emphasizes that reducing attack surface requires removing unnecessary services, not just detecting or isolating them."
+    },
+    {
+      "pregunta": "An operations manager states that the customer portal may be unavailable for no more than 15 minutes in a month before the issue must be escalated to executives. Which risk management concept does this statement describe?",
+      "opciones": [
+        "Risk appetite, because it describes the organization’s overall willingness to take risk.",
+        "Risk tolerance, because it sets a specific measurable threshold for acceptable impact.",
+        "Risk transfer, because the business is moving the outage risk to another party.",
+        "Risk avoidance, because the organization is eliminating the portal risk completely."
+      ],
+      "respuesta": 1,
+      "explicacion": "Risk tolerance defines the specific, measurable deviation from risk appetite that an organization is willing to accept. The operations manager's statement sets a precise threshold—15 minutes of unavailability per month—before escalation is required, which is a classic example of risk tolerance in IT service management. Exam tip: CompTIA often tests the distinction between risk appetite (broad willingness) and risk tolerance (specific measurable threshold), causing candidates to confuse the two when a numeric value is given."
+    },
+    {
+      "pregunta": "An HR department wants each employee to access only the systems required for their job. A new hire should receive the same permissions as other HR specialists, and changes to the role should update access centrally. Which access model should be used?",
+      "opciones": [
+        "Role-based access control (RBAC)",
+        "Attribute-based access control (ABAC)",
+        "Multi-factor authentication (MFA)",
+        "Privileged access management (PAM)"
+      ],
+      "respuesta": 0,
+      "explicacion": "Role-based access control (RBAC) is the correct model because it assigns permissions based on job roles (e.g., HR specialist), ensuring that a new hire automatically inherits the same access as others in that role. Centralized role management allows changes to the role's permissions to propagate to all members, meeting the requirement for centralized updates. Exam tip: The trap here is that candidates often confuse ABAC with RBAC because both can use attributes, but RBAC relies on static role assignments, whereas ABAC evaluates dynamic attributes at runtime, making RBAC the correct choice for role-based inheritance and centralized updates."
+    },
+    {
+      "pregunta": "A company is considering a new SaaS vendor that will process customer records. What is the best first action before signing the contract?",
+      "opciones": [
+        "Perform vendor due diligence and review the vendor's security controls",
+        "Allow the vendor access immediately and monitor for misuse afterward",
+        "Ask the vendor to send a marketing brochure and pricing sheet only",
+        "Wait until a security incident occurs before reviewing the vendor"
+      ],
+      "respuesta": 0,
+      "explicacion": "Performing vendor due diligence and reviewing the vendor's security controls is the best first action because it proactively assesses the SaaS vendor's ability to protect customer records before any data is shared. This aligns with the principle of 'trust but verify' and ensures that the vendor's security posture meets the company's compliance requirements (e.g., GDPR, HIPAA) and risk tolerance before signing a legally binding contract. Exam tip: The trap here is that candidates may think 'allowing access immediately and monitoring' is acceptable due to a false sense of security from logging tools, but CompTIA tests that proactive due diligence is mandatory before any data sharing, as monitoring alone cannot prevent contractual or compliance violations."
+    },
+    {
+      "pregunta": "A development team wants to skip testing and deploy a major application change directly to production to meet a release date. What should the security team require?",
+      "opciones": [
+        "Disable logging temporarily so the release is less likely to fail.",
+        "Require change approval and testing in a nonproduction environment first.",
+        "Deploy only to one server and monitor from there before deciding.",
+        "Let developers decide without review because they understand the code best."
+      ],
+      "respuesta": 1,
+      "explicacion": "Security policy requires that all changes to production systems undergo formal change management, including approval and testing in a nonproduction environment first. Skipping testing violates the principle of change control and could introduce vulnerabilities or misconfigurations that compromise confidentiality, integrity, or availability. The security team must enforce this process to ensure the change is reviewed for security impact and validated before deployment. Exam tip: The trap here is that candidates may think a phased rollout (Option C) is an acceptable compromise, but the SY0-701 exam emphasizes that change approval and testing in a nonproduction environment are mandatory before any production deployment, regardless of scale."
+    },
+    {
+      "pregunta": "A company needs a public website that anyone on the internet can reach, but the application and database servers must stay off the internet. Where should the web server be placed?",
+      "opciones": [
+        "On the internal user network with the database server.",
+        "In a DMZ separated from the internal application and database networks.",
+        "On the same subnet as the firewall management interface.",
+        "Directly on the database subnet so performance is faster."
+      ],
+      "respuesta": 1,
+      "explicacion": "The web server must be placed in a DMZ (demilitarized zone) because this network segment is designed to host publicly accessible services while isolating them from internal networks. The DMZ allows inbound traffic from the internet to the web server, but the application and database servers remain on internal networks with strict firewall rules that block direct internet access, enforcing a layered security architecture. Exam tip: The trap here is that candidates often confuse a DMZ with a 'public subnet' and think placing the web server directly on the internet-facing side of the firewall is sufficient, but the DMZ is a separate, isolated network segment that enforces strict traffic inspection and prevents direct lateral movement to internal resources."
+    },
+    {
+      "pregunta": "After a workstation hardening baseline is updated, the security team wants to confirm that finance laptops actually match the new settings. Which control is the best way to verify this?",
+      "opciones": [
+        "Run a configuration compliance scan against the updated baseline",
+        "Ask users whether they think their laptops are secure",
+        "Assume the baseline was applied because the change ticket was approved",
+        "Delete the old baseline so there is only one policy to reference"
+      ],
+      "respuesta": 0,
+      "explicacion": "A configuration compliance scan compares the current settings of the finance laptops against the updated hardening baseline. This automated process checks specific registry keys, file permissions, service states, and security policy settings (e.g., via SCAP or CIS benchmarks) to verify alignment. It provides objective, measurable evidence of compliance, unlike subjective user feedback or assumptions. Exam tip: The trap here is that candidates may confuse change management approval (Option C) with actual technical verification, overlooking the need for a direct compliance check to confirm implementation."
+    },
+    {
+      "pregunta": "A workstation suddenly begins making SMB connections to many internal servers within a few minutes. What is the best immediate response?",
+      "opciones": [
+        "Allow the traffic because SMB is a normal file-sharing protocol.",
+        "Isolate the workstation from the network for containment.",
+        "Delete the local event logs to reduce alert noise.",
+        "Disable all SMB services on every server immediately."
+      ],
+      "respuesta": 1,
+      "explicacion": "The workstation's sudden SMB connections to many internal servers strongly indicate compromise, such as ransomware or worm propagation. Isolating the workstation immediately contains the threat, preventing lateral movement and further damage while preserving forensic evidence. Exam tip: The trap here is that candidates may think SMB traffic is always benign because it is a legitimate protocol, failing to recognize that a sudden spike in SMB connections to multiple internal servers is a red flag for active lateral movement."
+    },
+    {
+      "pregunta": "A laptop is suspected of being used in a malware incident. It is still powered on and connected to Wi-Fi. What should the responder do before shutting it down?",
+      "opciones": [
+        "Install endpoint protection updates on the laptop right away.",
+        "Capture volatile evidence such as running processes and memory contents.",
+        "Delete suspicious files so the malware can no longer spread.",
+        "Reboot the laptop immediately to clear the suspected malware."
+      ],
+      "respuesta": 1,
+      "explicacion": "Volatile evidence, such as running processes, network connections, and memory contents, is lost when the system is powered off. Capturing this data first preserves critical forensic artifacts that can reveal the malware's behavior, persistence mechanisms, and indicators of compromise (IOCs). In a live incident, the responder must follow the order of volatility (RFC 3227) to collect the most ephemeral data before it disappears. Exam tip: The trap here is that candidates mistakenly think immediate containment (e.g., deleting files or rebooting) is the priority, but the SY0-701 exam emphasizes preserving volatile evidence first to support forensic analysis and legal proceedings."
+    },
+    {
+      "pregunta": "A web login form returns access after a tester enters `' OR '1'='1'--` into the username field. What type of attack is this?",
+      "opciones": [
+        "Cross-site scripting",
+        "SQL injection",
+        "Session hijacking",
+        "Insecure deserialization"
+      ],
+      "respuesta": 1,
+      "explicacion": "The input `' OR '1'='1'--` is a classic SQL injection payload that manipulates the SQL query logic. By injecting a single quote to break out of the string context, the `OR '1'='1'` condition makes the WHERE clause always true, and the `--` comments out the rest of the query. This bypasses authentication because the database returns a valid row, granting access without a correct password. Exam tip: The trap here is that candidates may confuse SQL injection with cross-site scripting because both involve injecting malicious input, but SQL injection targets the database layer via SQL syntax, while XSS targets the browser via HTML/JavaScript."
+    },
+    {
+      "pregunta": "A person wearing a contractor badge asks reception to let them into the office because they forgot their access card and say they are expected for a server maintenance visit. What social engineering technique is most likely?",
+      "opciones": [
+        "Pretexting",
+        "Baiting",
+        "Smishing",
+        "Ransomware"
+      ],
+      "respuesta": 0,
+      "explicacion": "Pretexting is correct because the attacker creates a fabricated scenario (the 'pretext') of being a contractor on a server maintenance visit to gain unauthorized physical access. The use of a contractor badge and the claim of a forgotten access card are designed to exploit the receptionist's trust and willingness to help, bypassing security controls without technical hacking. Exam tip: The SY0-701 exam often tests the distinction between pretexting (fabricated scenario) and baiting (offering a lure), where candidates mistakenly choose baiting because they associate the 'forgotten card' with a 'bait' like a free item, but the core technique is the false identity and story."
+    }
+  ]
+}
