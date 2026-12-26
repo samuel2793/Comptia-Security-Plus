@@ -1,0 +1,590 @@
+{
+  "titulo": "CompTIA Security+ SY0-701 Practice Tests Explanations 2026 — Test 2",
+  "procedencia": "Udemy — CompTIA Security+ SY0-701 Practice Tests Explanations 2026",
+  "descripcion": "Batería de práctica 2 para la preparación del examen CompTIA Security+ SY0-701.",
+  "preguntas": [
+    {
+      "pregunta": "Security receives a company laptop used in an insider theft investigation. A manager wants the device moved to another office for review by legal staff. Which action best supports chain of custody?",
+      "opciones": [
+        "Power on the laptop to confirm the user profile and recent activity before transport.",
+        "Place it in a labeled evidence bag, record the collector, time, location, and condition, and require signatures for each transfer.",
+        "Remove the drive and clone it without documenting the collection process.",
+        "Email a photo of the laptop to legal and leave the original on a desk."
+      ],
+      "respuesta": 1,
+      "explicacion": "It follows the formal chain of custody process required for evidence handling. Placing the laptop in a labeled evidence bag with documented collector, time, location, and condition, along with requiring signatures for each transfer, ensures the integrity and admissibility of evidence by creating an unbroken audit trail. This aligns with NIST SP 800-86 and forensic best practices for maintaining custody of digital evidence. Exam tip: CompTIA often tests the misconception that simply securing the device or performing preliminary analysis is sufficient, but the trap here is that any action altering the device state or lacking formal documentation breaks the chain of custody, even if the intent is to preserve evidence."
+    },
+    {
+      "pregunta": "An investigator must collect data from a suspected insider-threat laptop so the evidence could be used in an HR and legal review. Which action best preserves admissibility?",
+      "opciones": [
+        "Boot the laptop normally and browse the user's files for clues",
+        "Create a forensic image through a write blocker and record hashes before and after acquisition",
+        "Copy the user's documents to a USB drive and continue the investigation later",
+        "Take screenshots of the desktop and delete the original drive contents afterward"
+      ],
+      "respuesta": 1,
+      "explicacion": "Creating a forensic image through a write blocker ensures the original evidence is not altered, preserving its integrity for admissibility in HR and legal proceedings. Recording hashes before and after acquisition allows verification that the image is an exact, unmodified copy, which is critical for chain of custody and meeting legal standards such as Daubert or Federal Rules of Evidence. Exam tip: The trap here is that candidates may think booting normally or copying files is sufficient for evidence collection, but the exam emphasizes that any action that modifies the original media breaks the chain of custody and makes evidence inadmissible in legal proceedings."
+    },
+    {
+      "pregunta": "An investigator receives a suspect laptop drive that may be used in court. Which approach best supports a forensically sound image while protecting the original media?",
+      "opciones": [
+        "Mount the drive read-write so the investigator can browse it quickly.",
+        "Use a hardware write blocker and create a bit-by-bit forensic image with hashes.",
+        "Copy only the user profile folders with a file manager to save time.",
+        "Boot the laptop normally and use backup software to duplicate the disk."
+      ],
+      "respuesta": 1,
+      "explicacion": "Forensic best practice requires preserving the original media in an unaltered state. A hardware write blocker physically prevents any write commands from reaching the drive, ensuring the original evidence is not modified. Creating a bit-by-bit forensic image (e.g., with `dd` or FTK Imager) captures the entire drive, including slack space and unallocated sectors, and generating cryptographic hashes (SHA-256 or MD5) before and after imaging verifies the image's integrity for court admissibility. Exam tip: The trap here is that candidates may think booting the laptop or using a file manager is acceptable for a quick preview, but any write access—even seemingly harmless metadata updates—renders the evidence inadmissible under Daubert or Frye standards."
+    },
+    {
+      "pregunta": "You are handed a company laptop suspected in an insider theft case. Legal says the evidence may be needed in court. Which action best preserves admissibility?",
+      "opciones": [
+        "Browse the drive directly on the original laptop to identify the most relevant files.",
+        "Create a forensic image using a write blocker and record hash values.",
+        "Email the user asking them to return any copies they may have made.",
+        "Mount the drive read-write so searching and exporting data will be faster."
+      ],
+      "respuesta": 1,
+      "explicacion": "Creating a forensic image with a write blocker ensures the original evidence remains unaltered, preserving its integrity for court admissibility. Recording hash values (e.g., SHA-256) provides a cryptographic fingerprint that can later verify the image is an exact copy, meeting legal standards for chain of custody and authenticity. Exam tip: The trap here is that candidates may think direct browsing or read-write mounting is faster and acceptable, but they fail to recognize that any write access—even unintentional—breaks forensic integrity and admissibility in legal proceedings."
+    },
+    {
+      "pregunta": "After seizing a suspect's laptop, a responder creates a bit-for-bit disk image using a write blocker. The legal team wants the next step that most directly supports evidence integrity for later review. What should the responder do?",
+      "opciones": [
+        "Open the image file and browse folders to confirm the contents look normal.",
+        "Compute and document cryptographic hash values for the source and the image.",
+        "Rename the image file with the case number and store it on a desktop.",
+        "Run a full antivirus scan on the image before logging it in."
+      ],
+      "respuesta": 1,
+      "explicacion": "Computing and documenting cryptographic hash values (e.g., SHA-256 or MD5) for both the source drive and the bit-for-bit image creates a digital fingerprint. If the hashes match, it proves the image is an exact, unaltered copy of the original evidence, directly supporting integrity for later review. This step is foundational in forensic acquisition to meet legal standards for admissibility. Exam tip: The trap here is that candidates may think browsing the image is harmless or that antivirus scans are always safe, but the exam tests the strict forensic requirement to never modify original evidence and to use hashing as the sole direct integrity check."
+    },
+    {
+      "pregunta": "Security receives a company-owned laptop connected to an insider theft investigation. Before the device is transported to the evidence locker, what is the BEST action to support chain of custody?",
+      "opciones": [
+        "Factory reset the laptop so investigators can start from a clean system",
+        "Seal the device in an evidence bag and record each handoff with signatures",
+        "Remove the hard drive and image it without any documentation",
+        "Leave the laptop unlocked so the next analyst can inspect it quickly"
+      ],
+      "respuesta": 1,
+      "explicacion": "Sealing the device in an evidence bag and recording each handoff with signatures establishes a documented, unbroken chain of custody. This ensures the integrity of the evidence by preventing tampering and providing a verifiable record of who handled the device and when, which is critical for admissibility in legal proceedings. Exam tip: The trap here is that candidates may think a factory reset (Option A) helps investigators start clean, but it actually destroys evidence, while proper sealing and documentation (Option B) is the only method that preserves evidence integrity for legal proceedings."
+    },
+    {
+      "pregunta": "At 10:15, a file server begins renaming documents and creating payment notes. The SOC confirms the server is also making SMB connections to other internal hosts, but users can still access shared folders. What should the incident handler do FIRST?",
+      "opciones": [
+        "Disconnect the server from the network or isolate it through EDR containment while preserving power",
+        "Shut down the server immediately to stop all malicious activity",
+        "Restore the server from backup before taking any other action",
+        "Wait for users to report more symptoms before responding"
+      ],
+      "respuesta": 0,
+      "explicacion": "The correct first step is to contain the incident by disconnecting the server from the network or using EDR containment while preserving power. This stops the spread of malicious SMB connections and prevents further damage, while keeping the system powered on to preserve volatile evidence (e.g., memory, running processes) for forensic analysis. Immediate containment aligns with the NIST incident response framework's containment phase, prioritizing isolation over eradication or recovery. Exam tip: The trap here is that candidates may choose to shut down the server (Option B) thinking it stops the attack, but CompTIA emphasizes preserving power and evidence for forensic analysis, making isolation the correct first step."
+    },
+    {
+      "pregunta": "An HR manager wants to share employee data with a benefits analytics vendor. The dataset includes names, employee IDs, home addresses, and medical leave codes. Security wants to reduce privacy exposure while still allowing the vendor to complete the analysis. What is the best first step?",
+      "opciones": [
+        "Send the full file as-is if the vendor agrees not to disclose it",
+        "Provide only the minimum necessary fields and replace direct identifiers with project IDs",
+        "Keep the names but mark the spreadsheet confidential before sending it",
+        "Upload the file to a public cloud folder and restrict the link to the vendor"
+      ],
+      "respuesta": 1,
+      "explicacion": "It implements data minimization, a core privacy principle, by providing only the minimum necessary fields and replacing direct identifiers (names, employee IDs) with project-specific pseudonyms. This reduces exposure of personally identifiable information (PII) while preserving the vendor's ability to perform analytics on the medical leave codes and other non-identifying data. It aligns with the CompTIA SY0-701 objective of applying privacy-enhancing techniques like anonymization and data masking. Exam tip: The trap here is that candidates often assume a legal agreement (Option A) or confidentiality marking (Option C) is sufficient for data protection, but CompTIA emphasizes that technical controls like data minimization and pseudonymization are the first and most effective steps to reduce privacy exposure."
+    },
+    {
+      "pregunta": "A company can patch only one of two internet-facing systems this week. System 1 has a critical vulnerability but is reachable only through the corporate VPN during maintenance windows. System 2 has a medium vulnerability and supports the public payment site, which shows active attack traffic every day. Which system should be prioritized first?",
+      "opciones": [
+        "System 1, because the vulnerability is rated critical",
+        "System 2, because it is exposed to the public and directly supports a business-critical service",
+        "Neither system, because both are internet-facing and must wait for the next maintenance cycle",
+        "System 1, because VPN access always makes a vulnerability more dangerous than a public application issue"
+      ],
+      "respuesta": 1,
+      "explicacion": "System 2 should be prioritized because it is directly exposed to the public internet and supports a business-critical payment service that is under active attack daily. Even though System 1 has a critical vulnerability, it is only reachable through the corporate VPN during maintenance windows, which significantly reduces its attack surface and exploitability. In risk management, the likelihood of exploitation and business impact often outweigh the CVSS base score alone, making System 2 the higher priority. Exam tip: The trap here is that candidates fixate on the CVSS critical rating (System 1) and ignore the crucial context of attack surface and active threat, leading them to choose A instead of applying risk-based prioritization."
+    },
+    {
+      "pregunta": "A help desk team needs sample customer tickets in a lower environment for testing. The records contain names, phone numbers, and case details. Which approach best reduces privacy risk while still allowing useful testing?",
+      "opciones": [
+        "Copy the production database exactly into the test system",
+        "Mask or tokenize the personal data before loading it into test",
+        "Email the records to developers so they can import them manually",
+        "Store the records in an unencrypted spreadsheet on a shared drive"
+      ],
+      "respuesta": 1,
+      "explicacion": "Data masking or tokenization replaces sensitive personal information (names, phone numbers) with realistic but fictitious values, preserving the dataset's utility for testing while minimizing exposure of real PII. This approach aligns with privacy best practices and regulatory requirements like GDPR or HIPAA, as the test environment never contains actual customer data. Exam tip: The trap here is that candidates may choose Option A (exact copy) thinking it is the most efficient for testing, overlooking that privacy risk in a lower environment is a critical security concern that must be mitigated even at the cost of convenience."
+    },
+    {
+      "pregunta": "A data analyst needs a copy of a customer file for product testing. The file includes names, email addresses, purchase history, and government ID numbers, but the test team only needs the names and purchase history. What is the BEST handling action?",
+      "opciones": [
+        "Provide the full file because the test team is internal and already trusted.",
+        "Remove or mask the government ID numbers before sharing the minimum necessary fields.",
+        "Encrypt the file and send it by email to the entire test group.",
+        "Keep the file unchanged and rely on the team not to open the sensitive columns."
+      ],
+      "respuesta": 1,
+      "explicacion": "It applies the principle of least privilege and data minimization. The test team only needs names and purchase history, so removing or masking the government ID numbers before sharing the minimum necessary fields protects sensitive personally identifiable information (PII) and complies with data protection regulations like GDPR or CCPA. This action reduces the risk of unauthorized exposure of high-risk data while still enabling the test team to perform their work. Exam tip: The trap here is that candidates may assume internal teams are automatically trusted and fail to apply data minimization, overlooking that even trusted users should only receive the minimum data necessary for their role."
+    },
+    {
+      "pregunta": "The SOC has contained a mailbox compromise by resetting the password and revoking active sessions. Investigation shows the attacker created an automatic forwarding rule and added an OAuth consent grant. What should happen next to eradicate the threat?",
+      "opciones": [
+        "Notify all employees to be more careful with email before taking any technical steps.",
+        "Delete the mailbox and create a new account for the user immediately.",
+        "Remove the malicious forwarding rule and review or revoke suspicious OAuth app grants.",
+        "Restore the user's messages from backup and reopen access without further review."
+      ],
+      "respuesta": 2,
+      "explicacion": "The immediate next step after containment is to remove the attacker's persistence mechanisms. The malicious forwarding rule (which exfiltrates emails via SMTP) and the OAuth consent grant (which provides persistent API access) must be removed to fully eradicate the threat. Simply resetting the password and revoking sessions does not remove these backdoors, as OAuth grants persist independently of user credentials. Exam tip: The trap here is that candidates assume a password reset and session revocation fully remediate the compromise, overlooking the fact that OAuth consent grants and mailbox forwarding rules are independent persistence mechanisms that must be explicitly removed."
+    },
+    {
+      "pregunta": "A branch office has users, finance workstations, printers, and IP phones on one flat network. The security team wants to reduce lateral movement if one user PC is compromised, but printers still need to receive print jobs from users. What is the best design change?",
+      "opciones": [
+        "Keep one flat network and increase endpoint antivirus scanning frequency.",
+        "Place finance systems and user devices in separate VLANs and allow only the necessary print and business application traffic through filtering rules.",
+        "Move all printers into the finance VLAN to avoid managing inter-VLAN rules.",
+        "Disable printing so user workstations cannot communicate with any other device."
+      ],
+      "respuesta": 1,
+      "explicacion": "Segmenting the flat network into separate VLANs for finance systems and user devices enforces network segmentation, which limits lateral movement. By using VLANs and firewall rules to allow only necessary traffic (e.g., print jobs via IPP or SMB, and business application traffic), the organization reduces the attack surface while maintaining required functionality. This aligns with the principle of least privilege and zero trust architecture. Exam tip: The trap here is that candidates often choose Option C, mistakenly thinking that consolidating printers into the finance VLAN simplifies management, but they overlook that printers are notoriously insecure and would become a bridge for lateral movement into the finance segment."
+    },
+    {
+      "pregunta": "A records manager discovers 18-month-old paper onboarding forms stored in a cabinet. The retention schedule says the forms must be destroyed after 12 months unless legal hold applies, and no hold has been issued. What is the best next step?",
+      "opciones": [
+        "Keep the forms indefinitely in case a future audit asks for them.",
+        "Scan the forms into a shared folder and then throw away the paper.",
+        "Destroy the forms using an approved secure disposal method and document the action.",
+        "Return the forms to HR so they can be reused for new hires."
+      ],
+      "respuesta": 2,
+      "explicacion": "The retention schedule explicitly requires destruction after 12 months with no legal hold. An approved secure disposal method (e.g., cross-cut shredding or incineration) ensures the sensitive PII on onboarding forms is irrecoverable, and documenting the action provides an audit trail for compliance with data protection regulations like GDPR or HIPAA. Exam tip: The trap here is that candidates may choose Option B (scanning) thinking digital preservation is safer, but the question tests the principle that retention schedules mandate destruction—not conversion—and that scanning without secure disposal still leaves the paper intact, violating policy."
+    },
+    {
+      "pregunta": "A cloud-hosted application allows users to submit a URL for image processing. Logs show repeated requests such as `http://169.254.169.254/latest/meta-data/` and `http://localhost/admin`. The server is making outbound requests on behalf of the user input. What is the best defensive control to implement?",
+      "opciones": [
+        "Allow any URL that returns a valid HTTP status code",
+        "Use a strict allowlist for outbound destinations and block link-local metadata addresses",
+        "Escape all quotation marks before sending the request",
+        "Require users to change their passwords after each upload"
+      ],
+      "respuesta": 1,
+      "explicacion": "The requests target the AWS EC2 instance metadata service (169.254.169.254) and localhost, which are classic Server-Side Request Forgery (SSRF) attacks. By using a strict allowlist for outbound destinations and explicitly blocking link-local metadata addresses, the application prevents the server from making unauthorized requests to internal or cloud metadata endpoints, thereby mitigating SSRF. Exam tip: The trap here is that candidates may confuse SSRF with injection attacks and choose a sanitization option like escaping quotation marks, but the real vulnerability is the server's ability to make outbound requests to arbitrary destinations, which requires network-level controls."
+    },
+    {
+      "pregunta": "A development team needs to release an urgent fix for a customer portal on Friday evening. The business wants the change to be reversible if something breaks, and security does not want the team to skip release controls. Which requirement should be part of the change process?",
+      "opciones": [
+        "Deploy directly to production as soon as the patch compiles successfully.",
+        "Require a documented test in a lower environment and a rollback plan before production approval.",
+        "Turn off logging during deployment to avoid filling the disk with change records.",
+        "Allow the release only if the developer verbally confirms the code is safe."
+      ],
+      "respuesta": 1,
+      "explicacion": "It enforces a documented test in a lower environment and a rollback plan, which satisfies both the business requirement for reversibility and the security requirement to maintain release controls. This aligns with the change management process in the SY0-701 domain of Security Program Management and Oversight, ensuring that changes are validated before production deployment and can be undone if issues arise. Exam tip: The trap here is that candidates may think an urgent fix justifies skipping controls (Option A) or that disabling logging is acceptable to avoid disk issues (Option C), but the exam emphasizes that security controls and reversibility must be maintained even for emergency changes."
+    },
+    {
+      "pregunta": "EDR alerts on a remote laptop show a suspicious process attempting to dump browser credentials and then contacting a rare domain. The user is in another time zone and still needs the laptop online for a presentation later today. What containment action is best?",
+      "opciones": [
+        "Remotely isolate the device through the EDR console while keeping it powered on.",
+        "Ask the user to uninstall the EDR agent and reboot the laptop.",
+        "Wait until after the presentation and then begin containment.",
+        "Email the user asking them to close the browser and log out of their accounts."
+      ],
+      "respuesta": 0,
+      "explicacion": "Remotely isolating the device through the EDR console is the best containment action because it immediately blocks all network communication to and from the laptop while keeping it powered on and running. This prevents the suspicious process from exfiltrating browser credentials or communicating with the rare command-and-control domain, yet allows the user to continue using local applications for the presentation later today. EDR isolation typically works by applying a host-based firewall rule that drops all traffic except to the EDR management server, ensuring the threat is contained without disrupting local productivity. Exam tip: The trap here is that candidates may choose to wait until after the presentation (Option C) due to business continuity concerns, failing to recognize that immediate containment via network isolation can preserve both security and productivity."
+    },
+    {
+      "pregunta": "A customer portal runs from a primary data center. Management wants the secondary site to take over within minutes if the primary site loses power, and the secondary site should already have current systems and data ready to serve users. Which design best fits this requirement?",
+      "opciones": [
+        "A cold site with nightly backups stored offsite",
+        "A hot site with synchronized data replication and automated failover",
+        "RAID 0 across two storage arrays in the primary data center",
+        "A single backup server with larger disks and more memory"
+      ],
+      "respuesta": 1,
+      "explicacion": "A hot site with synchronized data replication and automated failover is the correct choice because it maintains an exact, real-time copy of systems and data at the secondary site. Synchronous replication ensures zero data loss (RPO=0), and automated failover enables the secondary site to become operational within minutes (RTO measured in minutes), meeting the requirement for immediate takeover after a power loss at the primary site. Exam tip: The trap here is that candidates confuse a cold site with nightly backups as sufficient for rapid recovery, failing to recognize that the RTO of minutes requires pre-staged, synchronized systems and automated failover, not manual restoration from backups."
+    },
+    {
+      "pregunta": "A Linux operations team needs to run a nightly script that restarts one service and archives its logs on 60 servers. Security does not want an administrator to log in interactively, and the script should have only the permissions needed for that job. What is the best approach?",
+      "opciones": [
+        "Use the root account so the job never fails.",
+        "Create a dedicated service account with only the delegated rights needed, and run the script as a scheduled job.",
+        "Store an administrator's SSH key inside the script.",
+        "Have an operator log in and run the commands manually each night."
+      ],
+      "respuesta": 1,
+      "explicacion": "It follows the principle of least privilege by creating a dedicated service account with only the specific rights needed to restart the service and archive logs. Running the script as a scheduled job (e.g., via cron) eliminates the need for interactive login, satisfying the security requirement. This approach minimizes the attack surface and ensures the job runs automatically without exposing administrative credentials. Exam tip: The trap here is that candidates often assume root is necessary for system service management, but SY0-701 tests the principle of least privilege and the ability to delegate specific rights via service accounts and sudoers policies."
+    },
+    {
+      "pregunta": "A scan reports a critical remote code execution vulnerability on an internet-facing VPN appliance with public proof-of-concept exploit code available. It also reports a critical local privilege escalation on an isolated lab workstation. Patch windows are limited this week. Which should be remediated first?",
+      "opciones": [
+        "The internet-facing VPN appliance because it has higher exposure and exploitability.",
+        "The isolated lab workstation because all critical findings must be patched in numerical order.",
+        "The internal printer because peripheral devices are often overlooked and therefore most dangerous.",
+        "The lab workstation because local privilege escalation is always more dangerous than remote code execution."
+      ],
+      "respuesta": 0,
+      "explicacion": "The internet-facing VPN appliance presents a higher risk because it is exposed to the public internet and has a known remote code execution vulnerability with public exploit code. This combination of high exposure (attack surface) and high exploitability (availability of proof-of-concept code) significantly increases the likelihood of a successful attack, making it the priority for remediation despite limited patch windows. Exam tip: The trap here is that candidates may assume all critical vulnerabilities are equal and must be patched in order of severity score, ignoring the critical factor of asset exposure and the presence of public exploit code, which dramatically increases the real-world risk."
+    },
+    {
+      "pregunta": "A security team discovers that several laptops occasionally boot from a removable drive before Windows loads, allowing unapproved recovery tools to run. Management wants to prevent this with the least impact on normal users. Which control is the best fit?",
+      "opciones": [
+        "Disable all USB ports permanently on every laptop.",
+        "Enable secure boot and restrict the firmware boot order so only the approved internal boot path is allowed.",
+        "Uninstall the endpoint protection agent and replace it with manual inspections.",
+        "Move user data to cloud storage so rogue boot media can no longer access it."
+      ],
+      "respuesta": 1,
+      "explicacion": "Secure Boot ensures that only signed, trusted firmware and bootloaders execute during the startup process. By restricting the firmware boot order to the internal drive only, the laptop will ignore removable media during boot, preventing unapproved recovery tools from running before Windows loads. This has minimal impact on normal users because they can still use USB devices after the OS has booted. Exam tip: The trap here is that candidates may think disabling USB ports entirely is the simplest solution, but the question specifically asks for the control with the least impact on normal users, and Secure Boot with boot order restriction targets only the pre-boot phase without affecting post-boot USB functionality."
+    },
+    {
+      "pregunta": "A legacy payroll server contains a critical vulnerability. The vendor says a patch is 45 days away, and the system must remain available for payroll processing. Which risk treatment is the best short-term choice?",
+      "opciones": [
+        "Accept the risk until the patch arrives because the server is needed for payroll processing.",
+        "Mitigate the risk with compensating controls such as segmentation, restricted access, and monitoring.",
+        "Avoid the risk by permanently decommissioning the server this week.",
+        "Transfer the risk by purchasing support coverage and waiting for the patch."
+      ],
+      "respuesta": 1,
+      "explicacion": "Compensating controls like network segmentation, strict access controls, and enhanced monitoring can reduce the risk of exploitation while keeping the legacy payroll server operational. This approach directly addresses the need for availability during the 45-day patch window, aligning with the principle of defense-in-depth for unpatched systems. Exam tip: The trap here is that candidates may confuse 'accepting the risk' (Option A) as a valid short-term strategy, but CompTIA expects you to recognize that acceptance without active monitoring or controls is not appropriate when the vulnerability is critical and the system handles sensitive data."
+    },
+    {
+      "pregunta": "A legacy reporting application cannot be modified this quarter, but users still need access from the corporate network. Security adds a hardened jump server, tighter monitoring, and manual approval for each session because MFA cannot be built into the app yet. What type of control is this?",
+      "opciones": [
+        "Compensating control",
+        "Detective control",
+        "Corrective control",
+        "Deterrent control"
+      ],
+      "respuesta": 0,
+      "explicacion": "A compensating control is an alternative security measure implemented when the primary control cannot be applied due to technical or operational constraints. In this scenario, the legacy application cannot be modified to support MFA, so the organization deploys a hardened jump server, enhanced monitoring, and manual session approval as compensating controls to reduce risk. These controls do not eliminate the vulnerability but provide an equivalent level of protection until the application can be updated. Exam tip: The trap here is that candidates often confuse compensating controls with detective controls because monitoring is involved, but the primary purpose of compensating controls is to provide an alternative security function, not just to detect events."
+    },
+    {
+      "pregunta": "A SOC analyst receives an alert from the VPN appliance and identity platform. In the last 10 minutes, a user account had 14 failed VPN logons from one country, then one successful login from a different country. The user calls the help desk and says they have not used their account today. What should the analyst do first?",
+      "opciones": [
+        "Block the foreign IP address at the firewall and wait for more alerts before acting.",
+        "Disable the user account and revoke active sessions or tokens while escalating the event as a suspected account compromise.",
+        "Reset the user password and close the alert because the new password will stop the attack.",
+        "Reimage the user’s laptop immediately to remove any possible malware before taking other steps."
+      ],
+      "respuesta": 1,
+      "explicacion": "The combination of multiple failed logins from one country followed by a successful login from a different country, combined with the user's denial of activity, is a classic indicator of account compromise (e.g., credential stuffing or token theft). Disabling the account and revoking active sessions/tokens immediately stops the attacker's access, preventing further lateral movement or data exfiltration, while escalation ensures proper incident response. This aligns with the CompTIA incident response process: identification, containment, eradication, and recovery. Exam tip: The trap here is that candidates may think resetting the password (Option C) is sufficient, but they overlook that active sessions and tokens must be explicitly revoked to fully contain the compromise, as per CompTIA's emphasis on session management in incident response."
+    },
+    {
+      "pregunta": "A systems administrator downloads a patch and a SHA-256 checksum file from the vendor. The administrator hashes the patch locally and the values match. What does the matching hash primarily confirm?",
+      "opciones": [
+        "The file has not been altered since the vendor published the checksum.",
+        "The file remains confidential during transmission.",
+        "The vendor's private key was used to encrypt the patch.",
+        "The patch will definitely install successfully on every system."
+      ],
+      "respuesta": 0,
+      "explicacion": "A SHA-256 checksum is a cryptographic hash that acts as a fingerprint for the file. When the locally computed hash matches the vendor-published checksum, it confirms the file's integrity — that the patch has not been modified or corrupted since the vendor generated the checksum. This does not verify confidentiality, authenticity of the signer, or installation success. Exam tip: The trap here is that candidates confuse integrity (hash matching) with authenticity (digital signature) or confidentiality (encryption), leading them to incorrectly select options about private keys or secure transmission."
+    },
+    {
+      "pregunta": "A DevOps team builds container images in a CI/CD pipeline. Security wants to reduce the chance of deploying vulnerable libraries and also wants the cluster to reject images that have not been approved. Which approach best meets both requirements?",
+      "opciones": [
+        "Increase CPU and memory limits for the containers so they run more safely.",
+        "Allow developers to pull images from any registry as long as the tags look familiar.",
+        "Disable pipeline scanning to speed releases and rely on runtime monitoring after deployment.",
+        "Scan images in the pipeline and enforce signature verification or admission control before deployment."
+      ],
+      "respuesta": 3,
+      "explicacion": "It combines two essential security controls: scanning container images for known vulnerabilities (e.g., using Trivy or Clair) during the CI/CD pipeline, and enforcing signature verification (e.g., using Notary or Cosign) or admission control (e.g., using OPA/Gatekeeper or Kyverno) to ensure only signed or approved images are deployed. This directly reduces the risk of deploying vulnerable libraries and prevents unapproved images from running in the cluster. Exam tip: The trap here is that candidates may think runtime monitoring (Option C) is sufficient, but it fails to prevent the initial deployment of vulnerable or unapproved images, which is the core requirement of the question."
+    },
+    {
+      "pregunta": "A customer portal has a form that submits a money-transfer request with the user’s existing session cookie. Security testing shows that if a user visits a malicious site while logged in, the portal will submit the transfer request without any additional verification. Which control would best reduce this risk?",
+      "opciones": [
+        "Replace the transfer form with a stored procedure",
+        "Add a server-validated anti-CSRF token to each state-changing request",
+        "Enable input length limits on the transfer amount field",
+        "Turn on content security policy to block all script execution"
+      ],
+      "respuesta": 1,
+      "explicacion": "The described attack is a Cross-Site Request Forgery (CSRF), where a malicious site forces an authenticated user's browser to submit a state-changing request without the user's consent. Adding a server-validated anti-CSRF token ensures that each request includes a unique, unpredictable value tied to the user's session, which the server verifies before processing. This prevents the malicious site from forging a valid request because it cannot guess or obtain the token. Exam tip: The trap here is that candidates may confuse CSRF with XSS or session hijacking, and incorrectly choose input validation or stored procedures, not realizing that the core vulnerability is the lack of origin verification for state-changing requests."
+    },
+    {
+      "pregunta": "A defense contractor is deploying a new document management system that will store classified military intelligence. The security policy requires that user access to each document is strictly determined by the document's classification label (e.g., Confidential, Secret, Top Secret) and the user's verified security clearance level. Furthermore, system administrators must not be able to change these access rules or grant themselves access to documents above their clearance. Which access control model is best suited for this requirement?",
+      "opciones": [
+        "Discretionary Access Control (DAC)",
+        "Role-Based Access Control (RBAC)",
+        "Mandatory Access Control (MAC)",
+        "Attribute-Based Access Control (ABAC)"
+      ],
+      "respuesta": 2,
+      "explicacion": "Mandatory Access Control (MAC) is the correct choice because it enforces access decisions based on security labels (e.g., classification levels) and user clearances, which are centrally managed and cannot be overridden by users or administrators. In this scenario, the system must strictly enforce that a user's clearance level matches or exceeds the document's classification label, and administrators cannot modify these rules or elevate their own access—a core property of MAC systems like SELinux or those implementing Bell-LaPadula. Exam tip: The trap here is that candidates often confuse RBAC with MAC because both use roles or labels, but RBAC lacks the mandatory, non-overridable enforcement of classification labels and administrator restrictions that MAC provides."
+    },
+    {
+      "pregunta": "An HR portal has three job functions: HR staff update employee records, managers approve leave requests, and payroll views salary data. The security team wants to prevent any one role from having all capabilities. Which access design is the best fit?",
+      "opciones": [
+        "Use a single superuser account for the entire department so tasks can be completed quickly.",
+        "Create role-based access groups aligned to each job function and grant only the permissions needed for that role.",
+        "Give every employee access to all portal features and depend on audit logs to catch mistakes later.",
+        "Require the payroll team to share one common password and use it only from the office network."
+      ],
+      "respuesta": 1,
+      "explicacion": "Role-based access control (RBAC) is the correct design because it enforces the principle of least privilege by granting each job function only the permissions necessary for its tasks. This prevents any single role from accumulating all capabilities (e.g., HR staff cannot approve leave or view salary data), directly addressing the security team's requirement to separate duties. RBAC aligns with NIST SP 800-53 AC-6 and is a standard access control model for multi-role enterprise applications. Exam tip: The trap here is that candidates may confuse 'role-based access control' with 'discretionary access control' (DAC) or think that audit logs alone are sufficient for security, but the SY0-701 exam emphasizes that preventive controls (like RBAC) are superior to detective controls (like logging) for enforcing separation of duties."
+    },
+    {
+      "pregunta": "A public-facing web service suddenly becomes very slow. NetFlow shows a high volume of small DNS queries leaving attacker-controlled systems and much larger DNS responses arriving at the victim's IP address from many different resolvers. Which attack is taking place?",
+      "opciones": [
+        "DNS amplification DDoS",
+        "Replay attack",
+        "ARP poisoning",
+        "Session fixation"
+      ],
+      "respuesta": 0,
+      "explicacion": "This is a DNS amplification DDoS attack. The attacker sends small DNS queries with a spoofed source IP (the victim's IP) to open DNS resolvers, which then send large DNS responses to the victim. The high volume of small queries and much larger responses from many resolvers is the classic signature of an amplification attack, exploiting the UDP protocol's lack of source verification. Exam tip: The trap here is that candidates may confuse the high volume of DNS traffic with a normal DNS flood or a reflection attack, but the key differentiator is the amplification ratio—small queries generating large responses—which is unique to amplification DDoS, not a simple reflection or volumetric flood."
+    },
+    {
+      "pregunta": "A security analyst is reviewing the perimeter firewall logs. The analyst observes repeated TCP SYN packets from a single external IP address (203.0.113.50) to multiple internal IP addresses on TCP port 3389. The packets are sent with a consistent 50-millisecond interval. There are no subsequent SYN-ACK or RST packets from the internal hosts in the logs. The analyst suspects this is a reconnaissance scan. Which of the following additional log sources would provide the most definitive evidence to confirm this suspicion?",
+      "opciones": [
+        "DNS query logs from the internal DNS server",
+        "Web proxy logs from the corporate proxy server",
+        "Intrusion detection system (IDS) logs from a network-based IDS placed behind the firewall",
+        "VPN gateway authentication logs"
+      ],
+      "respuesta": 2,
+      "explicacion": "A network-based IDS placed behind the firewall can inspect the full packet payload and detect the specific pattern of TCP SYN packets without corresponding SYN-ACK or RST responses, which is characteristic of a SYN scan (a type of reconnaissance scan). The IDS can correlate the consistent 50-millisecond interval and the targeting of TCP port 3389 (RDP) across multiple internal IPs, providing definitive evidence of scanning behavior that firewall logs alone cannot confirm due to lack of session completion. Exam tip: The trap here is that candidates may think firewall logs alone are sufficient to confirm a scan, but they miss that an IDS provides deeper packet inspection and pattern correlation that definitively identifies reconnaissance behavior, especially when the firewall drops the packets before they reach internal hosts."
+    },
+    {
+      "pregunta": "A security architect is designing a new data center network that will host public-facing web servers and internal application servers handling confidential employee data. The architect places the web servers in a DMZ and the internal application servers on a separate internal network segment. A stateful firewall is configured to allow inbound HTTP/HTTPS traffic from the internet to the web servers only. The firewall also permits only the web servers to initiate outbound connections to the internal application servers on a specific TCP port, and all such traffic is encrypted using TLS. Which security architecture principle is this design primarily intended to enforce?",
+      "opciones": [
+        "Least privilege",
+        "Defense in depth",
+        "Separation of duties",
+        "Zero trust"
+      ],
+      "respuesta": 1,
+      "explicacion": "The design enforces defense in depth by layering multiple security controls: a DMZ isolates public-facing web servers from internal networks, a stateful firewall restricts inbound traffic to HTTP/HTTPS only, and outbound connections from web servers to internal application servers are limited to a specific TCP port with TLS encryption. This layered approach ensures that even if one control fails (e.g., a web server is compromised), the attacker still faces additional barriers to reach sensitive internal systems. Exam tip: The trap here is that candidates confuse 'defense in depth' with 'least privilege' because both involve restricting access, but defense in depth specifically refers to multiple overlapping security layers (network segmentation, firewalls, encryption) rather than minimal permissions for a single component."
+    },
+    {
+      "pregunta": "Based on the exhibit, what should be implemented to reduce the blast radius if a backup server is compromised later?\n\nBackup job configuration:\nalgorithm=AES-256-GCM\nkey_file=/opt/backup/key.bin\nrotation=disabled\nsame_key_for_all_sites=true\nbackup_media copied to an offsite vault each night",
+      "opciones": [
+        "Use envelope encryption with unique data encryption keys protected by a KMS-managed key encryption key.",
+        "Store the same key in a password-protected ZIP archive on the backup server.",
+        "Replace AES with SHA-256 so the files cannot be opened directly.",
+        "Keep one key forever and increase the backup frequency."
+      ],
+      "respuesta": 0,
+      "explicacion": "Envelope encryption with unique data encryption keys (DEKs) protected by a KMS-managed key encryption key (KEK) ensures that even if the backup server is compromised, the attacker cannot decrypt all backups because each backup uses a different DEK, and the KEK is stored externally in a KMS. This limits the blast radius to only the data encrypted with the compromised DEK, rather than exposing all historical backups encrypted with a single static key. Exam tip: CompTIA often tests the distinction between encryption and hashing, and the trap here is that candidates may confuse SHA-256 (a hash) with AES (an encryption algorithm), or assume that storing the key in a password-protected archive provides adequate security, ignoring that the key is still co-located with the data on the compromised server."
+    },
+    {
+      "pregunta": "An order-entry application must survive a single server failure and continue serving users if the primary site becomes unavailable. Management wants automatic failover, but does not want to pay for fully active production capacity in two regions. Which design is best?",
+      "opciones": [
+        "Run one server and keep nightly backups in cloud object storage.",
+        "Use two servers in one site behind a load balancer and maintain an asynchronously replicated warm standby site.",
+        "Deploy active-active multi-region capacity with identical production load in both regions.",
+        "Add RAID 1 and a spare power supply to the database server."
+      ],
+      "respuesta": 1,
+      "explicacion": "It combines a load-balanced active-passive pair at the primary site with an asynchronously replicated warm standby at a secondary site. This design meets the requirement for automatic failover and continued service after a single server failure or primary site outage, while avoiding the cost of fully active multi-region capacity. Asynchronous replication ensures the standby site is ready to take over without requiring synchronous writes that would add latency or require identical production load. Exam tip: The trap here is that candidates often confuse high availability (local redundancy) with disaster recovery (site-level failover), and incorrectly assume that RAID or backups alone satisfy the requirement for automatic failover after a site outage."
+    },
+    {
+      "pregunta": "Based on the exhibit, what is the BEST fix for the vulnerability being exploited?\n\nA user with a standard account can retrieve documents by changing the `docId` value in the request. The application returns another employee's file without any authorization error.",
+      "opciones": [
+        "Add client-side JavaScript to hide document IDs from the user interface.",
+        "Enforce server-side object-level authorization checks before returning any document.",
+        "Require users to change passwords more frequently to prevent unauthorized document access.",
+        "Place the document server behind a load balancer to prevent direct access to the application."
+      ],
+      "respuesta": 1,
+      "explicacion": "The vulnerability is an Insecure Direct Object Reference (IDOR), where the application trusts user-supplied input (the `docId` parameter) without verifying that the authenticated user is authorized to access the requested document. The best fix is to enforce server-side object-level authorization checks before returning any document, ensuring that the server validates the user's permissions against the specific resource ID before processing the request. Exam tip: The trap here is that candidates may confuse client-side hiding (option A) with a valid security control, but the SY0-701 exam emphasizes that all access control must be enforced server-side, as client-side controls are trivially bypassed."
+    },
+    {
+      "pregunta": "A SaaS dashboard invalidates passwords after a forced reset, but a stolen bearer token from a browser cookie still works from a VPN exit node for several hours. SIEM logs show the same token value used from two countries within five minutes, and no MFA prompt appears because the token is already accepted. What attack is most likely?",
+      "opciones": [
+        "Session hijacking, because a valid session token is being replayed from a different location.",
+        "Credential stuffing, because the attacker used many passwords against the portal.",
+        "Cross-site request forgery, because the attacker is making requests on behalf of the user.",
+        "Phishing, because the attacker likely stole the user's password first."
+      ],
+      "respuesta": 0,
+      "explicacion": "The scenario describes a stolen bearer token (session token) being reused from a different geographic location (VPN exit node) without re-authentication. This is classic session hijacking, where an attacker captures a valid session token (e.g., from a browser cookie) and replays it to impersonate the authenticated user. The fact that the token works even after a password reset and bypasses MFA confirms the attack is session hijacking, not credential theft or request forgery. Exam tip: The trap here is that candidates confuse session hijacking with CSRF, but CSRF requires the victim's browser to send the request, whereas session hijacking involves the attacker directly using the stolen token from their own machine."
+    },
+    {
+      "pregunta": "A security analyst is reviewing firewall logs and notices repeated connection attempts from a single external IP address to multiple internal IP addresses on TCP port 22 (SSH). Each attempt uses a different username but the same password: 'Spring2024!'. The attempts occur sporadically over a 12-hour period. Which type of attack is most likely being observed?",
+      "opciones": [
+        "Brute-force attack",
+        "Dictionary attack",
+        "Password spraying attack",
+        "Man-in-the-middle attack"
+      ],
+      "respuesta": 2,
+      "explicacion": "This is a password spraying attack because the attacker uses a single common password ('Spring2024!') against multiple usernames across different internal IP addresses, attempting to avoid account lockout by spreading attempts over time and targets. Unlike brute-force or dictionary attacks that focus many passwords against a single account, password spraying targets many accounts with a few weak passwords, making it harder to detect via failed login thresholds. Exam tip: The trap here is that candidates confuse 'multiple passwords against one user' (brute-force/dictionary) with 'one password against multiple users' (password spraying), especially when the scenario mentions 'different username' and 'same password' — a classic sign of a spraying attack."
+    },
+    {
+      "pregunta": "A team is moving an application to a cloud provider. The cloud provider will secure the physical data center and core infrastructure, while the company must still secure its own application settings and user access. What concept does this describe?",
+      "opciones": [
+        "Fail-open design",
+        "Shared responsibility model",
+        "Air gap",
+        "Data masking"
+      ],
+      "respuesta": 1,
+      "explicacion": "The shared responsibility model defines the division of security obligations between a cloud provider and its customer. In this scenario, the provider secures the physical data center and core infrastructure (the 'security of the cloud'), while the company retains responsibility for application settings and user access (the 'security in the cloud'). This model is foundational to all major cloud providers, including AWS, Azure, and Google Cloud. Exam tip: The trap here is that candidates often confuse the shared responsibility model with a simple 'provider does everything' or 'customer does everything' approach, failing to recognize that security obligations are split based on the service model (IaaS, PaaS, SaaS) and that the customer always retains responsibility for data and access management."
+    },
+    {
+      "pregunta": "A security tool reports repeated DNS requests for long, random-looking subdomains under the same domain name. What is the most likely explanation?",
+      "opciones": [
+        "DNS tunneling used to hide command-and-control traffic.",
+        "A normal software update process from the operating system.",
+        "A successful password reset workflow for users.",
+        "A hardware failure on the network adapter."
+      ],
+      "respuesta": 0,
+      "explicacion": "DNS tunneling encodes non-DNS traffic (e.g., C2 commands) into DNS queries and responses, often using long, random-looking subdomains to evade detection. Repeated requests for such subdomains under a single domain are a classic indicator of data exfiltration or covert channel activity, as each query can carry a small payload. Exam tip: The trap here is that candidates may confuse DNS tunneling with legitimate DNS behavior like load balancing or CDN resolution, but the randomness and repetition of subdomains under a single domain are the key differentiators for malicious covert channels."
+    },
+    {
+      "pregunta": "A department identifies a low-likelihood software risk that would be expensive to fix right now. Leadership decides the business can live with the exposure for now, but wants it documented and reviewed later. What risk treatment is this?",
+      "opciones": [
+        "Mitigate the risk by applying a technical control immediately",
+        "Accept the risk with documented approval and periodic review",
+        "Transfer the risk to an insurer or third party",
+        "Avoid the risk by stopping the business activity entirely"
+      ],
+      "respuesta": 1,
+      "explicacion": "The scenario describes a low-likelihood, high-cost software risk that leadership chooses to tolerate rather than fix immediately. This is the definition of risk acceptance, which requires documented approval and periodic review to ensure the risk remains acceptable over time. The correct risk treatment is to formally accept the exposure with a record of the decision and a schedule for reassessment. Exam tip: The trap here is that candidates often confuse risk acceptance with risk mitigation, thinking that documenting a risk means a control is applied, but acceptance explicitly means no control is implemented and the exposure is tolerated with formal sign-off."
+    },
+    {
+      "pregunta": "A help desk team needs to update desktops in a call center without interrupting callers during peak hours. What is the best operational approach?",
+      "opciones": [
+        "Deploy the updates immediately to all desktops at once",
+        "Schedule the updates during an approved maintenance window",
+        "Ask each user to install updates whenever they have time",
+        "Disable update notifications permanently"
+      ],
+      "respuesta": 1,
+      "explicacion": "Scheduling updates during an approved maintenance window ensures that desktops are updated during a period of low activity, minimizing disruption to call center operations. This approach aligns with change management best practices, allowing for controlled deployment and rollback if issues arise, and avoids the performance degradation or reboots that could interrupt active calls. Exam tip: The trap here is that candidates may choose immediate deployment (A) thinking it is the most efficient for security, overlooking the operational requirement to maintain service availability during peak hours."
+    },
+    {
+      "pregunta": "Users can reach the correct website name, but their browsers are redirected to a fake server after the local DNS cache is altered. What attack is most likely?",
+      "opciones": [
+        "DNS poisoning",
+        "Denial of service",
+        "Replay attack",
+        "Port scanning"
+      ],
+      "respuesta": 0,
+      "explicacion": "DNS poisoning (also known as DNS cache poisoning) occurs when an attacker inserts forged DNS resource records into the local DNS cache, causing subsequent queries for a legitimate domain to resolve to an attacker-controlled IP address. In this scenario, users type the correct website name, but because the local DNS cache has been altered, their browsers are redirected to a fake server. This directly matches the description of DNS poisoning. Exam tip: The trap here is that candidates may confuse DNS poisoning with a man-in-the-middle attack or think that altering the local hosts file is the same mechanism, but the question specifically states the local DNS cache is altered, which is the hallmark of DNS cache poisoning."
+    },
+    {
+      "pregunta": "A customer portal must keep serving requests if one application server stops responding. The team wants traffic to be sent to whichever healthy server is available. Which design should they implement?",
+      "opciones": [
+        "A load balancer in front of multiple application servers",
+        "A RAID 1 array in the application server",
+        "A snapshot of the application server before each update",
+        "A longer password policy for the portal administrators"
+      ],
+      "respuesta": 0,
+      "explicacion": "A load balancer distributes incoming traffic across multiple application servers and performs health checks (e.g., HTTP GET requests to a /health endpoint) to detect failures. If one server stops responding, the load balancer automatically routes requests only to the remaining healthy servers, ensuring continuous availability. This design directly meets the requirement for fault tolerance and active traffic distribution. Exam tip: The trap here is that candidates confuse high availability (multiple servers with a load balancer) with data redundancy (RAID) or backup strategies (snapshots), thinking any form of redundancy solves the uptime requirement, but only a load balancer with health checks can actively reroute traffic away from a failed server."
+    },
+    {
+      "pregunta": "A help desk team wants users to be unable to install unsanctioned browser extensions or freeware on corporate Windows laptops, while approved business apps still run. Which endpoint control is best?",
+      "opciones": [
+        "Full-disk encryption on every laptop.",
+        "Application allowlisting or application control.",
+        "A remote access VPN.",
+        "A desktop wallpaper policy."
+      ],
+      "respuesta": 1,
+      "explicacion": "Application allowlisting (or application control) is the correct endpoint control because it explicitly defines which software executables, scripts, and installers are permitted to run on the system. By default, all unapproved applications—including unsanctioned browser extensions and freeware—are blocked, while approved business apps are allowed to execute. This directly addresses the requirement to prevent unauthorized installations while maintaining normal operations for sanctioned software. Exam tip: The trap here is that candidates often confuse data protection controls (like encryption) or network controls (like VPN) with application execution controls, failing to recognize that only allowlisting directly governs what software can run on the endpoint."
+    },
+    {
+      "pregunta": "A user says their files suddenly have a new extension and a note appears demanding payment to restore access. Which type of malware is most likely involved?",
+      "opciones": [
+        "Ransomware",
+        "Adware",
+        "Spam filter",
+        "Screen saver"
+      ],
+      "respuesta": 0,
+      "explicacion": "Ransomware is the correct answer because it specifically encrypts files and appends a new extension, then displays a ransom note demanding payment for decryption. This matches the user's description of files becoming inaccessible with a new extension and a payment demand. Exam tip: The trap here is that candidates may confuse ransomware with adware or other malware types, but the key differentiator is the combination of file encryption, extension change, and a ransom demand."
+    },
+    {
+      "pregunta": "A company moves a Linux server to infrastructure as a service (IaaS). Which task remains the customer's responsibility?",
+      "opciones": [
+        "Patching the guest operating system and installed applications.",
+        "Replacing failed power supplies in the data center.",
+        "Maintaining the hypervisor on the host system.",
+        "Building and securing the provider's network backbone."
+      ],
+      "respuesta": 0,
+      "explicacion": "In an IaaS model, the cloud provider manages the physical infrastructure, hypervisor, and network backbone, while the customer retains responsibility for securing and maintaining the guest operating system and any installed applications. This includes applying security patches, updating software, and configuring the OS-level firewall. For a Linux server, the customer must run commands like `apt update && apt upgrade` or `yum update` to patch the OS and manage application dependencies. Exam tip: The trap here is that candidates often confuse IaaS with PaaS or SaaS, assuming the provider patches the OS, but in IaaS the customer retains full control and responsibility for the guest operating system and applications."
+    },
+    {
+      "pregunta": "After installing a free utility from an unofficial website, a user's laptop starts quietly sending browsing data to an unknown server. What type of malware is most likely present?",
+      "opciones": [
+        "Spyware",
+        "Ransomware",
+        "Worm",
+        "Rootkit"
+      ],
+      "respuesta": 0,
+      "explicacion": "Spyware is designed to covertly collect user data, such as browsing habits, and transmit it to a remote server without consent. The scenario describes a free utility from an unofficial website that quietly exfiltrates browsing data, which is the classic behavior of spyware. Unlike other malware types, spyware focuses on surveillance and data theft rather than system damage or self-replication. Exam tip: The trap here is that candidates may confuse spyware with a rootkit because both can operate stealthily, but the key differentiator is the primary objective: spyware focuses on data theft, while a rootkit focuses on hiding other malware or maintaining persistent access."
+    },
+    {
+      "pregunta": "During a tabletop exercise, the team realizes no one has a list of who to notify if the online ordering system goes down. Which continuity planning element is missing?",
+      "opciones": [
+        "Data retention schedule, because it defines how long records are kept.",
+        "Communication plan, because it defines who must be contacted and how.",
+        "Asset inventory, because it lists all hardware and software in use.",
+        "Network segmentation, because it separates sensitive systems from user networks."
+      ],
+      "respuesta": 1,
+      "explicacion": "A communication plan is the missing continuity planning element because it specifically defines the stakeholders who must be notified during an outage (e.g., internal teams, vendors, customers) and the methods of contact (e.g., email, SMS, phone tree). Without this plan, the team cannot execute the notification procedures required by the business continuity plan (BCP) to coordinate response and recovery efforts for the online ordering system. Exam tip: The trap here is that candidates confuse an asset inventory (which lists what you have) with a communication plan (which lists who to call), leading them to pick Option C because they think knowing the system's hardware is necessary for notification, but the question specifically asks about 'who to notify,' not 'what is affected.'"
+    },
+    {
+      "pregunta": "A small company wants all employees to lock their screens after 10 minutes of inactivity, and the rule is included in the formal security policy. What type of control is this?",
+      "opciones": [
+        "Detective control, because it discovers misuse after it happens.",
+        "Directive control, because it tells users what behavior is required.",
+        "Corrective control, because it repairs damage after an incident.",
+        "Compensating control, because it replaces a missing technical safeguard."
+      ],
+      "respuesta": 1,
+      "explicacion": "A directive control is designed to guide or mandate user behavior through policies or procedures. In this case, the security policy explicitly requires employees to lock their screens after 10 minutes of inactivity, which is a directive that tells users what they must do. This is a procedural control, not a technical enforcement mechanism, so it falls under directive controls. Exam tip: The trap here is confusing a directive control (policy-based) with a preventive control (technical enforcement); candidates often pick a wrong option because they assume the policy itself enforces the lock, but the question states the rule is 'included in the formal security policy,' not implemented via a technical mechanism."
+    },
+    {
+      "pregunta": "A help desk technician receives a call from a user who says many of their documents now have strange file extensions and a ransom note appeared on the desktop. The files will not open. What type of malware is the user most likely experiencing?",
+      "opciones": [
+        "Spyware that silently records user activity over time",
+        "Ransomware that encrypts files and demands payment for recovery",
+        "A worm that spreads mainly by scanning for other hosts",
+        "A rootkit that hides malicious processes from the operating system"
+      ],
+      "respuesta": 1,
+      "explicacion": "The user's symptoms—unopenable files with strange extensions and a ransom note—are classic indicators of ransomware. Ransomware encrypts files using a symmetric key (e.g., AES-256) and then demands payment, typically in cryptocurrency, to provide the decryption key. This matches the scenario exactly, as the files are rendered inaccessible and a note is left behind. Exam tip: The trap here is that candidates may confuse ransomware with a worm because both can spread rapidly, but the key differentiator is the encryption of files and the presence of a ransom demand, which is unique to ransomware."
+    },
+    {
+      "pregunta": "A company wants to reduce the chance that a stolen password can be used to access employee email. Which control is the best fit?",
+      "opciones": [
+        "Password complexity requirements only",
+        "Multi-factor authentication",
+        "Daily backup verification",
+        "Security awareness posters"
+      ],
+      "respuesta": 1,
+      "explicacion": "Multi-factor authentication (MFA) requires at least two different authentication factors (e.g., something you know like a password and something you have like a time-based one-time password from an authenticator app). Even if an attacker steals the password, they cannot access the email without the second factor, directly reducing the risk of credential theft leading to account compromise. Exam tip: The trap here is that candidates often choose password complexity (A) thinking stronger passwords prevent theft, but the question explicitly states the password is already stolen, so only a second factor like MFA can block its use."
+    },
+    {
+      "pregunta": "After a user installs a free PDF converter from an unofficial website, the laptop starts making periodic outbound connections to an unknown server, the browser homepage changes, and a new program launches at logon. What is the most likely malware type?",
+      "opciones": [
+        "Worm",
+        "Trojan",
+        "Rootkit",
+        "Ransomware"
+      ],
+      "respuesta": 1,
+      "explicacion": "The user downloaded and installed a program that appears legitimate (a PDF converter) but performs malicious actions: making outbound connections, changing browser settings, and adding a startup program. This is the classic behavior of a Trojan horse, which disguises itself as useful software to trick users into installing it, then executes hidden malicious functions. Unlike worms, Trojans do not self-replicate, and unlike ransomware or rootkits, the described symptoms focus on unauthorized remote access and persistence rather than file encryption or deep OS concealment. Exam tip: The trap here is that candidates may confuse the self-replicating behavior of a worm with the user-initiated installation of a Trojan, or mistake the visible symptoms (browser change, startup entry) for a rootkit's stealth, when in fact Trojans often exhibit overt persistence mechanisms to maintain access."
+    },
+    {
+      "pregunta": "Threat intelligence shows an attacker changes domains every day, but the malware file itself stays the same across incidents. Which indicator would be the best to block immediately if you find it in your environment?",
+      "opciones": [
+        "The current weather in the city where the attack was observed",
+        "The malware file hash from the shared sample",
+        "The logo used on the phishing email",
+        "The time zone used by the help desk"
+      ],
+      "respuesta": 1,
+      "explicacion": "The malware file hash (e.g., MD5, SHA-1, or SHA-256) is a unique fingerprint of the file's binary content. Since the malware file itself remains unchanged across incidents, its hash is a static, reliable indicator of compromise (IoC) that can be immediately blocked via file reputation or hash-based detection rules, regardless of domain changes. Exam tip: The trap here is that candidates may focus on the attacker's changing domains (a dynamic indicator) and overlook the static file hash, which is the most reliable and immediately actionable indicator when the malware binary is unchanged."
+    }
+  ]
+}
