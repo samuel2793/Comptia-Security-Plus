@@ -43,13 +43,14 @@
   function readProgress() {
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_PROGRESS_KEY) || "{}");
-      if (!raw || typeof raw !== "object") return { mastered: {}, bestStreak: 0 };
+      if (!raw || typeof raw !== "object") return { mastered: {}, bestStreak: 0, srs: {} };
       return {
         mastered: raw.mastered && typeof raw.mastered === "object" ? raw.mastered : {},
-        bestStreak: Number(raw.bestStreak) || 0
+        bestStreak: Number(raw.bestStreak) || 0,
+        srs: raw.srs && typeof raw.srs === "object" ? raw.srs : {}
       };
     } catch {
-      return { mastered: {}, bestStreak: 0 };
+      return { mastered: {}, bestStreak: 0, srs: {} };
     }
   }
 
@@ -103,20 +104,16 @@
 
   function buildPracticePool() {
     if (!dataset) return [];
-    if (practicePool === "ports") {
-      return dataset.ports.map((p) => ({
-        id: `port-${p.port}`,
-        label: `${p.port} (${p.transport})`,
-        sub: p.protocol,
-        answer: `${p.protocol} — ${portUse(p)}`,
-        dominio: p.dominio,
-        isPort: true
-      }));
-    }
-    const base = practicePool === "acronyms"
-      ? dataset.terms.filter((x) => x.acronym)
-      : dataset.terms;
-    return base.map((x) => {
+    const srs = window.SecPlusSRS;
+    const makePortCard = (p) => ({
+      id: `port-${p.port}`,
+      label: `${p.port} (${p.transport})`,
+      sub: p.protocol,
+      answer: `${p.protocol} — ${portUse(p)}`,
+      dominio: p.dominio,
+      isPort: true
+    });
+    const makeTermCard = (x) => {
       const loc = termDisplay(x);
       return {
         id: x.id,
@@ -126,7 +123,24 @@
         dominio: x.dominio,
         isPort: false
       };
-    });
+    };
+
+    if (practicePool === "ports") return dataset.ports.map(makePortCard);
+    if (practicePool === "due") {
+      const all = [
+        ...dataset.terms.filter((x) => x.acronym).map(makeTermCard),
+        ...dataset.ports.map(makePortCard)
+      ];
+      const due = all.filter((c) => {
+        const st = progress.srs?.[c.id];
+        return st ? (!srs || srs.isDue(st)) : !progress.mastered[c.id];
+      });
+      return due.length ? due : all;
+    }
+    const base = practicePool === "acronyms"
+      ? dataset.terms.filter((x) => x.acronym)
+      : dataset.terms;
+    return base.map(makeTermCard);
   }
 
   function pickNextCard() {
@@ -136,10 +150,25 @@
       quizChoices = [];
       return;
     }
-    const unmastered = pool.filter((c) => !progress.mastered[c.id]);
-    const source = unmastered.length ? unmastered : pool;
+    const srs = window.SecPlusSRS;
+    const dueFirst = pool.filter((c) => {
+      const st = progress.srs?.[c.id];
+      return st ? (!srs || srs.isDue(st)) : !progress.mastered[c.id];
+    });
+    const source = dueFirst.length ? dueFirst : pool;
     const candidates = source.length > 1 && currentCard ? source.filter((c) => c.id !== currentCard.id) : source;
-    currentCard = candidates[Math.floor(Math.random() * candidates.length)];
+    if (srs && candidates.some((c) => progress.srs?.[c.id])) {
+      candidates.sort((a, b) => {
+        const sa = progress.srs?.[a.id];
+        const sb = progress.srs?.[b.id];
+        if (sa && sb) return srs.boxOf(sa) - srs.boxOf(sb);
+        return sa ? -1 : 1;
+      });
+      const sliceTop = candidates.slice(0, Math.min(8, candidates.length));
+      currentCard = sliceTop[Math.floor(Math.random() * sliceTop.length)];
+    } else {
+      currentCard = candidates[Math.floor(Math.random() * candidates.length)];
+    }
     cardFlipped = false;
     quizPicked = "";
 
@@ -261,12 +290,21 @@
     if (!currentCard) pickNextCard();
     if (!currentCard) return `<div class="empty-state">${esc(t("No hay elementos para practicar.", "No items available to practice."))}</div>`;
 
+    const srs = window.SecPlusSRS;
+    const cardSrs = progress.srs?.[currentCard.id];
+    const cardBox = srs ? srs.boxOf(cardSrs || (progress.mastered[currentCard.id] ? { status: "mastered" } : null)) : 1;
+    const srsPillHtml = srs
+      ? `<span class="pbq-badge srs-box-badge box-${cardBox}">${esc(srs.boxLabel(cardBox, lang))} · ${esc(cardSrs ? srs.formatNextDue(cardSrs, lang) : t("Nueva", "New"))}</span>`
+      : "";
     const isMastered = Boolean(progress.mastered[currentCard.id]);
     const bodyHtml = practiceMode === "flashcard"
       ? `
         <div class="gl-flashcard${cardFlipped ? " is-flipped" : ""}">
           <div class="gl-flashcard-front">
-            <span class="gl-flashcard-kicker">${esc(currentCard.isPort ? t("Puerto y transporte", "Port & transport") : t("Término / acrónimo", "Term / acronym"))}</span>
+            <div class="gl-card-badges-row">
+              <span class="gl-flashcard-kicker">${esc(currentCard.isPort ? t("Puerto y transporte", "Port & transport") : t("Término / acrónimo", "Term / acronym"))}</span>
+              ${srsPillHtml}
+            </div>
             <p class="gl-flashcard-title">${esc(currentCard.label)}</p>
             ${cardFlipped ? `
               <hr class="gl-flashcard-sep">
@@ -276,14 +314,22 @@
           </div>
           <div class="gl-flashcard-actions">
             <button type="button" id="glFlipBtn" class="pbq-btn-primary">${esc(cardFlipped ? t("Ocultar respuesta", "Hide answer") : t("Mostrar respuesta", "Reveal answer"))}</button>
-            <button type="button" id="glCardMasterBtn" class="pbq-btn-secondary">${esc(isMastered ? t("Quitar dominado", "Unmark mastered") : t("Marcar dominado", "Mark mastered"))}</button>
+            ${cardFlipped ? `
+              <button type="button" id="glCardReviewBtn" class="pbq-btn-secondary">${esc(t("Repasar hoy (Caja 1)", "Review today (Box 1)"))}</button>
+              <button type="button" id="glCardKnowBtn" class="pbq-btn-primary">${esc(t("Lo sé (subir caja)", "I know it (box +1)"))}</button>
+            ` : `
+              <button type="button" id="glCardMasterBtn" class="pbq-btn-secondary">${esc(isMastered ? t("Quitar dominado", "Unmark mastered") : t("Marcar dominado", "Mark mastered"))}</button>
+            `}
             <button type="button" id="glNextCardBtn" class="pbq-btn-secondary">${esc(t("Siguiente →", "Next →"))}</button>
           </div>
         </div>
       `
       : `
         <div class="gl-quiz-card">
-          <span class="gl-flashcard-kicker">${esc(currentCard.isPort ? t("¿A qué protocolo corresponde este puerto?", "Which protocol uses this port?") : t("Selecciona la definición correcta para:", "Select the correct definition for:"))}</span>
+          <div class="gl-card-badges-row">
+            <span class="gl-flashcard-kicker">${esc(currentCard.isPort ? t("¿A qué protocolo corresponde este puerto?", "Which protocol uses this port?") : t("Selecciona la definición correcta para:", "Select the correct definition for:"))}</span>
+            ${srsPillHtml}
+          </div>
           <p class="gl-flashcard-title">${esc(currentCard.label)}</p>
           <div class="pbq-choice-list">
             ${quizChoices.map((opt) => {
@@ -302,7 +348,7 @@
           </div>
           ${quizPicked ? `
             <div class="pbq-result-banner ${quizPicked === currentCard.id ? "correct" : "incorrect"}">
-              ${esc(quizPicked === currentCard.id ? t("¡Correcto! Racha: " + quizStreak, "Correct! Streak: " + quizStreak) : t("Incorrecto. Revisa la opción resaltada en verde.", "Incorrect. Review the highlighted answer."))}
+              ${esc(quizPicked === currentCard.id ? t(`¡Correcto! Racha: ${quizStreak} · ${srs ? srs.boxLabel(cardBox, lang) : ""}`, `Correct! Streak: ${quizStreak} · ${srs ? srs.boxLabel(cardBox, lang) : ""}`) : t("Incorrecto (vuelve a Caja 1). Revisa la opción resaltada.", "Incorrect (back to Box 1). Review the highlighted answer."))}
             </div>
             <div class="gl-flashcard-actions">
               <button type="button" id="glNextCardBtn" class="pbq-btn-primary">${esc(t("Siguiente pregunta →", "Next question →"))}</button>
@@ -323,6 +369,7 @@
         <label class="field-label">
           ${esc(t("Conjunto", "Pool"))}
           <select id="glPracticePool" class="pbq-filter-select">
+            <option value="due"${practicePool === "due" ? " selected" : ""}>${esc(t("Pendientes hoy (SRS)", "Due today (SRS)"))}</option>
             <option value="acronyms"${practicePool === "acronyms" ? " selected" : ""}>${esc(t("Acrónimos", "Acronyms"))}</option>
             <option value="ports"${practicePool === "ports" ? " selected" : ""}>${esc(t("Puertos y protocolos", "Ports & protocols"))}</option>
             <option value="all"${practicePool === "all" ? " selected" : ""}>${esc(t("Todo el glosario", "Full glossary"))}</option>
@@ -480,6 +527,30 @@
       render();
     });
 
+    mount.querySelector("#glCardKnowBtn")?.addEventListener("click", () => {
+      if (!currentCard) return;
+      if (!progress.srs) progress.srs = {};
+      const next = window.SecPlusSRS?.advance(progress.srs[currentCard.id], true);
+      if (next) progress.srs[currentCard.id] = next;
+      progress.mastered[currentCard.id] = true;
+      window.SecPlusSRS?.recordStudyActivity(currentCard.dominio);
+      writeProgress();
+      pickNextCard();
+      render();
+    });
+
+    mount.querySelector("#glCardReviewBtn")?.addEventListener("click", () => {
+      if (!currentCard) return;
+      if (!progress.srs) progress.srs = {};
+      const next = window.SecPlusSRS?.advance(progress.srs[currentCard.id], false);
+      if (next) progress.srs[currentCard.id] = next;
+      delete progress.mastered[currentCard.id];
+      window.SecPlusSRS?.recordStudyActivity(currentCard.dominio);
+      writeProgress();
+      pickNextCard();
+      render();
+    });
+
     mount.querySelector("#glNextCardBtn")?.addEventListener("click", () => {
       pickNextCard();
       render();
@@ -489,7 +560,12 @@
       btn.addEventListener("click", () => {
         if (quizPicked || !currentCard) return;
         quizPicked = btn.dataset.glQuiz;
-        if (quizPicked === currentCard.id) {
+        const ok = quizPicked === currentCard.id;
+        if (!progress.srs) progress.srs = {};
+        const next = window.SecPlusSRS?.advance(progress.srs[currentCard.id], ok);
+        if (next) progress.srs[currentCard.id] = next;
+        window.SecPlusSRS?.recordStudyActivity(currentCard.dominio);
+        if (ok) {
           quizStreak += 1;
           if (quizStreak > progress.bestStreak) progress.bestStreak = quizStreak;
           progress.mastered[currentCard.id] = true;
@@ -523,6 +599,13 @@
       } catch (err) {
         deps.content.innerHTML = `<div class="error-state">${esc(err.message)}</div>`;
       }
+    },
+    async openWithFilter(opts = {}) {
+      if (opts.tab) activeTab = opts.tab;
+      if (opts.pool) practicePool = opts.pool;
+      if (opts.domain !== undefined) filterDomain = opts.domain;
+      currentCard = null;
+      await this.open();
     },
     close() {
       isActive = false;

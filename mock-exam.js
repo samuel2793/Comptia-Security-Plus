@@ -3,6 +3,7 @@
 
   const STORAGE_HISTORY_KEY = "secplus_mock_history_v1";
   const STORAGE_SESSION_KEY = "secplus_mock_session_v1";
+  const STORAGE_LANG_KEY = "secplus_mock_lang";
   const WEIGHTS = {
     "dominio-1": 11, // 12%
     "dominio-2": 20, // 22%
@@ -17,6 +18,14 @@
   let currentMount = null;
   let navFilter = "all"; // "all" | "flagged" | "unanswered"
   let tickCount = 0;
+
+  function readLang() {
+    try { return localStorage.getItem(STORAGE_LANG_KEY) === "en" ? "en" : "es"; } catch { return "es"; }
+  }
+
+  function writeLang(v) {
+    try { localStorage.setItem(STORAGE_LANG_KEY, v); } catch {}
+  }
 
   function readHistory() {
     try {
@@ -59,6 +68,7 @@
       mcqIdx: run.mcqIdx,
       answers: run.answers,
       flagged: [...run.flagged],
+      lang: run.lang || "es",
       remainingMs: Math.max(1000, run.endsAt - Date.now())
     };
     try { localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(payload)); } catch {}
@@ -298,6 +308,7 @@
           mcqIdx: Math.min(Math.max(0, Number(saved.mcqIdx) || 0), questions.length - 1),
           answers: saved.answers && typeof saved.answers === "object" ? saved.answers : {},
           flagged: new Set(Array.isArray(saved.flagged) ? saved.flagged : []),
+          lang: saved.lang === "en" ? "en" : readLang(),
           endsAt: Date.now() + Math.max(1000, Number(saved.remainingMs) || 1000)
         };
         navFilter = "all";
@@ -323,9 +334,31 @@
         let pbqs = [];
         if (pbqCount > 0) {
           const pool = await loadAllPbqs();
-          // Favor concise single-screen PBQs (matching, configuration, sort, choice, slider, hotspot)
-          const preferred = pool.filter((p) => ["matching", "configuration", "choice", "slider", "hotspot", "word-bank"].includes(p.tipo));
-          pbqs = shuffle(preferred.length >= pbqCount ? preferred : pool).slice(0, pbqCount);
+          // Select across ALL 10 PBQ types, favoring distinct exam-style types first
+          const byType = new Map();
+          shuffle(pool).forEach((p) => {
+            if (!byType.has(p.tipo)) byType.set(p.tipo, []);
+            byType.get(p.tipo).push(p);
+          });
+          const typeOrder = shuffle([...byType.keys()]);
+          const chosenIds = new Set();
+          for (const tp of typeOrder) {
+            if (pbqs.length >= pbqCount) break;
+            const pick = byType.get(tp)[0];
+            if (pick && !chosenIds.has(pick.id)) {
+              pbqs.push(pick);
+              chosenIds.add(pick.id);
+            }
+          }
+          if (pbqs.length < pbqCount) {
+            for (const p of shuffle(pool)) {
+              if (pbqs.length >= pbqCount) break;
+              if (!chosenIds.has(p.id)) {
+                pbqs.push(p);
+                chosenIds.add(p.id);
+              }
+            }
+          }
         }
         startExam(mount, questions, pbqs, sourceMode);
       } catch (err) {
@@ -358,13 +391,11 @@
     };
     const pbqAnswers = {};
     pbqs.forEach((p) => {
-      if (p.tipo === "matching") pbqAnswers[p.id] = { matches: {} };
-      else if (p.tipo === "configuration") pbqAnswers[p.id] = { fields: {} };
-      else if (p.tipo === "word-bank") pbqAnswers[p.id] = { blanks: {} };
-      else if (p.tipo === "choice") pbqAnswers[p.id] = { options: [] };
-      else if (p.tipo === "hotspot") pbqAnswers[p.id] = { regionId: "" };
-      else if (p.tipo === "slider") pbqAnswers[p.id] = { value: Math.round((p.min + p.max) / 2) };
-      else pbqAnswers[p.id] = {};
+      if (window.PBQEngine?.buildInitialDraft) {
+        pbqAnswers[p.id] = window.PBQEngine.buildInitialDraft(p);
+      } else {
+        pbqAnswers[p.id] = {};
+      }
     });
 
     currentRun = {
@@ -379,6 +410,7 @@
       mcqIdx: 0,
       answers: {}, // index -> optionIndex
       flagged: new Set(),
+      lang: readLang(),
       endsAt: Date.now() + 90 * 60 * 1000
     };
     navFilter = "all";
@@ -387,100 +419,58 @@
     renderActive();
   }
 
-  function gradeSimplePbq(p, ans) {
-    if (p.tipo === "matching") {
-      const earned = p.rows.filter((r) => ans.matches?.[r.id] === r.correctOptionId).length;
-      return { earned, total: p.rows.length };
+  function mockLangSwitchHtml(activeLang) {
+    return `
+      <span class="pbq-lang-switch mock-lang-switch" role="group" aria-label="Idioma del simulacro">
+        <button type="button" id="mockLangEs" class="pbq-lang-btn${activeLang === "es" ? " active" : ""}" data-mock-lang="es">ES</button>
+        <button type="button" id="mockLangEn" class="pbq-lang-btn${activeLang === "en" ? " active" : ""}" data-mock-lang="en">EN</button>
+      </span>
+    `;
+  }
+
+  function bindLangSwitch(r) {
+    r.mount.querySelectorAll("[data-mock-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.mockLang === "en" ? "en" : "es";
+        if (next === r.lang) return;
+        r.lang = next;
+        writeLang(next);
+        writeSession(r);
+        renderActive();
+      });
+    });
+  }
+
+  function gradePbq(p, ans) {
+    if (window.PBQEngine?.grade) {
+      return window.PBQEngine.grade(p, ans);
     }
-    if (p.tipo === "configuration") {
-      const earned = p.fields.filter((f) => ans.fields?.[f.id] === f.correctOptionId).length;
-      return { earned, total: p.fields.length };
-    }
-    if (p.tipo === "word-bank") {
-      const earned = p.blanks.filter((b) => ans.blanks?.[b.id] === b.correctOptionId).length;
-      return { earned, total: p.blanks.length };
-    }
-    if (p.tipo === "choice") {
-      const picked = new Set(ans.options || []);
-      const expected = new Set(p.correctOptionIds || []);
-      let hits = 0;
-      let wrong = 0;
-      picked.forEach((id) => { if (expected.has(id)) hits += 1; else wrong += 1; });
-      return { earned: Math.max(0, hits - wrong), total: expected.size };
-    }
-    if (p.tipo === "hotspot") {
-      const reg = p.regions.find((r) => r.id === ans.regionId);
-      return { earned: reg?.correct ? 1 : 0, total: 1 };
-    }
-    if (p.tipo === "slider") {
-      const ok = Math.abs(Number(ans.value) - p.correctValue) <= Number(p.tolerance || 0);
-      return { earned: ok ? 1 : 0, total: 1 };
-    }
-    return { earned: 0, total: 0 };
+    return { earned: 0, total: 0, pct: 0 };
   }
 
   function renderPbqPhase() {
     const r = currentRun;
     const p = r.pbqs[r.pbqIdx];
-    const ans = r.pbqAnswers[p.id];
-    const txt = p.es || p.en;
-
-    let body = "";
-    if (p.tipo === "matching") {
-      body = `<div class="pbq-matching-list">${p.rows.map((row) => `
-        <div class="pbq-matching-row">
-          <label class="pbq-row-label">${esc(row.label)}</label>
-          <select class="pbq-select" data-mock-pbq-match="${esc(row.id)}">
-            <option value="">Selecciona...</option>
-            ${p.options.map((o) => `<option value="${esc(o.id)}"${ans.matches?.[row.id] === o.id ? " selected" : ""}>${esc(o.text)}</option>`).join("")}
-          </select>
-        </div>
-      `).join("")}</div>`;
-    } else if (p.tipo === "configuration") {
-      body = `<div class="pbq-config-list">${p.fields.map((f) => `
-        <div class="pbq-config-row">
-          <label class="pbq-row-label">${esc(f.label)}</label>
-          <select class="pbq-select" data-mock-pbq-cfg="${esc(f.id)}">
-            <option value="">Selecciona...</option>
-            ${f.options.map((o) => `<option value="${esc(o.id)}"${ans.fields?.[f.id] === o.id ? " selected" : ""}>${esc(o.text)}</option>`).join("")}
-          </select>
-        </div>
-      `).join("")}</div>`;
-    } else if (p.tipo === "word-bank") {
-      body = `<div class="pbq-config-list">${p.blanks.map((b, i) => `
-        <div class="pbq-config-row">
-          <label class="pbq-row-label">${i + 1}. ${esc(b.label)}</label>
-          <select class="pbq-select" data-mock-pbq-wb="${esc(b.id)}">
-            <option value="">Elegir...</option>
-            ${p.bank.map((w) => `<option value="${esc(w.id)}"${ans.blanks?.[b.id] === w.id ? " selected" : ""}>${esc(w.text)}</option>`).join("")}
-          </select>
-        </div>
-      `).join("")}</div>`;
-    } else if (p.tipo === "choice") {
-      const multi = p.correctOptionIds.length > 1;
-      const picked = new Set(ans.options || []);
-      body = `<div class="pbq-choice-list">${p.options.map((o) => `
-        <label class="pbq-choice-item">
-          <input type="${multi ? "checkbox" : "radio"}" name="mockPbqChoice" value="${esc(o.id)}" data-multi="${multi}"${picked.has(o.id) ? " checked" : ""}>
-          <span>${esc(o.text)}</span>
-        </label>
-      `).join("")}</div>`;
-    } else if (p.tipo === "hotspot") {
-      body = `<div class="pbq-hotspot-buttons">${p.regions.map((reg) => `
-        <button type="button" class="pbq-hotspot-btn${ans.regionId === reg.id ? " is-picked" : ""}" data-mock-pbq-hs="${esc(reg.id)}">${esc(reg.label)}</button>
-      `).join("")}</div>`;
-    } else if (p.tipo === "slider") {
-      body = `<div class="pbq-slider-wrap">
-        <div class="pbq-slider-readout"><span id="mockPbqSliderVal" class="pbq-slider-value">${esc(ans.value)} ${esc(p.unit || "")}</span></div>
-        <input type="range" class="pbq-slider-input" min="${esc(p.min)}" max="${esc(p.max)}" step="${esc(p.step || 1)}" value="${esc(ans.value)}" id="mockPbqSlider">
-      </div>`;
+    const pbqLang = r.lang === "en" ? "en" : "es";
+    if (!r.pbqAnswers[p.id] && window.PBQEngine?.buildInitialDraft) {
+      r.pbqAnswers[p.id] = window.PBQEngine.buildInitialDraft(p);
     }
+    const ans = r.pbqAnswers[p.id];
+    const txt = window.PBQEngine?.localize
+      ? window.PBQEngine.localize(p, pbqLang)
+      : (pbqLang === "en" ? p.en : (p.es || p.en));
+    const typeLbl = window.PBQEngine?.typeLabel ? window.PBQEngine.typeLabel(p.tipo, pbqLang) : p.tipo;
+    const body = window.PBQEngine?.renderInteractive
+      ? window.PBQEngine.renderInteractive(p, ans, null, pbqLang)
+      : "";
 
     r.mount.innerHTML = `
       <section class="mock-stage">
         <div class="mock-topbar">
           <span class="test-badge">PBQ ${r.pbqIdx + 1}/${r.pbqs.length}</span>
+          <span class="test-badge">${esc(typeLbl)}</span>
           <span id="officialMockTimer" class="test-badge">${formatTime(r.endsAt - Date.now())}</span>
+          ${mockLangSwitchHtml(pbqLang)}
           <button type="button" id="mockSwitchToMcqBtn" class="pbq-btn-secondary">Ir a preguntas tipo test (${r.questions.length})</button>
           <button type="button" id="finishMockExamBtn" class="pbq-btn-primary">Finalizar y entregar</button>
         </div>
@@ -488,7 +478,7 @@
           <h2 class="pbq-card-title">${esc(txt.title)}</h2>
           <p class="pbq-card-prompt">${esc(txt.prompt)}</p>
           ${txt.context ? `<pre class="pbq-card-context">${esc(txt.context)}</pre>` : ""}
-          ${body}
+          <div class="pbq-interactive-area">${body}</div>
           <footer class="pbq-card-actions">
             <button type="button" id="mockPbqPrevBtn" class="pbq-btn-secondary"${r.pbqIdx === 0 ? " disabled" : ""}>← PBQ anterior</button>
             ${r.pbqIdx + 1 < r.pbqs.length
@@ -499,26 +489,13 @@
       </section>
     `;
 
-    r.mount.querySelectorAll("[data-mock-pbq-match]").forEach((s) => s.addEventListener("change", () => { ans.matches[s.dataset.mockPbqMatch] = s.value; writeSession(r); }));
-    r.mount.querySelectorAll("[data-mock-pbq-cfg]").forEach((s) => s.addEventListener("change", () => { ans.fields[s.dataset.mockPbqCfg] = s.value; writeSession(r); }));
-    r.mount.querySelectorAll("[data-mock-pbq-wb]").forEach((s) => s.addEventListener("change", () => { ans.blanks[s.dataset.mockPbqWb] = s.value; writeSession(r); }));
-    r.mount.querySelectorAll('input[name="mockPbqChoice"]').forEach((inp) => inp.addEventListener("change", () => {
-      if (inp.dataset.multi === "true") {
-        const set = new Set(ans.options || []);
-        if (inp.checked) set.add(inp.value); else set.delete(inp.value);
-        ans.options = [...set];
-      } else {
-        ans.options = [inp.value];
-      }
-      writeSession(r);
-    }));
-    r.mount.querySelectorAll("[data-mock-pbq-hs]").forEach((btn) => btn.addEventListener("click", () => { ans.regionId = btn.dataset.mockPbqHs; writeSession(r); renderActive(); }));
-    r.mount.querySelector("#mockPbqSlider")?.addEventListener("input", (e) => {
-      ans.value = Number(e.target.value);
-      const lbl = r.mount.querySelector("#mockPbqSliderVal");
-      if (lbl) lbl.textContent = `${ans.value} ${p.unit || ""}`;
-      writeSession(r);
-    });
+    bindLangSwitch(r);
+    if (window.PBQEngine?.bindInteractive) {
+      window.PBQEngine.bindInteractive(r.mount, p, ans, (needsRerender) => {
+        writeSession(r);
+        if (needsRerender) renderActive();
+      }, false);
+    }
     r.mount.querySelector("#mockPbqPrevBtn")?.addEventListener("click", () => { r.pbqIdx -= 1; writeSession(r); renderActive(); });
     r.mount.querySelector("#mockPbqNextBtn")?.addEventListener("click", () => { r.pbqIdx += 1; writeSession(r); renderActive(); });
     r.mount.querySelector("#mockStartMcqBtn")?.addEventListener("click", () => { r.phase = "mcq"; writeSession(r); renderActive(); });
@@ -531,6 +508,11 @@
     const q = r.questions[r.mcqIdx];
     const picked = r.answers[r.mcqIdx];
     const isFlagged = r.flagged.has(r.mcqIdx);
+    const activeLang = r.lang === "en" ? "en" : "es";
+    const hasEn = Boolean(q.en?.pregunta && Array.isArray(q.en?.opciones));
+    const useEn = activeLang === "en" && hasEn;
+    const qText = useEn ? q.en.pregunta : q.pregunta;
+    const qOptions = useEn ? q.en.opciones : q.opciones;
     const answeredCount = Object.keys(r.answers).length;
     const navItems = r.questions.map((_, i) => ({
       i,
@@ -549,6 +531,7 @@
           <span class="test-badge">Respondidas: ${answeredCount}/${r.questions.length}</span>
           <span class="test-badge mock-flag-count">Marcadas: ${r.flagged.size}</span>
           <span id="officialMockTimer" class="test-badge">${formatTime(r.endsAt - Date.now())}</span>
+          ${mockLangSwitchHtml(activeLang)}
           ${r.pbqs.length ? `<button type="button" id="mockBackToPbqsBtn" class="pbq-btn-secondary">PBQs (${r.pbqs.length})</button>` : ""}
           <button type="button" id="finishMockExamBtn" class="pbq-btn-primary">Finalizar y entregar</button>
         </div>
@@ -557,11 +540,12 @@
           <article class="question-card">
             <div class="question-eyebrow">
               <span class="question-chip">${esc(q.dominio.replace("dominio-", "Dominio "))}</span>
+              ${activeLang === "en" && !hasEn ? `<span class="question-chip muted">Solo ES</span>` : ""}
               <button type="button" id="flagMockQuestionBtn" class="mock-flag-btn${isFlagged ? " active" : ""}">${isFlagged ? "⚑ Marcada para revisar" : "⚐ Marcar para revisar"}</button>
             </div>
-            <p class="question-title">${esc(q.pregunta)}</p>
+            <p class="question-title">${esc(qText)}</p>
             <div class="option-list">
-              ${q.opciones.map((opt, oi) => `
+              ${qOptions.map((opt, oi) => `
                 <label class="option-item${picked === oi ? " mock-selected" : ""}">
                   <input type="radio" name="mockMcqAnswer" value="${oi}"${picked === oi ? " checked" : ""}>
                   <span class="option-index">${String.fromCharCode(65 + oi)}</span>
@@ -591,6 +575,7 @@
       </section>
     `;
 
+    bindLangSwitch(r);
     r.mount.querySelectorAll('input[name="mockMcqAnswer"]').forEach((inp) => inp.addEventListener("change", () => {
       r.answers[r.mcqIdx] = Number(inp.value);
       writeSession(r);
@@ -645,11 +630,23 @@
 
     let pbqEarned = 0;
     let pbqTotal = 0;
-    r.pbqs.forEach((p) => {
-      const res = gradeSimplePbq(p, r.pbqAnswers[p.id]);
+    const pbqBreakdown = r.pbqs.map((p) => {
+      const res = gradePbq(p, r.pbqAnswers[p.id]);
       pbqEarned += res.earned;
       pbqTotal += res.total;
+      const loc = window.PBQEngine?.localize ? window.PBQEngine.localize(p, r.lang || "es") : (p.es || p.en);
+      const tLabel = window.PBQEngine?.typeLabel ? window.PBQEngine.typeLabel(p.tipo, r.lang || "es") : p.tipo;
+      return {
+        id: p.id,
+        title: loc.title,
+        explanation: loc.explanation,
+        tipoLabel: tLabel,
+        earned: res.earned,
+        total: res.total
+      };
     });
+
+    window.SecPlusSRS?.recordStudyActivity();
 
     // Save missed questions to shared Tests missed store
     r.questions.forEach((q, i) => {
@@ -693,6 +690,21 @@
           </table>
         </div>
         <p><button type="button" id="restartMockSetupBtn" class="pbq-btn-primary">Nuevo simulacro</button></p>
+        ${pbqBreakdown.length ? `
+          <h2>Revisión de PBQs (${pbqBreakdown.length})</h2>
+          <div class="mock-pbq-review-list">
+            ${pbqBreakdown.map((item, idx) => `
+              <article class="question-card mock-review-card">
+                <div class="question-eyebrow">
+                  <span class="question-chip">PBQ ${idx + 1} · ${esc(item.tipoLabel)}</span>
+                  <span class="question-chip muted">${item.earned}/${item.total} puntos</span>
+                </div>
+                <p class="question-title">${esc(item.title)}</p>
+                ${item.explanation ? `<p>${esc(item.explanation)}</p>` : ""}
+              </article>
+            `).join("")}
+          </div>
+        ` : ""}
         <h2>Revisión de respuestas incorrectas (${missed.length})</h2>
         ${missed.length ? missed.map(({ q, picked }, idx) => `
           <article class="question-card mock-review-card">

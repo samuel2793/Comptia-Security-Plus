@@ -141,8 +141,8 @@
     gradedState.delete(pbq.id);
   }
 
-  function localizedText(pbq) {
-    const src = lang === "en" ? pbq.en : (pbq.es || pbq.en);
+  function localizedText(pbq, targetLang = lang) {
+    const src = targetLang === "en" ? pbq.en : (pbq.es || pbq.en);
     return {
       title: src?.title || pbq.en?.title || pbq.id,
       prompt: src?.prompt || pbq.en?.prompt || "",
@@ -152,10 +152,10 @@
     };
   }
 
-  function typeLabel(tipo) {
+  function typeLabel(tipo, targetLang = lang) {
     const entry = TYPE_LABELS[tipo];
     if (!entry) return tipo;
-    return lang === "en" ? entry.en : entry.es;
+    return targetLang === "en" ? entry.en : entry.es;
   }
 
   function statusFor(pbqId) {
@@ -344,6 +344,7 @@
       attempts: (prev?.attempts || 0) + 1,
       updatedAt: new Date().toISOString()
     };
+    window.SecPlusSRS?.recordStudyActivity(pbq.dominio);
     writeStoredProgress();
     render();
   }
@@ -385,6 +386,8 @@
 
   function renderUnitInteractive(item, draft, graded, pathPrefix, options = {}) {
     const disabledAttr = graded ? " disabled" : "";
+    const activeLang = options.lang || lang;
+    const lt = (esText, enText) => (activeLang === "en" ? enText : esText);
 
     if (item.tipo === "matching") {
       const optList = seededShuffle(item.options, `${pathPrefix}-opts`);
@@ -399,10 +402,10 @@
               <div class="pbq-matching-row${rowClass}">
                 <label class="pbq-row-label" for="pbq-${esc(pathPrefix)}-${esc(r.id)}">${esc(r.label)}</label>
                 <select id="pbq-${esc(pathPrefix)}-${esc(r.id)}" class="pbq-select" data-pbq-path="${esc(pathPrefix)}" data-kind="matching" data-row-id="${esc(r.id)}"${disabledAttr}>
-                  <option value="">${esc(t("Selecciona una opción...", "Select an option..."))}</option>
+                  <option value="">${esc(lt("Selecciona una opción...", "Select an option..."))}</option>
                   ${optList.map((o) => `<option value="${esc(o.id)}"${val === o.id ? " selected" : ""}>${esc(o.text)}</option>`).join("")}
                 </select>
-                ${det && !det.ok ? `<div class="pbq-field-feedback">${esc(t("Correcta:", "Correct:"))} <strong>${esc(optMap.get(det.expected) || "")}</strong></div>` : ""}
+                ${det && !det.ok ? `<div class="pbq-field-feedback">${esc(lt("Correcta:", "Correct:"))} <strong>${esc(optMap.get(det.expected) || "")}</strong></div>` : ""}
               </div>
             `;
           }).join("")}
@@ -423,10 +426,10 @@
               <div class="pbq-config-row${rowClass}">
                 <label class="pbq-row-label" for="pbq-${esc(pathPrefix)}-${esc(f.id)}">${esc(f.label)}</label>
                 <select id="pbq-${esc(pathPrefix)}-${esc(f.id)}" class="pbq-select" data-pbq-path="${esc(pathPrefix)}" data-kind="configuration" data-field-id="${esc(f.id)}"${disabledAttr}>
-                  <option value="">${esc(t("Selecciona...", "Select..."))}</option>
+                  <option value="">${esc(lt("Selecciona...", "Select..."))}</option>
                   ${f.options.map((o) => `<option value="${esc(o.id)}"${val === o.id ? " selected" : ""}>${esc(o.text)}</option>`).join("")}
                 </select>
-                ${det && !det.ok ? `<div class="pbq-field-feedback">${esc(t("Correcta:", "Correct:"))} <strong>${esc(optMap.get(det.expected) || "")}</strong></div>` : ""}
+                ${det && !det.ok ? `<div class="pbq-field-feedback">${esc(lt("Correcta:", "Correct:"))} <strong>${esc(optMap.get(det.expected) || "")}</strong></div>` : ""}
                 ${graded && f.explanation ? `<div class="pbq-field-explain">${esc(f.explanation)}</div>` : ""}
               </div>
             `;
@@ -439,11 +442,11 @@
       const itemMap = new Map(item.items.map((it) => [it.id, it.text]));
       const order = Array.isArray(draft.order) ? draft.order : item.items.map((it) => it.id);
       const policyList = !options.hidePolicy && Array.isArray(item.policy) && item.policy.length
-        ? `<div class="pbq-policy-box"><strong>${esc(t("Requisitos de política", "Policy requirements"))}</strong><ul>${item.policy.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>`
+        ? `<div class="pbq-policy-box"><strong>${esc(lt("Requisitos de política", "Policy requirements"))}</strong><ul>${item.policy.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>`
         : "";
       return `
         ${policyList}
-        <p class="pbq-helper-note">${esc(t("Ordena de arriba hacia abajo usando las flechas ▲ / ▼ o arrastrando las filas.", "Order from top to bottom using ▲ / ▼ buttons or dragging rows."))}</p>
+        <p class="pbq-helper-note">${esc(lt("Ordena de arriba hacia abajo usando las flechas ▲ / ▼ o arrastrando las filas.", "Order from top to bottom using ▲ / ▼ buttons or dragging rows."))}</p>
         <ol class="pbq-order-list" data-pbq-path="${esc(pathPrefix)}" data-kind="ordering">
           ${order.map((id, idx) => {
             const det = graded?.details?.[idx];
@@ -454,10 +457,10 @@
                 <span class="pbq-order-pos">${idx + 1}</span>
                 <span class="pbq-order-text">${esc(itemMap.get(id) || id)}</span>
                 <span class="pbq-order-controls">
-                  <button type="button" class="pbq-move-btn" data-move="up" data-pbq-path="${esc(pathPrefix)}" data-index="${idx}" aria-label="${esc(t("Subir", "Move up"))}"${graded || idx === 0 ? " disabled" : ""}>▲</button>
-                  <button type="button" class="pbq-move-btn" data-move="down" data-pbq-path="${esc(pathPrefix)}" data-index="${idx}" aria-label="${esc(t("Bajar", "Move down"))}"${graded || idx === order.length - 1 ? " disabled" : ""}>▼</button>
+                  <button type="button" class="pbq-move-btn" data-move="up" data-pbq-path="${esc(pathPrefix)}" data-index="${idx}" aria-label="${esc(lt("Subir", "Move up"))}"${graded || idx === 0 ? " disabled" : ""}>▲</button>
+                  <button type="button" class="pbq-move-btn" data-move="down" data-pbq-path="${esc(pathPrefix)}" data-index="${idx}" aria-label="${esc(lt("Bajar", "Move down"))}"${graded || idx === order.length - 1 ? " disabled" : ""}>▼</button>
                 </span>
-                ${expectedText ? `<div class="pbq-field-feedback pbq-order-feedback">${esc(t("En esta posición debería ir:", "Expected in this position:"))} <strong>${esc(expectedText)}</strong></div>` : ""}
+                ${expectedText ? `<div class="pbq-field-feedback pbq-order-feedback">${esc(lt("En esta posición debería ir:", "Expected in this position:"))} <strong>${esc(expectedText)}</strong></div>` : ""}
               </li>
             `;
           }).join("")}
@@ -469,7 +472,7 @@
       const bucketMap = new Map(item.buckets.map((b) => [b.id, b.label]));
       return `
         <div class="pbq-bucket-chips">
-          <span class="pbq-chips-label">${esc(t("Categorías:", "Categories:"))}</span>
+          <span class="pbq-chips-label">${esc(lt("Categorías:", "Categories:"))}</span>
           ${item.buckets.map((b) => `<span class="pbq-chip">${esc(b.label)}</span>`).join("")}
         </div>
         <div class="pbq-sort-list">
@@ -481,10 +484,10 @@
               <div class="pbq-sort-row${cls}">
                 <label class="pbq-row-label" for="pbq-${esc(pathPrefix)}-${esc(it.id)}">${esc(it.text)}</label>
                 <select id="pbq-${esc(pathPrefix)}-${esc(it.id)}" class="pbq-select" data-pbq-path="${esc(pathPrefix)}" data-kind="sort" data-item-id="${esc(it.id)}"${disabledAttr}>
-                  <option value="">${esc(t("Asignar categoría...", "Assign category..."))}</option>
+                  <option value="">${esc(lt("Asignar categoría...", "Assign category..."))}</option>
                   ${item.buckets.map((b) => `<option value="${esc(b.id)}"${val === b.id ? " selected" : ""}>${esc(b.label)}</option>`).join("")}
                 </select>
-                ${det && !det.ok ? `<div class="pbq-field-feedback">${esc(t("Correcta:", "Correct:"))} <strong>${esc(bucketMap.get(det.expected) || "")}</strong></div>` : ""}
+                ${det && !det.ok ? `<div class="pbq-field-feedback">${esc(lt("Correcta:", "Correct:"))} <strong>${esc(bucketMap.get(det.expected) || "")}</strong></div>` : ""}
                 ${graded && it.rationale ? `<div class="pbq-field-explain">${esc(it.rationale)}</div>` : ""}
               </div>
             `;
@@ -495,11 +498,11 @@
 
     if (item.tipo === "evidence") {
       const selected = new Set(draft.lines || []);
-      const countLabel = `${t("Seleccionadas:", "Selected:")} ${selected.size}/${item.selectCount}`;
+      const countLabel = `${lt("Seleccionadas:", "Selected:")} ${selected.size}/${item.selectCount}`;
       return `
         <div class="pbq-artifact">
           <div class="pbq-artifact-head">
-            <span class="pbq-artifact-label">${esc(item.artifact.label || t("Registros / Evidencia", "Logs / Evidence"))}</span>
+            <span class="pbq-artifact-label">${esc(item.artifact.label || lt("Registros / Evidencia", "Logs / Evidence"))}</span>
             <span class="pbq-select-counter">${esc(countLabel)}</span>
           </div>
           <div class="pbq-evidence-list">
@@ -513,11 +516,11 @@
                 state === "missed" ? "is-missed" : ""
               ].filter(Boolean).join(" ");
               const badge = state === "hit"
-                ? t("Correcta", "Hit")
+                ? lt("Correcta", "Hit")
                 : state === "wrong"
-                  ? t("Incorrecta", "Wrong")
+                  ? lt("Incorrecta", "Wrong")
                   : state === "missed"
-                    ? t("Faltó marcar", "Missed")
+                    ? lt("Faltó marcar", "Missed")
                     : "";
               return `
                 <button type="button" class="pbq-evidence-line ${cls}" data-pbq-path="${esc(pathPrefix)}" data-kind="evidence" data-line-id="${esc(line.id)}" aria-pressed="${isPicked}"${disabledAttr}>
@@ -538,7 +541,7 @@
       const usedSet = new Set(Object.values(draft.blanks || {}).filter(Boolean));
       return `
         <div class="pbq-bucket-chips">
-          <span class="pbq-chips-label">${esc(t("Banco de palabras:", "Word bank:"))}</span>
+          <span class="pbq-chips-label">${esc(lt("Banco de palabras:", "Word bank:"))}</span>
           ${item.bank.map((w) => `<span class="pbq-chip${usedSet.has(w.id) ? " is-used" : ""}">${esc(w.text)}</span>`).join("")}
         </div>
         <div class="pbq-config-list">
@@ -550,10 +553,10 @@
               <div class="pbq-config-row${cls}">
                 <label class="pbq-row-label" for="pbq-${esc(pathPrefix)}-${esc(b.id)}">${idx + 1}. ${esc(b.label)}</label>
                 <select id="pbq-${esc(pathPrefix)}-${esc(b.id)}" class="pbq-select" data-pbq-path="${esc(pathPrefix)}" data-kind="word-bank" data-blank-id="${esc(b.id)}"${disabledAttr}>
-                  <option value="">${esc(t("Elegir término...", "Choose term..."))}</option>
+                  <option value="">${esc(lt("Elegir término...", "Choose term..."))}</option>
                   ${item.bank.map((w) => `<option value="${esc(w.id)}"${val === w.id ? " selected" : ""}>${esc(w.text)}</option>`).join("")}
                 </select>
-                ${det && !det.ok ? `<div class="pbq-field-feedback">${esc(t("Correcta:", "Correct:"))} <strong>${esc(bankMap.get(det.expected) || "")}</strong></div>` : ""}
+                ${det && !det.ok ? `<div class="pbq-field-feedback">${esc(lt("Correcta:", "Correct:"))} <strong>${esc(bankMap.get(det.expected) || "")}</strong></div>` : ""}
               </div>
             `;
           }).join("")}
@@ -567,7 +570,7 @@
       const pickedSet = new Set(draft.options || []);
       const correctSet = new Set(item.correctOptionIds);
       return `
-        ${isMulti ? `<p class="pbq-helper-note">${esc(t(`Selecciona ${item.correctOptionIds.length} opciones.`, `Select ${item.correctOptionIds.length} options.`))}</p>` : ""}
+        ${isMulti ? `<p class="pbq-helper-note">${esc(lt(`Selecciona ${item.correctOptionIds.length} opciones.`, `Select ${item.correctOptionIds.length} options.`))}</p>` : ""}
         <div class="pbq-choice-list">
           ${item.options.map((o) => {
             const checked = pickedSet.has(o.id);
@@ -592,7 +595,7 @@
       const picked = draft.regionId || "";
       return `
         <div class="pbq-hotspot-wrap">
-          <svg class="pbq-hotspot-svg" viewBox="0 0 100 100" role="group" aria-label="${esc(t("Diagrama de topología interactivo", "Interactive topology diagram"))}">
+          <svg class="pbq-hotspot-svg" viewBox="0 0 100 100" role="group" aria-label="${esc(lt("Diagrama de topología interactivo", "Interactive topology diagram"))}">
             <rect x="0" y="0" width="100" height="100" rx="3" class="pbq-hotspot-bg" />
             ${item.regions.map((r) => {
               const isPicked = picked === r.id;
@@ -642,14 +645,14 @@
             <span class="pbq-slider-range">${esc(item.min)} – ${esc(item.max)} ${esc(item.unit || "")}</span>
           </div>
           <input type="range" class="pbq-slider-input" min="${esc(item.min)}" max="${esc(item.max)}" step="${esc(item.step || 1)}" value="${esc(val)}" data-pbq-path="${esc(pathPrefix)}" data-kind="slider"${disabledAttr}>
-          ${det ? `<div class="pbq-field-feedback">${esc(t("Valor correcto:", "Correct value:"))} <strong>${esc(item.correctValue)} ${esc(item.unit || "")}</strong>${item.tolerance ? ` (±${esc(item.tolerance)})` : ""}</div>` : ""}
+          ${det ? `<div class="pbq-field-feedback">${esc(lt("Valor correcto:", "Correct value:"))} <strong>${esc(item.correctValue)} ${esc(item.unit || "")}</strong>${item.tolerance ? ` (±${esc(item.tolerance)})` : ""}</div>` : ""}
         </div>
       `;
     }
 
     if (item.tipo === "multi-step") {
       const policyList = Array.isArray(item.policy) && item.policy.length
-        ? `<div class="pbq-policy-box"><strong>${esc(t("Requisitos de política", "Policy requirements"))}</strong><ul>${item.policy.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>`
+        ? `<div class="pbq-policy-box"><strong>${esc(lt("Requisitos de política", "Policy requirements"))}</strong><ul>${item.policy.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>`
         : "";
       return `
         ${policyList}
@@ -664,12 +667,12 @@
             return `
               <section class="pbq-step-card">
                 <div class="pbq-step-head">
-                  <span class="pbq-step-label">${esc(t(`Paso ${idx + 1}`, `Step ${idx + 1}`))}</span>
+                  <span class="pbq-step-label">${esc(lt(`Paso ${idx + 1}`, `Step ${idx + 1}`))}</span>
                   ${badge}
                 </div>
                 <p class="pbq-step-prompt">${esc(st.prompt)}</p>
-                ${renderUnitInteractive(st, stDraft, stGraded, `${pathPrefix}::${key}`, { hidePolicy: true })}
-                ${graded && st.explanation ? `<p class="pbq-step-explain"><strong>${esc(t("Explicación:", "Explanation:"))}</strong> ${esc(st.explanation)}</p>` : ""}
+                ${renderUnitInteractive(st, stDraft, stGraded, `${pathPrefix}::${key}`, { hidePolicy: true, lang: activeLang })}
+                ${graded && st.explanation ? `<p class="pbq-step-explain"><strong>${esc(lt("Explicación:", "Explanation:"))}</strong> ${esc(st.explanation)}</p>` : ""}
               </section>
             `;
           }).join("")}
@@ -680,10 +683,10 @@
     return "";
   }
 
-  function resolveTarget(pbq, pathStr) {
+  function resolveTargetInDraft(rootPbq, rootDraft, pathStr) {
     const parts = pathStr.split("::");
-    let item = pbq;
-    let draft = ensureDraft(pbq);
+    let item = rootPbq;
+    let draft = rootDraft;
     for (let i = 1; i < parts.length; i += 1) {
       const key = parts[i];
       const nextItem = item.steps.find((st, idx) => (st.id || `s${idx}`) === key);
@@ -694,6 +697,137 @@
       draft = draft.steps[key];
     }
     return { item, draft };
+  }
+
+  function resolveTarget(pbq, pathStr) {
+    return resolveTargetInDraft(pbq, ensureDraft(pbq), pathStr);
+  }
+
+  function bindUnitInteractive(container, rootPbq, rootDraft, onChange, isGraded = false) {
+    const notify = (needsRerender) => {
+      if (typeof onChange === "function") onChange(needsRerender);
+    };
+
+    container.querySelectorAll("select[data-pbq-path]").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        const target = resolveTargetInDraft(rootPbq, rootDraft, sel.dataset.pbqPath);
+        if (!target) return;
+        const kind = sel.dataset.kind;
+        if (kind === "matching") {
+          target.draft.matches[sel.dataset.rowId] = sel.value;
+          notify(false);
+        } else if (kind === "configuration") {
+          target.draft.fields[sel.dataset.fieldId] = sel.value;
+          notify(false);
+        } else if (kind === "sort") {
+          target.draft.buckets[sel.dataset.itemId] = sel.value;
+          notify(false);
+        } else if (kind === "word-bank") {
+          target.draft.blanks[sel.dataset.blankId] = sel.value;
+          notify(true);
+        }
+      });
+    });
+
+    container.querySelectorAll('input[data-kind="choice"]').forEach((input) => {
+      input.addEventListener("change", () => {
+        const target = resolveTargetInDraft(rootPbq, rootDraft, input.dataset.pbqPath);
+        if (!target) return;
+        const isMulti = input.dataset.multi === "true";
+        if (isMulti) {
+          const set = new Set(target.draft.options || []);
+          if (input.checked) set.add(input.value);
+          else set.delete(input.value);
+          target.draft.options = [...set];
+        } else {
+          target.draft.options = [input.value];
+        }
+        notify(false);
+      });
+    });
+
+    container.querySelectorAll('button[data-kind="evidence"]').forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = resolveTargetInDraft(rootPbq, rootDraft, btn.dataset.pbqPath);
+        if (!target) return;
+        const set = new Set(target.draft.lines || []);
+        const lid = btn.dataset.lineId;
+        if (set.has(lid)) set.delete(lid);
+        else set.add(lid);
+        target.draft.lines = [...set];
+        notify(true);
+      });
+    });
+
+    container.querySelectorAll('[data-kind="hotspot"]').forEach((el) => {
+      const activate = () => {
+        if (isGraded) return;
+        const target = resolveTargetInDraft(rootPbq, rootDraft, el.dataset.pbqPath);
+        if (!target) return;
+        target.draft.regionId = el.dataset.regionId;
+        notify(true);
+      };
+      el.addEventListener("click", activate);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activate();
+        }
+      });
+    });
+
+    container.querySelectorAll('input[data-kind="slider"]').forEach((input) => {
+      input.addEventListener("input", () => {
+        const target = resolveTargetInDraft(rootPbq, rootDraft, input.dataset.pbqPath);
+        if (!target) return;
+        target.draft.value = Number(input.value);
+        const readout = container.querySelector(`#pbq-slider-val-${CSS.escape(input.dataset.pbqPath)}`);
+        if (readout) {
+          readout.textContent = `${input.value} ${target.item.unit || ""}`.trim();
+        }
+        notify(false);
+      });
+    });
+
+    container.querySelectorAll(".pbq-move-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = resolveTargetInDraft(rootPbq, rootDraft, btn.dataset.pbqPath);
+        if (!target) return;
+        const idx = Number(btn.dataset.index);
+        const ord = target.draft.order;
+        const swap = btn.dataset.move === "up" ? idx - 1 : idx + 1;
+        if (swap < 0 || swap >= ord.length) return;
+        [ord[idx], ord[swap]] = [ord[swap], ord[idx]];
+        notify(true);
+      });
+    });
+
+    let dragInfo = null;
+    container.querySelectorAll('.pbq-order-item[draggable="true"]').forEach((li) => {
+      li.addEventListener("dragstart", () => {
+        dragInfo = { path: li.dataset.pbqPath, index: Number(li.dataset.index) };
+        li.classList.add("is-dragging");
+      });
+      li.addEventListener("dragend", () => {
+        li.classList.remove("is-dragging");
+        dragInfo = null;
+      });
+      li.addEventListener("dragover", (e) => {
+        if (dragInfo && dragInfo.path === li.dataset.pbqPath) e.preventDefault();
+      });
+      li.addEventListener("drop", (e) => {
+        if (!dragInfo || dragInfo.path !== li.dataset.pbqPath) return;
+        e.preventDefault();
+        const toIdx = Number(li.dataset.index);
+        const fromIdx = dragInfo.index;
+        if (fromIdx === toIdx) return;
+        const target = resolveTargetInDraft(rootPbq, rootDraft, dragInfo.path);
+        if (!target) return;
+        const [moved] = target.draft.order.splice(fromIdx, 1);
+        target.draft.order.splice(toIdx, 0, moved);
+        notify(true);
+      });
+    });
   }
 
   function renderStats() {
@@ -970,125 +1104,9 @@
       submitPbq(active);
     });
 
-    // Matching / configuration / sort / word-bank selects
-    mount.querySelectorAll("select[data-pbq-path]").forEach((sel) => {
-      sel.addEventListener("change", () => {
-        const target = resolveTarget(active, sel.dataset.pbqPath);
-        if (!target) return;
-        const kind = sel.dataset.kind;
-        if (kind === "matching") target.draft.matches[sel.dataset.rowId] = sel.value;
-        else if (kind === "configuration") target.draft.fields[sel.dataset.fieldId] = sel.value;
-        else if (kind === "sort") target.draft.buckets[sel.dataset.itemId] = sel.value;
-        else if (kind === "word-bank") {
-          target.draft.blanks[sel.dataset.blankId] = sel.value;
-          render();
-        }
-      });
-    });
-
-    // Choice inputs
-    mount.querySelectorAll('input[data-kind="choice"]').forEach((input) => {
-      input.addEventListener("change", () => {
-        const target = resolveTarget(active, input.dataset.pbqPath);
-        if (!target) return;
-        const isMulti = input.dataset.multi === "true";
-        if (isMulti) {
-          const set = new Set(target.draft.options || []);
-          if (input.checked) set.add(input.value);
-          else set.delete(input.value);
-          target.draft.options = [...set];
-        } else {
-          target.draft.options = [input.value];
-        }
-      });
-    });
-
-    // Evidence lines
-    mount.querySelectorAll('button[data-kind="evidence"]').forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = resolveTarget(active, btn.dataset.pbqPath);
-        if (!target) return;
-        const set = new Set(target.draft.lines || []);
-        const lid = btn.dataset.lineId;
-        if (set.has(lid)) set.delete(lid);
-        else set.add(lid);
-        target.draft.lines = [...set];
-        render();
-      });
-    });
-
-    // Hotspot SVG + buttons
-    mount.querySelectorAll('[data-kind="hotspot"]').forEach((el) => {
-      const activate = () => {
-        if (gradedState.has(active.id)) return;
-        const target = resolveTarget(active, el.dataset.pbqPath);
-        if (!target) return;
-        target.draft.regionId = el.dataset.regionId;
-        render();
-      };
-      el.addEventListener("click", activate);
-      el.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          activate();
-        }
-      });
-    });
-
-    // Slider
-    mount.querySelectorAll('input[data-kind="slider"]').forEach((input) => {
-      input.addEventListener("input", () => {
-        const target = resolveTarget(active, input.dataset.pbqPath);
-        if (!target) return;
-        target.draft.value = Number(input.value);
-        const readout = mount.querySelector(`#pbq-slider-val-${CSS.escape(input.dataset.pbqPath)}`);
-        if (readout) {
-          readout.textContent = `${input.value} ${target.item.unit || ""}`.trim();
-        }
-      });
-    });
-
-    // Ordering buttons
-    mount.querySelectorAll(".pbq-move-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = resolveTarget(active, btn.dataset.pbqPath);
-        if (!target) return;
-        const idx = Number(btn.dataset.index);
-        const ord = target.draft.order;
-        const swap = btn.dataset.move === "up" ? idx - 1 : idx + 1;
-        if (swap < 0 || swap >= ord.length) return;
-        [ord[idx], ord[swap]] = [ord[swap], ord[idx]];
-        render();
-      });
-    });
-
-    // Ordering drag-and-drop
-    let dragInfo = null;
-    mount.querySelectorAll('.pbq-order-item[draggable="true"]').forEach((li) => {
-      li.addEventListener("dragstart", () => {
-        dragInfo = { path: li.dataset.pbqPath, index: Number(li.dataset.index) };
-        li.classList.add("is-dragging");
-      });
-      li.addEventListener("dragend", () => {
-        li.classList.remove("is-dragging");
-        dragInfo = null;
-      });
-      li.addEventListener("dragover", (e) => {
-        if (dragInfo && dragInfo.path === li.dataset.pbqPath) e.preventDefault();
-      });
-      li.addEventListener("drop", (e) => {
-        if (!dragInfo || dragInfo.path !== li.dataset.pbqPath) return;
-        e.preventDefault();
-        const toIdx = Number(li.dataset.index);
-        const fromIdx = dragInfo.index;
-        if (fromIdx === toIdx) return;
-        const target = resolveTarget(active, dragInfo.path);
-        if (!target) return;
-        const [moved] = target.draft.order.splice(fromIdx, 1);
-        target.draft.order.splice(toIdx, 0, moved);
-        render();
-      });
-    });
+    bindUnitInteractive(mount, active, ensureDraft(active), (needsRerender) => {
+      if (needsRerender) render();
+    }, gradedState.has(active.id));
   }
 
   async function ensureLoaded() {
@@ -1126,6 +1144,34 @@
       } catch (err) {
         deps.content.innerHTML = `<div class="error-state">${esc(err.message)}</div>`;
       }
+    },
+    async openWithFilter(opts = {}) {
+      filterDomain = opts.domain || "";
+      filterType = opts.type || "";
+      filterOrigin = opts.origin || "";
+      filterStatus = opts.status || "";
+      activePbqId = null;
+      await this.open();
+    },
+    buildInitialDraft(pbq) {
+      return buildInitialDraft(pbq, pbq.id);
+    },
+    renderInteractive(pbq, draft, gradedResult = null, targetLang = lang) {
+      return renderUnitInteractive(pbq, draft, gradedResult, pbq.id, { lang: targetLang });
+    },
+    bindInteractive(container, pbq, draft, onChange, isGraded = false) {
+      bindUnitInteractive(container, pbq, draft, onChange, isGraded);
+    },
+    grade(pbq, draft) {
+      const res = gradeUnit(pbq, draft || buildInitialDraft(pbq, pbq.id));
+      const pct = res.total > 0 ? Math.round((res.earned / res.total) * 100) : 0;
+      return { ...res, pct };
+    },
+    localize(pbq, targetLang = lang) {
+      return localizedText(pbq, targetLang);
+    },
+    typeLabel(tipo, targetLang = lang) {
+      return typeLabel(tipo, targetLang);
     },
     close() {
       isActive = false;

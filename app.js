@@ -86,6 +86,7 @@ const testMenuButton = document.querySelector("#testMenuButton");
 const pbqMenuButton = document.querySelector("#pbqMenuButton");
 const glossaryMenuButton = document.querySelector("#glossaryMenuButton");
 const boundaryMenuButton = document.querySelector("#boundaryMenuButton");
+const progressMenuButton = document.querySelector("#progressMenuButton");
 const menuToggle = document.querySelector("#menuToggle");
 const menuBackdrop = document.querySelector("#menuBackdrop");
 
@@ -225,6 +226,32 @@ function writeTestProgress(tp) {
   try { localStorage.setItem(TEST_PROGRESS_KEY, JSON.stringify(tp)); } catch {}
 }
 
+function missedStats(tp = readTestProgress()) {
+  const entries = Object.values(tp.missed || {});
+  const srs = window.SecPlusSRS;
+  const due = entries.filter((e) => !srs || srs.isDue(e)).length;
+  return { total: entries.length, due };
+}
+
+function missedButtonLabel(tp = readTestProgress()) {
+  const { total, due } = missedStats(tp);
+  return total === 0 ? "Repasar solo fallos (0)" : `Repasar fallos SRS (${due} hoy / ${total})`;
+}
+
+function sortedMissedKeys(tp = readTestProgress()) {
+  const srs = window.SecPlusSRS;
+  return Object.keys(tp.missed || {}).sort((ka, kb) => {
+    const a = tp.missed[ka];
+    const b = tp.missed[kb];
+    const da = !srs || srs.isDue(a) ? 0 : 1;
+    const db = !srs || srs.isDue(b) ? 0 : 1;
+    if (da !== db) return da - db;
+    const ba = srs ? srs.boxOf(a) : 1;
+    const bb = srs ? srs.boxOf(b) : 1;
+    return ba - bb;
+  });
+}
+
 function recordTestAnswer(batteryId, qIdx, question, isCorrect) {
   if (!batteryId) return;
   const tp = readTestProgress();
@@ -233,16 +260,30 @@ function recordTestAnswer(batteryId, qIdx, question, isCorrect) {
   tp.byDomain[dom].answered += 1;
   if (isCorrect) tp.byDomain[dom].correct += 1;
 
+  window.SecPlusSRS?.recordStudyActivity(dom);
+
   const key = `${batteryId}#${qIdx}`;
+  const srs = window.SecPlusSRS;
   if (!isCorrect) {
+    const prev = tp.missed[key] || { batteryId, index: qIdx, dominio: dom };
+    const nextSrs = srs ? srs.advance(prev, false) : { box: 1, nextDue: new Date().toISOString() };
     tp.missed[key] = {
+      ...prev,
+      ...nextSrs,
       batteryId,
       index: qIdx,
       dominio: dom,
       missedAt: new Date().toISOString()
     };
   } else if (tp.missed[key]) {
-    delete tp.missed[key];
+    const prev = tp.missed[key];
+    if (srs) {
+      const nextSrs = srs.advance(prev, true);
+      if (nextSrs.box >= 5) delete tp.missed[key];
+      else tp.missed[key] = { ...prev, ...nextSrs };
+    } else {
+      delete tp.missed[key];
+    }
   }
   writeTestProgress(tp);
 }
@@ -698,6 +739,7 @@ function closeSecondaryEngines() {
   window.PBQEngine?.close();
   window.GlossaryEngine?.close();
   window.BoundaryEngine?.close();
+  window.ProgressEngine?.close();
   window.MockExamEngine?.stop();
 }
 
@@ -708,6 +750,7 @@ function clearSidebarActive() {
   pbqMenuButton?.classList.remove("active");
   glossaryMenuButton?.classList.remove("active");
   boundaryMenuButton?.classList.remove("active");
+  progressMenuButton?.classList.remove("active");
 }
 
 function setActiveButton(domainId) {
@@ -1460,6 +1503,7 @@ function setPbqViewActive(updateHash = true) {
   setGlobalSearchAvailable(false);
   window.GlossaryEngine?.close();
   window.BoundaryEngine?.close();
+  window.ProgressEngine?.close();
   window.MockExamEngine?.stop();
   activeDomain = null;
   activeLessons = [];
@@ -1474,10 +1518,11 @@ function setPbqViewActive(updateHash = true) {
   if (updateHash) history.replaceState(null, "", "#pbqs");
 }
 
-async function loadPbqsView(updateHash = true) {
+async function loadPbqsView(updateHash = true, filterOpts = null) {
   nextViewRequest();
   setPbqViewActive(updateHash);
-  await window.PBQEngine?.open();
+  if (filterOpts) await window.PBQEngine?.openWithFilter(filterOpts);
+  else await window.PBQEngine?.open();
 }
 
 function setGlossaryViewActive(updateHash = true) {
@@ -1486,6 +1531,7 @@ function setGlossaryViewActive(updateHash = true) {
   setGlobalSearchAvailable(false);
   window.PBQEngine?.close();
   window.BoundaryEngine?.close();
+  window.ProgressEngine?.close();
   window.MockExamEngine?.stop();
   activeDomain = null;
   activeLessons = [];
@@ -1500,10 +1546,11 @@ function setGlossaryViewActive(updateHash = true) {
   if (updateHash) history.replaceState(null, "", "#glosario");
 }
 
-async function loadGlossaryView(updateHash = true) {
+async function loadGlossaryView(updateHash = true, filterOpts = null) {
   nextViewRequest();
   setGlossaryViewActive(updateHash);
-  await window.GlossaryEngine?.open();
+  if (filterOpts) await window.GlossaryEngine?.openWithFilter(filterOpts);
+  else await window.GlossaryEngine?.open();
 }
 
 function setBoundaryViewActive(updateHash = true) {
@@ -1512,6 +1559,7 @@ function setBoundaryViewActive(updateHash = true) {
   setGlobalSearchAvailable(false);
   window.PBQEngine?.close();
   window.GlossaryEngine?.close();
+  window.ProgressEngine?.close();
   window.MockExamEngine?.stop();
   activeDomain = null;
   activeLessons = [];
@@ -1526,10 +1574,38 @@ function setBoundaryViewActive(updateHash = true) {
   if (updateHash) history.replaceState(null, "", "#limites");
 }
 
-async function loadBoundaryView(updateHash = true) {
+async function loadBoundaryView(updateHash = true, filterOpts = null) {
   nextViewRequest();
   setBoundaryViewActive(updateHash);
-  await window.BoundaryEngine?.open();
+  if (filterOpts) await window.BoundaryEngine?.openWithFilter(filterOpts);
+  else await window.BoundaryEngine?.open();
+}
+
+function setProgressViewActive(updateHash = true) {
+  cleanupTestListeners();
+  clearActiveMarks();
+  setGlobalSearchAvailable(false);
+  window.PBQEngine?.close();
+  window.GlossaryEngine?.close();
+  window.BoundaryEngine?.close();
+  window.MockExamEngine?.stop();
+  activeDomain = null;
+  activeLessons = [];
+  activeSummary = null;
+  clearSidebarActive();
+  progressMenuButton?.classList.add("active");
+  tocList.innerHTML = "";
+  searchInput.value = "";
+  searchInput.disabled = true;
+  searchInput.placeholder = "Busca en dominios, chuletas, PBQs o glosario";
+
+  if (updateHash) history.replaceState(null, "", "#progreso");
+}
+
+async function loadProgressView(updateHash = true) {
+  nextViewRequest();
+  setProgressViewActive(updateHash);
+  await window.ProgressEngine?.open();
 }
 
 function renderSummaryHome(errorMessage = "", activeSummaryId = "resumen-dominio-1") {
@@ -1743,7 +1819,7 @@ function renderTestHome(errorMessage = "") {
             <p>Practica por dominio, origen y curso. El progreso y las respuestas se conservan al cambiar de sección; puedes consultar el historial.</p>
             <div class="test-quick-links">
               <button id="openOfficialMockBtn" class="pbq-btn-primary" type="button">Simulacro oficial (90q / 90 min)</button>
-              <button id="reviewMissedTestsBtn" class="pbq-btn-secondary" type="button"${missedCount === 0 ? " disabled" : ""}>Repasar solo fallos (${missedCount})</button>
+              <button id="reviewMissedTestsBtn" class="pbq-btn-secondary" type="button"${missedCount === 0 ? " disabled" : ""}>${escapeHtml(missedButtonLabel())}</button>
             </div>
           </div>
 
@@ -1917,22 +1993,28 @@ function renderTestHome(errorMessage = "") {
   });
   document.querySelector("#reviewMissedTestsBtn")?.addEventListener("click", () => {
     const tp = readTestProgress();
-    const missedKeys = Object.keys(tp.missed);
+    const missedKeys = sortedMissedKeys(tp);
     if (!missedKeys.length) return;
     const byId = new Map(testBatteries.map((b) => [b.id, b]));
+    const srs = window.SecPlusSRS;
     const missedQuestions = [];
     missedKeys.forEach((k) => {
       const entry = tp.missed[k];
       const bat = byId.get(entry.batteryId);
       const q = bat?.preguntas?.[entry.index];
-      if (q) missedQuestions.push(q);
+      if (q) {
+        missedQuestions.push({
+          ...q,
+          srsBox: srs ? srs.boxOf(entry) : 1
+        });
+      }
     });
     if (!missedQuestions.length) return;
     startBattery({
       id: "missed-review",
-      titulo: `Repaso de fallos (${missedQuestions.length})`,
-      descripcion: "Preguntas falladas anteriormente en Tests o Simulacros.",
-      procedencia: "Banco local de fallos",
+      titulo: `Repaso de fallos SRS (${missedQuestions.length})`,
+      descripcion: "Ordenado por cajas Leitner y vencimiento de hoy.",
+      procedencia: "Banco local de fallos (SRS)",
       preguntas: missedQuestions
     });
   });
@@ -2182,6 +2264,7 @@ function renderCurrentQuestion() {
           <div class="question-eyebrow">
             <span class="question-chip">Sesión activa</span>
             ${questionDomainLabel ? `<span class="question-chip muted">${escapeHtml(questionDomainLabel)}</span>` : ""}
+            ${question.srsBox ? `<span class="question-chip srs-box-badge box-${question.srsBox}">Caja ${question.srsBox}/5</span>` : ""}
             ${battery.descripcion ? `<span class="question-chip muted">${escapeHtml(battery.descripcion)}</span>` : ""}
             ${question.en ? `<span class="pbq-inline-lang"><button type="button" class="pbq-lang-btn${testLang === "es" ? " active" : ""}" data-test-lang="es">ES</button><button type="button" class="pbq-lang-btn${testLang === "en" ? " active" : ""}" data-test-lang="en">EN</button></span>` : ""}
           </div>
@@ -2250,9 +2333,9 @@ function answerCurrentQuestion(optionIndex) {
   saveTestSession();
   const reviewBtn = document.querySelector("#reviewMissedTestsBtn");
   if (reviewBtn) {
-    const cnt = Object.keys(readTestProgress().missed).length;
-    reviewBtn.textContent = `Repasar solo fallos (${cnt})`;
-    reviewBtn.disabled = cnt === 0;
+    const tpNow = readTestProgress();
+    reviewBtn.textContent = missedButtonLabel(tpNow);
+    reviewBtn.disabled = missedStats(tpNow).total === 0;
   }
   renderCurrentQuestion();
 }
@@ -2875,11 +2958,12 @@ async function importProgressFile(file) {
     window.GlossaryEngine?.refreshStorage?.();
     window.BoundaryEngine?.refreshStorage?.();
     window.MockExamEngine?.refreshStorage?.();
+    window.ProgressEngine?.refreshStorage?.();
     const reviewBtn = document.querySelector("#reviewMissedTestsBtn");
     if (reviewBtn) {
-      const cnt = Object.keys(readTestProgress().missed).length;
-      reviewBtn.textContent = `Repasar solo fallos (${cnt})`;
-      reviewBtn.disabled = cnt === 0;
+      const tpNow = readTestProgress();
+      reviewBtn.textContent = missedButtonLabel(tpNow);
+      reviewBtn.disabled = missedStats(tpNow).total === 0;
     }
     showToast(`Progreso importado correctamente (${count} claves).`);
   } catch (err) {
@@ -2952,6 +3036,11 @@ boundaryMenuButton?.addEventListener("click", () => {
   closeMobileMenu();
   closeToolsMenu();
 });
+progressMenuButton?.addEventListener("click", () => {
+  loadProgressView();
+  closeMobileMenu();
+  closeToolsMenu();
+});
 menuToggle.addEventListener("click", () => {
   setMobileMenuOpen(!document.body.classList.contains("menu-open"));
 });
@@ -3002,6 +3091,11 @@ window.addEventListener("hashchange", () => {
     return;
   }
 
+  if (hash === "progreso") {
+    loadProgressView(false);
+    return;
+  }
+
   if (hash === "resumenes" || hash.startsWith("resumen-")) {
     loadSummariesView(false, hash === "resumenes" ? "resumen-dominio-1" : hash);
     return;
@@ -3028,12 +3122,45 @@ const sharedEngineDeps = {
   DOMAINS,
   content,
   loadTestBatteries,
-  recordTestAnswer
+  recordTestAnswer,
+  openMockExam() {
+    loadSummariesView(true, "resumen-simulacro-sy0-701");
+  },
+  openTestsForDomain(domainId) {
+    currentTestRun = null;
+    clearTestSession();
+    activeTestSelection = {
+      originIds: [...TEST_ORIGIN_ORDER],
+      groupIds: null,
+      batteryIds: [],
+      domainId: domainId || ""
+    };
+    loadTestsView(true);
+  },
+  async openMissedTests() {
+    currentTestRun = null;
+    clearTestSession();
+    await loadTestsView(true);
+    document.querySelector("#reviewMissedTestsBtn")?.click();
+  },
+  openPbqsForDomain(domainId) {
+    loadPbqsView(true, { domain: domainId || "" });
+  },
+  openBoundaryForDomain(domainId) {
+    loadBoundaryView(true, { domain: domainId || "" });
+  },
+  openBoundaryDue() {
+    loadBoundaryView(true, { status: "due" });
+  },
+  openGlossaryDue() {
+    loadGlossaryView(true, { tab: "practice", pool: "due" });
+  }
 };
 window.PBQEngine?.init(sharedEngineDeps);
 window.GlossaryEngine?.init(sharedEngineDeps);
 window.BoundaryEngine?.init(sharedEngineDeps);
 window.MockExamEngine?.init(sharedEngineDeps);
+window.ProgressEngine?.init(sharedEngineDeps);
 
 renderMenu();
 const initialHash = location.hash.slice(1);
@@ -3045,6 +3172,8 @@ if (initialHash === "tests") {
   loadGlossaryView(false);
 } else if (initialHash === "limites") {
   loadBoundaryView(false);
+} else if (initialHash === "progreso") {
+  loadProgressView(false);
 } else if (initialHash === "resumenes" || initialHash.startsWith("resumen-")) {
   loadSummariesView(false, initialHash === "resumenes" ? "resumen-dominio-1" : initialHash);
 } else {

@@ -64,14 +64,20 @@
 
   function filteredItems() {
     const q = norm(searchQuery);
-    return (dataset?.items || []).filter((it) => {
+    const srs = window.SecPlusSRS;
+    const list = (dataset?.items || []).filter((it) => {
       if (filterDomain && it.dominio !== filterDomain) return false;
       if (filterBoundary && it.boundaryId !== filterBoundary) return false;
       if (filterStatus) {
         const st = statusFor(it.id);
-        if (filterStatus === "pending" && st !== "pending") return false;
-        if (filterStatus === "mastered" && st !== "mastered") return false;
-        if (filterStatus === "missed" && st !== "missed") return false;
+        const pr = progress[it.id];
+        const keepVisibleForFeedback = it.id === activeItemId && graded.has(it.id);
+        if (!keepVisibleForFeedback) {
+          if (filterStatus === "pending" && st !== "pending") return false;
+          if (filterStatus === "mastered" && st !== "mastered") return false;
+          if (filterStatus === "missed" && st !== "missed") return false;
+          if (filterStatus === "due" && pr && srs && !srs.isDue(pr)) return false;
+        }
       }
       if (q) {
         const b = boundaryMap.get(it.boundaryId);
@@ -80,6 +86,19 @@
       }
       return true;
     });
+
+    if (filterStatus === "due" && srs) {
+      list.sort((a, b) => {
+        const pa = progress[a.id];
+        const pb = progress[b.id];
+        const rankA = pa ? 0 : 1;
+        const rankB = pb ? 0 : 1;
+        if (rankA !== rankB) return rankA - rankB;
+        if (pa && pb) return srs.boxOf(pa) - srs.boxOf(pb);
+        return 0;
+      });
+    }
+    return list;
   }
 
   function ensureActiveItem(list) {
@@ -100,12 +119,15 @@
     const activeIdx = active ? list.findIndex((x) => x.id === active.id) : -1;
 
     const total = dataset.items.length;
+    const srs = window.SecPlusSRS;
     let mastered = 0;
     let missed = 0;
+    let dueCount = 0;
     let attempts = 0;
     let hits = 0;
     dataset.items.forEach((it) => {
       const pr = progress[it.id];
+      if (!pr || (srs && srs.isDue(pr))) dueCount += 1;
       if (!pr) return;
       if (pr.status === "mastered") mastered += 1;
       else if (pr.status === "missed") missed += 1;
@@ -132,6 +154,11 @@
       const isCorrect = isGraded && picked === active.answer;
       const domObj = deps.DOMAINS.find((d) => d.id === active.dominio);
 
+      const prActive = progress[active.id];
+      const srsBadge = prActive && srs
+        ? `<span class="pbq-badge srs-box-badge box-${srs.boxOf(prActive)}">${esc(srs.boxLabel(srs.boxOf(prActive), lang))} · ${esc(srs.formatNextDue(prActive, lang))}</span>`
+        : "";
+
       return `
         <article class="bd-card" data-bd-id="${esc(active.id)}">
           <header class="pbq-card-header">
@@ -141,6 +168,7 @@
               <span class="pbq-badge pbq-badge-status ${statusFor(active.id) === "mastered" ? "correct" : statusFor(active.id) === "missed" ? "incorrect" : ""}">
                 ${esc(statusFor(active.id) === "mastered" ? t("Dominado", "Mastered") : statusFor(active.id) === "missed" ? t("Para repasar", "Review") : t("Pendiente", "Pending"))}
               </span>
+              ${srsBadge}
             </div>
             <div class="pbq-inline-lang" role="group" aria-label="${esc(t("Idioma del escenario", "Scenario language"))}">
               <span class="pbq-inline-lang-label">${lang === "en" ? "Original (EN)" : "Español (ES)"}</span>
@@ -259,6 +287,7 @@
             ${esc(t("Estado", "Status"))}
             <select id="bdStatusFilter" class="pbq-filter-select">
               <option value=""${filterStatus === "" ? " selected" : ""}>${esc(t("Todos", "All"))}</option>
+              <option value="due"${filterStatus === "due" ? " selected" : ""}>${esc(t(`Pendientes hoy (SRS) (${dueCount})`, `Due today (SRS) (${dueCount})`))}</option>
               <option value="pending"${filterStatus === "pending" ? " selected" : ""}>${esc(t("Pendientes", "Pending"))}</option>
               <option value="mastered"${filterStatus === "mastered" ? " selected" : ""}>${esc(t("Dominados", "Mastered"))}</option>
               <option value="missed"${filterStatus === "missed" ? " selected" : ""}>${esc(t("Para repasar", "Review"))}</option>
@@ -365,12 +394,21 @@
       graded.add(active.id);
       const ok = picked === active.answer;
       const prev = progress[active.id] || { attempts: 0, hits: 0 };
-      progress[active.id] = {
-        status: ok ? "mastered" : "missed",
-        attempts: prev.attempts + 1,
+      const srsUpdate = window.SecPlusSRS?.advance(prev, ok) || {
+        box: ok ? 2 : 1,
+        nextDue: new Date().toISOString(),
         hits: prev.hits + (ok ? 1 : 0),
+        misses: ok ? 0 : 1,
+        lastReviewedAt: new Date().toISOString()
+      };
+      progress[active.id] = {
+        ...prev,
+        ...srsUpdate,
+        status: ok ? "mastered" : "missed",
+        attempts: (prev.attempts || 0) + 1,
         updatedAt: new Date().toISOString()
       };
+      window.SecPlusSRS?.recordStudyActivity(active.dominio);
       writeProgress();
       render();
     });
@@ -404,6 +442,13 @@
       } catch (err) {
         deps.content.innerHTML = `<div class="error-state">${esc(err.message)}</div>`;
       }
+    },
+    async openWithFilter(opts = {}) {
+      filterDomain = opts.domain || "";
+      filterBoundary = opts.boundary || "";
+      filterStatus = opts.status || "";
+      activeItemId = null;
+      await this.open();
     },
     close() {
       isActive = false;
