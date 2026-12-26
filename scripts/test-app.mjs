@@ -25,12 +25,16 @@ function logPass(msg) {
 }
 
 function runSyntaxAndStaticChecks() {
-  for (const rel of ["app.js", "srs.js", "pbq.js", "glossary.js", "boundary.js", "mock-exam.js", "progress.js", "scripts/prepare-capacitor-web.js", "scripts/classify-test-domains.mjs"]) {
+  for (const rel of ["app.js", "srs.js", "pbq.js", "glossary.js", "boundary.js", "mock-exam.js", "progress.js", "sw.js", "scripts/prepare-capacitor-web.js", "scripts/classify-test-domains.mjs"]) {
     execFileSync(process.execPath, ["--check", path.join(projectRoot, rel)], { stdio: "pipe" });
   }
+  const webManifest = JSON.parse(fs.readFileSync(path.join(projectRoot, "manifest.webmanifest"), "utf8"));
+  assert.ok(webManifest.name && webManifest.start_url, "Invalid manifest.webmanifest");
+  assert.ok(fs.existsSync(path.join(projectRoot, ".github/workflows/ci.yml")), "Missing CI workflow");
+  assert.ok(fs.existsSync(path.join(projectRoot, ".github/workflows/android-apk.yml")), "Missing Android APK workflow");
   const appJsSource = fs.readFileSync(path.join(projectRoot, "app.js"), "utf8");
   assert.ok(!appJsSource.includes("renderOfficialMockIntro") && !appJsSource.includes("officialMockRun"), "Legacy mock exam code should be removed from app.js");
-  logPass("Syntax check (node --check) + zero legacy mock code in app.js");
+  logPass("Syntax check (node --check) + PWA manifest + CI/APK workflows + zero legacy mock code");
 
   const manifest = JSON.parse(fs.readFileSync(path.join(projectRoot, "tests/manifest.json"), "utf8"));
   const domainIndex = JSON.parse(fs.readFileSync(path.join(projectRoot, "tests/domain-index.json"), "utf8"));
@@ -104,6 +108,9 @@ async function runHttpChecks(baseUrl, allFiles) {
     "/mock-exam.js",
     "/progress.js",
     "/styles.css",
+    "/manifest.webmanifest",
+    "/icon.svg",
+    "/sw.js",
     "/data/glosario-sy0-701.json",
     "/data/boundary-drill.json",
     "/tests/manifest.json",
@@ -128,6 +135,9 @@ async function runHttpChecks(baseUrl, allFiles) {
 }
 
 function findChromiumBinary() {
+  if (process.env.CHROME_PATH && fs.existsSync(process.env.CHROME_PATH)) {
+    return process.env.CHROME_PATH;
+  }
   const cacheDir = path.join(os.homedir(), ".cache", "ms-playwright");
   if (fs.existsSync(cacheDir)) {
     const candidates = fs.readdirSync(cacheDir)
@@ -139,7 +149,7 @@ function findChromiumBinary() {
       if (fs.existsSync(bin)) return bin;
     }
   }
-  for (const bin of ["/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome"]) {
+  for (const bin of ["/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable"]) {
     if (fs.existsSync(bin)) return bin;
   }
   return null;
@@ -218,7 +228,7 @@ with zipfile.ZipFile(sys.argv[1], "r") as zf:
     assert infos[0].compress_type == zipfile.ZIP_STORED, infos[0].compress_type
     assert zf.read("mimetype") == b"application/epub+zip"
     names = set(zf.namelist())
-    for req in ["META-INF/container.xml", "OEBPS/content.opf", "OEBPS/nav.xhtml", "OEBPS/toc.ncx", "OEBPS/cover.xhtml", "OEBPS/styles.css"] + [f"OEBPS/chapter-0{i}.xhtml" for i in range(1, 6)]:
+    for req in ["META-INF/container.xml", "OEBPS/content.opf", "OEBPS/nav.xhtml", "OEBPS/toc.ncx", "OEBPS/cover.xhtml", "OEBPS/styles.css"] + [f"OEBPS/chapter-0{i}.xhtml" for i in range(1, 9)]:
         assert req in names, f"Missing {req}"
     assert "OEBPS/cover.jpg" not in names
     xml_count = 0
@@ -819,7 +829,7 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     await cdp.waitFor(`document.querySelector("#testDomainFilter")?.value === ${JSON.stringify(weakDomain)}`, 10000, "Jump from Progress to weakest-domain Tests");
     logPass("Progress Dashboard verified (5 domain bars, weighted readiness, 7-day streak, 5 Leitner boxes, weakest-domain jumps, mobile)");
 
-    // 10. Progress Export (JSON) inside gear menu (re-attach spy after Page.reload)
+    // 10. Progress Export (JSON) inside gear menu + Dark mode + Keyboard shortcuts
     await cdp.eval(`(() => {
       window.__lastBlob = null;
       const origCreate = URL.createObjectURL.bind(URL);
@@ -833,6 +843,44 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     assert.equal(exportedObj.app, "comptia-security-plus", "Exported JSON app identifier mismatch");
     assert.ok(Object.keys(exportedObj.storage).some((k) => k.startsWith("secplus_")), "Exported JSON should contain secplus_* keys");
     logPass(`Progress JSON export verified (${Object.keys(exportedObj.storage).length} secplus_* keys)`);
+
+    // 11. Dark Mode toggle + reload persistence + Keyboard shortcuts modal & actions
+    await cdp.eval('document.querySelector("#toolsMenuButton").click(); document.querySelector("#themeToggleButton").click();');
+    assert.equal(await cdp.eval('document.documentElement.dataset.theme'), "dark", "Dark mode should activate");
+    assert.equal(await cdp.eval('localStorage.getItem("secplus_theme")'), "dark", "Dark mode preference should persist");
+    await cdp.send("Page.reload");
+    await cdp.waitFor('document.documentElement.dataset.theme === "dark" && Boolean(document.querySelector("#toolsMenuButton"))', 10000, "Dark mode after reload");
+    await cdp.eval('document.querySelector("#toolsMenuButton").click(); document.querySelector("#themeToggleButton").click();');
+    assert.equal(await cdp.eval('document.documentElement.dataset.theme'), "light", "Theme toggle should restore light mode");
+
+    // Shortcuts modal with '?' and Escape
+    await cdp.eval('document.dispatchEvent(new KeyboardEvent("keydown", { key: "?", bubbles: true }));');
+    assert.equal(await cdp.eval('Boolean(document.querySelector("#shortcutsDialog")?.open)'), true, "'?' shortcut should open shortcuts dialog");
+    await cdp.eval('document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));');
+    assert.equal(await cdp.eval('Boolean(document.querySelector("#shortcutsDialog")?.open)'), false, "Escape should close shortcuts dialog");
+
+    // 'l' shortcut toggles ES/EN in PBQs
+    await cdp.eval('document.querySelector("#pbqMenuButton").click()');
+    await cdp.waitFor('Boolean(document.querySelector("#pbqLangEn"))', 10000, "PBQs for 'l' shortcut");
+    const wasEn = await cdp.eval('document.querySelector("#pbqLangEn").classList.contains("active")');
+    await cdp.eval('document.dispatchEvent(new KeyboardEvent("keydown", { key: "l", bubbles: true }));');
+    assert.equal(await cdp.eval('document.querySelector("#pbqLangEn").classList.contains("active")'), !wasEn, "'l' shortcut should toggle ES/EN");
+    await cdp.eval('document.dispatchEvent(new KeyboardEvent("keydown", { key: "l", bubbles: true }));');
+
+    // Space flips flashcard in Glossary
+    await cdp.eval('document.querySelector("#glossaryMenuButton").click()');
+    await cdp.waitFor('Boolean(document.querySelector("[data-gl-tab=\\"practice\\"]"))', 10000, "Glossary for Space shortcut");
+    await cdp.eval('document.querySelector("[data-gl-tab=\\"practice\\"]").click()');
+    await cdp.waitFor('Boolean(document.querySelector("#glFlipBtn"))', 5000, "Glossary flashcard button");
+    await cdp.eval('document.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }));');
+    assert.equal(await cdp.eval('Boolean(document.querySelector(".gl-flashcard.is-flipped"))'), true, "Space shortcut should flip flashcard");
+
+    // '1' selects answer in Tests
+    await cdp.eval('document.querySelector("#testMenuButton").click()');
+    await cdp.waitFor('Boolean(document.querySelector("input[name=\\"currentQuestion\\"]"))', 10000, "Tests for '1' shortcut");
+    await cdp.eval('document.dispatchEvent(new KeyboardEvent("keydown", { key: "1", bubbles: true }));');
+    await cdp.waitFor('Boolean(document.querySelector(".question-feedback"))', 5000, "'1' shortcut should answer current test question");
+    logPass("Dark mode (persist across reload) + keyboard shortcuts ('?', 'l', Space, '1') verified");
 
     // Ensure zero console/runtime errors
     const errors = cdp.events.filter((e) =>
@@ -855,6 +903,7 @@ function verifyWwwOutput() {
   }
   for (const rel of [
     "index.html", "app.js", "srs.js", "pbq.js", "glossary.js", "boundary.js", "mock-exam.js", "progress.js", "styles.css",
+    "manifest.webmanifest", "icon.svg", "sw.js",
     "data/glosario-sy0-701.json", "data/boundary-drill.json",
     "tests/manifest.json", "tests/domain-index.json",
     "tests/github/htlin222-sy0-701-mit.json", "tests/github/raccoonfacts-sy0-701-mit.json",

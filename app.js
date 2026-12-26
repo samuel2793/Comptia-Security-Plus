@@ -76,6 +76,10 @@ const searchInput = document.querySelector("#searchInput");
 const globalSearchToggle = document.querySelector("#globalSearchToggle");
 const toolsMenuButton = document.querySelector("#toolsMenuButton");
 const toolsMenu = document.querySelector("#toolsMenu");
+const themeToggleButton = document.querySelector("#themeToggleButton");
+const shortcutsHelpButton = document.querySelector("#shortcutsHelpButton");
+const shortcutsDialog = document.querySelector("#shortcutsDialog");
+const closeShortcutsBtn = document.querySelector("#closeShortcutsBtn");
 const epubButton = document.querySelector("#epubButton");
 const printButton = document.querySelector("#printButton");
 const exportProgressButton = document.querySelector("#exportProgressButton");
@@ -113,7 +117,51 @@ const EPUB_COVER_IMAGE = null;
 const TEST_ORIGIN_ORDER = ["oficial", "gpt-2026", "udemy", "github", "otros"];
 const TEST_PROGRESS_KEY = "secplus_test_progress_v1";
 const TEST_SESSION_KEY = "secplus_test_session_v1";
+const THEME_STORAGE_KEY = "secplus_theme";
 let testLang = "es";
+
+function readInitialTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === "dark" || saved === "light") return saved;
+  } catch {}
+  return window.matchMedia?.("(prefers-color-scheme: dark)")?.matches ? "dark" : "light";
+}
+
+function applyTheme(theme, persist = false) {
+  const next = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = next;
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute("content", next === "dark" ? "#171316" : "#c43b43");
+  if (themeToggleButton) {
+    themeToggleButton.textContent = next === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
+  }
+  if (persist) {
+    try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch {}
+  }
+}
+
+function isEditableTarget(el) {
+  if (!el) return false;
+  const tag = el.tagName?.toLowerCase();
+  return tag === "input" || tag === "textarea" || tag === "select" || el.isContentEditable;
+}
+
+function toggleActiveLanguageShortcut() {
+  const switchPair = (esSel, enSel) => {
+    const esBtn = document.querySelector(esSel);
+    const enBtn = document.querySelector(enSel);
+    if (!esBtn || !enBtn) return false;
+    const isEnActive = enBtn.classList.contains("active");
+    (isEnActive ? esBtn : enBtn).click();
+    return true;
+  };
+  if (switchPair("#mockLangEs", "#mockLangEn")) return true;
+  if (switchPair("#pbqLangEs", "#pbqLangEn")) return true;
+  if (switchPair("#glossaryLangEs", "#glossaryLangEn")) return true;
+  if (switchPair("#boundaryLangEs", "#boundaryLangEn")) return true;
+  return switchPair('[data-test-lang="es"]', '[data-test-lang="en"]');
+}
 
 function nextViewRequest() {
   viewRequestId += 1;
@@ -2586,11 +2634,13 @@ function chapterName(index) {
 
 function buildNav(chapters) {
   const items = chapters.map((chapter) => {
-    const lessons = chapter.lessons.map((lesson) => (
-      `<li><a href="${chapter.href}#${lesson.id}">${escapeHtml(titleFromFile(lesson.file))}</a></li>`
-    )).join("");
+    const lessonsList = Array.isArray(chapter.lessons) && chapter.lessons.length
+      ? `<ol>${chapter.lessons.map((lesson) => (
+        `<li><a href="${chapter.href}#${lesson.id}">${escapeHtml(lesson.title || titleFromFile(lesson.file))}</a></li>`
+      )).join("")}</ol>`
+      : "";
 
-    return `<li><a href="${chapter.href}">${escapeHtml(chapter.title)}</a><ol>${lessons}</ol></li>`;
+    return `<li><a href="${chapter.href}">${escapeHtml(chapter.title)}</a>${lessonsList}</li>`;
   }).join("");
 
   return epubDocument("Índice", `
@@ -2608,12 +2658,12 @@ function buildNcx(chapters) {
   const navPoints = chapters.map((chapter) => {
     const chapterOrder = order;
     order += 1;
-    const lessons = chapter.lessons.map((lesson) => {
+    const lessons = (chapter.lessons || []).map((lesson) => {
       const playOrder = order;
       order += 1;
       return `
     <navPoint id="${lesson.id}" playOrder="${playOrder}">
-      <navLabel><text>${escapeHtml(titleFromFile(lesson.file))}</text></navLabel>
+      <navLabel><text>${escapeHtml(lesson.title || titleFromFile(lesson.file))}</text></navLabel>
       <content src="${chapter.href}#${lesson.id}" />
     </navPoint>`;
     }).join("");
@@ -2745,6 +2795,90 @@ async function buildEpub() {
         id: lessonId(domain.id, lesson.file),
         file: lesson.file
       }))
+    });
+  }
+
+  // Appendix A: Resúmenes y chuletas (Dominios 1–5)
+  const summaryEntries = SUMMARIES.filter((s) => s.available && s.type !== "exam");
+  const summarySections = [];
+  const summaryNavLessons = [];
+  for (const s of summaryEntries) {
+    const mdRes = await fetch(siteUrl(s.file));
+    if (!mdRes.ok) continue;
+    const mdText = await mdRes.text();
+    summarySections.push(`<section id="${escapeHtml(s.id)}">${renderMarkdown(mdText, "Resumenes y chuletas", { xhtml: true })}</section>`);
+    summaryNavLessons.push({ id: s.id, title: `${s.number}: ${s.title}` });
+  }
+  if (summarySections.length) {
+    const href = chapterName(chapters.length);
+    entries.push({
+      name: `OEBPS/${href}`,
+      data: epubDocument("Apéndice A: Resúmenes y chuletas", `<section><h1>Apéndice A: Resúmenes y chuletas (SY0-701)</h1>${summarySections.join("\n")}</section>`)
+    });
+    chapters.push({
+      id: `chapter-${chapters.length + 1}`,
+      href,
+      title: "Apéndice A: Resúmenes y chuletas",
+      lessons: summaryNavLessons
+    });
+  }
+
+  // Appendix B: Guía rápida y metodología PBQ
+  const methodJson = await tryFetchJson("pbqs/metodologia.json");
+  if (methodJson?.es) {
+    const m = methodJson.es;
+    const methodBody = `
+      <section>
+        <h1>Apéndice B: ${escapeHtml(m.title)}</h1>
+        <p>${escapeHtml(m.intro)}</p>
+        ${(m.sections || []).map((sec) => `
+          <h2>${escapeHtml(sec.title)}</h2>
+          <ul>${(sec.bullets || []).map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+        `).join("\n")}
+      </section>`;
+    const href = chapterName(chapters.length);
+    entries.push({
+      name: `OEBPS/${href}`,
+      data: epubDocument("Apéndice B: Metodología PBQ", methodBody)
+    });
+    chapters.push({
+      id: `chapter-${chapters.length + 1}`,
+      href,
+      title: "Apéndice B: Metodología PBQ",
+      lessons: []
+    });
+  }
+
+  // Appendix C: Tabla de puertos y protocolos clave (SY0-701)
+  const glossaryJson = await tryFetchJson("data/glosario-sy0-701.json");
+  if (Array.isArray(glossaryJson?.ports) && glossaryJson.ports.length) {
+    const portRows = glossaryJson.ports.map((p) => `
+      <tr>
+        <td><code>${escapeHtml(String(p.port))}</code></td>
+        <td>${escapeHtml(p.transport)}</td>
+        <td><strong>${escapeHtml(p.protocol)}</strong></td>
+        <td>${escapeHtml(p.secure ? "Seguro / cifrable" : "Texto plano / riesgo")}</td>
+        <td>${escapeHtml(p.es?.use || p.en?.use || "")}</td>
+      </tr>`).join("");
+    const portsBody = `
+      <section>
+        <h1>Apéndice C: Puertos y protocolos clave (SY0-701)</h1>
+        <p>Referencia rápida de los ${glossaryJson.ports.length} puertos más preguntados en CompTIA Security+ (SY0-701).</p>
+        <table>
+          <thead><tr><th>Puerto</th><th>Transporte</th><th>Protocolo</th><th>Seguridad</th><th>Uso en SY0-701</th></tr></thead>
+          <tbody>${portRows}</tbody>
+        </table>
+      </section>`;
+    const href = chapterName(chapters.length);
+    entries.push({
+      name: `OEBPS/${href}`,
+      data: epubDocument("Apéndice C: Puertos clave SY0-701", portsBody)
+    });
+    chapters.push({
+      id: `chapter-${chapters.length + 1}`,
+      href,
+      title: "Apéndice C: Puertos clave SY0-701",
+      lessons: []
     });
   }
 
@@ -2959,6 +3093,7 @@ async function importProgressFile(file) {
     window.BoundaryEngine?.refreshStorage?.();
     window.MockExamEngine?.refreshStorage?.();
     window.ProgressEngine?.refreshStorage?.();
+    applyTheme(readInitialTheme(), false);
     const reviewBtn = document.querySelector("#reviewMissedTestsBtn");
     if (reviewBtn) {
       const tpNow = readTestProgress();
@@ -2990,6 +3125,19 @@ toolsMenuButton?.addEventListener("click", (event) => {
   event.stopPropagation();
   const isOpen = toolsMenu?.hidden ?? true;
   setToolsMenuOpen(isOpen);
+});
+themeToggleButton?.addEventListener("click", () => {
+  const isDark = document.documentElement.dataset.theme === "dark";
+  applyTheme(isDark ? "light" : "dark", true);
+  closeToolsMenu();
+});
+shortcutsHelpButton?.addEventListener("click", () => {
+  closeToolsMenu();
+  if (shortcutsDialog?.showModal && !shortcutsDialog.open) shortcutsDialog.showModal();
+});
+closeShortcutsBtn?.addEventListener("click", () => shortcutsDialog?.close());
+shortcutsDialog?.addEventListener("click", (event) => {
+  if (event.target === shortcutsDialog) shortcutsDialog.close();
 });
 epubButton.addEventListener("click", downloadEpub);
 printButton.addEventListener("click", () => {
@@ -3050,6 +3198,10 @@ tocList.addEventListener("click", (event) => {
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
+    if (shortcutsDialog?.open) {
+      shortcutsDialog.close();
+      return;
+    }
     if (document.activeElement === searchInput) {
       if (searchInput.value) {
         searchInput.value = "";
@@ -3063,6 +3215,72 @@ document.addEventListener("keydown", (event) => {
     }
     closeMobileMenu();
     closeToolsMenu();
+    return;
+  }
+
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (isEditableTarget(event.target)) return;
+
+  const key = event.key;
+  const lower = key.toLowerCase();
+
+  if (key === "?") {
+    if (shortcutsDialog?.showModal) {
+      if (shortcutsDialog.open) shortcutsDialog.close();
+      else shortcutsDialog.showModal();
+    }
+    return;
+  }
+
+  if (shortcutsDialog?.open) return;
+
+  // 1-4 or A-D select option in Tests, Mock MCQ, Boundary, or Glossary Quiz
+  const optionIdx = ["1", "2", "3", "4"].indexOf(key) !== -1
+    ? Number(key) - 1
+    : ["a", "b", "c", "d"].indexOf(lower);
+  if (optionIdx >= 0) {
+    const mockRadio = document.querySelectorAll('input[name="mockMcqAnswer"]')[optionIdx];
+    if (mockRadio) { mockRadio.click(); return; }
+    const testRadio = document.querySelectorAll('input[name="currentQuestion"]:not(:disabled)')[optionIdx];
+    if (testRadio) { testRadio.click(); return; }
+    const bdBtn = document.querySelectorAll(".bd-option-btn:not(:disabled)")[optionIdx];
+    if (bdBtn) { bdBtn.click(); return; }
+    const glQuizBtn = document.querySelectorAll(".gl-quiz-option:not(:disabled)")[optionIdx];
+    if (glQuizBtn) { glQuizBtn.click(); return; }
+  }
+
+  if (lower === "f") {
+    const flagBtn = document.querySelector("#flagMockQuestionBtn");
+    if (flagBtn) { flagBtn.click(); return; }
+  }
+
+  if (lower === "l") {
+    if (toggleActiveLanguageShortcut()) return;
+  }
+
+  if (key === " ") {
+    const flipBtn = document.querySelector("#glFlipBtn");
+    if (flipBtn) {
+      event.preventDefault();
+      flipBtn.click();
+      return;
+    }
+  }
+
+  if (key === "ArrowLeft") {
+    const prev = document.querySelector("#mockPrevMcqBtn:not(:disabled), #mockPbqPrevBtn:not(:disabled), #pbqPrevBtn:not(:disabled), #bdPrevBtn:not(:disabled)");
+    if (prev) { prev.click(); return; }
+  }
+
+  if (key === "ArrowRight" || key === "Enter") {
+    if (key === "Enter") {
+      const checkBtn = document.querySelector("#bdCheckBtn:not(:disabled)");
+      if (checkBtn) { checkBtn.click(); return; }
+    }
+    const next = document.querySelector("#nextQuestionButton:not(:disabled), #mockNextMcqBtn:not(:disabled), #mockPbqNextBtn:not(:disabled), #bdNextInlineBtn:not(:disabled), #bdNextBtn:not(:disabled), #glNextCardBtn:not(:disabled), #pbqNextBtn:not(:disabled)");
+    if (next && (key === "ArrowRight" || !event.target.closest("button, a"))) {
+      next.click();
+    }
   }
 });
 window.addEventListener("resize", () => {
@@ -3162,6 +3380,7 @@ window.BoundaryEngine?.init(sharedEngineDeps);
 window.MockExamEngine?.init(sharedEngineDeps);
 window.ProgressEngine?.init(sharedEngineDeps);
 
+applyTheme(readInitialTheme(), false);
 renderMenu();
 const initialHash = location.hash.slice(1);
 if (initialHash === "tests") {
@@ -3179,4 +3398,10 @@ if (initialHash === "tests") {
 } else {
   const initialDomain = domainFromHash(initialHash);
   loadDomain(initialDomain?.id || DOMAINS[0].id, false, initialDomain && initialHash !== initialDomain.id ? initialHash : null);
+}
+
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => undefined);
+  });
 }

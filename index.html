@@ -3,8 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#c43b43">
     <title>CompTIA Security+ - Dominios</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23c43b43' d='M32 4 8 14v18c0 14 10 24 24 28 14-4 24-14 24-28V14L32 4z'/%3E%3Cpath fill='%23fff' d='M30 22h4v8h8v4h-8v8h-4v-8h-8v-4h8z'/%3E%3C/svg%3E">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
@@ -45,6 +47,9 @@
               </svg>
             </button>
             <div id="toolsMenu" class="tools-dropdown" role="menu" hidden>
+              <button id="themeToggleButton" class="tools-dropdown-item" type="button" role="menuitem">Cambiar a modo oscuro</button>
+              <button id="shortcutsHelpButton" class="tools-dropdown-item" type="button" role="menuitem">Atajos de teclado (?)</button>
+              <hr class="tools-dropdown-sep" role="separator">
               <button id="epubButton" class="tools-dropdown-item" type="button" role="menuitem">Descargar EPUB completo</button>
               <button id="printButton" class="tools-dropdown-item" type="button" role="menuitem">Imprimir vista actual</button>
               <hr class="tools-dropdown-sep" role="separator">
@@ -60,6 +65,25 @@
         </section>
       </main>
     </div>
+
+    <dialog id="shortcutsDialog" class="shortcuts-dialog" aria-labelledby="shortcutsTitle">
+      <div class="shortcuts-head">
+        <h2 id="shortcutsTitle">Atajos de teclado</h2>
+        <button id="closeShortcutsBtn" class="icon-button" type="button" aria-label="Cerrar atajos">✕</button>
+      </div>
+      <table class="shortcuts-table">
+        <tbody>
+          <tr><td><kbd>1</kbd>–<kbd>4</kbd> o <kbd>A</kbd>–<kbd>D</kbd></td><td>Elegir opción en Tests, Simulacro, Trampas o Quiz</td></tr>
+          <tr><td><kbd>Enter</kbd> / <kbd>→</kbd></td><td>Comprobar o avanzar al siguiente elemento</td></tr>
+          <tr><td><kbd>←</kbd></td><td>Elemento anterior en Simulacro, PBQs o Trampas</td></tr>
+          <tr><td><kbd>F</kbd></td><td>Marcar / desmarcar <em>Flag</em> en el Simulacro oficial</td></tr>
+          <tr><td><kbd>Espacio</kbd></td><td>Voltear flashcard en Glosario</td></tr>
+          <tr><td><kbd>L</kbd></td><td>Alternar idioma <strong>ES / EN</strong> en la vista activa</td></tr>
+          <tr><td><kbd>?</kbd></td><td>Abrir o cerrar esta ayuda de atajos</td></tr>
+        </tbody>
+      </table>
+      <p class="shortcuts-note">Los atajos se desactivan automáticamente mientras escribes en el buscador o usas un selector.</p>
+    </dialog>
 
     <script src="srs.js"></script>
     <script src="pbq.js"></script>

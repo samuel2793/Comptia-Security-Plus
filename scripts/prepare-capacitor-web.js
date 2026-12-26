@@ -3,7 +3,20 @@ const path = require("node:path");
 
 const projectRoot = path.resolve(__dirname, "..");
 const webRoot = path.join(projectRoot, "www");
-const webFiles = new Set(["app.js", "srs.js", "pbq.js", "glossary.js", "boundary.js", "mock-exam.js", "progress.js", "index.html", "styles.css"]);
+const webFiles = new Set([
+  "app.js",
+  "srs.js",
+  "pbq.js",
+  "glossary.js",
+  "boundary.js",
+  "mock-exam.js",
+  "progress.js",
+  "index.html",
+  "styles.css",
+  "manifest.webmanifest",
+  "icon.svg",
+  "sw.js"
+]);
 const excludedDirectories = new Set([".git", "android", "node_modules", "scripts", "www"]);
 
 fs.rmSync(webRoot, { recursive: true, force: true });
