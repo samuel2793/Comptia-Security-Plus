@@ -1,0 +1,855 @@
+{
+  "titulo": "CompTIA Security+ SY0-701 Practice Exams Simulated PBQs — Test 4",
+  "procedencia": "Udemy — CompTIA Security+ SY0-701 Practice Exams Simulated PBQs",
+  "descripcion": "Batería de práctica 4 para la preparación del examen CompTIA Security+ SY0-701, con preguntas de opción única.",
+  "preguntas": [
+    {
+      "pregunta": "You suspect that your organization has been infected by a Trojan virus. To determine the extent and status of the infection for each endpoint, you need to analyze the antivirus logs of each endpoint in the network shown in the image.\n\nPLEASE NOTE: In the official exam, a small window with instructions will appear at the bottom left of the screen during the audit. You will be able to click on the icon of each endpoint to view the log and then select the radio button that corresponds to the status of each endpoint. Due to the limitations of the Udemy exam engine, it is not possible to replicate this behavior.",
+      "opciones": [
+        "A → Clean; B → Origin; C → Infected; D → Clean; E → Clean",
+        "A → Clean; B → Infected; C → Origin; D → Clean; E → Clean",
+        "A → Infected; B → Infected; C → Origin; D → Clean; E → Clean",
+        "A → Clean; B → Infected; C → Clean; D → Clean; E → Clean"
+      ],
+      "respuesta": 1,
+      "explicacion": "Machines A, D, and E are clean; machine B is infected, and machine C is identified as the origin of the Trojan virus infection. This conclusion is drawn from the specific behaviors and actions recorded in the antivirus logs, such as the attempted termination of the antivirus process by the malware on Machine C, which is a distinguishing factor pointing to its role as the infection's origin.In particular, the correct choice are:Machine A: Clean - No threats were detected after an unusual file behavior was analyzed and found to be a false alarm.Machine B: Infected - The presence of scvh0st.exe, which matches heuristic patterns of known malware, indicates an infection. The file was quarantined.Machine C: Origin - Similar to Machine B, scvh0st.exe was detected and quarantined. Additionally, showed behavior where the malware scvh0st.exe attempted to terminate the antivirus process, which could indicate that this machine is the origin of the infection since this behavior suggests a more sophisticated level of attack, possibly indicating where the infection started.Machine D: Clean - No threats were detected, and suspicious network activity was attributed to legitimate backup operations.Machine E: Clean - Although low-risk adware was found, it was automatically removed, and no other threats were present."
+    },
+    {
+      "pregunta": "Based on the image provided identify what type of attack is occurring.PLEASE NOTE: During the offiical exam you may need to select the type of attack for different scenarios. Yet, they will be similar to the one presented.",
+      "opciones": [
+        "ACK flood attack",
+        "Smurf attack",
+        "SYN flood attack",
+        "SYN-ACK attack"
+      ],
+      "respuesta": 2,
+      "explicacion": "The image shows an attacker sending SYN requests to a server and the server responding with SYN-ACK packets. The type of attack that is occurring is a SYN flood attack.For example, in a SYN flood attack, the attacker sends a barrage of SYN requests to a target server, which responds with SYN-ACK packets, anticipating the final ACK to complete the TCP three-way handshake. The attack exploits the handshake process by not responding to the SYN-ACK with the final ACK packet, leaving the server with numerous half-open connections. These half-open connections consume the server's resources, potentially leading to a denial of service because legitimate requests cannot be processed. The image provided shows the server sending SYN-ACK packets in response to SYN requests, with no indication that the connections have been closed. This is consistent with the behavior of a SYN flood attack.The other types of attacks listed: ACK flood attack, smurf attack, and SYN-ACK attack do not fit the pattern shown in the figure. An ACK flood attack involves sending numerous ACK packets to overwhelm a target, while a smurf attack relies on ICMP packets sent to a broadcast address to amplify traffic to the victim. A SYN-ACK attack involves sending SYN-ACK packets to a victim, typically without preceding SYN requests. Since the image shows the server responding to initial SYN requests without completing the connection process, it is more indicative of a SYN flood attack than the other types."
+    },
+    {
+      "pregunta": "A security analyst is looking at the vulnerability report below. What should be the best course of action?",
+      "opciones": [
+        "Conduct security awareness training for developers, focusing on preventing developer errors behind high severity vulnerabilities.",
+        "Updated web server software and configured FTP services to use encryption to immediately address medium severity vulnerabilities.",
+        "Implement a comprehensive network security review, focusing on configuring firewalls, intrusion detection systems, and network segmentation to protect against high and medium severity vulnerabilities.",
+        "Prioritize remediation of medium severity vulnerabilities such as XSS and insecure deserialization, as these are widespread issues that can lead to significant data breaches",
+        "Address low severity vulnerabilities first, as these are quick wins that can improve the organization's security posture with minimal effort."
+      ],
+      "respuesta": 3,
+      "explicacion": "The best course of action for a security analyst evaluating this vulnerability report is to prioritize remediation of the medium severity vulnerabilities because these are widespread problems that can lead to significant data breaches.These medium severity vulnerabilities are:Insecure deserialization in the application server - This vulnerability could allow attackers to perform actions or access data on behalf of users, potentially leading to unauthorized disclosure or manipulation of data. Addressing insecure deserialization is critical to maintaining the integrity and confidentiality of application data.Cross-Site Scripting (XSS) Detection - XSS vulnerabilities can allow attackers to inject malicious scripts into web pages viewed by other users, leading to data theft, session hijacking, and other security breaches. Mitigating XSS risks is critical to protecting user data and maintaining trust in web applications.Prioritizing these medium severity vulnerabilities is critical because they are commonly exploited in real-world attacks and can have a far-reaching impact on an organization's security posture. Although not rated as high severity, the exploitability and potential impact of these vulnerabilities require immediate attention.While conducting security awareness training for developers and performing a comprehensive network security audit are important components of a holistic security strategy, they do not directly address the immediate risks posed by the identified vulnerabilities. Similarly, addressing low severity vulnerabilities first can improve an organization's security posture with minimal effort. However, it does not address the more pressing issues that could lead to significant data breaches. Finally, updating web server software and configuring FTP services to use encryption is important, but it should be part of a broader strategy that includes addressing vulnerabilities with a higher potential for exploitation."
+    },
+    {
+      "pregunta": "Maintaining code integrity is essential. What type of controls should an organization implement to minimize the risk of negligent code changes?",
+      "opciones": [
+        "Physical",
+        "Deterrent",
+        "Corrective",
+        "Detective"
+      ],
+      "respuesta": 3,
+      "explicacion": "Detective controls are designed to identify and respond to incidents as they occur. In the context of a small software development organization seeking to mitigate the risk of careless code changes, detective controls might include code review processes, automated testing utilities, change monitoring systems or audit logs.For example, the organization could implement a code review process (pair programming) that requires a second developer to review and verify all changes to the code base before merging. Implementing automated code analysis tools such as DAST (Dynamic Application Security Testing) and SAST (Static Application Security Testing) tools are also examples of detective controls that can be used to minimize the risk of careless code changes. If coding anti-patterns are found, the changes can be automatically rejected.While physical controls are critical to securing physical assets, they may not be as effective in reducing the risk of negligent code changes. Deterrent controls aim to discourage unwanted actions, but don't detect issues. Corrective responds after an issue is found to restore normal operation (e.g., rolling back code), but doesn’t detect the issue."
+    },
+    {
+      "pregunta": "What type of control would be most effective to stop a cyber attack before it happens?",
+      "opciones": [
+        "Preventive",
+        "Detective",
+        "Corrective",
+        "Compensating"
+      ],
+      "respuesta": 0,
+      "explicacion": "Preventive controls are security measures that are implemented to minimize the risk of security incidents by preventing potential threats and reducing vulnerabilities that cyber attackers could exploit.For example, an organization can implement a preventive measure by installing a firewall that can block harmful traffic and unauthorized access to the network, thereby preventing cyber attacks. The organization can also use strong passwords and two-factor authentication (2FA) to prevent unauthorized access to user accounts. Finally, regular software updates can prevent cyber attackers from exploiting known vulnerabilities.The other types of controls are reactive and are applied after an incident has occurred. In effect, detective controls find and respond to incidents that have occurred. They detect when the security of a system has been compromised. Corrective controls aim to limit the damage caused by the incident and recover any lost data. Compensating controls are another set of controls used when the implementation of a primary control is not possible or feasible."
+    },
+    {
+      "pregunta": "An organization wants to deter shoplifting by implementing an effective type of security control. Which type of control is most cost-efficient for this purpose?",
+      "opciones": [
+        "Deterrent",
+        "Preventive",
+        "Directive",
+        "Compensating"
+      ],
+      "respuesta": 0,
+      "explicacion": "Deterrent controls prevent security breaches by discouraging malicious activity.For example, a store might install visible security cameras throughout the store and post signs at the entrance and around high-value items to indicate regular surveillance. In this scenario, potential shoplifters would be deterred by the clear understanding that their actions are likely to be recorded and monitored.The other options do not apply to the scenario in this question for the following reasons. Preventive controls are designed to prevent security breaches that might deter shoplifting. However, the question specifically asks for the most cost-efficient controls that deter shoplifting, so deterrent controls are the best choice. Directive controls are the mandatory controls that are implemented to monitor compliance. Compensating controls take over when the primary controls fail. These are usually not designed to deter shoplifting, as they are better suited to address system or process failures."
+    },
+    {
+      "pregunta": "Which security principle is primarily concerned with preventing unauthorized data alteration or destruction?",
+      "opciones": [
+        "Confidentiality",
+        "Integrity",
+        "Availability",
+        "Authentication"
+      ],
+      "respuesta": 1,
+      "explicacion": "Within the CIA triad, integrity is the security principle concerned with preventing unauthorized data alteration or destruction.\nIllustration of the co-dependent properties of the \"CIA Triad\"This figure depicts the three properties of the “CIA Triad” as the three overlapping corners of a triangle, indicating that they are equally fundamental to cybersecurity. Another idea captured by this figure is that confidentiality, integrity, and availability are interdependent and reinforce each other to effectively protect assets (in the figure represented as a bird). Consider, for example, that ensuring confidentiality requires preventing unauthorized parties from accessing or altering data, which in turn ensures integrity. Ensuring integrity then helps, for example, to protect the configuration of systems, thereby ensuring their availability.Returning to the initial question, integrity is the correct option because it refers to ensuring that data remains accurate. consistent, and trustworthy throughout its lifecycle. Integrity is ensured by implementing measures such as the use of digital signatures, checksums, and version control.On the other hand, confidentiality focuses on preventing unauthorized access to data, not modification. Availability ensures authorized users can access data or systems when needed. Authentication verifies identity of users, but does not itself protect data from being altered. For example, suppose a customer logs into their online banking account using proper authentication methods, and a malicious attacker somehow gains access to the user's authenticated session (perhaps using session hijacking or on-path attacks). Even though the user was properly authenticated, the attacker could use the authenticated session to transfer funds to another account, alter transaction history, or even delete the account. Authentication alone did not prevent data modification or destruction."
+    },
+    {
+      "pregunta": "What is the primary identity and access management function at use when providing a username and password?",
+      "opciones": [
+        "Authorization",
+        "Validation",
+        "Authentication",
+        "Login"
+      ],
+      "respuesta": 2,
+      "explicacion": "Identity and access management (IAM) is about giving the right people access to the right resources at the right time. This process often begins with a username and password, a subset of authentication. Authentication is the process of verifying the identity of a user, device, or system. When you enter your username and password, the system checks this information against a stored username and password. This is how the system ensures that you are the person associated with those credentials.For example, when you try to access an employee portal, you would typically provide a username (such as your employee username or e-mail) and password. The system then compares them to the credentials on file and allows access if they match, thereby authenticating your identity.Authorization is incorrect because it involves granting or denying access to resources after the user has been authenticated. Validation can also be used to ensure that the data entered (such as usernames or passwords) meets the required format or criteria. Login is incorrect because it's the first user action to access a system or application before authentication. Both authentication and authorization are required for a successful login, but the original question was about the function used to provide a username and password, not the other way around."
+    },
+    {
+      "pregunta": "Which of the following options is essential for maintaining the accuracy and relevance of security policies and network architecture?",
+      "opciones": [
+        "MSDS",
+        "BCP",
+        "DRP",
+        "CMDB"
+      ],
+      "respuesta": 3,
+      "explicacion": "CMDB (Configuration Management DataBase) is essential for maintaining the accuracy and relevance of security policies and network architecture. It provides a centralized repository that details the configuration items within an information system and the relationships between them. This information is critical for understanding the impact of changes, assessing risk and ensuring compliance with security policies.For example, suppose a security policy is updated to include new access controls. In this case, the CMDB can identify which systems and components are affected by the change, ensuring that the policy is implemented consistently across the network.MSDS (Material Safety Data Sheet) is related to chemical safety and is not directly relevant to security policies or network architecture. BCP (Business Continuity Plan) and DRP (Disaster Recovery Plan) are critical to business resiliency, but do not primarily maintain the accuracy or relevance of security policies and network architecture. Instead, they focus on continuity and recovery strategies in the event of a disruption."
+    },
+    {
+      "pregunta": "An organization is releasing a new version of its application. Which of the following is critical to ensuring consistency and monitoring changes made to the application?",
+      "opciones": [
+        "Approval process",
+        "Impact analysis",
+        "Backout plan",
+        "Version control"
+      ],
+      "respuesta": 3,
+      "explicacion": "Version control is a system that tracks changes made to a file or set of files over time so that specific versions can be retrieved later. It is essential in software development to track changes, maintain consistency, prevent conflicts, and allow developers to revert to a previous version if needed.For example, a software development team working on a new version of an application would use version control to manage and track changes to the code. If a bug is introduced in a recent update, the developers can use the version control system to determine the exact time the bug occurred and who made the changes. This allows them to revert the code back to a previous version before the bug was introduced while they work to fix the problem.The other alternatives, while necessary in their own way, do not guarantee consistency or track changes in the application. The approval process is part of project management, but it does not track code changes. Impact analysis identifies the potential consequences of a change or estimates the changes required for a successful change. A backout plan is a recovery plan prepared to undo changes if an update fails."
+    },
+    {
+      "pregunta": "Which of the following security measures is most effective in protecting PII stored on a laptop in case of theft?",
+      "opciones": [
+        "Using strong passwords",
+        "Full disk encryption",
+        "Updating antivirus software",
+        "Enabling a firewall"
+      ],
+      "respuesta": 1,
+      "explicacion": "Full disk encryption (FDE) is a security measure that encrypts the entire hard drive of a laptop and ensures that even if the laptop is stolen, the thief cannot access the data on the hard drive without the decryption key.For example, if a thief steals an employee's laptop containing customer PII, the thief won't be able to access the data if the hard drive is encrypted. The data would appear scrambled and unreadable, even if the hard drive were removed and placed in another computer.While important for overall cybersecurity, the other options are not the most effective in protecting against PII theft. While using strong passwords is good practice, if a laptop is stolen, an attacker can bypass the login screen or remove the hard drive to gain access to the data. Regularly updating antivirus software can prevent malware, but it will not protect data if a laptop is stolen. Enabling a firewall can prevent unauthorized remote access to a laptop, but it will not protect data if the laptop is stolen. To effectively secure data, full disk encryption remains the most viable option in such circumstances."
+    },
+    {
+      "pregunta": "As a junior security analyst for computer networks, what methods would you suggest to enhance the safety of a cryptographic system?",
+      "opciones": [
+        "Increasing key length",
+        "Use lean algorithm",
+        "Increasing key entropy",
+        "Implement hashing techniques"
+      ],
+      "respuesta": 0,
+      "explicacion": "Increasing the length of the cryptographic key enhances the security of a cryptographic system by making it more resistant to brute force attacks. The longer the key, the more possible combinations there are, exponentially increasing the time and computational power required to crack the encryption. Increasing a key from 128 bits to 256 bits significantly multiplies the security, making the encryption much more difficult to breach.For example, if an organization uses a 128-bit encryption key for its sensitive data, upgrading to a 256-bit key would greatly enhance the data's security. Even the most powerful computers would take billions of years to crack a 256-bit key through brute force, providing a significantly higher level of security against potential attackers.The option to use lean algorithm is incorrect because the term “lean algorithm\" is not a standard term in cryptography and does not directly relate to enhancing the safety of cryptographic systems. While increasing key entropy can make the key more unpredictable, it is not as straightforward and universally applicable as increasing key length. Additionally, implementing hashing techniques is incorrect in this context because hashing is used for verifying integrity rather than encrypting data to keep it confidential."
+    },
+    {
+      "pregunta": "Which of the following is an example of a threat actor?",
+      "opciones": [
+        "Ransomware",
+        "Insider threats",
+        "Phishing",
+        "Malware"
+      ],
+      "respuesta": 1,
+      "explicacion": "Insider threats are a type of threat actor that originates from within the targeted organization, including current or former employees, contractors, or business partners who possess information about the organization's security practices, data, and computer systems. Insider threats can take the form of intentional actions, such as an employee deliberately stealing data or introducing malware, or unintentional actions, such as an employee inadvertently disclosing sensitive information.For example, a disgruntled employee with access to sensitive organizational data may decide to leak the information to competitors or the public as revenge. This person's understanding of the organization’s internal systems and data makes them a significant security threat.Ransomware, phishing, and malware are methods used for attacks, they are not the threat actors themselves. Ransomware is malicious software designed to deny access to a computer system until a payment is made. Phishing is a tactic used to trick people into revealing sensitive information, such as passwords or credit card numbers. Malware is any software intentionally designed to harm a computer, server, client, or network. Although threat actors may use these tools or methods, they are not the actual perpetrators. As a result, insider threats are the most appropriate response because they are individuals or entities that compromise an organization's security."
+    },
+    {
+      "pregunta": "Who already has access to an organization's systems or data and poses a potential threat?",
+      "opciones": [
+        "Hacktivists",
+        "Thrill Seekers",
+        "Script kiddies",
+        "Insider Threats"
+      ],
+      "respuesta": 3,
+      "explicacion": "Insider threats refer to individuals within an organization who have authorized access to its data, networks, or systems, but may potentially misuse it to harm the organization. Such individuals could be employees, contractors, or business partners who, intentionally or unintentionally, jeopardize the security of the organization's systems or information.For example, an employee who can access valuable financial data can exploit it to embezzle funds or leak confidential information to competitors. Insider threats carry considerable risk since these individuals enjoy authorized access and may know how to circumvent security measures due to their familiarity with the organization's systems and practices.Hacktivists hack for political or social reasons, while thrill seekers hack for excitement or challenge. Script kiddies are unskilled hackers who make use of pre-made hacking tools and are typically not insiders. Hacktivists, thrill seekers, and script kiddies are external threat actors who gain unauthorized access to an organization's system."
+    },
+    {
+      "pregunta": "Which threat actor is primarily motivated by the fun of breaking into a restricted area?",
+      "opciones": [
+        "Cybercriminals",
+        "Thrill seekers",
+        "Hacktivists",
+        "Insider Threats"
+      ],
+      "respuesta": 1,
+      "explicacion": "Thrill-seekers, also known as \"recreational hackers,\" are driven by the excitement and challenge of breaking into systems and networks. Typically, they seek to gain unauthorized access to restricted areas to experience the sense of accomplishment and adrenaline rush that accompanies such feats. Financial gain, political motives, and personal grievances are not typically the driving forces behind their hacking activities.For example, a thrill-seeker may attempt to break into the network of a well-known organization to test their ability to overcome security measures without intending to steal data or cause damage. They want to prove their skills to themselves and others in their community.Cybercriminals, on the other hand, typically seek financial gain and often engage in identity theft, fraud, or the sale of stolen data. Hacktivists are usually motivated by political or social causes. They use hacking as a tool to promote their agenda or draw attention to issues they feel strongly about. On the other hand, insiders are individuals within an organization who abuse their access to cause harm or steal information. This behavior is often motivated by personal grievances, financial gain, or espionage. Therefore, thrill seekers are the most appropriate option for the type of threat actor who is motivated by the excitement of gaining access to a restricted area."
+    },
+    {
+      "pregunta": "Which threat actor tends to work in groups, is well-funded, and is sophisticated?",
+      "opciones": [
+        "Hacktivist",
+        "Insider threat",
+        "Nation State",
+        "Organized crime"
+      ],
+      "respuesta": 2,
+      "explicacion": "Nation state actors are often associated with government intelligence or military organizations and have significant resources, such as substantial funding and advanced technical capabilities. They typically operate in groups and are known for their complex tactics, techniques, and procedures (TTPs). Nation state actors engage in cyber espionage, sabotage, or other cyber operations to advance their country's strategic interests.For example, a nation state cyber unit might conduct a cyber espionage campaign to steal intellectual property from a foreign technology organization in order to gain a competitive advantage for their country's industries. They might use advanced persistent threats (APTs) to maintain long-term access to the target's network without being detected.On the other hand, hacktivists are generally motivated by political or social causes and may not have the same level of funding or sophistication as nation state actors. Insider threats are individuals within an organization who abuse their access to harm the organization. They pose a significant risk but do not typically operate in groups or with government support. Organized crime groups are motivated by financial gain and can be sophisticated and well-funded. However, they tend to focus on criminal organization rather than the strategic goals of a nation. Therefore, of the options presented, nation state is the appropriate term to describe a threatening actor that operates in groups, has significant funding, and demonstrates a high level of sophistication."
+    },
+    {
+      "pregunta": "An employee attempts to navigate to a website from an organizational desktop within the organizational network. When they type in the URL https://www.genericsite.com, the browser redirects them to a different domain. Which of the following describes this attack?",
+      "opciones": [
+        "On-path",
+        "Domain hijacking",
+        "DNS poisoning",
+        "Evil twin"
+      ],
+      "respuesta": 2,
+      "explicacion": "DNS poisoning, also known as DNS spoofing, involves introducing corrupt DNS (Domain Name System) data into the DNS resolver's cache. This causes the name server to return an incorrect IP address.For example, an attacker could manipulate the DNS cache for \"https://www.genericsite.com\" by altering the IP address. This would redirect users trying to access the real site to a fake site that appears identical.In on-path attacks, data is intercepted or altered as it travels between two parties, such as a user and a website. Although they can be used for redirection, they usually involve real-time interception rather than DNS manipulation. Domain hijacking, also known as domain theft, involves an attack where an organization's web address is stolen by another party. This differs from redirecting users through DNS manipulation. Evil twin attacks involve setting up a malicious Wi-Fi access point that mimics a legitimate one in order to trick users into connecting and allow attackers to steal data such as passwords or session cookies."
+    },
+    {
+      "pregunta": "Which of the following is an example of an attack in which attackers compromise a commonly visited website to distribute malware?",
+      "opciones": [
+        "Vendor attack",
+        "Supply chain attack",
+        "Brand impersonation attack",
+        "Watering hole attack"
+      ],
+      "respuesta": 3,
+      "explicacion": "A watering hole attack is a method attackers use to distribute malware by compromising a website that is frequently visited by a target audience. The attackers infect the site with malware in the expectation that members of the target audience will visit the site and become infected.For example, if attackers are targeting a specific organization, they might compromise a website that is frequently used by the organization’s employees. When employees visit the compromised site, their systems could be infected with malware, giving attackers access to the organization’s network.Vendor attacks focus on compromising the security of a supplier or service provider. Supply chain attacks target vendors or the software/hardware supply chain to reach multiple victims. Brand impersonation attacks involve attackers impersonating a well-known brand to deceive victims, typically through phishing campaigns. These methods do not specifically involve compromising websites that victims are likely to visit."
+    },
+    {
+      "pregunta": "Which of the following best describes a security threat involving the manipulation of a logistics network to compromise products or services?",
+      "opciones": [
+        "Vendor attack",
+        "Supply chain attack",
+        "Brand impersonation attack",
+        "Watering hole attack"
+      ],
+      "respuesta": 1,
+      "explicacion": "A supply chain attack involves manipulating the logistics network to compromise products or services before they reach the customer. Attackers target less secure elements in the supply network to compromise the integrity of products or services and gain unauthorized access to data or systems.For example, attackers could compromise a software update mechanism to distribute malware to all software users. This mechanism was used in the NotPetya attack, where malicious code was distributed through a legitimate software update from a tax software vendor, affecting many businesses worldwide.Vendor attacks target a single vendor or service provider, not the entire supply chain. Brand impersonation attack is a phishing attack where attackers pose as a legitimate brand. Watering hole attacks involve compromising websites frequented by the target audience to distribute malware. These options do not describe the manipulation of a logistics network to compromise products or services."
+    },
+    {
+      "pregunta": "Which of the following examples would be best mitigated by input sanitization?",
+      "opciones": [
+        "<script>alert(\"Click here to win an award”) </script>",
+        "nmap -p- 176.16.1.130",
+        "Email message: “Click this link to get a free award”",
+        "Browser message: “Your connection is not private”"
+      ],
+      "respuesta": 0,
+      "explicacion": "Input sanitization is a process used to clean up user input before it is processed by the application or stored in the database to ensure that it does not contain malicious code that could lead to security vulnerabilities such as cross-site scripting (XSS) attacks. In the given example, the snippet `<script>alert(\"Click here to win an award\") </script>` is a piece of JavaScript code that, if executed in the context of a web application without proper input sanitization, could display an unwanted alert to the user or execute more malicious scripts. By implementing input sanitization, the web application would detect and remove or neutralize this script tag before it is processed, thereby preventing the potential XSS attack.For example, a web application that allows users to post comments could sanitize input by stripping or encoding special characters such as `<`, `>`, and `\"` to prevent users from embedding executable JavaScript code in their comments. This way, if someone tries to submit the example script as part of a comment, the application would render it harmless by treating it as plain text rather than executable code.The option `nmap -p- 176.16.1.130` is incorrect because it represents a command to scan ports on a specific IP address, which is related to network scanning rather than a vulnerability that could be mitigated by input sanitization. The `Email Message: \"Click this link to get a free prize\"` is more related to phishing attacks, which are mitigated by user education and email filtering rather than by input sanitization. Finally, the `Browser message: \"Your connection is not private\"` indicates an SSL/TLS certificate issue or a potential on-path attack, which also cannot be mitigated by input sanitization. Therefore, the script tag example is best suited for a scenario that would be mitigated by input sanitization."
+    },
+    {
+      "pregunta": "An organization does not allow employees to modify the operating system on mobile devices or desktops. Which of the following vulnerabilities does the organization address?",
+      "opciones": [
+        "Cross-site scripting",
+        "Buffer overflow",
+        "Jailbreaking",
+        "Side loading"
+      ],
+      "respuesta": 2,
+      "explicacion": "Jailbreaking is the process of removing manufacturer-imposed restrictions on devices, allowing the user to install unauthorized software and make other changes to the operating system. By not allowing employees to modify the operating system on mobile devices or desktops, the organization aims to prevent jailbreaking. This policy helps maintain the security integrity of the devices by ensuring that only approved software is installed, which reduces the risk of security vulnerabilities that could be introduced by unauthorized changes or software.For example, if an employee jailbreaks an organization-issued smartphone to install an application that is not available in the official app store, this could potentially introduce malware or other security vulnerabilities. By enforcing a policy against modifying the operating system, the organization mitigates this risk.Cross-site scripting is a type of vulnerability typically found in web applications and is therefore irrelevant to modifying operating systems on mobile devices or desktops. Buffer overflow is a programming error that occurs when more data is written to a buffer than it can hold, and is also unrelated to jailbreaking or modifying operating systems. Side loading refers to the installation of applications from sources outside the official app store without the need to jailbreak or root the device, but the primary vulnerability addressed by the policy is jailbreaking, as it encompasses a broader range of unauthorized modifications beyond simply installing applications."
+    },
+    {
+      "pregunta": "Which of the following describes a security incident that occurs when an attacker takes advantage of the time gap between when a system checks a resource and when it uses it?",
+      "opciones": [
+        "Buffer overflow",
+        "Memory injection",
+        "TOC/TOU",
+        "Malicious update"
+      ],
+      "respuesta": 2,
+      "explicacion": "TOC/TOU (Time of Check to Time of Use) vulnerabilities occur when an attacker exploits the time gap between when a system checks a resource (Time of Check) and when it is used (Time of Use). During this window, the state of the resource can be changed, resulting in unauthorized actions or access.For example, a file access program may verify a user's permissions and then open the file after a brief delay. An attacker could exploit this by replacing the file with a malicious one between the check and usage, which could lead to the execution of malicious code.Buffer overflow describes a situation where a program writes more data to a buffer than it can hold, potentially leading to code execution. Memory injection is the insertion of malicious code into the memory space of a program. Malicious update refers to the distribution of malicious software updates unrelated to exploiting a time gap between the verification and use of a resource. These options do not accurately describe a TOC/TOU vulnerability."
+    },
+    {
+      "pregunta": "Which of the following options describes a cryptographic attack where the attacker tries to find two different inputs that produce the same hash output?",
+      "opciones": [
+        "Downgrade",
+        "Collision",
+        "Birthday",
+        "Replay"
+      ],
+      "respuesta": 1,
+      "explicacion": "A collision attack in cryptography attempts to find two different inputs that produce the same hash output, also known as a hash collision. This attack undermines the integrity of the hash function because it should be computationally infeasible to find two different inputs that produce the same hash value.For example, if an attacker can generate two different documents that produce the same hash, the attacker could potentially submit a benign document for approval and later replace it with a malicious document without detection because both documents would have the same hash.Downgrade attacks force a system to abandon a higher security mode in favor of a lower one, making it more vulnerable. Birthday attacks use the mathematics behind the birthday problem in probability theory to find a hash collision, but they are a specific type of collision attack, not the general concept. Replay attacks involve capturing and retransmitting data to trick a system into granting unauthorized access or repeating a transaction. These options do not describe the general concept of finding two inputs that produce the same hash output."
+    },
+    {
+      "pregunta": "Which of the following is a type of malware that encrypts the victim's files and demands payment for the decryption key?",
+      "opciones": [
+        "Ransomware",
+        "Trojan",
+        "Worm",
+        "Virus"
+      ],
+      "respuesta": 0,
+      "explicacion": "Ransomware is malware that encrypts the victim's files and demands payment, usually in cryptocurrency, for the decryption key. Victims are often given instructions on how to pay the ransom to regain access to their data.For example, a user may receive an e-mail with an attached document that, once opened, initiates the ransomware's encryption process. The user's files are encrypted, and a ransom note demands payment in exchange for the decryption key.\nArrangement of the distinct types of malware according to their malicious intent and propagation mechanismsThe figure shows the main types of malware grouped by their malicious intent and propagation mechanisms. As shown in the figure, ransomware falls under the category of malware with malicious intent, while worms, trojans, and viruses are classified according to how they propagate. Trojans are malicious programs that masquerade as legitimate software. Worms are malware that replicate themselves to spread to other computers without user intervention. Viruses are a type of malware that attach themselves to clean files and spread to other files and systems. These options do not specifically describe malware that encrypts files and holds them for ransom."
+    },
+    {
+      "pregunta": "Which of the following is a type of physical security attack in which an attacker copies information from an RFID tag to gain unauthorized access?",
+      "opciones": [
+        "Brute force",
+        "RFID cloning",
+        "Environmental",
+        "Replay"
+      ],
+      "respuesta": 1,
+      "explicacion": "RFID cloning is a type of physical security attack in which an attacker uses a device to copy information from an RFID tag, which can then be used to create a duplicate tag for unauthorized access to secured areas or systems.For example, an attacker could use an RFID reader to capture data from an employee's access badge in a public area. The attacker could then clone the badge onto a new RFID tag and gain unauthorized access to the organization’s secure facilities.Brute force attacks involve systematically guessing passwords or keys until the correct one is found, which is not specific to RFID technology. Environmental attacks exploit physical environmental factors, such as temperature or humidity, to cause damage or disruption. Replay attacks involve capturing data transmitted between two parties and retransmitting it to gain unauthorized access, but this term does not refer specifically to RFID systems. These options do not accurately describe the act of copying information from an RFID tag."
+    },
+    {
+      "pregunta": "Which of the following describes a network attack that overwhelms a service with traffic from multiple sources?",
+      "opciones": [
+        "Injection",
+        "Buffer overflow",
+        "DDoS",
+        "Credential replay"
+      ],
+      "respuesta": 2,
+      "explicacion": "A DDoS (Distributed Denial of Service) attack describes a network attack that overwhelms a service with traffic from multiple sources, making the service unavailable to legitimate users.For example, an attacker could coordinate a network of compromised computers, a botnet, to simultaneously send traffic to a target website. The flood of traffic can overload the site's server, causing it to slow down or crash, preventing legitimate users from accessing the site.\nIllustration of a coordinated flood in a Distributed Denial of Service (DDoS) attackThe figure illustrates how a DDoS attack works. As shown in the figure, an attacker controls a network of infected computers on the internet, known as a \"botnet.\" The attacker instructs these machines to send a flood of fake requests to a target server all at once. This overwhelms the server, preventing legitimate users from connecting and causing their requests to time out. Although one person coordinates the attack, the traffic appears to come from many different, seemingly legitimate locations. This makes simple defenses, such as blacklisting source addresses, ineffective because the malicious requests resemble real user traffic and originate from numerous changing devices.The other options are incorrect. Injection attacks involve inserting malicious code into a program or query to execute unintended commands. Buffer overflow attacks exploit a program's memory allocation error by overflowing a buffer's limit and overwriting adjacent memory. Credential replay involves the reuse of stolen credentials to gain unauthorized access. These options do not describe an attack that involves overwhelming traffic from multiple sources."
+    },
+    {
+      "pregunta": "Which of the following options is a type of application attack where an attacker sends crafted input to a program to execute arbitrary commands or access data that is not intended for them?",
+      "opciones": [
+        "Replay",
+        "Injection",
+        "Forgery",
+        "Directory traversal"
+      ],
+      "respuesta": 1,
+      "explicacion": "An injection attack occurs when an attacker sends crafted input to a program that is then interpreted as part of a command or query, allowing the attacker to execute arbitrary commands or access data that they are not supposed to (see OWASP Top 10, \"A1: Injection\").For example, in a SQL injection attack, an attacker could enter malicious SQL code into the input field of a website, such as a login form. If the website's back-end database does not properly sanitize input, the attacker could execute the injected SQL code, resulting in data theft or manipulation.Replay attacks involve retransmitting captured data to trick a system into repeating an action, such as a transaction. Forgery typically refers to the creation of a false document or digital token to deceive others. Directory traversal attacks exploit weak security controls to access restricted directories. These options do not describe sending crafted input to execute commands or access unauthorized data."
+    },
+    {
+      "pregunta": "Which of the following options is a method used to protect data by transforming it into an unreadable format that can only be reverted with a specific key or password?",
+      "opciones": [
+        "ACL",
+        "Encryption",
+        "Allow list",
+        "Segmentation"
+      ],
+      "respuesta": 1,
+      "explicacion": "Encryption protects data by converting it into an unreadable format, known as ciphertext, that can only be read (decrypted) with the correct key or password.For example, when sending a confidential email, the sender can use encryption to scramble the contents of the message. Only the recipient with the correct decryption key can convert the ciphertext back to its original readable format, ensuring that the information remains confidential during transmission.ACL (Access Control List) is a list of permissions associated with an object, specifying which users or system processes have access to objects and what operations are allowed on specific objects. An allow list is a security measure that allows access only to a predefined set of entities. Segmentation, in the context of network security, refers to dividing a network into smaller parts to improve security and performance. These options do not describe the transformation of data into an unreadable format."
+    },
+    {
+      "pregunta": "Which of the following options is the practice of continuously observing a network or system for unusual activity or security breaches?",
+      "opciones": [
+        "Patching",
+        "Monitoring",
+        "Isolation",
+        "Encryption"
+      ],
+      "respuesta": 1,
+      "explicacion": "Monitoring is the continuous observation of a network or system for unusual activity or security breaches. It involves the use of tools and processes to check, detect, and report on the operational status of the IT infrastructure to help identify and respond to potential security incidents in a timely manner.For example, a security operations center (SOC) can use a security information and event management (SIEM) system to aggregate and analyze logs from various network devices and applications. The SIEM can alert analysts to suspicious patterns that may indicate a security breach, such as multiple failed login attempts or unusual data transfers.Patching is the process of applying updates to software or firmware to fix security vulnerabilities and improve functionality. Isolation is a security strategy that separates sensitive systems and networks from others to limit access and reduce the risk of contamination or attack. Encryption is the process of converting data into a coded format to prevent unauthorized access. These options do not describe continuous monitoring of networks or systems for security purposes."
+    },
+    {
+      "pregunta": "Which of the following options is a security principle that involves giving users only the access that is strictly necessary to perform their jobs?",
+      "opciones": [
+        "Encryption",
+        "Patching",
+        "Least privilege",
+        "Allow list"
+      ],
+      "respuesta": 2,
+      "explicacion": "The principle of least privilege is to grant users only the access they need to do their jobs. This principle minimizes the risk of an insider accidentally or maliciously misusing access privileges to harm the organization or its data.For example, in an organizational environment, a marketing employee might be granted access to marketing materials and customer analysis tools, but not to financial or human resources systems. This restriction ensures that employees only have access to the information and resources they need for their specific roles.Encryption protects data by converting it to an unreadable format that can only be recovered with a specific key or password. Patching is the process of applying updates to software to fix security vulnerabilities and improve functionality. An allow list is a security measure that allows access only to a predefined set of entities. These options do not describe the security principle of limiting user access to the minimum necessary to perform job functions."
+    },
+    {
+      "pregunta": "Which of the following options refers to ensuring that systems are set up in accordance with security policies and standards?",
+      "opciones": [
+        "Patching",
+        "Monitoring",
+        "Configuration enforcement",
+        "Encryption"
+      ],
+      "respuesta": 2,
+      "explicacion": "Configuration enforcement is the practice of ensuring that systems are set up and maintained according to predefined security policies and standards. This practice involves applying the necessary configurations to hardware, software, and network components to protect them from vulnerabilities and unauthorized access.For example, an organization may have a security policy that requires all workstations to have anti-virus software installed and configured with automatic updates. Configuration enforcement ensures that each workstation complies with this policy, reducing the risk of malware infection across the network.Patching applies updates to software or systems, but does not include the broader scope of ensuring compliance with security policies. Monitoring continuously observes systems for unusual activity or security breaches, which is different from enforcing configuration settings. Encryption is the process of converting data into a secure format to prevent unauthorized access, which is a specific security control rather than a method of ensuring overall system configuration compliance. These options do not directly address the practice of enforcing security configurations."
+    },
+    {
+      "pregunta": "Which of the following options is a technology that allows multiple operating systems to run on a single physical server's hardware?",
+      "opciones": [
+        "Virtualization",
+        "Containerization",
+        "Orchestration",
+        "Clustering"
+      ],
+      "respuesta": 0,
+      "explicacion": "Virtualization is a technology that allows multiple operating systems, called virtual machines (VMs), to run simultaneously on the hardware of a single physical server. Virtualization is achieved through a hypervisor, which acts as a platform for running the VMs and manages the distribution of hardware resources among them.For example, an organization can use virtualization to run Windows Server, Linux, and another instance of Windows Server on the same physical server. Each operating system runs in its own VM and is isolated from the others, allowing for efficient resource utilization and simplified management.Containerization packages an application and its dependencies into a container that can run on any computing environment. Orchestration automates the deployment, scaling, and management of containerized applications. Clustering connects multiple servers to work together as a single system for greater availability and scalability. While these terms refer to the management of computing resources, they do not specifically describe the technology that allows multiple operating systems to run on the hardware of a single physical server."
+    },
+    {
+      "pregunta": "Which of the following options is a type of computing where the infrastructure is provisioned and managed using machine-readable definition files, rather than physical hardware configuration or interactive configuration tools?",
+      "opciones": [
+        "IaC",
+        "PaaS",
+        "SaaS",
+        "DaaS"
+      ],
+      "respuesta": 0,
+      "explicacion": "IaC (Infrastructure as Code) is a type of computing in which infrastructure is provisioned and managed using machine-readable definition files rather than physical hardware configuration or interactive configuration tools. This approach enables developers and operations teams to automatically manage, monitor, and provision resources through code rather than manually.For example, an organization can use IaC tools such as Terraform or AWS CloudFormation to define and deploy an entire cloud environment, including server instances, networks, and storage, with a set of configuration files. These files can be version controlled, enabling consistent and repeatable setups across environments.The other options are incorrect. PaaS (Platform as a Service) provides a platform that allows customers to develop, run, and manage applications without the complexity of building and maintaining infrastructure. SaaS (Software as a Service) is a software delivery model in which applications are hosted by a third party and made available to customers over the internet. DaaS (Desktop as a Service) delivers virtual desktops to users, typically from the cloud. These options do not describe the practice of managing infrastructure through machine-readable definition files.\nComparison of responsibilities of users and vendors for the distinct service modelsThe figure shows the different deployment models in terms of the division of responsibilities as a gradient from user-managed (left) to vendor-managed (right). We observe a clear transition from on-premises, where the user manages all layers, to Software as a Service (SaaS), where the vendor manages most components. It highlights the division of responsibilities in Infrastructure as a Service (IaaS) and Platform as a Service (PaaS), showing a gradient from user-managed (left) to vendor-managed (right) responsibilities."
+    },
+    {
+      "pregunta": "Which of the following options is a characteristic of a system that ensures a certain level of operational performance will be maintained during or after a fault within the system?",
+      "opciones": [
+        "Elasticity",
+        "Resilience",
+        "Redundancy",
+        "Fault tolerance"
+      ],
+      "respuesta": 3,
+      "explicacion": "Fault tolerance is a characteristic of a system that ensures that it will continue to operate at a specified level of performance in the event of a fault or failure within the system. This effect is achieved through the use of redundant components or systems that can take over if the primary ones fail.For example, a data center may use fault tolerant servers with multiple power supplies. If one power supply fails, the other can immediately take over without interrupting the server's operation, ensuring that the services hosted on the server remain available.Elasticity is the ability of a system to scale resources up or down as needed. Resilience is the ability of a system to recover quickly from difficulties, but it does not necessarily mean that the system will maintain operational performance during the failure. Redundancy means that additional components or systems are available, but it does not guarantee that they will automatically take over during a failure. Fault tolerance explicitly guarantees continued operation during a failure."
+    },
+    {
+      "pregunta": "Which of the following options is a type of system that is designed to manage, monitor, and control industrial processes and infrastructure?",
+      "opciones": [
+        "IoT",
+        "SCADA",
+        "RTOS",
+        "PLC"
+      ],
+      "respuesta": 1,
+      "explicacion": "SCADA (Supervisory Control and Data Acquisition) systems are types of systems designed to manage, monitor, and control industrial processes and infrastructure. These systems are used in a variety of industries, including manufacturing, energy, water treatment, and transportation, to ensure the efficient and safe operation of industrial processes.For example, a SCADA system can be used to monitor and control the chemical blending process at a water treatment plant. The system can collect sensor data, monitor the process in real time, and automatically adjust valves and mixers to maintain the correct chemical levels.IoT (Internet of Things) refers to the network of physical devices connected to the internet and exchanging data. RTOS (Real-Time Operating System) is an operating system intended to process data with minimal delay. It's used in systems where timing is critical (like embedded systems or robotics), but it's not a system for managing industrial infrastructure on its own. PLC (Programmable Logic Controller) is a type of industrial digital computer designed to control manufacturing processes, not the full system itself. These options do not describe the overall systems used to manage, monitor, and control industrial processes and infrastructure."
+    },
+    {
+      "pregunta": "Which of the following options is a consideration that involves the ability to maintain a certain level of service in the face of faults and challenges to normal operation?",
+      "opciones": [
+        "Portability",
+        "Availability",
+        "Modularity",
+        "Interoperability"
+      ],
+      "respuesta": 1,
+      "explicacion": "Availability is a cybersecurity consideration that involves the ability to maintain a certain level of service despite disruptions or challenges to normal operations. It is a key component of the CIA triad (confidentiality, integrity, and availability) that is fundamental to security practices (see NIST Special Publication 800-53, \"Security and Privacy Controls for Federal Information Systems and Organizations\").For example, a financial services organization might implement redundant systems and regular backups to ensure that its online banking platform remains available to customers in the event of a hardware failure or cyber attack.Portability refers to the ease with which software can be moved from one environment to another. Modularity is a design principle that involves building systems with interchangeable components. Interoperability is the ability of different systems to work together. While these concepts are essential to system design and architecture, they do not specifically address the ability to maintain service levels during operational challenges."
+    },
+    {
+      "pregunta": "Which of the following options refers to a server used to manage devices by connecting into a separate network segment?",
+      "opciones": [
+        "Proxy server",
+        "Jump server",
+        "NAC",
+        "Gateway"
+      ],
+      "respuesta": 1,
+      "explicacion": "A jump server, also known as a jump host, is a server used to manage devices within a separate network segment, typically providing a controlled means of access between two different security zones. This server provides a bridge for administrators to connect to servers, network devices, or other systems in another security zone.For example, an organization might use a jump server as a secure and monitored entry point for administrators to access servers in a secure data center. The jump server would be the only system with direct access to the internal network and data center, reducing the risk of unauthorized access.Proxy servers act as intermediaries for client requests seeking resources from other servers, not specifically to manage devices. NAC (Network Access Control) is a security solution that enforces policies on devices attempting to access network resources, rather than acting as a server to connect to separate network segments. A gateway is a network node that connects two networks and can also refer to hardware or software that acts as a passageway for data between networks, but is not specifically used to manage devices as described."
+    },
+    {
+      "pregunta": "Which of the following options is a network device that distributes network traffic across multiple servers to improve the performance and reliability of a service?",
+      "opciones": [
+        "Intrusion detection system",
+        "Intrusion prevention system",
+        "Load balancer",
+        "Virtual private network"
+      ],
+      "respuesta": 2,
+      "explicacion": "A load balancer is a network device that distributes network traffic across multiple servers to improve the performance and reliability of a service. It ensures that no single server has too much demand, which can help prevent servers from becoming overloaded and potentially failing (see Cisco's \"What is a Load Balancer?\").For example, a high-traffic website might use a load balancer to distribute incoming requests evenly across a pool of webservers. If one server becomes too busy or fails, the load balancer can redirect traffic to the other servers, minimizing the impact on users.An intrusion detection system (IDS) is a device or software application that monitors network traffic for suspicious activity and issues alerts when such activity is detected. An intrusion prevention system (IPS) is similar to an IDS, but can also take action to prevent or mitigate detected threats. A virtual private network (VPN) extends a private network across a public network, allowing users to send and receive data as if their computing devices were directly connected to the private network. These options do not describe a device that distributes network traffic to improve service performance and reliability."
+    },
+    {
+      "pregunta": "Which of the following options is a security protocol that provides secure communications over a computer network, and is widely used for internet security?",
+      "opciones": [
+        "IPSec",
+        "TLS",
+        "SSL",
+        "SSH"
+      ],
+      "respuesta": 1,
+      "explicacion": "TLS (Transport Layer Security) is a security protocol that provides secure communications over a computer network and is widely used for internet security. TLS encrypts data sent over the internet to ensure that eavesdroppers and hackers cannot read it, providing confidentiality and integrity of data in transit.For example, when you visit a website with \"https://\" in the URL, your browser uses TLS to encrypt the communication between your browser and the webserver, ensuring that any sensitive information, such as credit card numbers or login credentials, is transmitted securely.IPSec is a suite of protocols for securing internet protocol (IP) communications by authenticating and encrypting each IP packet in a data stream. SSL (Secure Sockets Layer) is the predecessor to TLS and is now considered obsolete and less secure. SSH (Secure Shell) is a protocol for operating network services securely over an unsecured network, commonly used for logging into systems and executing commands remotely. While these options are related to network security, they are not as widely used as TLS for general internet security."
+    },
+    {
+      "pregunta": "Which of the following options describes an event where a security system fails to identify actual malicious activity, allowing it to go undetected?",
+      "opciones": [
+        "False positive",
+        "True positive",
+        "False negative",
+        "True negative"
+      ],
+      "respuesta": 2,
+      "explicacion": "A false negative occurs when a security system fails to detect malicious activity, allowing it to go undetected. This situation poses a significant security risk because attacks or malware could be active on a system or network without triggering any alerts or protective measures.For example, if an antivirus program fails to detect a new type of malware because its signatures are not up to date, the malware could infect the system, resulting in data theft or damage without the user's knowledge.True positive is incorrect because it refers to correctly identifying malicious activity, which is the opposite of a false negative. False positive refers to incorrectly identifying benign activity as malicious, resulting in unnecessary alerts for non-threatening actions. True negative correctly identifies non-malicious activity as safe, which is not related to the failure to detect threats as described in the question."
+    },
+    {
+      "pregunta": "Which of the following options is a data classification level that indicates the highest degree of sensitivity and is often applied to data that is paramount to an organization's mission or operations?",
+      "opciones": [
+        "Sensitive",
+        "Private",
+        "Critical",
+        "Restricted"
+      ],
+      "respuesta": 2,
+      "explicacion": "The critical data classification level indicates the highest level of sensitivity and is often applied to data that is essential to an organization's mission or operations. Critical data requires the most stringent protection measures because of the significant risk to the organization if it is compromised or lost.For example, a military organization might classify deployment plans or advanced technology specifications as critical. Unauthorized access to this information could jeopardize national security and the organization's strategic objectives.These remaining options do not specifically indicate critical importance to an organization's mission or operations. Sensitive data is a general term that can refer to any data that must be protected because of its confidential nature. However, it does not necessarily indicate the highest level of sensitivity. Private data is typically associated with personal information that is not intended for public disclosure. Restricted data is a classification that may indicate a high level of sensitivity, but is not specifically defined as the highest level of sensitivity for an organization's mission-critical data."
+    },
+    {
+      "pregunta": "Which of the following options is a process that involves ensuring that the necessary resources are in place to handle the current and future workload efficiently?",
+      "opciones": [
+        "Capacity planning",
+        "Business continuity planning",
+        "Testing",
+        "Replication"
+      ],
+      "respuesta": 0,
+      "explicacion": "Capacity planning is the process of ensuring that the necessary resources are available to efficiently handle current and future workloads. It is a strategic activity in which the organization forecasts future demand for services and plans the resources required to meet that demand, thereby preventing service outages and performance degradation.For example, an e-commerce organization might use capacity planning to ensure that its website infrastructure can handle a significant increase in traffic during a holiday sale. This process might involve scaling up server resources, optimizing database performance, and ensuring sufficient network bandwidth to handle the expected surge in customer activity.These remaining options do not specifically describe the process of managing resources to meet workload demands. Business continuity planning is the process of developing strategies to continue business operations in the event of a disruption. Testing is the practice of evaluating the functionality, security, and performance of systems or applications. Replication is the process of copying data from one location to another to ensure data availability and redundancy."
+    },
+    {
+      "pregunta": "Which of the following devices provides immediate emergency power to connected equipment without interruption when the primary power source fails?",
+      "opciones": [
+        "Generators",
+        "UPS",
+        "Inverters",
+        "Redundant power"
+      ],
+      "respuesta": 1,
+      "explicacion": "UPS (Uninterruptible Power Supply) is a device that provides emergency power to a load when the primary power source fails. It is designed to provide instantaneous or near-instantaneous protection from power interruptions by providing energy stored in batteries or a flywheel. The UPS provides a safe, orderly shutdown of computers and connected equipment or provides sufficient time to switch to generator power.Data center power redundancy with diverse utility entrances, redundant power feeds, UPS buffering, and fuel‑diverse backup generatorsFor example, in a data center, each power feed is stabilized and buffered by battery-backed uninterruptible power supply (UPS) systems, which act as a safety net to ensure an uninterrupted power supply during brief transitions or outages.Generators are used as a backup power source, but they do not provide immediate power during an outage, there is a delay before they start providing power. Inverters convert DC power to AC power, but are not designed to provide backup power during an outage. Redundant power refers to having multiple sources of power for reliability, but does not specifically describe a device that provides backup power that takes during a power outage."
+    },
+    {
+      "pregunta": "Which of the following options is a backup strategy that involves storing backup data at a different location from where the original data is located?",
+      "opciones": [
+        "Onsite",
+        "Offsite",
+        "Frequency",
+        "Encryption"
+      ],
+      "respuesta": 1,
+      "explicacion": "An offsite backup strategy involves storing backup copies of data in a different location other than where the original data resides. This approach is critical for disaster recovery because it ensures that a copy of the data remains safe in the event of a natural disaster, fire, theft, or other catastrophic event that could destroy the original data and onsite backups. With offsite backups, businesses can recover their critical data and resume operations more quickly after a disaster.For example, an organization can store its daily backups in a secure data center in a different city or even country than its headquarters. That way, if there is a flood that damages the organization’s office and its servers, the offsite backups are unaffected and the organization can use them to recover lost data and maintain business continuity.Onsite backup means storing data in the same location as the original data, which does not protect against local disasters. Frequency refers to how often backups are performed, not where they are stored. Encryption is a method of securing data by converting it to an unreadable format, but does not relate to the different location of backup data."
+    },
+    {
+      "pregunta": "Which of the following options is a process to establish a secure state for IT systems by reducing potential attack vectors?",
+      "opciones": [
+        "Encryption",
+        "Hardening",
+        "Tokenization",
+        "Obfuscation"
+      ],
+      "respuesta": 1,
+      "explicacion": "Hardening allows securing a system by reducing its surface area of vulnerability, which includes removing unnecessary services, applying the principle of least privilege to system components and users, and applying patches and updates.For example, a hardened server is a system in which unnecessary services and protocols are disabled, default passwords are changed, and only essential ports are left open. This reduces the number of potential attack vectors.Encryption, while a security measure, is used to protect data by converting it to an unreadable format, not specifically to create a secure state for IT systems by reducing attack vectors. Tokenization replaces sensitive data with non-sensitive substitutes known as tokens and is primarily used to protect data at rest and in transit, not to reduce attack vectors. Obfuscation is making something unclear or difficult to understand, often used in code to prevent reverse engineering. However, it does not inherently reduce the number of attack vectors on a system."
+    },
+    {
+      "pregunta": "Which of the following options is a tool used to manage and enforce security policies on mobile devices?",
+      "opciones": [
+        "ACL",
+        "MDM",
+        "WAF",
+        "IDS"
+      ],
+      "respuesta": 1,
+      "explicacion": "MDM (Mobile Device Management) is a tool used to manage and enforce security policies on mobile devices within an organization. MDM enables remote management of mobile devices, such as smartphones and tablets, to ensure that they comply with organizational security policies (see the CompTIA Security+ Guide to Network Security Fundamentals, Chapter 10).For example, an organization can use MDM to remotely wipe a lost or stolen device, enforce the use of strong passwords, and control which applications can be installed.ACL (Access Control List) is a set of rules that controls network traffic and limits access to network resources, but it is not specifically used to manage mobile devices. WAF (Web Application Firewall) is used to protect web applications by filtering and monitoring HTTP traffic between a web application and the internet. IDS (Intrusion Detection System) is designed to detect and warn of potential intrusions into a network or system. These options do not specifically address the management and enforcement of security policies on mobile devices."
+    },
+    {
+      "pregunta": "Which of the following is a security measure that provides stronger encryption for data sent over a wireless network?",
+      "opciones": [
+        "WEP",
+        "WPA3",
+        "WPS",
+        "WPA"
+      ],
+      "respuesta": 1,
+      "explicacion": "WPA3 (Wi-Fi Protected Access 3) is the latest security certification program developed by the Wi-Fi Alliance to ensure that data sent over a wireless network is encrypted and provides robust protection against unauthorized access.For example, in an organizational environment, implementing WPA3 ensures that all wireless communications are encrypted using advanced cryptographic techniques. When employees connect their devices to organizational Wi-Fi, WPA3 protects their data with advanced encryption, ensuring that sensitive information such as e-mail and confidential documents remain safe from potential eavesdroppers or hackers.As for the other options, WEP (Wired Equivalent Privacy) is an outdated and insecure protocol that uses weak encryption methods, making it vulnerable to attack. WPS (Wi-Fi Protected Setup) is not an encryption method itself, but a feature that makes it easier to set up secure wireless networks, however, it has known security flaws that can be exploited. WPA (Wi-Fi Protected Access) provides stronger security than WEP, but is still less secure than WPA3, and uses TKIP (Temporal Key Integrity Protocol), which has known vulnerabilities that have been addressed in WPA2 and WPA3."
+    },
+    {
+      "pregunta": "Which of the following is the process of formally verifying that security controls are in place and effective?",
+      "opciones": [
+        "Validation",
+        "Accreditation",
+        "Certification",
+        "Verification"
+      ],
+      "respuesta": 2,
+      "explicacion": "Certification is the process of formally verifying that security controls are in place and effective. It involves a comprehensive evaluation of the technical and non-technical security features of an information system in support of the accreditation process to ensure that the required security policies and controls have been properly implemented and are operating as intended. This process often involves rigorous testing and examination of security procedures and mechanisms to validate their effectiveness against a set of defined criteria or standards.For example, a healthcare organization might undergo a certification process for its new data management system to ensure that it meets certain security standards before it can be approved for operation. This might include penetration testing, code reviews, and conformance testing against national or international security standards. The certification process provides documented assurance that the system has effectively implemented the required security controls.Validation is incorrect because it generally refers to the process of verifying that a system meets the specifications and requirements defined during the software development process. Accreditation is the official management decision by a senior agency official to authorize the operation of an information system based on the certification process. Verification, while similar to certification, is more concerned with ensuring that the system operates according to its design and requirements, rather than focusing specifically on the effectiveness of security controls."
+    },
+    {
+      "pregunta": "Which of the following is the process of removing sensitive data from a storage device to prevent data leakage upon disposal?",
+      "opciones": [
+        "Encryption",
+        "Sanitizing",
+        "Compression",
+        "Deduplication"
+      ],
+      "respuesta": 1,
+      "explicacion": "Sanitizing is the process of removing sensitive data from a storage device to ensure that it cannot be recovered or reconstructed, which is crucial when disposing of or repurposing storage devices. This process protects against unauthorized access to sensitive information after the device leaves the control of the original owner.For example, an organization may use software tools to overwrite all areas of a hard drive multiple times with random data before disposing of it. This ensures that any previously stored sensitive information, such as customer details or proprietary data, cannot be recovered by malicious actors.Encryption, while it secures data by making it unreadable without the correct key, does not remove the data from the device. Compression reduces the size of data to save space but does not eliminate the original data. Deduplication removes duplicate copies of data but also does not ensure the original sensitive data is unrecoverable. These methods do not adequately prevent data leakage upon disposal of a storage device, making sanitizing the correct answer."
+    },
+    {
+      "pregunta": "Which of the following is a type of application security testing that analyzes code at rest before the program is executed?",
+      "opciones": [
+        "Static analysis",
+        "Dynamic analysis",
+        "Fuzz testing",
+        "Code review"
+      ],
+      "respuesta": 0,
+      "explicacion": "Static analysis, also known as static code analysis, is a type of application security testing that examines the source code of an application at rest, without running the program. It is used to identify potential security vulnerabilities, such as buffer overflows or SQL injection flaws, before the application is run.For example, a developer might use a static analysis tool to scan the code of a new application for vulnerabilities during the development phase, allowing the developer to fix problems before deployment.Dynamic analysis, on the other hand, tests and evaluates a program by executing data in real time. Fuzz testing is a type of dynamic analysis in which large amounts of random data, or \"fuzz,\" are fed into a program to test for crashes or unexpected behavior. Code review is a manual examination of source code by developers or security professionals to identify errors or vulnerabilities, but it is not an automated analysis method like static analysis."
+    },
+    {
+      "pregunta": "Which of the following is a simulated cyber attack against a computer system to test for exploitable vulnerabilities?",
+      "opciones": [
+        "Threat modeling",
+        "Penetration testing",
+        "Compliance review",
+        "Security audit"
+      ],
+      "respuesta": 1,
+      "explicacion": "Penetration testing, often referred to as pentesting, is a simulated cyber attack against a computer system conducted to evaluate the security of the system and identify exploitable vulnerabilities.For example, a cybersecurity team may conduct a penetration test against its organizational network, attempting to exploit potential security weaknesses as an attacker in order to identify and mitigate vulnerabilities before they can be maliciously exploited.Threat modeling is a proactive process of analyzing the security of an application or system by identifying potential threats and vulnerabilities, but does not involve active attack simulation. A compliance review verifies that a system meets specific regulatory standards and requirements, which is not the same as vulnerability testing. A security audit is a comprehensive assessment of the security of an organization's information systems, typically involving a systematic review of security measures and policies, but not necessarily including a simulated cyber-attack."
+    },
+    {
+      "pregunta": "Which of the following options is a unique identifier assigned to a documented vulnerability?",
+      "opciones": [
+        "CVSS",
+        "CVE",
+        "CCE",
+        "CWE"
+      ],
+      "respuesta": 1,
+      "explicacion": "CVE (Common Vulnerabilities and Exposures) is a unique identifier assigned to a documented vulnerability in software or hardware. Each CVE ID corresponds to a specific vulnerability and provides a standardized reference for that vulnerability, making it easier to share information between different security tools and services.For example, CVE-2021-34527 is a critical remote code execution and local privilege escalation vulnerability known as \"PrintNightmare\". Security professionals and system administrators can use this CVE ID to quickly find detailed information about the vulnerability, including patches and workarounds, in various security advisories and tools.CVSS (Common Vulnerability Scoring System) is a framework for rating the severity of security vulnerabilities, but does not provide unique identifiers. CCE (Common Configuration Enumeration) is a list of system security configuration issues, not individual vulnerabilities. CWE (Common Weakness Enumeration) is a category system for software weaknesses and flaws that is broader than the specific identification provided by CVE."
+    },
+    {
+      "pregunta": "Which of the following options is a suite of specifications that support automated configuration, vulnerability and patch checking, and security measurement?",
+      "opciones": [
+        "SCAP",
+        "STIX",
+        "TAXII",
+        "OVAL"
+      ],
+      "respuesta": 0,
+      "explicacion": "SCAP (Security Content Automation Protocol) is a set of specifications that supports automated configuration, vulnerability and patch auditing, and security measurement. Organizations can use SCAP to automate the process of monitoring the security of their systems to ensure that they comply with security policies and that vulnerabilities are identified and patched in a timely manner.For example, an IT department can use SCAP-compliant tools to scan its networked devices to verify compliance with the latest security configurations and identify missing patches for known vulnerabilities.STIX (Structured Threat Information eXpression) is a language and serialization format for sharing cyber threat information. TAXII (Trusted Automated eXchange of Indicator Information) is an application protocol for exchanging cyber threat information. OVAL (Open Vulnerability and Assessment Language) is a language for determining the presence of software vulnerabilities and configuration issues on computer systems, but is only one part of the broader SCAP suite."
+    },
+    {
+      "pregunta": "Which of the following options is a technology used to monitor and prevent sensitive data from leaving an organization?",
+      "opciones": [
+        "IDS",
+        "IPS",
+        "DLP",
+        "WAF"
+      ],
+      "respuesta": 2,
+      "explicacion": "DLP (Data Loss Prevention) is a technology used to monitor, detect, and prevent sensitive data from leaving an organization. DLP systems can be set up to identify and block the transfer of critical information outside the organizational network, such as credit card numbers, social security numbers, or proprietary organizational data.\nEnterprise DLP architecture with centralized policies enforced on network, endpoint, and storage layersThe figure illustrates the typical architecture of a Data Loss Prevention (DLP) solution to protect organizational data. The architecture has multiple layers but here is how it works:Traffic to and from the Internet is routed through a network DLP device that inspects data in transit and enforces security policies.The network DLP can automatically block or modify transfers that violate policy, such as attempts to send sensitive information outside the organization.If an employee tries to send an email containing a credit card number to an external recipient, the DLP system can block the message or redact the sensitive data.Endpoint DLP agents run on user workstations to monitor data in use, such as files being accessed, copied, or shared.Storage DLP agents operate in the data center to scan and protect data at rest, including files and databases.A central DLP server defines and distributes policies to all DLP enforcement points.The server also collects security events and forwards alerts to the incident response console for further investigation.This architecture ensures a very complete and consistent policy enforcement for data in transit, in use, and at rest. In practice, organizations may deploy only part of this model due to cost and implementation complexity.IDS (Intrusion Detection System) is designed to detect unauthorized access or attacks on a network, but does not specifically prevent data exfiltration. IPS (Intrusion Prevention System) can prevent attacks by blocking malicious traffic, but its primary focus is not data loss prevention. WAF (Web Application Firewall) protects web applications by filtering and monitoring HTTP traffic, which is different from monitoring and preventing sensitive data from leaving an organization."
+    },
+    {
+      "pregunta": "Which of the following options is a security concept that restricts access to the network based on user identity or device compliance with defined security policies?",
+      "opciones": [
+        "ACL",
+        "NAC",
+        "MAC",
+        "DAC"
+      ],
+      "respuesta": 1,
+      "explicacion": "NAC (Network Access Control) is a security concept that restricts access to the network based on user identity or device compliance with defined security policies. NAC systems evaluate a device or user's credentials and the current state of the device before allowing access to the network. This may include checking for up-to-date anti-virus software, required software patches, or specific device configurations. If the device or user does not meet the organization's security policy requirements, access can be denied, restricted, or placed in a network quarantine until compliance is achieved.\nIllustration of the setup of a NAC architectureThis figure illustrates the setup of a NAC architecture and how NAC deployment enforces policies. In this setup, traffic first enters the network through the firewall and router before being evaluated by the NAC server. The NAC server enforces security policies by checking both user authorization and the device’s posture, such as whether it has the latest patches or antivirus software installed. Endpoints—including devices belonging to employees, contractors, and visitors—must meet these requirements to gain access to network resources like application, database, and web servers in the data center. Devices that do not meet policy requirements are restricted.For example, a university may implement NAC to ensure that all students and faculty devices connecting to campus Wi-Fi have the latest antivirus updates and operating system patches. When a student tries to connect their laptop to the Wi-Fi network, the NAC system checks the device's compliance status. If the laptop is missing critical updates, the NAC system can redirect the student to a web page with instructions on how to update their device before gaining full network access.ACL (Access Control List) is a list of permissions attached to an object that specifies which users or system processes can access that object and what operations they can perform. MAC (Mandatory Access Control) is a security model in which access rights are regulated by a central authority based on multiple levels of security. DAC (Discretionary Access Control) is a type of access control where the owner of the object has the discretion to determine which users can access the object. These options do not inherently involve checking user identity or device compliance with security policies to grant network access."
+    },
+    {
+      "pregunta": "Which of the following options is a security tool that monitors the integrity of files and detects changes?",
+      "opciones": [
+        "FIM",
+        "DLP",
+        "EDR",
+        "UTM"
+      ],
+      "respuesta": 0,
+      "explicacion": "FIM (File Integrity Monitoring) is a security tool that monitors the integrity of files and detects changes by comparing the current file state to a known good baseline. FIM can alert administrators to unauthorized file changes that may indicate a security breach.For example, a FIM tool might detect that malware has modified or replaced a system file, triggering an alert for further investigation.DLP (Data Loss Prevention) is a technology that prevents sensitive data from being leaked or exposed outside the organizational network. EDR (Endpoint Detection and Response) is a solution that monitors and responds to threats on endpoints, such as workstations and servers. UTM (Unified Threat Management) is an appliance that combines multiple security functions, including firewall, anti-virus, and intrusion prevention, into a single platform. While these options are important for security, they do not specifically monitor file integrity."
+    },
+    {
+      "pregunta": "Which of the following can serve as a method for verifying user identity and a system for reporting unauthorized access attempts?",
+      "opciones": [
+        "Smart card",
+        "Push notifications",
+        "Certification Service",
+        "HMAC-based one-time password"
+      ],
+      "respuesta": 1,
+      "explicacion": "Push notifications can be used as part of a multi-factor authentication process to verify a user's identity and also alert system administrators to unauthorized access attempts.For example, a banking application could use push notifications to send a one-time password (OTP) to a user's registered mobile device during logon. This mechanism verifies the user's identity by confirming that they have access to the device. If an unauthorized user attempts to access the account, the legitimate user receives a push notification about the login attempt, alerting them to the potential security breach.The other options do not fully meet the requirements. A smart card can verify a user's identity, but it does not inherently provide a system for reporting unauthorized access. Certification services are used to issue digital certificates, not to verify users or report unauthorized access. An HMAC-based one-time password is a type of OTP algorithm, and while it can verify a user's identity, it does not provide a system for reporting unauthorized access."
+    },
+    {
+      "pregunta": "What type of authentication factor is voice pattern recognition?",
+      "opciones": [
+        "Something you know",
+        "Something you have",
+        "Something you are",
+        "Somewhere you are"
+      ],
+      "respuesta": 2,
+      "explicacion": "Voice pattern recognition is a type of biometric authentication that uses the unique characteristics of a person's voice to verify their identity. This method falls under the category of something you are, which refers to authentication methods that rely on inherent, unchangeable physical or behavioral characteristics of the individual, such as fingerprints, facial recognition, or voice patterns.For example, a secure facility might use voice pattern recognition as part of its access control system. When an employee speaks into the system, it analyzes the voice pattern and compares it to a stored profile associated with the employee's identity. If the patterns match, the system grants access. This method ensures that only authorized individuals can enter certain areas of the facility, increasing security by leveraging a unique characteristic that is difficult to replicate or steal.Something you know is incorrect because it refers to knowledge-based factors such as passwords or PINs. Something you have refers to ownership factors, such as a security token or smartphone app. Somewhere you are refers to location-based factors that use the user's geographic location for authentication."
+    },
+    {
+      "pregunta": "An organization that has successfully migrated all of its infrastructure to the cloud decides to automate resource provisioning to improve which of the following?",
+      "opciones": [
+        "Customize resource provisioning",
+        "Operational efficiency and time savings",
+        "Scalability and standardization of operations",
+        "Avoid a single point of failure in operations"
+      ],
+      "respuesta": 1,
+      "explicacion": "Operational efficiency and time savings are improved when an organization automates resource provisioning in the cloud. Automation enables rapid provisioning of resources without manual intervention, reducing the time it takes to provision and configure resources.For example, an organization can use the infrastructure as a code tool to automatically provision new server instances on demand in minutes, significantly speeding up the process compared to manual provisioning.Customization of resource provisioning is not the primary goal of automation, although it can be a byproduct. Scalability and standardization of operations are also benefits of automation, but they are not the focus of this question. Avoiding a single point of failure in operations is related to high availability and fault tolerance, not directly to resource provisioning automation."
+    },
+    {
+      "pregunta": "Which of the following is a key feature of automation guardrails?",
+      "opciones": [
+        "Scale safely",
+        "Continuous integration and testing",
+        "Reduce operational costs",
+        "Integration with third-party APIs"
+      ],
+      "respuesta": 0,
+      "explicacion": "Scale safely is a key feature of automation guardrails. Automation guardrails are designed to ensure that as systems grow and change, they do so within the boundaries of established policies and best practices, thereby maintaining security and compliance.For example, an organization can use guardrails to automatically enforce security group rules in a cloud environment, preventing developers from inadvertently exposing resources to the public internet as they scale their applications.Continuous integration and testing is a software development practice that involves regularly merging code changes into a central repository and automatically running tests, is not a guardrail per se. Reducing operational costs is a potential benefit of automation, but not a guardrail characteristic. Integration with third-party APIs refers to the ability of systems to connect and interact with external services, which is also not a guardrail characteristic. These remaining options, while important aspects of IT operations, are not specifically related to the concept of automation guardrails."
+    },
+    {
+      "pregunta": "In the incident response process, what step immediately follows the detection of a security incident?",
+      "opciones": [
+        "Recovery",
+        "Eradication",
+        "Containment",
+        "Lessons learned"
+      ],
+      "respuesta": 2,
+      "explicacion": "Containment is the step in the incident response process that immediately follows the detection of a security incident. Once an incident is identified, the next priority is to contain it to prevent further damage or propagation.For example, if an organization detects a ransomware infection on multiple workstations, the incident response team would immediately work to contain the outbreak. This could include disconnecting the infected machines from the network to prevent the ransomware from spreading to shared drives or other network-connected devices. By quickly implementing containment measures, the team minimizes the impact of the incident and prevents further damage while they work to eradicate the threat and recover affected systems.Incident response lifecycle with feedback loopsThe figure illustrates the different phases of the incident response lifecycle (left to right).Recovery is the process of returning systems to normal operation after an incident, which occurs after containment and remediation. Eradication is the next phase after containment and is focused on removing the malicious activity and its artifacts from the affected systems. Lessons learned is the final phase in which the incident is reviewed and improvements to the incident response plan are made based on the lessons learned. This occurs after the incident is fully resolved."
+    },
+    {
+      "pregunta": "Which of the following options is the phase in the digital forensics process where evidence is collected in a manner that preserves its integrity for legal examination?",
+      "opciones": [
+        "Legal hold",
+        "Chain of custody",
+        "Acquisition",
+        "E-discovery"
+      ],
+      "respuesta": 2,
+      "explicacion": "Acquisition is the phase of the digital forensics process where evidence is collected in a way that preserves its integrity for legal review. This involves creating an exact bit-for-bit copy of the digital evidence from devices such as computers, smartphones, or storage media to ensure that the original data remains unaltered. The process must be performed using methods that prevent any alteration of the evidence, and is often performed using write-blocking devices to ensure that the data cannot be altered during the acquisition process.For example, in an organizational espionage case, a digital forensics team is sent to collect data from an employee's laptop that is suspected of being used to steal organization secrets. The team uses specialized software to create a forensic image of the laptop's hard drive. This image is an exact copy of the drive, including all files, folders, and even deleted data, ensuring that investigators can analyze the evidence without altering the original data. This careful collection process is critical to preserving the integrity of evidence that may be used in court.Legal hold is incorrect because it refers to the process of preserving all forms of relevant information when litigation is reasonably anticipated. It’s a policy/action, not the evidence collection phase. Chain of custody documents the sequence of custody, control, transfer, analysis, and disposition of physical and electronic evidence to ensure its integrity, but is not the evidence collection phase itself. E-discovery involves the identification, collection, and production of electronically stored information in response to a request for production in litigation or an investigation, which is broader and not specific to the initial collection phase."
+    },
+    {
+      "pregunta": "An incident response team is investigating a possible breach in a healthcare organization of an internal organizational network. Which of the following log data would be most effective in identifying unauthorized external access attempts?",
+      "opciones": [
+        "Application logs",
+        "Endpoint logs",
+        "Firewall logs",
+        "OS logs"
+      ],
+      "respuesta": 2,
+      "explicacion": "Firewall logs would be the most effective way to identify unauthorized external access attempts to an internal organizational network. Firewall logs record traffic entering and leaving the network, including denied access attempts, which can indicate potential breaches or unauthorized access attempts from outside the network.For example, a firewall log might show repeated attempts from an external IP address to connect to a server on a port that is not publicly accessible, indicating a possible unauthorized access attempt.Application logs record events related to specific software applications and would not necessarily indicate network-level access attempts. Endpoint logs capture information about events on individual devices and may not provide a comprehensive view of network-level access attempts. OS logs record security events on a specific operating system, but are also limited to that system and may not capture network-wide access attempts."
+    },
+    {
+      "pregunta": "A system administrator notices abnormal CPU usage on a server. To determine which application is causing the spike, he should check:",
+      "opciones": [
+        "IPS/IDS logs",
+        "Network logs",
+        "Firewall logs",
+        "Application logs"
+      ],
+      "respuesta": 3,
+      "explicacion": "When a system administrator notices abnormal CPU usage on a server, checking the application logs is the most direct way to determine which application might be causing the spike in resource usage. Application logs contain detailed records of application activity, errors, and system messages. They can provide insight into the behavior of each application, including any processes that may be consuming excessive CPU resources. By analyzing these logs, the administrator can pinpoint the problematic application and take appropriate action, such as terminating the process, updating the application, or reconfiguring settings to optimize performance.For example, if a web server suddenly experiences a spike in CPU usage, the administrator can review the application logs for the web server software. These logs might reveal that a particular web application is stuck in a loop or generating a large number of errors, resulting in increased CPU usage. Identifying the problem allows the administrator to address the root cause, whether that means fixing a bug in the application code or adjusting its configuration.IPS/IDS logs, which record potential security incidents detected by intrusion prevention or intrusion detection systems, typically do not provide information about application resource usage. Network logs capture data about network traffic and events that would not directly indicate CPU usage by specific applications. Firewall logs monitor and record network traffic passing through the firewall, including allowed and denied connections, and are not designed to report on server resource usage."
+    },
+    {
+      "pregunta": "An organization wants to create a policy that will significantly improve employees' knowledge of its processes. Which policy best aligns with this objective?",
+      "opciones": [
+        "Asset management policy",
+        "Segregation of duties policy",
+        "Acceptable use policy",
+        "Job rotation policy"
+      ],
+      "respuesta": 3,
+      "explicacion": "A job rotation policy involves periodically moving employees to different positions or departments within an organization to gain a broader understanding of business operations, processes, and challenges. This policy best aligns with the goal of increasing all employees' knowledge of the organization's operations. By experiencing different roles, employees can develop a more comprehensive view of how their work fits into the overall goals of the organization, leading to improved collaboration, innovation, and efficiency.For example, in a manufacturing organization, an employee who works in procurement might be rotated into the production planning department. This rotation allows the employee to understand the challenges of production planning, the importance of timely material procurement, and how the activities of both departments are interdependent. Such insights can lead to better communication and process improvements when the employee returns to his or her original role or continues to rotate through other departments.The other options are not as well suited for this purpose. An asset management policy focuses on the management of organization assets, not the overall business process. The segregation of duties policy is about dividing tasks among multiple employees to prevent fraud and errors. An acceptable use policy outlines the acceptable use of technology or digital devices within an organization, which does not necessarily provide a broad understanding of the organization's overall operations."
+    },
+    {
+      "pregunta": "What type of metric is being defined in an assessment of critical operations which determines that essential systems must be restored within 4 hours of any disruption?",
+      "opciones": [
+        "RTO",
+        "RPO",
+        "MTTR",
+        "MTBF"
+      ],
+      "respuesta": 0,
+      "explicacion": "RTO (Recovery Time Objective) is a critical metric in disaster recovery planning that defines how long it takes to return a business process or system to an operational state following a disruption.\nMeaning of key metrics used in business impact analysis with respect to timeThe figure illustrates key concepts in disaster recovery and business continuity planning, specifically focusing on the timeline and objectives related to recovering from a disruptive event such as data loss or a disaster. The timeline is depicted as a horizontal bar, with various milestones and intervals marked to show the progression from normal operations through disruption and into recovery.At the start of the timeline, a backup or restoration point is indicated, which represents the last point in time where data was safely stored. When an event or disaster occurs, this triggers a period of downtime and potential data loss. The figure then highlights several critical recovery objectives. In the context of this question, the only metrics that we should focus on is the RPO (Recovery Point Objective) and RTO (Recovery Time Objective). As shown in the figure, the recovery point objective (RPO) is how much data the organization can afford to lose, measured by the time since the last backup. The recovery time objective (RTO) is how quickly systems need to be restored after the disaster. For example, for the financial organization key systems must be up and running within 4 hours of a disruption, which is their RTO.MTTR (Mean Time to Repair) refers to the average time it takes to repair a failed system or component, but does not specify the timeframe within which a system should be up and running after an outage. MTBF (Mean Time Between Failures) is a reliability measure that defines the average time between system failures and focuses on expected performance rather than disaster recovery. While related to system availability and reliability, these terms do not describe the target time for recovery from an outage as RTO does."
+    },
+    {
+      "pregunta": "What is the purpose of including RTO in a business impact analysis document?",
+      "opciones": [
+        "Determine the time required to recovery",
+        "Determine the potential financial loss",
+        "Determine the acceptable downtime",
+        "Prioritize risk and allocate resources"
+      ],
+      "respuesta": 2,
+      "explicacion": "The recovery time objective (RTO) is a critical metric included in a business impact analysis (BIA) document that specifies the maximum acceptable length of time that a business process can be down after a disaster or disruption before the lack of business function severely impacts the organization. RTO is essential for planning disaster recovery strategies because it helps organizations prioritize the recovery of systems and operations based on the acceptable downtime for each process.For example, an online retailer conducting a BIA might determine that its e-commerce platform has an RTO of 2 hours. This means that the organization has determined that any downtime beyond 2 hours would result in unacceptable financial loss, loss of customer confidence, and potentially other cascading effects on the business. Therefore, the organization would prioritize resources and recovery strategies to ensure that the e-commerce platform could be restored and operational within this 2-hour window following an outage.Determining recovery time is a related concept, but it is more about the actual recovery process than determining acceptable downtime. Determining potential financial loss is part of the overall BIA, but not the specific purpose of the RTO. Prioritizing risks and allocating resources is a broader BIA and risk management objective, while the RTO focuses on downtime objectives for specific business processes."
+    },
+    {
+      "pregunta": "Which of the following is a document that outlines the mutual understanding and intentions of two or more parties, but is not legally binding?",
+      "opciones": [
+        "SLA",
+        "BPA",
+        "MOU",
+        "NDA"
+      ],
+      "respuesta": 2,
+      "explicacion": "MOU (Memorandum Of Understanding) is a document that outlines the mutual understanding, goals, and plans between two or more parties. It serves as an agreement on the intended course of action rather than a legal obligation. MOUs are often used to define the roles and responsibilities of each party in a collaborative project or partnership without the enforceable obligations typically found in a contract. They are particularly useful for establishing formal partnerships and collaborations where the details of the partnership may require further negotiation or are subject to change.For example, a cybersecurity organization and a software development organization might sign an MOU to collaborate on the development of a new security software tool. The MOU would outline the roles each party will play in the development process, the resources they will contribute, and their goals for the project. It might specify that the cybersecurity organization will provide threat analysis expertise, and the software organization will handle the programming. However, because the MOU is not legally binding, it does not legally obligate either party to fulfill these roles, but serves as a formal agreement of intent to work together toward a common goal.SLA (Service Level Agreement) is incorrect because it is a contract between a service provider and a customer that defines the level of service expected from the service provider. BPA (Business Process Automation) is not a document but a process of using technology to automate complex business processes. NDA (Non-Disclosure Agreement) is a legally binding contract that ensures that parties do not share confidential information. Therefore, MOU is the correct option as it best fits the description of a document that outlines mutual understanding and intentions without being legally binding."
+    },
+    {
+      "pregunta": "Which of the following options refers to the thorough and careful investigation of a potential supplier before a contract is signed to ensure that they meet the necessary requirements and standards?",
+      "opciones": [
+        "Supply chain analysis",
+        "Due diligence",
+        "Conflict of interest",
+        "Independent evaluations"
+      ],
+      "respuesta": 1,
+      "explicacion": "Due diligence refers to the thorough and careful investigation of a potential supplier before a contract is signed to ensure that it meets the necessary requirements and standards. This process often includes financial, legal, and operational assessments.For example, an organization might conduct due diligence on a software vendor by reviewing its financial stability, security practices, and customer references to ensure that it can reliably provide the required services.Supply chain analysis examines the entire supply chain to identify risks and inefficiencies, but does not focus solely on evaluating a potential supplier. Conflict of interest refers to a situation where an individual or organization has competing interests or loyalties and does not apply to supplier evaluation. Independent assessments are assessments conducted by third parties, but do not specifically refer to the pre-contract investigation process that is due diligence."
+    },
+    {
+      "pregunta": "Which of the following options is the entity in an European organization responsible for deciding the purpose and means of processing personal data?",
+      "opciones": [
+        "Data subject",
+        "Data controller",
+        "Data processor",
+        "Data owner"
+      ],
+      "respuesta": 1,
+      "explicacion": "In the context of European data protection laws, such as the GDPR (General Data Protection Regulation), the data controller is the entity responsible for deciding the purposes and means of processing personal data. This includes making decisions about what data is collected, how it is used, and for what purposes. The data controller has primary responsibility for ensuring that the processing of personal data complies with relevant data protection laws, including protecting the rights of data subjects.For example, an European online retailer decides to collect customer data for personalized marketing. In this scenario, the retailer is a data controller because it determines the purposes (personalized marketing) and means (data collection through online forms) of processing its customers' personal data. The organization must ensure that the data collection complies with the GDPR, including obtaining consent from customers, informing them of how their data will be used, and ensuring that the data is processed securely.Data subject is incorrect, as this term refers to the individual whose personal data is being processed. Data processor is an entity that processes personal data on behalf of and under the direction of the data controller. Data owner is not a specific term used in European data protection law; it is more of a general term that can refer to the entity that owns the data, but it does not specifically refer to the responsibility for determining the purposes and means of processing personal data as defined in the GDPR."
+    },
+    {
+      "pregunta": "Which of the following options is the process of maintaining an organized list of data assets within an organization?",
+      "opciones": [
+        "Data inventory",
+        "Data classification",
+        "Data mapping",
+        "Data analysis"
+      ],
+      "respuesta": 0,
+      "explicacion": "Data inventory is the process of maintaining an organized list of data assets within an organization. This inventory typically includes details such as the type of data, its location, its format, and the owner responsible for it.For example, an organization might have a data inventory that lists all of its databases, the types of information they contain (e.g., customer data, financial records), and the departments or individuals who manage them.Data classification is the process of categorizing data based on its sensitivity and the impact to the organization if it were disclosed, altered, or destroyed. Data mapping is the process of understanding and documenting the flow of data within an organization. Data analysis is the process of examining, cleansing, transforming, and modeling data to discover useful information, draw conclusions, and support decision making. While these options relate to data management, they do not specifically refer to the process of maintaining an organized list of data assets.¨"
+    },
+    {
+      "pregunta": "The chief operations officer (COO) is concerned that employees are using personal e-mail accounts instead of official organizational e-mails for customer communications, which could result in the exfiltration of sensitive business data and personally identifiable information. Which of the following would be the best solution to prevent information from leaving the organizational network?",
+      "opciones": [
+        "HIPS",
+        "DLP",
+        "HIDS",
+        "EDR"
+      ],
+      "respuesta": 1,
+      "explicacion": "DLP solutions detect and prevent potential data breach attempts by monitoring, detecting, and blocking sensitive data in use, in transit, and at rest.Enterprise DLP architecture with centralized policies enforced on network, endpoint, and storage layersThe figure illustrates how an organization architectured a DLP solution with centralized policies on network, endpoint, and storage layers. As shown in the figure, traffic to and from the Internet is routed through a network DLP device, which inspects data in transit and can automatically block transfers that violate policy. For example, if an employee attempts to send customer information to a personal e-mail account, the DLP solution would automatically block the transmission and alert the security team. Within the organization, endpoint DLP agents run on workstations to monitor data in use on user devices, while storage DLP agents operate in the data center to scan and protect data at rest. A central DLP server defines and distributes policies to all enforcement points, collects events, and forwards alerts to the incident response console for further action. This architecture represents an ideal setup because it ensures that the same DLP policies are consistently applied to data in transit, in use, and at rest. In practice, however, organizations may implement only part of this model due to the complexity and cost of a full deployment.HIDS (Host-based Intrusion Detection System) is designed to monitor a host for suspicious activity by analyzing events that occur within that host. HIPS (Host-based Intrusion Prevention System) also monitors and analyzes the internals of a computer system, but has the capability to prevent as well. However, neither HIPS nor HIDS is specifically designed to prevent data exfiltration. EDR (Endpoint Detection and Response) is a solution that focuses on detecting, investigating, and mitigating suspicious activity on hosts and endpoints, but does not specifically target data loss prevention."
+    },
+    {
+      "pregunta": "An European organization is implementing a GDPR compliance strategy for its cloud storage. The cloud storage would contain personally identifiable information (PII), financial records, and customer health records (for insurance purposes). The organization wants different handling protocols depending on the type of information stored. What should the organization do to achieve this?",
+      "opciones": [
+        "Classify the records",
+        "Anonymize the data",
+        "Assign a data custodian",
+        "Perform a vulnerability assessment"
+      ],
+      "respuesta": 0,
+      "explicacion": "To achieve different handling protocols depending on the type of information stored, the European organization must first classify the records based on their sensitivity, type, and the legal requirements for their handling. Classification involves categorizing data into different levels of sensitivity, and applying appropriate handling protocols for each category. This process is critical to GDPR compliance because it ensures that personally identifiable information (PII), financial records, and customer health records are identified and protected according to their classification, with specific measures tailored to the sensitivity and requirements of each type of data.For example, the organization might classify customer health records as \"Highly Confidential\" due to their sensitive nature and the legal requirements for protection under GDPR. Financial records could be classified as \"Confidential\" and other PII as \"Restricted.\" Each classification level would have defined handling protocols, such as encryption requirements, access controls, and storage location restrictions, to ensure GDPR compliance and protect the data according to its sensitivity.Anonymizing data could strip it of valuable elements, and while useful as a protection strategy, it is not a classification method. Assigning a data custodian is also insufficient, as it is more about assigning responsibility than segregating data based on its type. Performing a vulnerability assessment, on the other hand, is a different process aimed at identifying potential system vulnerabilities rather than classifying data."
+    },
+    {
+      "pregunta": "Which of the following is not an indicator of a phishing attempt?",
+      "opciones": [
+        "Email headers",
+        "Email emojis",
+        "Domain sender",
+        "Subject urgency"
+      ],
+      "respuesta": 1,
+      "explicacion": "The use of emojis in an e-mail is not typically considered an indicator of a phishing attempt. While it's possible for phishing e-mails to include emojis as a tactic to appear friendly or informal, the presence of emojis alone does not indicate a phishing attempt.On the other hand, e-mail headers can contain information that helps identify a phishing attempt, such as a mismatch between the displayed sender address and the actual source in the header. The domain sender is important because phishing e-mails often come from domains that mimic legitimate domains but have subtle differences. Subject urgency is a common tactic used by phishers to create a sense of urgency and pressure the recipient to act quickly without verifying the e-mail's authenticity. These are all potential phishing indicators that should be investigated carefully."
+    },
+    {
+      "pregunta": "Which of the following is considered risky user behavior?",
+      "opciones": [
+        "Regular logins",
+        "Password resets",
+        "Multiple failed logins",
+        "Updating software"
+      ],
+      "respuesta": 2,
+      "explicacion": "Multiple failed login attempts can indicate risky user behavior because it may indicate that an unauthorized person is attempting to gain access to a system or account by guessing the password. This behavior can be a red flag for potential security threats such as brute force attacks, where attackers try numerous username and password combinations to break into an account. Monitoring and responding to multiple failed login attempts is critical to maintaining system security and protecting sensitive information.For example, a bank's online system may detect ten failed login attempts to a customer's online banking account within a short period of time. This pattern triggers an alert, and the bank temporarily locks the account and notifies the customer. This precautionary measure helps prevent unauthorized access to the account and protects the customer's financial information and assets.Regular logins are part of normal user behavior and typically do not indicate risk. Password resets may be a security measure taken by users who suspect their accounts may have been compromised or who have forgotten their passwords, and are not inherently risky. Updating software is considered a good security practice because it ensures that systems are patched with the latest security updates and are less vulnerable to exploitation. These options are generally encouraged behaviors that help maintain security."
+    },
+    {
+      "pregunta": "Which of the following is a phishing technique in which attackers create a fake website that looks like a legitimate website?",
+      "opciones": [
+        "Spoofing",
+        "Spear phishing",
+        "Salting",
+        "Smishing"
+      ],
+      "respuesta": 0,
+      "explicacion": "Spoofing, in the context of phishing techniques, is the creation of a fake website that closely mimics or looks exactly like a legitimate website. The purpose of such a site is to trick users into believing they are visiting a real site where they can enter personal information, login credentials, or financial data that is then stolen by attackers. This technique exploits users' trust in the appearance and perceived security of legitimate websites to carry out fraudulent activities.For example, an attacker might create a website that looks identical to a popular online banking site. The URL of the fake site could also be deceptively similar to the real one, such as using \"bankofamer1ca.com\" instead of \"bankofamerica.com\". Unsuspecting users who visit this spoofed site may enter their username and password, thinking they are logging into their online banking account. The attacker can then capture this information and gain unauthorized access to the victims' real bank accounts.Spear phishing is incorrect because it refers to a targeted phishing attack against specific individuals or organizations, not specifically the creation of fake websites. Salting is a password storage security measure that adds random data (a salt) to a password before hashing it, and has nothing to do with phishing techniques. Smishing is the sending of phishing messages via SMS (text messaging), not the creation of spoofed websites."
+    },
+    {
+      "pregunta": "Which of the following is a system that can detect anomalous behavior by analyzing trends and patterns in network traffic?",
+      "opciones": [
+        "HIDS",
+        "UTM",
+        "HIPS",
+        "NIDS"
+      ],
+      "respuesta": 3,
+      "explicacion": "NIDS (Network Intrusion Detection System) is designed to monitor and analyze network traffic for any signs of unauthorized access or anomalous behavior. It operates by examining the traffic that flows across a network, looking for patterns or trends that may indicate a security threat.For example, a NIDS might detect an unusually high volume of traffic to a particular server, which could indicate a distributed denial of service (DDoS) attack.HIDS (Host Intrusion Detection System) focuses on monitoring and analyzing the internals of a computing system rather than network traffic. UTM (Unified Threat Management) is a comprehensive solution that combines multiple security features into a single platform but does not specialize in analyzing network traffic patterns for anomalies. HIPS (Host Intrusion Prevention System) is similar to HIDS but is more proactive in preventing intrusions rather than just detecting them. These options, while related to cybersecurity, do not specifically match the capability of analyzing trends and patterns in network traffic to detect anomalous behavior."
+    }
+  ]
+}
