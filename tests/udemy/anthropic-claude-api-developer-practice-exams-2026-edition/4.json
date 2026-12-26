@@ -1,0 +1,997 @@
+{
+  "titulo": "Anthropic Claude API Developer Practice Exams 2026 Edition — Test 4",
+  "procedencia": "Udemy — Anthropic Claude API Developer Practice Exams 2026 Edition",
+  "descripcion": "Batería de práctica 4 para la preparación de Anthropic Claude API Developer.",
+  "preguntas": [
+    {
+      "pregunta": "Field inside the tool configuration object that describes expected functional parameters using JSON Schema.",
+      "opciones": [
+        "The parameters object",
+        "The definition object",
+        "The schema object",
+        "The input_schema object"
+      ],
+      "respuesta": 3,
+      "explicacion": "The input_schema object defines the JSON structure for tool parameters."
+    },
+    {
+      "pregunta": "Does the Anthropic Messages API offer a built-in parameter to automatically compress or summarize long conversation histories?",
+      "opciones": [
+        "No, client must manage history.",
+        "Yes, automatically for long conversations.",
+        "Yes, via the compress parameter.",
+        "Yes, via the summarize parameter."
+      ],
+      "respuesta": 0,
+      "explicacion": "The API operates in a stateless manner; context management and historical truncation must be orchestrated entirely by local application logic."
+    },
+    {
+      "pregunta": "Field within a stream event chunk that contains the actual text delta payload string.",
+      "opciones": [
+        "The value property.",
+        "The data property.",
+        "The text property.",
+        "The content property."
+      ],
+      "respuesta": 2,
+      "explicacion": "Within a content delta event, the new character string is accessed directly via the delta.text property layout."
+    },
+    {
+      "pregunta": "How do you pass a PDF to Claude if direct document blocks are unavailable?",
+      "opciones": [
+        "Convert pages to separate images.",
+        "Compress the PDF into a zip file.",
+        "Use a URL link to the PDF.",
+        "Encode the PDF as base64 text."
+      ],
+      "respuesta": 0,
+      "explicacion": "Splitting document pages into individual JPEG or PNG blocks allows multimodal ingestion."
+    },
+    {
+      "pregunta": "How does the cache handle expiration when an entry is repeatedly read?",
+      "opciones": [
+        "Expires after first read.",
+        "Timer is unaffected.",
+        "Timer doubles.",
+        "Resets the 5-minute timer."
+      ],
+      "respuesta": 3,
+      "explicacion": "Each successful read extends the cache entry's viability by another 5 minutes."
+    },
+    {
+      "pregunta": "What is the maximum number of image blocks allowed in a single message payload?",
+      "opciones": [
+        "Ten images.",
+        "Twenty images.",
+        "One hundred images.",
+        "Fifty images."
+      ],
+      "respuesta": 1,
+      "explicacion": "The Messages API enforces a strict maximum limit of 20 distinct image blocks per individual call."
+    },
+    {
+      "pregunta": "How can a developer monitor their remaining rate limit capacities programmatically in real-time?",
+      "opciones": [
+        "Parse the response body.",
+        "Use the rate_limit endpoint.",
+        "Check the API dashboard.",
+        "Inspect HTTP response headers."
+      ],
+      "respuesta": 3,
+      "explicacion": "Every successful transaction returns specific anthropic-ratelimit headers indicating remaining requests and tokens for that minute window."
+    },
+    {
+      "pregunta": "Status string indicating a submitted asynchronous message batch job is currently being processed by the backend.",
+      "opciones": [
+        "failed",
+        "pending",
+        "processing",
+        "completed"
+      ],
+      "respuesta": 2,
+      "explicacion": "The 'processing' status correctly indicates the batch job is actively being executed by the platform."
+    },
+    {
+      "pregunta": "Name the three primary integer fields inside the response usage block.",
+      "opciones": [
+        "prompt_tokens, completion_tokens, total_tokens.",
+        "in_tokens, out_tokens, cache_hit_tokens.",
+        "request_tokens, response_tokens, cached_tokens.",
+        "input_tokens, output_tokens, cache_read_tokens."
+      ],
+      "respuesta": 3,
+      "explicacion": "These properties break down exactly how processing volume was computed for billing metrics."
+    },
+    {
+      "pregunta": "What status code is returned if the request payload contains malformed JSON?",
+      "opciones": [
+        "HTTP 429 Too Many Requests.",
+        "HTTP 500 Internal Server Error.",
+        "HTTP 400 Bad Request.",
+        "HTTP 422 Unprocessable Entity."
+      ],
+      "respuesta": 2,
+      "explicacion": "Malformed JSON triggers an HTTP 400 Bad Request response."
+    },
+    {
+      "pregunta": "Does the multimodal endpoint support animated GIF files natively?",
+      "opciones": [
+        "No, static frames only.",
+        "No, GIFs are rejected entirely.",
+        "Yes, but only as video.",
+        "Yes, full animation."
+      ],
+      "respuesta": 0,
+      "explicacion": "The vision engine only processes the first frame of a GIF, discarding animation data."
+    },
+    {
+      "pregunta": "Can you declare system instructions directly inside an individual message object within the messages array?",
+      "opciones": [
+        "Only for the first message.",
+        "Yes, it is allowed.",
+        "Only if using a beta header.",
+        "No, it violates schema."
+      ],
+      "respuesta": 3,
+      "explicacion": "System instructions must be in the top-level system parameter, not inside individual message objects."
+    },
+    {
+      "pregunta": "Primary design purpose of prefilling an assistant message at the end of a prompt payload.",
+      "opciones": [
+        "Enables streaming",
+        "Improves model accuracy",
+        "Guides opening response behavior",
+        "Reduces token usage"
+      ],
+      "respuesta": 2,
+      "explicacion": "Prefilling guides the model's opening response behavior for precise control over formatting."
+    },
+    {
+      "pregunta": "Since logit bias is unsupported, how can you discourage specific words?",
+      "opciones": [
+        "Use system prompt rules.",
+        "Use a custom tokenizer.",
+        "Set frequency penalty.",
+        "Adjust temperature settings."
+      ],
+      "respuesta": 0,
+      "explicacion": "Behavioral guidelines must be engineered through explicit textual constraints in the system prompt."
+    },
+    {
+      "pregunta": "Existence of an isolated token minimum requirement to cache a single tool definition block within the tools array.",
+      "opciones": [
+        "Yes, 100 tokens minimum",
+        "Yes, 500 tokens minimum",
+        "No individual tool minimum",
+        "Yes, 1000 tokens minimum"
+      ],
+      "respuesta": 2,
+      "explicacion": "Tools are evaluated as part of the unified prompt prefix; no individual tool minimum exists."
+    },
+    {
+      "pregunta": "How does the Batch API deliver execution outputs once processing completes?",
+      "opciones": [
+        "Via a webhook callback.",
+        "Via a downloadable JSONL file.",
+        "Via email notification.",
+        "Via a streaming endpoint."
+      ],
+      "respuesta": 1,
+      "explicacion": "Batch API results are delivered as a downloadable JSONL file after processing finishes."
+    },
+    {
+      "pregunta": "Property under tool_choice that forces the model to use any one of the provided tools.",
+      "opciones": [
+        "The tool configuration.",
+        "The none configuration.",
+        "The any configuration.",
+        "The auto configuration."
+      ],
+      "respuesta": 2,
+      "explicacion": "Setting the type to any requires Claude to select and execute a tool without specifying a single option."
+    },
+    {
+      "pregunta": "What is the price multiplier for writing new data to the prompt cache?",
+      "opciones": [
+        "0.75 times base cost.",
+        "1.25 times base cost.",
+        "2.0 times base cost.",
+        "1.0 times base cost."
+      ],
+      "respuesta": 1,
+      "explicacion": "Writing new data to the prompt cache incurs a 25% premium over standard input token pricing."
+    },
+    {
+      "pregunta": "What structural restriction applies to the metadata payload configuration?",
+      "opciones": [
+        "It must have at least 5 keys.",
+        "It must include timestamps.",
+        "It must be an array.",
+        "It must be a flat object."
+      ],
+      "respuesta": 3,
+      "explicacion": "Nested JSON objects inside the metadata parameter violate the schema rules and are rejected."
+    },
+    {
+      "pregunta": "Which parameter overrides default environment variable lookups for client authentication?",
+      "opciones": [
+        "The secret_key argument.",
+        "The credentials argument.",
+        "The api_key argument.",
+        "The auth_token argument."
+      ],
+      "respuesta": 2,
+      "explicacion": "Passing the api_key argument explicitly to the client constructor bypasses the local system environment configuration."
+    },
+    {
+      "pregunta": "What role must immediately follow an assistant turn in the messages list?",
+      "opciones": [
+        "The system role.",
+        "The assistant role.",
+        "The tool role.",
+        "The user role."
+      ],
+      "respuesta": 3,
+      "explicacion": "Conversation validation requires strict back-and-forth alternation between user and assistant blocks."
+    },
+    {
+      "pregunta": "Which parameter sets a hard limit on the number of tokens generated in a single request?",
+      "opciones": [
+        "The temperature parameter.",
+        "The top_p parameter.",
+        "The max_tokens parameter.",
+        "The stop_sequences parameter."
+      ],
+      "respuesta": 2,
+      "explicacion": "The max_tokens parameter acts as an absolute boundary for output token count."
+    },
+    {
+      "pregunta": "Value contained in the stop_reason field when generation is terminated by a matching sequence string.",
+      "opciones": [
+        "tool_use",
+        "stop_sequence",
+        "max_tokens",
+        "end_turn"
+      ],
+      "respuesta": 1,
+      "explicacion": "The stop_reason is set to 'stop_sequence' when a user-defined termination string is matched."
+    },
+    {
+      "pregunta": "Can a single message object contain multiple distinct text blocks within its structure?",
+      "opciones": [
+        "Yes, using content arrays.",
+        "Only if using a beta feature.",
+        "No, only one text block is allowed.",
+        "Only for system messages."
+      ],
+      "respuesta": 0,
+      "explicacion": "Yes, by using a content array, a single message can include multiple text blocks."
+    },
+    {
+      "pregunta": "How does Claude know what parameters a specific tool accepts?",
+      "opciones": [
+        "Through hardcoded training data.",
+        "Via natural language descriptions.",
+        "Through JSON Schema definitions.",
+        "By analyzing previous tool calls."
+      ],
+      "respuesta": 2,
+      "explicacion": "The model reads structured JSON Schema definitions provided in the tool definition array to understand accepted parameters."
+    },
+    {
+      "pregunta": "Which HTTP status code indicates a revoked, invalid, or missing API key?",
+      "opciones": [
+        "HTTP 500 Internal Server Error.",
+        "HTTP 403 Forbidden.",
+        "HTTP 404 Not Found.",
+        "HTTP 401 Unauthorized."
+      ],
+      "respuesta": 3,
+      "explicacion": "HTTP 401 Unauthorized signals authentication failure due to an invalid or missing API key."
+    },
+    {
+      "pregunta": "How many times does the official Python SDK retry failed transient requests by default?",
+      "opciones": [
+        "Zero times.",
+        "One time.",
+        "Two times.",
+        "Three times."
+      ],
+      "respuesta": 2,
+      "explicacion": "The client library defaults to a maximum of 2 automatic retries for HTTP 5xx or connection drops."
+    },
+    {
+      "pregunta": "What happens if tool_choice is explicitly set to a type configuration of none?",
+      "opciones": [
+        "An error is thrown.",
+        "Claude selects a random tool.",
+        "Claude uses tools automatically.",
+        "Claude is prevented from using tools."
+      ],
+      "respuesta": 3,
+      "explicacion": "This configuration forces the model to respond only with standard text blocks, ignoring the tools array."
+    },
+    {
+      "pregunta": "Event type that carries the actual textual content during streaming.",
+      "opciones": [
+        "message_delta.",
+        "content_block_delta.",
+        "message_start.",
+        "content_block_start."
+      ],
+      "respuesta": 1,
+      "explicacion": "Text fragments arrive sequentially inside the delta object nested within this specific stream event."
+    },
+    {
+      "pregunta": "What is the maximum size permitted for a single Batch API input file?",
+      "opciones": [
+        "128 megabytes.",
+        "1 gigabyte.",
+        "256 megabytes.",
+        "512 megabytes."
+      ],
+      "respuesta": 2,
+      "explicacion": "Input files uploaded to the batch endpoint must remain under this hard storage cap to process."
+    },
+    {
+      "pregunta": "What error is triggered if the message array contains an object with a completely empty content string?",
+      "opciones": [
+        "A validation error.",
+        "An authentication error.",
+        "A server error.",
+        "A rate limit error."
+      ],
+      "respuesta": 0,
+      "explicacion": "The API returns a validation error because message content must be non-empty."
+    },
+    {
+      "pregunta": "Which message role must be used when sending external tool results back to the model?",
+      "opciones": [
+        "The assistant role.",
+        "The system role.",
+        "The tool role.",
+        "The user role."
+      ],
+      "respuesta": 3,
+      "explicacion": "Tool results must be sent under the user role to maintain the required conversation alternation."
+    },
+    {
+      "pregunta": "Which specific endpoint should be used to calculate prompt length cheaply?",
+      "opciones": [
+        "/v1/tokenize.",
+        "/v1/messages.",
+        "/v1/messages/count_tokens.",
+        "/v1/complete."
+      ],
+      "respuesta": 2,
+      "explicacion": "The /v1/messages/count_tokens endpoint returns token counts without full inference."
+    },
+    {
+      "pregunta": "What is the type string used to send function results back to the model?",
+      "opciones": [
+        "function_output.",
+        "text.",
+        "tool_use.",
+        "tool_result."
+      ],
+      "respuesta": 3,
+      "explicacion": "External function outputs are wrapped in an object typed as 'tool_result'."
+    },
+    {
+      "pregunta": "Model that currently provides the highest level of reasoning, multimodal accuracy, and domain expertise in the active lineup.",
+      "opciones": [
+        "Claude 3.5 Sonnet.",
+        "Claude 2.1.",
+        "Claude 3 Opus.",
+        "Claude 3 Haiku."
+      ],
+      "respuesta": 0,
+      "explicacion": "Claude 3.5 Sonnet represents Anthropic's pinnacle of logical reasoning, coding proficiency, and visual analysis across benchmarks."
+    },
+    {
+      "pregunta": "Can a system prompt be passed as an array of content blocks?",
+      "opciones": [
+        "Yes, but only image blocks.",
+        "No, only a string is allowed.",
+        "No, arrays are not supported.",
+        "Yes, it accepts text blocks."
+      ],
+      "respuesta": 3,
+      "explicacion": "The system parameter accepts either a raw string or an array of structural text components."
+    },
+    {
+      "pregunta": "Can multiple system prompts be defined in separate fields of a single request?",
+      "opciones": [
+        "Yes, up to two.",
+        "No, only one system parameter.",
+        "No, system prompts are not allowed.",
+        "Yes, unlimited."
+      ],
+      "respuesta": 1,
+      "explicacion": "A single request must combine all system rules into one system parameter block."
+    },
+    {
+      "pregunta": "Structural strategy recommended to insulate application workflows from user-driven prompt injection attacks.",
+      "opciones": [
+        "Encapsulate text in XML tags.",
+        "Use random delimiters.",
+        "Use base64 encoding.",
+        "Escape all user input."
+      ],
+      "respuesta": 0,
+      "explicacion": "Wrapping variable user inputs inside clear, distinct XML tags helps Claude distinguish between executable instructions and raw data."
+    },
+    {
+      "pregunta": "How tokens are counted for a prompt string that includes trailing or excessive whitespace characters.",
+      "opciones": [
+        "Trailing spaces are trimmed",
+        "Whitespace is ignored",
+        "Only non-whitespace counts",
+        "Spaces are counted as tokens"
+      ],
+      "respuesta": 3,
+      "explicacion": "Every character, including whitespace, is processed by the tokenizer and adds to the input token count."
+    },
+    {
+      "pregunta": "How the official Python SDK reports a standard API error or validation failure natively.",
+      "opciones": [
+        "Raises an AnthropicError subclass",
+        "Returns an error dictionary",
+        "Logs to console only",
+        "Silently ignores errors"
+      ],
+      "respuesta": 0,
+      "explicacion": "The SDK raises an AnthropicError subclass to wrap failed HTTP requests."
+    },
+    {
+      "pregunta": "Total maximum context window capacity of the Claude 3 Opus model.",
+      "opciones": [
+        "100,000 tokens",
+        "1,000,000 tokens",
+        "200,000 tokens",
+        "500,000 tokens"
+      ],
+      "respuesta": 2,
+      "explicacion": "Claude 3 Opus has a 200,000 token context window for processing large inputs."
+    },
+    {
+      "pregunta": "How does setting temperature to 0.0 impact the top_p sampling mechanism?",
+      "opciones": [
+        "It disables the model entirely.",
+        "It has no effect on top_p.",
+        "It amplifies top_p effects.",
+        "It overrides top_p filters."
+      ],
+      "respuesta": 3,
+      "explicacion": "A temperature of 0.0 forces deterministic token selection, overriding any top_p filtering."
+    },
+    {
+      "pregunta": "Should base64 image strings include the standard data URI scheme prefix?",
+      "opciones": [
+        "No, strip the prefix.",
+        "Yes, include the full prefix.",
+        "Only for JPEG images.",
+        "It is optional."
+      ],
+      "respuesta": 0,
+      "explicacion": "The API requires the raw base64 string without headers like data:image/png;base64."
+    },
+    {
+      "pregunta": "An HTTP 403 status code typically represents what?",
+      "opciones": [
+        "Rate limit exceeded.",
+        "Invalid API key.",
+        "Server internal error.",
+        "Permission or tier restrictions."
+      ],
+      "respuesta": 3,
+      "explicacion": "A 403 indicates the API key is valid but lacks authorization for that specific model or feature."
+    },
+    {
+      "pregunta": "What header is mandatory to access experimental features or specialized beta capabilities in the API?",
+      "opciones": [
+        "anthropic-version.",
+        "anthropic-beta.",
+        "Authorization.",
+        "Content-Type."
+      ],
+      "respuesta": 1,
+      "explicacion": "The anthropic-beta header is required to access experimental or beta features."
+    },
+    {
+      "pregunta": "Does Claude respect leading whitespace inside a pre-filled assistant block?",
+      "opciones": [
+        "Yes, spaces are preserved.",
+        "It depends on the model version.",
+        "Only tabs are preserved.",
+        "No, spaces are stripped."
+      ],
+      "respuesta": 0,
+      "explicacion": "Leading whitespace is preserved because the model appends its generation directly onto the end of the provided text."
+    },
+    {
+      "pregunta": "What is the maximum output token limit of the original Claude 3 Sonnet model?",
+      "opciones": [
+        "8,192 tokens.",
+        "16,384 tokens.",
+        "4,096 tokens.",
+        "2,048 tokens."
+      ],
+      "respuesta": 2,
+      "explicacion": "The original Claude 3 Sonnet model has a hard output maximum of 4,096 tokens per request."
+    },
+    {
+      "pregunta": "What file format must the input file follow for the Batch API?",
+      "opciones": [
+        "YAML format.",
+        "JSONL format.",
+        "CSV format.",
+        "XML format."
+      ],
+      "respuesta": 1,
+      "explicacion": "Individual request objects must be separated cleanly into distinct rows of valid JSON text lines."
+    },
+    {
+      "pregunta": "What is the generic model alias for the most recent Claude 3.5 Sonnet version?",
+      "opciones": [
+        "claude-3-5-sonnet-latest.",
+        "claude-sonnet-4-20250514.",
+        "claude-3-5-sonnet-20241022.",
+        "claude-3-5-sonnet-newest."
+      ],
+      "respuesta": 0,
+      "explicacion": "The alias 'claude-3-5-sonnet-latest' routes traffic to the most up-to-date version."
+    },
+    {
+      "pregunta": "How can a developer increase their concurrent request limits?",
+      "opciones": [
+        "Submit a support ticket.",
+        "Use multiple API keys.",
+        "Advance to a higher account tier.",
+        "Upgrade to a paid plan."
+      ],
+      "respuesta": 2,
+      "explicacion": "Accumulating deposit history automatically elevates the account tier level along with concurrent limits."
+    },
+    {
+      "pregunta": "What is the token cost overhead for creating a prompt cache entry compared to a base input token?",
+      "opciones": [
+        "10% discount.",
+        "50% premium cost.",
+        "No additional cost.",
+        "25% premium cost."
+      ],
+      "respuesta": 3,
+      "explicacion": "Creating a new prompt cache segment incurs a 25% premium over standard input tokens."
+    },
+    {
+      "pregunta": "HTTP status code returned when total request payload size exceeds the 100MB platform limit.",
+      "opciones": [
+        "HTTP 413 Payload Too Large",
+        "HTTP 429 Too Many Requests",
+        "HTTP 400 Bad Request",
+        "HTTP 500 Internal Server Error"
+      ],
+      "respuesta": 0,
+      "explicacion": "HTTP 413 Payload Too Large is returned for oversized request payloads."
+    },
+    {
+      "pregunta": "Where are the saved input tokens from a cache hit tracked in the response?",
+      "opciones": [
+        "output_tokens.",
+        "cache_read_tokens.",
+        "input_tokens.",
+        "cache_write_tokens."
+      ],
+      "respuesta": 1,
+      "explicacion": "This integer property inside the usage block tracks the exact token volume read from the cache layer."
+    },
+    {
+      "pregunta": "Parameter that restricts token selection to a specific set based on absolute numerical rank.",
+      "opciones": [
+        "The top_k parameter.",
+        "The temperature parameter.",
+        "The top_p parameter.",
+        "The frequency_penalty parameter."
+      ],
+      "respuesta": 0,
+      "explicacion": "Top_k truncates the candidate list by discarding all tokens outside the specified top integer positions, ignoring their raw probabilities."
+    },
+    {
+      "pregunta": "Who generates the unique ID string found in a tool_use content block?",
+      "opciones": [
+        "The tool itself.",
+        "The user.",
+        "The client application.",
+        "The Anthropic server."
+      ],
+      "respuesta": 3,
+      "explicacion": "The model determines that a tool is needed, but the server infrastructure assigns the tracking identifier."
+    },
+    {
+      "pregunta": "What is the standard percentage discount for processing via the Batch API?",
+      "opciones": [
+        "25% off standard rates.",
+        "50% off standard rates.",
+        "No discount.",
+        "75% off standard rates."
+      ],
+      "respuesta": 1,
+      "explicacion": "Non-urgent asynchronous batch jobs are heavily discounted at 50% off standard rates."
+    },
+    {
+      "pregunta": "When an external tool fails completely on your backend, how should you indicate this to Claude?",
+      "opciones": [
+        "Omit the tool_result block.",
+        "Return an empty response.",
+        "Set is_error to true.",
+        "Set is_error to false."
+      ],
+      "respuesta": 2,
+      "explicacion": "Setting is_error to true in the tool_result block informs Claude of the failure, allowing it to handle the error gracefully."
+    },
+    {
+      "pregunta": "Possibility of mixing different image formats like PNG and JPEG within the same multimodal API request.",
+      "opciones": [
+        "No, formats must match",
+        "Yes, but only PNG and JPEG",
+        "No, only one format per request",
+        "Yes, via distinct media_types"
+      ],
+      "respuesta": 3,
+      "explicacion": "Each image block specifies its own media_type, allowing multiple formats to be combined freely."
+    },
+    {
+      "pregunta": "Protocol event type that marks the delivery of an incremental text fragment during an active Server-Sent Events stream.",
+      "opciones": [
+        "message_start.",
+        "content_block_start.",
+        "content_block_delta.",
+        "message_delta."
+      ],
+      "respuesta": 2,
+      "explicacion": "While streaming responses, new text pieces are pushed sequentially inside structured content_block_delta stream events."
+    },
+    {
+      "pregunta": "How can a developer ensure Claude returns structured output matching a specific JSON schema?",
+      "opciones": [
+        "Omit tool_choice parameter.",
+        "Use a forced tool call.",
+        "Set temperature to 0.",
+        "Use a long system prompt."
+      ],
+      "respuesta": 1,
+      "explicacion": "Using a forced tool call with tool_choice set to a specific tool guarantees JSON output conforming to that schema."
+    },
+    {
+      "pregunta": "Default lifespan of an idle prompt cache entry.",
+      "opciones": [
+        "Thirty minutes.",
+        "Ten minutes.",
+        "Five minutes.",
+        "One minute."
+      ],
+      "respuesta": 2,
+      "explicacion": "Cache entries are automatically evicted from memory after 5 minutes of continuous inactivity."
+    },
+    {
+      "pregunta": "What string is populated in the stop_reason field when output hits max_tokens?",
+      "opciones": [
+        "stop_sequence.",
+        "max_tokens.",
+        "tool_use.",
+        "end_turn."
+      ],
+      "respuesta": 1,
+      "explicacion": "This specific keyword signals that text generation ceased explicitly due to the length restriction."
+    },
+    {
+      "pregunta": "Possibility of applying prompt caching exclusively to a long, complex system prompt without caching user messages.",
+      "opciones": [
+        "Yes, but only with user messages",
+        "No, system prompts cannot be cached",
+        "No, caching applies to entire prompt",
+        "Yes, by placing the breakpoint there"
+      ],
+      "respuesta": 3,
+      "explicacion": "Developers can isolate system rules by placing the cache_control breakpoint on system prompt text blocks."
+    },
+    {
+      "pregunta": "What specific string token denotes a cache read hit inside the response usage metadata?",
+      "opciones": [
+        "cache_creation_tokens.",
+        "input_tokens.",
+        "cache_read_tokens.",
+        "output_tokens."
+      ],
+      "respuesta": 2,
+      "explicacion": "The cache_read_tokens field in usage metadata counts tokens from a successful cache hit."
+    },
+    {
+      "pregunta": "What is the root object type returned by a successful messages endpoint call?",
+      "opciones": [
+        "A string object.",
+        "A list object.",
+        "A dictionary object.",
+        "A message object."
+      ],
+      "respuesta": 3,
+      "explicacion": "The top-level response is a structured message container holding response arrays and metadata."
+    },
+    {
+      "pregunta": "If a stream is aborted early, are you billed for the ungenerated text?",
+      "opciones": [
+        "No, nothing is billed.",
+        "No, billing stops immediately.",
+        "Yes, full request is billed.",
+        "Yes, but only half."
+      ],
+      "respuesta": 1,
+      "explicacion": "You are only charged for output tokens actually processed before the stream is aborted."
+    },
+    {
+      "pregunta": "Metric determining default rate limit quotas and concurrent request allowances for an Anthropic developer account.",
+      "opciones": [
+        "Request frequency",
+        "Account tier status",
+        "Model version",
+        "API key type"
+      ],
+      "respuesta": 1,
+      "explicacion": "Limits are dictated by an account's assigned tier classification, which scales based on deposit history."
+    },
+    {
+      "pregunta": "What is the maximum number of tools that can be defined in a single request?",
+      "opciones": [
+        "Exactly 20 tools.",
+        "Exactly 5 tools.",
+        "Exactly 10 tools.",
+        "Bound only by context tokens."
+      ],
+      "respuesta": 3,
+      "explicacion": "There is no fixed low limit; tool definitions are bound primarily by the total available context window."
+    },
+    {
+      "pregunta": "What is the main operational purpose of the stop_sequences parameter?",
+      "opciones": [
+        "Filters input prompts.",
+        "Randomizes token selection.",
+        "Halts generation at text markers.",
+        "Increases output length."
+      ],
+      "respuesta": 2,
+      "explicacion": "The stop_sequences parameter tells the model to stop generating text when it encounters a specified string."
+    },
+    {
+      "pregunta": "What is the exact string name of the API version header?",
+      "opciones": [
+        "version.",
+        "anthropic-version.",
+        "x-api-version.",
+        "api-version."
+      ],
+      "respuesta": 1,
+      "explicacion": "The 'anthropic-version' header locks in application safety using an explicit date format like 2023-06-01."
+    },
+    {
+      "pregunta": "Is there a hard structural limit on the total number of content blocks in a message?",
+      "opciones": [
+        "Yes, a limit of 50 blocks.",
+        "Yes, a limit of 10 blocks.",
+        "Yes, a limit of 100 blocks.",
+        "Bound only by context tokens."
+      ],
+      "respuesta": 3,
+      "explicacion": "The array can scale up to hold hundreds of items, constrained by total payload and token limits."
+    },
+    {
+      "pregunta": "How does an application track the execution progress of an ongoing batch job?",
+      "opciones": [
+        "Re-submit the batch.",
+        "Check the system logs.",
+        "Retrieve the batch object status.",
+        "Wait for a webhook callback."
+      ],
+      "respuesta": 2,
+      "explicacion": "The client polls the batch retrieval endpoint using the specific batch ID string to verify status updates."
+    },
+    {
+      "pregunta": "How does Anthropic price input text that triggers a successful prompt cache read hit?",
+      "opciones": [
+        "25% premium.",
+        "Up to 90% discount.",
+        "No discount.",
+        "50% discount."
+      ],
+      "respuesta": 1,
+      "explicacion": "Text retrieved from a cache hit receives up to a 90% discount compared to standard input tokens."
+    },
+    {
+      "pregunta": "What happens if you place a prompt cache breakpoint after a rapidly changing user chat turn?",
+      "opciones": [
+        "It creates a new cache entry automatically.",
+        "It has no effect.",
+        "It improves cache hit rate.",
+        "It causes a cache miss."
+      ],
+      "respuesta": 3,
+      "explicacion": "Placing a breakpoint after dynamic data invalidates the cache when that text changes, causing a cache miss."
+    },
+    {
+      "pregunta": "What is the maximum output token limit per request for Claude 3.5 Haiku?",
+      "opciones": [
+        "2,048 tokens.",
+        "8,192 tokens.",
+        "4,096 tokens.",
+        "16,384 tokens."
+      ],
+      "respuesta": 2,
+      "explicacion": "Claude 3.5 Haiku caps single-turn generations at a maximum of 4,096 output tokens."
+    },
+    {
+      "pregunta": "What primary physical dimension determines image token costs?",
+      "opciones": [
+        "Aspect ratio.",
+        "Bounding box pixel dimensions.",
+        "Color depth.",
+        "File size in megabytes."
+      ],
+      "respuesta": 1,
+      "explicacion": "Resolution is scaled into standard 200x200 pixel anchor blocks to calculate the total token cost."
+    },
+    {
+      "pregunta": "What format must images use when submitted to the multimodal endpoint?",
+      "opciones": [
+        "URL reference only.",
+        "Raw binary file.",
+        "JSON object with path.",
+        "Base64 encoded string data."
+      ],
+      "respuesta": 3,
+      "explicacion": "Images must be base64-encoded and paired with a valid media type for the multimodal endpoint."
+    },
+    {
+      "pregunta": "What is the type string of a block containing tool execution arguments?",
+      "opciones": [
+        "tool_result.",
+        "text.",
+        "tool_use.",
+        "function_call."
+      ],
+      "respuesta": 2,
+      "explicacion": "When Claude invokes a function, it emits a content block with type 'tool_use'."
+    },
+    {
+      "pregunta": "What occurs if an application submits a tool configuration array containing malformed or invalid JSON schemas?",
+      "opciones": [
+        "Returns an HTTP 400 error.",
+        "Silently drops the tool.",
+        "Ignores the malformed tool.",
+        "Returns an HTTP 500 error."
+      ],
+      "respuesta": 0,
+      "explicacion": "The endpoint evaluates schema structures immediately; malformed tool definitions break API rules and cause a BadRequest validation failure."
+    },
+    {
+      "pregunta": "What is the default API behavior when tool_choice is omitted from a request?",
+      "opciones": [
+        "Throws an error.",
+        "Defaults to no tools.",
+        "Defaults to auto behavior.",
+        "Defaults to any tool."
+      ],
+      "respuesta": 2,
+      "explicacion": "When tool_choice is omitted, the model defaults to auto mode, deciding whether to use tools or respond with text."
+    },
+    {
+      "pregunta": "Can a developer target a custom proxy or dedicated endpoint URL when initializing the official SDK client?",
+      "opciones": [
+        "No, the SDK only uses the default endpoint.",
+        "Yes, using the base_url parameter.",
+        "No, custom endpoints are not supported.",
+        "Yes, using the proxy_url parameter."
+      ],
+      "respuesta": 1,
+      "explicacion": "The client constructor accepts a custom base_url string argument, enabling easy redirection to internal gateways or proxy servers."
+    },
+    {
+      "pregunta": "What happens when a cache control breakpoint is placed on a moving timestamp string?",
+      "opciones": [
+        "Improved cache efficiency.",
+        "Faster response times.",
+        "No effect on caching.",
+        "Constant cache misses."
+      ],
+      "respuesta": 3,
+      "explicacion": "A changing value at the start of the prompt causes constant cache misses because cache matching is sequential."
+    },
+    {
+      "pregunta": "What specific beta flag is required to access the computer use capability?",
+      "opciones": [
+        "tools-2024-10-22.",
+        "computer-use-latest.",
+        "computer-use-2024-10-22.",
+        "computer-use-2024-09-15."
+      ],
+      "respuesta": 2,
+      "explicacion": "Accessing computer use requires the beta header 'computer-use-2024-10-22'."
+    },
+    {
+      "pregunta": "What happens to the remaining requests in a Message Batch if one request fails validation?",
+      "opciones": [
+        "The rest continue processing.",
+        "The batch is paused.",
+        "The entire batch is cancelled.",
+        "All requests are retried."
+      ],
+      "respuesta": 0,
+      "explicacion": "Individual failures in a batch do not cancel other requests; valid ones continue processing."
+    },
+    {
+      "pregunta": "What is the final event emitted by a text stream when generation finishes cleanly?",
+      "opciones": [
+        "message_complete.",
+        "stream_end.",
+        "message_stop.",
+        "done."
+      ],
+      "respuesta": 2,
+      "explicacion": "The message_stop event closes the Server-Sent Events transmission sequence cleanly."
+    },
+    {
+      "pregunta": "Which model is specifically optimized for high-volume, low-latency, and low-cost text automation?",
+      "opciones": [
+        "Claude 3 Opus.",
+        "Claude 3.5 Haiku.",
+        "Claude 3 Sonnet.",
+        "Claude 2.1."
+      ],
+      "respuesta": 1,
+      "explicacion": "Claude 3.5 Haiku is designed for ultra-fast, cost-effective text automation at scale."
+    },
+    {
+      "pregunta": "Which specific block type must be used within the content array to feed a visual asset to the Messages API?",
+      "opciones": [
+        "A system block object.",
+        "A text block object.",
+        "A tool_use block object.",
+        "An image block object."
+      ],
+      "respuesta": 3,
+      "explicacion": "Multimodal inputs require an image block object with the type parameter set to 'image'."
+    },
+    {
+      "pregunta": "Which exception class does the Python SDK raise for HTTP 429 status codes?",
+      "opciones": [
+        "TimeoutError.",
+        "RateLimitError.",
+        "AuthenticationError.",
+        "ServerError."
+      ],
+      "respuesta": 1,
+      "explicacion": "The SDK intercepts 429 status codes and wraps them into the RateLimitError exception class for clean handling."
+    },
+    {
+      "pregunta": "Will a cache hit trigger if whitespace changes at the very beginning of a prompt?",
+      "opciones": [
+        "It depends on the model version.",
+        "No, matching is character-exact.",
+        "Yes, whitespace is ignored.",
+        "Only if the change is a single space."
+      ],
+      "respuesta": 1,
+      "explicacion": "Prompt caching requires exact character matching, so any whitespace change breaks the prefix chain."
+    },
+    {
+      "pregunta": "Which API parameter allows a developer to attach a unique request identifier for internal billing logic?",
+      "opciones": [
+        "The user parameter.",
+        "The system parameter.",
+        "The stream parameter.",
+        "The metadata parameter."
+      ],
+      "respuesta": 3,
+      "explicacion": "The metadata parameter accepts custom key-value pairs for mapping costs to internal users or departments."
+    }
+  ]
+}

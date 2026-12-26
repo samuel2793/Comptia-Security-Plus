@@ -1,0 +1,997 @@
+{
+  "titulo": "Anthropic Claude API Developer Practice Exams 2026 Edition — Test 5",
+  "procedencia": "Udemy — Anthropic Claude API Developer Practice Exams 2026 Edition",
+  "descripcion": "Batería de práctica 5 para la preparación de Anthropic Claude API Developer.",
+  "preguntas": [
+    {
+      "pregunta": "Can a developer explicitly hide or drop the model's internal reasoning tokens from the final API payload while keeping thinking enabled?",
+      "opciones": [
+        "Only in streaming mode.",
+        "Yes, by setting a flag.",
+        "No, they are always returned.",
+        "Only for certain models."
+      ],
+      "respuesta": 2,
+      "explicacion": "If reasoning is activated, the thinking blocks are always transmitted in the response payload to maintain structural transparency and logging integrity."
+    },
+    {
+      "pregunta": "What error occurs if an application provides an image block containing a completely unsupported MIME media type?",
+      "opciones": [
+        "A rate limit error.",
+        "A timeout error.",
+        "An authentication error.",
+        "A validation error."
+      ],
+      "respuesta": 3,
+      "explicacion": "Submitting media type strings outside of approved visual extensions (like JPEG, PNG, WEBP, GIF) instantly causes an HTTP 400 error."
+    },
+    {
+      "pregunta": "What happens to active prompt cache segments if the underlying model version changes via an alias update?",
+      "opciones": [
+        "The cache resets completely.",
+        "Only partial cache segments are cleared.",
+        "The cache remains intact.",
+        "The cache is migrated to the new version."
+      ],
+      "respuesta": 0,
+      "explicacion": "Cache tables are tied to exact neural network weights, so model version changes invalidate active caches."
+    },
+    {
+      "pregunta": "Default network connection timeout period enforced by the official Anthropic Python SDK client?",
+      "opciones": [
+        "No timeout by default.",
+        "60.0 seconds.",
+        "120.0 seconds.",
+        "30.0 seconds."
+      ],
+      "respuesta": 1,
+      "explicacion": "The SDK enforces a 60-second connection timeout unless overridden via client configuration."
+    },
+    {
+      "pregunta": "How are tokens calculated for a direct document input block like a native PDF file?",
+      "opciones": [
+        "Based on image resolution only.",
+        "Only based on the number of pages.",
+        "Based on page structure and extracted text.",
+        "Based on file size in bytes."
+      ],
+      "respuesta": 2,
+      "explicacion": "Token weight for documents is calculated using layout analysis, image counts, and text length."
+    },
+    {
+      "pregunta": "Explain the effect of a non-zero temperature parameter on the reproducibility of model responses.",
+      "opciones": [
+        "Has no impact on consistency.",
+        "Reduces response consistency.",
+        "Increases response consistency.",
+        "Guarantees identical responses."
+      ],
+      "respuesta": 1,
+      "explicacion": "Higher temperatures disperse the selection probability curve, causing identical prompts to return divergent wording patterns across separate calls."
+    },
+    {
+      "pregunta": "Which response property reveals the raw millisecond time taken by the server to compute the complete token transaction?",
+      "opciones": [
+        "Unsupported in response body",
+        "usage.execution_time_ms",
+        "response_time_ms",
+        "metrics.server_latency"
+      ],
+      "respuesta": 0,
+      "explicacion": "Exact server execution time is not exposed in the JSON response body and must be measured client-side."
+    },
+    {
+      "pregunta": "What happens to subsequent cache breakpoints if a shifting value like a random number invalidates the first breakpoint?",
+      "opciones": [
+        "Later points are unaffected.",
+        "Only the first point fails.",
+        "All later points fail.",
+        "The cache is rebuilt."
+      ],
+      "respuesta": 2,
+      "explicacion": "Cache matching executes sequentially from character zero; breaking the matching chain early invalidates all subsequent checkpoints."
+    },
+    {
+      "pregunta": "How must multiple distinct system instructions be passed to avoid validation scheme errors in the API?",
+      "opciones": [
+        "Listed in the user message content.",
+        "Combined into one parameter.",
+        "Passed as a JSON array in the metadata field.",
+        "Sent as separate HTTP headers."
+      ],
+      "respuesta": 1,
+      "explicacion": "Developers must combine all operational rules into a single string or single array inside the top-level system property."
+    },
+    {
+      "pregunta": "Which client class is instantiated to run non-blocking, asynchronous operations natively inside Python event loops?",
+      "opciones": [
+        "Anthropic",
+        "AsyncClient",
+        "AnthropicAsync",
+        "AsyncAnthropic"
+      ],
+      "respuesta": 3,
+      "explicacion": "For asynchronous application workflows, developers instantiate the AsyncAnthropic class to handle clean non-blocking network calls."
+    },
+    {
+      "pregunta": "Does the Anthropic API provide a native parameter to apply presence penalties for discouraging word repetition?",
+      "opciones": [
+        "Yes, via the frequency_penalty parameter.",
+        "Yes, via the repetition_penalty parameter.",
+        "No, penalties are unsupported.",
+        "Yes, via the presence_penalty parameter."
+      ],
+      "respuesta": 2,
+      "explicacion": "Native presence or frequency penalties do not exist in the API; repetition control must be achieved via system text instructions."
+    },
+    {
+      "pregunta": "What is the precise MIME type identifier required when submitting a PDF document block to the API processor?",
+      "opciones": [
+        "application/octet-stream.",
+        "application/pdf.",
+        "multipart/form-data.",
+        "text/plain."
+      ],
+      "respuesta": 1,
+      "explicacion": "The media_type field must be set to application/pdf for PDF document blocks."
+    },
+    {
+      "pregunta": "How can developers limit the number of search or retrieval tool alternatives Claude considers during a turn?",
+      "opciones": [
+        "Through the top_k parameter.",
+        "Via the tool_choice setting.",
+        "Using the max_tools parameter.",
+        "Unsupported; managed via system rules."
+      ],
+      "respuesta": 3,
+      "explicacion": "The API lacks a native parameter for this; constraints must be specified textually in system instructions."
+    },
+    {
+      "pregunta": "Which tool_choice mode requires Claude to select and use at least one tool, without forcing a single specific name?",
+      "opciones": [
+        "The auto configuration.",
+        "The any configuration.",
+        "The tool configuration.",
+        "The none configuration."
+      ],
+      "respuesta": 1,
+      "explicacion": "Choosing a type configuration of 'any' mandates that the model invoke a function block, but leaves the specific choice to Claude."
+    },
+    {
+      "pregunta": "What happens if an API request uses a tools array but sets tool_choice to a tool name not present in that array?",
+      "opciones": [
+        "Returns an HTTP 400 error.",
+        "Claude uses the first tool in the array.",
+        "Claude ignores the invalid tool name.",
+        "The request proceeds without using any tool."
+      ],
+      "respuesta": 0,
+      "explicacion": "Referencing an undefined tool name in tool_choice causes a Bad Request validation error."
+    },
+    {
+      "pregunta": "Can the extended thinking parameter be activated for high-volume text tasks using Claude 3.5 Haiku?",
+      "opciones": [
+        "Yes, but only with a special API flag.",
+        "Yes, it works on all models.",
+        "No, it is deprecated entirely.",
+        "No, it is unsupported."
+      ],
+      "respuesta": 3,
+      "explicacion": "Extended reasoning capabilities are restricted to frontier variants like Claude 3.5 Sonnet and are not exposed on Haiku models."
+    },
+    {
+      "pregunta": "What structural block type string must be used to declare an image block within a message content array?",
+      "opciones": [
+        "image_url",
+        "base64_image",
+        "image",
+        "media"
+      ],
+      "respuesta": 2,
+      "explicacion": "When populating a multimodal array block, the type property of that explicit dictionary must be set to the string literal image."
+    },
+    {
+      "pregunta": "When a user role message block follows another user role message block with a pre-filled assistant block between them, how does the API behave?",
+      "opciones": [
+        "It accepts the sequence.",
+        "It rejects the sequence.",
+        "It ignores the second user block.",
+        "It raises a warning."
+      ],
+      "respuesta": 0,
+      "explicacion": "The API accepts the sequence because a pre-filled assistant message maintains the required alternating user-assistant structure."
+    },
+    {
+      "pregunta": "What is the absolute maximum file size permitted for an uncompressed PDF document uploaded directly to supported Claude model endpoints?",
+      "opciones": [
+        "16 megabytes.",
+        "32 megabytes.",
+        "128 megabytes.",
+        "64 megabytes."
+      ],
+      "respuesta": 1,
+      "explicacion": "For model configurations and SDK variants supporting direct document parsing, individual file sizes are capped strictly at a 32MB ingestion limit."
+    },
+    {
+      "pregunta": "What is the maximum resolution length in pixels allowed for an individual side of an image before downscaling occurs?",
+      "opciones": [
+        "2,000 pixels.",
+        "16,000 pixels.",
+        "4,000 pixels.",
+        "8,000 pixels."
+      ],
+      "respuesta": 3,
+      "explicacion": "If an image's height or width exceeds 8,000 pixels, the vision engine scales it down while locking the original aspect ratio."
+    },
+    {
+      "pregunta": "What structural tag format does Anthropic officially recommend for wrapping multi-shot dataset examples within a prompt?",
+      "opciones": [
+        "XML tags.",
+        "JSON objects.",
+        "YAML blocks.",
+        "Markdown headers."
+      ],
+      "respuesta": 0,
+      "explicacion": "Utilizing structural containers like  and  provides clear visual boundaries for Claude to isolate few-shot contexts from execution data."
+    },
+    {
+      "pregunta": "Can a developer pass a direct public HTTPS URL inside an image block to feed visual data to Claude?",
+      "opciones": [
+        "Only for certain model versions.",
+        "No, URLs are unsupported.",
+        "Only if the URL is from a trusted domain.",
+        "Yes, URLs are supported."
+      ],
+      "respuesta": 1,
+      "explicacion": "The Messages API does not fetch remote web addresses; all visual assets must be converted into local base64 encoded strings."
+    },
+    {
+      "pregunta": "What is the canonical character encoding requirement enforced for all incoming payloads by the Messages endpoint?",
+      "opciones": [
+        "UTF-16 encoding.",
+        "ISO-8859-1 encoding.",
+        "UTF-8 encoding.",
+        "ASCII encoding."
+      ],
+      "respuesta": 2,
+      "explicacion": "All JSON payloads and text block string components transmitted to the API endpoint must use valid UTF-8 structural formatting."
+    },
+    {
+      "pregunta": "What is the specific Python SDK exception raised if an invalid or revoked API key is supplied during client initialization?",
+      "opciones": [
+        "PermissionError.",
+        "InvalidRequestError.",
+        "APIError.",
+        "AuthenticationError."
+      ],
+      "respuesta": 3,
+      "explicacion": "The library intercepts HTTP 401 response status flags and raises a specialized AuthenticationError instance to halt runtime."
+    },
+    {
+      "pregunta": "What is the default operational behavior if the mandatory max_tokens parameter is omitted from an API request?",
+      "opciones": [
+        "Generates output until the model stops naturally.",
+        "Returns an HTTP 400 error.",
+        "Uses a default value of 1024 tokens.",
+        "Returns an HTTP 500 error."
+      ],
+      "respuesta": 1,
+      "explicacion": "The Messages API requires max_tokens as a mandatory input parameter; skipping it causes an immediate schema validation failure."
+    },
+    {
+      "pregunta": "What occurs if an application attempts to execute a forced tool call on a model variant that lacks tool capabilities?",
+      "opciones": [
+        "The model attempts to use the tool anyway.",
+        "A warning is returned but the call proceeds.",
+        "Returns an HTTP 400 error.",
+        "The tool call is ignored silently."
+      ],
+      "respuesta": 2,
+      "explicacion": "Submitting tool schemas or tool constraints to legacy or unsupported model engines causes an immediate validation error response."
+    },
+    {
+      "pregunta": "State the maximum time threshold for an asynchronous Message Batch job to complete before expiring.",
+      "opciones": [
+        "24 hours.",
+        "12 hours.",
+        "48 hours.",
+        "1 hour."
+      ],
+      "respuesta": 0,
+      "explicacion": "If server infrastructure cannot finish executing all queued prompts within 24 hours, the remaining requests move to an expired state."
+    },
+    {
+      "pregunta": "Explain the purpose of the anthropic-version header during platform updates.",
+      "opciones": [
+        "Enables new features immediately.",
+        "Authenticates the request.",
+        "Prevents breaking changes.",
+        "Improves response speed."
+      ],
+      "respuesta": 2,
+      "explicacion": "Pinning the version date ensures the application runs within a stable runtime, isolating production code from downstream changes."
+    },
+    {
+      "pregunta": "What billing penalty applies when a prompt cache read miss occurs on an explicitly designated breakpoint?",
+      "opciones": [
+        "Billed at output token rates.",
+        "No penalty; billed at standard input rates.",
+        "Free for the first miss.",
+        "Double the standard input rate."
+      ],
+      "respuesta": 1,
+      "explicacion": "A cache miss results in standard input token billing, with no additional penalty beyond normal rates."
+    },
+    {
+      "pregunta": "What value is written to the stop_reason field when an output generation loop hits the max_tokens request cap?",
+      "opciones": [
+        "max_tokens",
+        "end_turn",
+        "stop_sequence",
+        "content_filter"
+      ],
+      "respuesta": 0,
+      "explicacion": "The platform explicitly populates a stop_reason of max_tokens when text generation is truncated due to length constraints."
+    },
+    {
+      "pregunta": "State the retention period for execution output results from a completed Message Batch.",
+      "opciones": [
+        "90 days from creation.",
+        "29 days from creation.",
+        "Indefinitely.",
+        "7 days from creation."
+      ],
+      "respuesta": 1,
+      "explicacion": "Output results remain hosted on Anthropic's backend for exactly 29 days before permanent deletion."
+    },
+    {
+      "pregunta": "What specific string format is required when defining a tool choice to force the invocation of a particular tool?",
+      "opciones": [
+        "An array of tool names",
+        "A boolean flag set to true",
+        "tool type object",
+        "A simple string with the tool name"
+      ],
+      "respuesta": 2,
+      "explicacion": "To lock in a specific function, pass an object setting type to tool paired with the target function's exact name string."
+    },
+    {
+      "pregunta": "What happens when an application hits the platform's concurrent request limit instead of a token volume limit?",
+      "opciones": [
+        "Triggers an HTTP 429 error",
+        "Requests are queued automatically",
+        "Returns a warning header only",
+        "Triggers an HTTP 500 error"
+      ],
+      "respuesta": 0,
+      "explicacion": "Exceeding the concurrent request limit triggers an HTTP 429 error indicating rate limit exhaustion."
+    },
+    {
+      "pregunta": "What specific string parameter represents the assistant's internal chain-of-thought blocks in a reasoning response object?",
+      "opciones": [
+        "internal_thought.",
+        "thinking.",
+        "chain_of_thought.",
+        "reasoning."
+      ],
+      "respuesta": 1,
+      "explicacion": "When extended reasoning is activated, the model returns a structured content block with the type explicitly set to thinking ahead of the final text."
+    },
+    {
+      "pregunta": "What structural tag format does Anthropic explicitly recommend to wrap few-shot data examples in a prompt?",
+      "opciones": [
+        "JSON structural tags.",
+        "YAML structural tags.",
+        "Markdown structural tags.",
+        "XML structural tags."
+      ],
+      "respuesta": 3,
+      "explicacion": "Wrapping example sets in tags like  and  helps Claude cleanly isolate sample data from operational context."
+    },
+    {
+      "pregunta": "Which sampling parameter narrows token choices by assessing cumulative probability thresholds rather than absolute ranks?",
+      "opciones": [
+        "The frequency_penalty parameter.",
+        "The top_p parameter.",
+        "The top_k parameter.",
+        "The temperature parameter."
+      ],
+      "respuesta": 1,
+      "explicacion": "The top_p property (nucleus sampling) limits selection to a dynamic pool of tokens whose cumulative probability fits the declared decimal cap."
+    },
+    {
+      "pregunta": "Describe the response behavior when a tool call is initiated during streaming.",
+      "opciones": [
+        "Ignores the tool call.",
+        "Returns a final response only.",
+        "Emits a tool_use block start.",
+        "Pauses the stream."
+      ],
+      "respuesta": 2,
+      "explicacion": "The stream injects a specific event block indicating a transition from text generation to function parameter assembly."
+    },
+    {
+      "pregunta": "Describe the recommended strategy to reduce context window bloat in long-running customer support workflows.",
+      "opciones": [
+        "Truncate older conversational turns.",
+        "Use a larger model.",
+        "Increase the max tokens parameter.",
+        "Send all history every time."
+      ],
+      "respuesta": 0,
+      "explicacion": "Since the API is stateless, developers should programmatically trim older conversational turns from the messages array before sending payloads."
+    },
+    {
+      "pregunta": "What tracking identifier must accompany each individual request object inside a Message Batch JSONL file?",
+      "opciones": [
+        "batch_id",
+        "correlation_id",
+        "request_id",
+        "custom_id"
+      ],
+      "respuesta": 3,
+      "explicacion": "Each row must contain a unique custom_id string, allowing developers to safely map asynchronous results back to original inputs."
+    },
+    {
+      "pregunta": "Which SDK class allows developers to safely manage asynchronous streaming events across non-blocking application loops?",
+      "opciones": [
+        "AnthropicStream.",
+        "StreamHandler.",
+        "AsyncAnthropic.",
+        "AsyncClient."
+      ],
+      "respuesta": 2,
+      "explicacion": "The AsyncAnthropic class is used for async streaming in Python's event loops."
+    },
+    {
+      "pregunta": "What is the maximum number of individual prompt cache breakpoints a developer can set in a single request payload?",
+      "opciones": [
+        "Unlimited breakpoints",
+        "Eight breakpoints",
+        "Two breakpoints",
+        "Four breakpoints"
+      ],
+      "respuesta": 3,
+      "explicacion": "The API enforces a strict operational maximum ceiling of 4 active cache_control breakpoints per individual request configuration."
+    },
+    {
+      "pregunta": "If a single prompt inside an asynchronous Message Batch times out, what happens to the remaining queue?",
+      "opciones": [
+        "All remaining requests are retried.",
+        "Other requests process normally.",
+        "The entire batch is cancelled.",
+        "The batch pauses until the timeout resolves."
+      ],
+      "respuesta": 1,
+      "explicacion": "Individual execution or validation errors inside an active batch layout do not disrupt parallel requests; they proceed to finish."
+    },
+    {
+      "pregunta": "Which event type is emitted in a Server-Sent Events stream when a new text block is initialized?",
+      "opciones": [
+        "message_start.",
+        "content_block_delta.",
+        "content_block_start.",
+        "content_block_stop."
+      ],
+      "respuesta": 2,
+      "explicacion": "The protocol signals a transition into a fresh output container type by firing a content_block_start stream chunk."
+    },
+    {
+      "pregunta": "Identify the JSON validation standard used by Anthropic for tool parameter input schemas.",
+      "opciones": [
+        "JSON Schema Draft 7.",
+        "YAML Schema.",
+        "JSON Schema Draft 4.",
+        "OpenAPI 3.0."
+      ],
+      "respuesta": 0,
+      "explicacion": "Anthropic uses JSON Schema Draft 7 to validate tool argument structures generated during function calling."
+    },
+    {
+      "pregunta": "Does the Anthropic API support native frequency or presence penalty parameters?",
+      "opciones": [
+        "Only presence penalty is supported.",
+        "Yes, both are supported.",
+        "No, they are unsupported.",
+        "Only frequency penalty is supported."
+      ],
+      "respuesta": 2,
+      "explicacion": "Anthropic does not provide native parameters for frequency or presence penalties; style adaptations and repetition controls must be driven via structural system prompting."
+    },
+    {
+      "pregunta": "What stop reason is returned if Claude halts generation due to a potential safety policy violation mid-stream?",
+      "opciones": [
+        "content_filter.",
+        "stop_sequence.",
+        "tool_use.",
+        "max_tokens."
+      ],
+      "respuesta": 0,
+      "explicacion": "The API returns content_filter as the stop_reason when safety guardrails intercept generation."
+    },
+    {
+      "pregunta": "What is the mandatory tracking key required for each individual request row inside an input file for the Batch API?",
+      "opciones": [
+        "batch_id.",
+        "custom_id.",
+        "request_id.",
+        "session_id."
+      ],
+      "respuesta": 1,
+      "explicacion": "Each JSONL line must include a unique custom_id to map responses back to requests."
+    },
+    {
+      "pregunta": "What happens to a cache write operation if the absolute length of the prompt prefix is under 1,000 tokens?",
+      "opciones": [
+        "It caches partially.",
+        "It throws an error.",
+        "It fails to cache.",
+        "It caches successfully."
+      ],
+      "respuesta": 2,
+      "explicacion": "Anthropic requires a minimum unified context prefix of 1,000 tokens to trigger prompt caching; anything shorter is read normally."
+    },
+    {
+      "pregunta": "What occurs if you set the thinking.budget_tokens higher than the request's overall max_tokens parameter?",
+      "opciones": [
+        "Returns a validation error.",
+        "The budget is silently capped.",
+        "max_tokens is increased.",
+        "The request proceeds normally."
+      ],
+      "respuesta": 0,
+      "explicacion": "The reasoning token budget is an explicit subset of the generation window; it must be strictly less than or equal to the total max_tokens allocation."
+    },
+    {
+      "pregunta": "In what sequence are distinct image assets processed if a single user turn message passes multiple image objects?",
+      "opciones": [
+        "Random order.",
+        "Reverse order.",
+        "Sequential order of the array.",
+        "Parallel order."
+      ],
+      "respuesta": 2,
+      "explicacion": "The model parses and evaluates multimodal inputs exactly matching the index sequence defined inside the message content array."
+    },
+    {
+      "pregunta": "How does a non-zero temperature configuration affect response variations when submitting the exact same prompt repeatedly?",
+      "opciones": [
+        "Increases output variation.",
+        "Has no effect on variation.",
+        "Decreases output variation.",
+        "Causes the model to return an error."
+      ],
+      "respuesta": 0,
+      "explicacion": "Raising the temperature disperses selection weights, causing consecutive identical prompt calls to generate different text layouts."
+    },
+    {
+      "pregunta": "What stop reason is returned if runtime moderation checks intercept text generation before a natural completion turn?",
+      "opciones": [
+        "end_turn",
+        "max_tokens",
+        "stop_sequence",
+        "content_filter"
+      ],
+      "respuesta": 3,
+      "explicacion": "If safety guardrails or system filter protocols trip mid-generation, the response metadata logs a stop_reason of content_filter."
+    },
+    {
+      "pregunta": "Can developers supply an external HTTPS URL link directly to an image block instead of converting assets to base64?",
+      "opciones": [
+        "Only for certain models",
+        "Yes, but with size limits",
+        "No, URLs are unsupported",
+        "Yes, HTTPS URLs are supported"
+      ],
+      "respuesta": 2,
+      "explicacion": "The Messages API does not fetch remote URLs; images must be provided as base64-encoded data."
+    },
+    {
+      "pregunta": "When an application passes completely unknown top-level JSON fields within a Messages API payload, what is the result?",
+      "opciones": [
+        "Returns an HTTP 400 error.",
+        "A warning is logged but the request succeeds.",
+        "The unknown fields are ignored silently.",
+        "The fields are added to a separate metadata object."
+      ],
+      "respuesta": 0,
+      "explicacion": "The endpoint applies strict validation, so unrecognized top-level keys trigger an HTTP 400 error."
+    },
+    {
+      "pregunta": "What happens to an active prompt cache entry if it remains entirely idle without any read hits for five minutes?",
+      "opciones": [
+        "It is persisted to disk.",
+        "It is flagged for review.",
+        "It remains indefinitely.",
+        "It is evicted from memory."
+      ],
+      "respuesta": 3,
+      "explicacion": "The platform enforces a 5-minute inactivity lifespan; if an entry receives no traffic within that window, it expires automatically."
+    },
+    {
+      "pregunta": "Can prompt caching breakpoints be used inside the messages array for a message block with the assistant role?",
+      "opciones": [
+        "Yes, assistant messages can be cached.",
+        "Only system messages can be cached.",
+        "Only tool result messages can be cached.",
+        "No, only user messages can be cached."
+      ],
+      "respuesta": 0,
+      "explicacion": "Breakpoints can be applied to any content block regardless of role, up to the maximum limit."
+    },
+    {
+      "pregunta": "What is the default request connection timeout window enforced by the official Anthropic Python SDK client?",
+      "opciones": [
+        "120.0 seconds.",
+        "60.0 seconds.",
+        "10.0 seconds.",
+        "30.0 seconds."
+      ],
+      "respuesta": 1,
+      "explicacion": "The official Python SDK initializes with a default request timeout of 60 seconds unless explicitly overridden via the client configuration's timeout parameter."
+    },
+    {
+      "pregunta": "What is the absolute storage capacity ceiling for a single input file uploaded to the Message Batches API?",
+      "opciones": [
+        "256 megabytes.",
+        "128 megabytes.",
+        "1 gigabyte.",
+        "512 megabytes."
+      ],
+      "respuesta": 0,
+      "explicacion": "The aggregated JSONL text file submitted for an asynchronous batch operation must stay strictly beneath a 256MB boundary."
+    },
+    {
+      "pregunta": "What is the maximum resolution length in pixels for any individual side of an image before Claude automatically downscales it?",
+      "opciones": [
+        "2,000 pixels.",
+        "4,000 pixels.",
+        "8,000 pixels.",
+        "16,000 pixels."
+      ],
+      "respuesta": 2,
+      "explicacion": "Images exceeding 8,000 pixels on any side are automatically downscaled by the vision processor."
+    },
+    {
+      "pregunta": "Model family representing the premier enterprise recommendation for complex multi-file engineering and coding tasks?",
+      "opciones": [
+        "Claude 2.1.",
+        "Claude 3 Opus.",
+        "Claude 3 Haiku.",
+        "Claude 3.5 Sonnet."
+      ],
+      "respuesta": 3,
+      "explicacion": "Claude 3.5 Sonnet is the optimal recommendation for intricate logical reasoning, full codebase parsing, and development tooling."
+    },
+    {
+      "pregunta": "What is the maximum number of distinct requests that can be bundled into a single asynchronous Message Batch?",
+      "opciones": [
+        "1,000,000 requests.",
+        "50,000 requests.",
+        "100,000 requests.",
+        "10,000 requests."
+      ],
+      "respuesta": 2,
+      "explicacion": "A single submitted batch container can hold a maximum volume of 100,000 individual requests, provided it remains under the size limit."
+    },
+    {
+      "pregunta": "What is the purpose of the extra_headers parameter in an individual SDK API request method?",
+      "opciones": [
+        "Appends temporary request-scoped headers",
+        "Sets global default headers",
+        "Adds authentication headers",
+        "Replaces all existing headers"
+      ],
+      "respuesta": 0,
+      "explicacion": "The extra_headers parameter appends temporary, request-scoped headers for a single API call."
+    },
+    {
+      "pregunta": "Assess the operational risk of providing ambiguous tool descriptions in a configuration array.",
+      "opciones": [
+        "Model ignores all tools.",
+        "Model returns an error.",
+        "Model invokes wrong tools.",
+        "No significant risk."
+      ],
+      "respuesta": 2,
+      "explicacion": "Vague descriptions degrade selection accuracy, causing Claude to misinterpret functional scopes and call suboptimal tools."
+    },
+    {
+      "pregunta": "What keyword does the usage block expose to specifically track tokens consumed during an extended thinking loop?",
+      "opciones": [
+        "thinking_tokens.",
+        "internal_tokens.",
+        "logic_tokens.",
+        "reasoning_tokens."
+      ],
+      "respuesta": 3,
+      "explicacion": "Token consumption during complex internal reasoning intervals is cleanly isolated inside the reasoning_tokens usage property."
+    },
+    {
+      "pregunta": "Which structural block type handles PDF document uploads directly within the unified messages content array configuration?",
+      "opciones": [
+        "image block type.",
+        "document block type.",
+        "text block type.",
+        "file block type."
+      ],
+      "respuesta": 1,
+      "explicacion": "The document block type is used for native PDF uploads in the messages content array."
+    },
+    {
+      "pregunta": "Which SSE stream event fires immediately before text characters begin flowing to the client?",
+      "opciones": [
+        "message_delta",
+        "content_block_delta",
+        "content_block_start",
+        "message_start"
+      ],
+      "respuesta": 2,
+      "explicacion": "The content_block_start event signals the beginning of content delivery before text tokens are emitted."
+    },
+    {
+      "pregunta": "What is the maximum expiration extension a prompt cache entry can receive from a single successful read hit?",
+      "opciones": [
+        "Up to one minute",
+        "Up to five minutes",
+        "No extension is given",
+        "Up to ten minutes"
+      ],
+      "respuesta": 1,
+      "explicacion": "Each successful read hit resets the cache entry's expiration to the full 5-minute inactivity limit."
+    },
+    {
+      "pregunta": "Which system environment variables can be used to automatically route SDK traffic through an institutional outbound web proxy?",
+      "opciones": [
+        "HTTP_PROXY or HTTPS_PROXY.",
+        "OUTBOUND_PROXY.",
+        "PROXY or PROXY_URL.",
+        "ANTHROPIC_PROXY."
+      ],
+      "respuesta": 0,
+      "explicacion": "The underlying HTTP transport client inside the official SDK automatically honors standard system environment configurations for outbound network routing."
+    },
+    {
+      "pregunta": "Identify the tool_choice modes incompatible with the extended thinking reasoning parameter.",
+      "opciones": [
+        "none and tool modes.",
+        "auto and none modes.",
+        "any and tool modes.",
+        "auto and any modes."
+      ],
+      "respuesta": 2,
+      "explicacion": "Forcing tool choices using 'any' or a specific tool name is unsupported with thinking; only 'auto' and 'none' are allowed."
+    },
+    {
+      "pregunta": "When the underlying model version is updated via a system alias change, what happens to active prompt cache blocks?",
+      "opciones": [
+        "The cache resets completely.",
+        "The cache is migrated to the new version.",
+        "The cache remains intact.",
+        "Only partial cache entries are cleared."
+      ],
+      "respuesta": 0,
+      "explicacion": "Prompt caches are tied to exact model weights, so a version change invalidates existing cache entries."
+    },
+    {
+      "pregunta": "Determine the structural element that separates distinct parameter keys within a tool definition schema.",
+      "opciones": [
+        "An array of values.",
+        "A comma-separated list.",
+        "A flat key-value pair.",
+        "A nested properties object."
+      ],
+      "respuesta": 3,
+      "explicacion": "Parameters are organized inside a nested properties dictionary, following standard JSON schema design patterns."
+    },
+    {
+      "pregunta": "Can prompt caching breakpoints be applied to message objects with an assistant role designation?",
+      "opciones": [
+        "Yes, but only for short assistant messages.",
+        "No, only user messages support caching.",
+        "Yes, assistant blocks cache.",
+        "Only if the assistant block is the first message."
+      ],
+      "respuesta": 2,
+      "explicacion": "Breakpoints are position-based and can be applied to any valid content block regardless of role."
+    },
+    {
+      "pregunta": "Does prompt caching provide any discount or reduction for output tokens generated during a transaction?",
+      "opciones": [
+        "Yes, both input and output tokens are discounted.",
+        "No, input tokens only.",
+        "No, no tokens receive any discount.",
+        "Yes, only output tokens are discounted."
+      ],
+      "respuesta": 1,
+      "explicacion": "Prompt caching only discounts input tokens on cache hits; output tokens are always billed at normal rates."
+    },
+    {
+      "pregunta": "Error code representing an extraction failure when fetching batch logs before processing finishes?",
+      "opciones": [
+        "HTTP 404 or validation error.",
+        "HTTP 403 Forbidden.",
+        "HTTP 500 Internal Server Error.",
+        "HTTP 429 Too Many Requests."
+      ],
+      "respuesta": 0,
+      "explicacion": "Requesting batch outputs before completion yields an HTTP 404 or validation error from the endpoint."
+    },
+    {
+      "pregunta": "What structure must be used if you need a tool_result content block to transmit both text responses and binary images?",
+      "opciones": [
+        "A base64-encoded string.",
+        "An array of content blocks.",
+        "A single image block.",
+        "A single text block."
+      ],
+      "respuesta": 1,
+      "explicacion": "The content parameter within a tool_result block can accept an array combining multiple distinct text and image block items."
+    },
+    {
+      "pregunta": "What is the primary purpose of the thinking parameter in supported Claude 3.5 models?",
+      "opciones": [
+        "Speeding up response time.",
+        "Reducing token usage.",
+        "Disabling output generation.",
+        "Enabling extended internal reasoning."
+      ],
+      "respuesta": 3,
+      "explicacion": "The thinking block allows the model to process complex logic and multi-step problems thoroughly before emitting the final text response."
+    },
+    {
+      "pregunta": "What is the maximum recommended number of characters for a single tool description to maintain optimal parsing efficiency?",
+      "opciones": [
+        "Under 1,000 characters.",
+        "Under 500 characters.",
+        "No limit.",
+        "Under 2,000 characters."
+      ],
+      "respuesta": 0,
+      "explicacion": "While no strict mathematical cap exists for descriptions alone, keeping them concise ensures efficient token utilization and faster target context parsing."
+    },
+    {
+      "pregunta": "How does Anthropic price tokens consumed within the model's internal reasoning and thinking process?",
+      "opciones": [
+        "Same rate as input tokens.",
+        "Free of charge.",
+        "Same rate as output tokens.",
+        "Double the output token rate."
+      ],
+      "respuesta": 2,
+      "explicacion": "Internal reasoning tokens are billed at the standard, baseline output token rate matching the selected model variant's pricing tier."
+    },
+    {
+      "pregunta": "Which HTTP status code is sent back by Anthropic if the server experiences a generic internal error?",
+      "opciones": [
+        "HTTP 500 Internal Server Error.",
+        "HTTP 503 Service Unavailable.",
+        "HTTP 429 Too Many Requests.",
+        "HTTP 400 Bad Request."
+      ],
+      "respuesta": 0,
+      "explicacion": "An HTTP 500 status code confirms a transient server-side infrastructure glitch, and the operation should be retried with exponential backoff."
+    },
+    {
+      "pregunta": "Can you include an individual prompt cache control breakpoint directly inside a tool definition array?",
+      "opciones": [
+        "Yes, inside the tool definition.",
+        "Only if the tool is a function.",
+        "No, it must be on content.",
+        "Only in system messages."
+      ],
+      "respuesta": 2,
+      "explicacion": "Breakpoints cannot be attached inside tool configurations; they must be appended directly to blocks within the system or messages array."
+    },
+    {
+      "pregunta": "Which specific usage metadata block tracks the volume of tokens used during internal reasoning states?",
+      "opciones": [
+        "reasoning_tokens.",
+        "internal_tokens.",
+        "chain_of_thought_tokens.",
+        "thinking_tokens."
+      ],
+      "respuesta": 0,
+      "explicacion": "The top-level usage object includes a nested breakdown under output_tokens, exposing reasoning_tokens for precise development monitoring."
+    },
+    {
+      "pregunta": "What is the standard cost discount percentage applied to all processing tokens when utilizing the Message Batches API?",
+      "opciones": [
+        "75% cost reduction.",
+        "10% cost reduction.",
+        "50% cost reduction.",
+        "25% cost reduction."
+      ],
+      "respuesta": 2,
+      "explicacion": "Asynchronous processing via batches carries a heavy 50% discount rate across all input, output, and cached token billing lines."
+    },
+    {
+      "pregunta": "Which payload block is used to pass user-defined operational session tracking keys for internal telemetry monitoring?",
+      "opciones": [
+        "The headers parameter.",
+        "The metadata parameter.",
+        "The system parameter.",
+        "The tools parameter."
+      ],
+      "respuesta": 1,
+      "explicacion": "Custom tracking keys and session IDs are passed via the top-level metadata dictionary object."
+    },
+    {
+      "pregunta": "How many total input tokens must a message context history clear before prompt caching can be triggered?",
+      "opciones": [
+        "At least 500 tokens",
+        "At least 2,000 tokens",
+        "No minimum required",
+        "At least 1,000 tokens"
+      ],
+      "respuesta": 3,
+      "explicacion": "A minimum of 1,000 input tokens is required to activate prompt caching features."
+    },
+    {
+      "pregunta": "Which parameter inside the official client constructor allows developers to specify custom HTTP headers for every request globally?",
+      "opciones": [
+        "global_headers",
+        "custom_headers",
+        "default_headers",
+        "extra_headers"
+      ],
+      "respuesta": 2,
+      "explicacion": "The default_headers parameter in the SDK client constructor appends custom headers to all downstream API calls."
+    },
+    {
+      "pregunta": "Which parameter inside the cache_control block determines whether an established breakpoint is temporary or persistent?",
+      "opciones": [
+        "None; type is always ephemeral.",
+        "The duration parameter.",
+        "The ttl parameter.",
+        "The persistent flag."
+      ],
+      "respuesta": 0,
+      "explicacion": "The Anthropic prompt caching mechanism currently only supports ephemeral breakpoints."
+    },
+    {
+      "pregunta": "Which Claude model family is recommended for massive, high-complexity system code refactoring tasks?",
+      "opciones": [
+        "Claude 2.1",
+        "Claude 3 Haiku",
+        "Claude 3 Opus",
+        "Claude 3.5 Sonnet"
+      ],
+      "respuesta": 3,
+      "explicacion": "Claude 3.5 Sonnet is the recommended model for complex code refactoring due to its advanced reasoning capabilities."
+    },
+    {
+      "pregunta": "Identify the component that extracts response text blocks into native string primitives in the Python SDK.",
+      "opciones": [
+        "Helper convenience properties.",
+        "The HTTP response object.",
+        "Manual JSON parsing.",
+        "A separate parsing library."
+      ],
+      "respuesta": 0,
+      "explicacion": "Properties like message.content[0].text expose the underlying string data directly for seamless application handling."
+    },
+    {
+      "pregunta": "Identify the error returned when attempting to download a Batch API output file before completion.",
+      "opciones": [
+        "HTTP 200 with empty body.",
+        "HTTP 404 or validation error.",
+        "HTTP 500 internal error.",
+        "HTTP 403 forbidden."
+      ],
+      "respuesta": 1,
+      "explicacion": "Attempting to access output results before the asynchronous batch processing state resolves to completed is blocked by the server."
+    },
+    {
+      "pregunta": "How are base64 image data strings formatted when sent directly to the multimodal endpoint?",
+      "opciones": [
+        "As a binary blob.",
+        "With a data URI prefix included.",
+        "Raw unadorned strings.",
+        "As a URL-encoded string."
+      ],
+      "respuesta": 2,
+      "explicacion": "The API expects raw base64 data without data URI prefixes like data:image/png;base64."
+    }
+  ]
+}

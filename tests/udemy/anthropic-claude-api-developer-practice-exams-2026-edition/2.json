@@ -1,0 +1,997 @@
+{
+  "titulo": "Anthropic Claude API Developer Practice Exams 2026 Edition — Test 2",
+  "procedencia": "Udemy — Anthropic Claude API Developer Practice Exams 2026 Edition",
+  "descripcion": "Batería de práctica 2 para la preparación de Anthropic Claude API Developer.",
+  "preguntas": [
+    {
+      "pregunta": "Your team updates a shared system prompt daily, which destroys your prompt caching hit rate. How do you fix it?",
+      "opciones": [
+        "Disable caching entirely.",
+        "Use a longer cache timeout.",
+        "Place static text first.",
+        "Randomize the prompt order."
+      ],
+      "respuesta": 2,
+      "explicacion": "Placing static text first in the prompt preserves caching because caching reads prefixes from left to right."
+    },
+    {
+      "pregunta": "Market analysts needing stable answers but slight creative variations for formatting reports adjust what setting?",
+      "opciones": [
+        "Use a different model.",
+        "Tweak the top_p parameter.",
+        "Increase the temperature.",
+        "Set max_tokens to a low value."
+      ],
+      "respuesta": 1,
+      "explicacion": "Adjusting top_p filters token choices by cumulative probability, introducing controlled variance without total chaos."
+    },
+    {
+      "pregunta": "Under what property name are token usage statistics delivered?",
+      "opciones": [
+        "The token object.",
+        "The stats object.",
+        "The billing object.",
+        "The usage object."
+      ],
+      "respuesta": 3,
+      "explicacion": "The usage object is the standard container for token metrics in API responses."
+    },
+    {
+      "pregunta": "When using prompt caching, where should dynamic text go?",
+      "opciones": [
+        "At the very beginning.",
+        "Randomly throughout.",
+        "At the very end.",
+        "In the middle of the prompt."
+      ],
+      "respuesta": 2,
+      "explicacion": "Cache matching checks from start to finish, so placing dynamic text at the end prevents it from breaking the match for remaining segments."
+    },
+    {
+      "pregunta": "Node services experiencing dropped packets during real-time streaming operations use what transport protocol?",
+      "opciones": [
+        "WebSocket protocol.",
+        "HTTP Server-Sent Events protocol.",
+        "HTTP long polling.",
+        "UDP protocol."
+      ],
+      "respuesta": 1,
+      "explicacion": "Server-Sent Events maintain an open channel to stream text data, enabling seamless real-time message delivery."
+    },
+    {
+      "pregunta": "State the tool parameter that defines required arguments.",
+      "opciones": [
+        "The required property array.",
+        "The name field.",
+        "The properties object.",
+        "The description field."
+      ],
+      "respuesta": 0,
+      "explicacion": "The required property array lists keys the model must generate, guaranteeing the backend receives all inputs needed for execution."
+    },
+    {
+      "pregunta": "Support agents need to view a live desktop screen to fix a setting. Which advanced capability solves this?",
+      "opciones": [
+        "Tool use execution loop.",
+        "Computer use tool calling.",
+        "Prompt caching.",
+        "Message Batches API."
+      ],
+      "respuesta": 1,
+      "explicacion": "Claude processes the screenshot structure and clicks buttons, automating technical support tasks directly on the desktop."
+    },
+    {
+      "pregunta": "Support workflows allowing users to interrupt ongoing bot responses by typing new text should trigger what action?",
+      "opciones": [
+        "Pause and resume later.",
+        "Ignore the interruption.",
+        "Abort the streaming request.",
+        "Queue the new input for later."
+      ],
+      "respuesta": 2,
+      "explicacion": "Disconnect the active Server-Sent Events stream immediately to stop token generation and save budget."
+    },
+    {
+      "pregunta": "Can user and assistant roles appear out of order?",
+      "opciones": [
+        "No, roles must alternate strictly.",
+        "Yes, any order is allowed.",
+        "Only user roles can repeat.",
+        "Only assistant roles can repeat."
+      ],
+      "respuesta": 0,
+      "explicacion": "The schema enforces a strict back-and-forth pattern, so sending consecutive messages with identical roles causes validation failures."
+    },
+    {
+      "pregunta": "Review tools sending 10 separate images in a single API call must structure them how in the JSON payload?",
+      "opciones": [
+        "A nested JSON object.",
+        "Separate API calls per image.",
+        "Array of content blocks.",
+        "A single base64 string."
+      ],
+      "respuesta": 2,
+      "explicacion": "Using an array of content blocks allows multiple image objects to be sent sequentially for concurrent analysis."
+    },
+    {
+      "pregunta": "Enterprises processing private customer financial records require strict confidentiality. What is Anthropic's training policy?",
+      "opciones": [
+        "Data is stored indefinitely.",
+        "Data is anonymized and trained.",
+        "Data may be used for model improvement.",
+        "Data is never trained."
+      ],
+      "respuesta": 3,
+      "explicacion": "Anthropic policy isolates all standard API traffic, ensuring your business data remains private and secure."
+    },
+    {
+      "pregunta": "Booking services need to loop through multi-step hotel checks without crashing. What pattern must messages follow?",
+      "opciones": [
+        "All assistant messages first.",
+        "Continuous user-assistant alternation.",
+        "Random message ordering.",
+        "All user messages first."
+      ],
+      "respuesta": 1,
+      "explicacion": "Continuous user-assistant alternation ensures each step is validated and prevents out-of-order errors."
+    },
+    {
+      "pregunta": "Your script receives a tool_use stop reason from the API response. What must your code do next?",
+      "opciones": [
+        "Run the requested function.",
+        "Resend the same request.",
+        "Terminate the session.",
+        "Ignore the stop reason and continue."
+      ],
+      "respuesta": 0,
+      "explicacion": "The model expects your application to execute the tool logic and return results to continue the chat."
+    },
+    {
+      "pregunta": "Where do top-level system guidelines belong in the payload?",
+      "opciones": [
+        "The metadata header.",
+        "The system parameter field.",
+        "The assistant message field.",
+        "The user message field."
+      ],
+      "respuesta": 1,
+      "explicacion": "Placing instructions in the system parameter field isolates them from user text, maintaining strong control over behavior."
+    },
+    {
+      "pregunta": "Compliance managers require that user prompt data never leaves your local region. How do you configure the client?",
+      "opciones": [
+        "Specify regional endpoint routing.",
+        "Use a global endpoint.",
+        "Enable prompt caching.",
+        "Increase max_tokens."
+      ],
+      "respuesta": 0,
+      "explicacion": "Routing traffic to specific regional endpoints satisfies data residency laws by keeping processing within geographical limits."
+    },
+    {
+      "pregunta": "Your auditing software needs to tie API costs back to specific department budget codes. Which field tracks this?",
+      "opciones": [
+        "The temperature setting.",
+        "The user ID field.",
+        "The metadata parameter block.",
+        "The model name parameter."
+      ],
+      "respuesta": 2,
+      "explicacion": "The metadata parameter allows custom tags for tracking costs to specific departments."
+    },
+    {
+      "pregunta": "Your Python code throws an authentication error during initial setup. What environment setting requires validation?",
+      "opciones": [
+        "Update the requests library.",
+        "Check the Python version.",
+        "Set the model name variable.",
+        "Validate ANTHROPIC_API_KEY variable."
+      ],
+      "respuesta": 3,
+      "explicacion": "The ANTHROPIC_API_KEY environment variable must be correctly set for SDK libraries to authenticate."
+    },
+    {
+      "pregunta": "To prevent prompt injection, an application must block users from overriding system guidelines. Where do you hardcode rules?",
+      "opciones": [
+        "The response format parameter.",
+        "The user message field.",
+        "The core system prompt.",
+        "The API key header."
+      ],
+      "respuesta": 2,
+      "explicacion": "Hardcoding rules in the system prompt isolates them from user inputs, keeping safety guardrails intact."
+    },
+    {
+      "pregunta": "Custom tracking names inside metadata help administrators monitor what?",
+      "opciones": [
+        "API rate limits.",
+        "Internal resource allocation.",
+        "Model versioning.",
+        "User authentication."
+      ],
+      "respuesta": 1,
+      "explicacion": "Metadata tags enable grouping token metrics for clean usage reports, helping identify cost anomalies across teams."
+    },
+    {
+      "pregunta": "For real-time applications, how can you abort an unneeded stream?",
+      "opciones": [
+        "Set a timeout value.",
+        "Send a cancel request.",
+        "Close the client socket.",
+        "Disconnect the HTTP connection."
+      ],
+      "respuesta": 3,
+      "explicacion": "Disconnecting the HTTP connection stops server generation instantly, saving tokens."
+    },
+    {
+      "pregunta": "Standard authentication failures in python SDKs usually mean checking what?",
+      "opciones": [
+        "The Python version compatibility.",
+        "The ANTHROPIC_API_KEY environment variable.",
+        "The API secret in config file.",
+        "The network proxy settings."
+      ],
+      "respuesta": 1,
+      "explicacion": "The SDK looks for the ANTHROPIC_API_KEY environment variable by default for authentication."
+    },
+    {
+      "pregunta": "E-commerce bots need to remember customer carts across multi-turn chats without skyrocketing costs. How do you optimize the prompt?",
+      "opciones": [
+        "Use prompt caching breakpoints.",
+        "Use a longer system prompt.",
+        "Repeat the cart details in every turn.",
+        "Store cart data in external memory."
+      ],
+      "respuesta": 0,
+      "explicacion": "Prompt caching breakpoints retain context across turns while reducing costs by avoiding reprocessing of static data."
+    },
+    {
+      "pregunta": "Provide the maximum context limit for Claude 3.5 Sonnet.",
+      "opciones": [
+        "Five hundred thousand tokens.",
+        "One million tokens.",
+        "Two hundred thousand tokens.",
+        "One hundred thousand tokens."
+      ],
+      "respuesta": 2,
+      "explicacion": "This massive window accommodates whole repositories or long books, allowing processing of extensive datasets in one call."
+    },
+    {
+      "pregunta": "Passing array data inside tool schemas dictates what definition rule?",
+      "opciones": [
+        "Use nested objects.",
+        "Set a maximum length.",
+        "Define default values.",
+        "Specify item data types."
+      ],
+      "respuesta": 3,
+      "explicacion": "Array configurations must explicitly declare what their items contain to prevent the model from generating malformed inputs."
+    },
+    {
+      "pregunta": "An application needs to analyze a massive 190,000-token codebase in a single request. Which model supports this scope?",
+      "opciones": [
+        "Claude 3.5 Sonnet.",
+        "Claude 2.1.",
+        "Claude 3 Opus.",
+        "Claude 3 Haiku."
+      ],
+      "respuesta": 0,
+      "explicacion": "Sonnet features a 200,000 token context window, handling entire code repositories easily."
+    },
+    {
+      "pregunta": "Enterprise tier accounts can scale operations safely by avoiding what?",
+      "opciones": [
+        "API versioning",
+        "Concurrent requests",
+        "Token limits",
+        "Shared rate limit caps"
+      ],
+      "respuesta": 3,
+      "explicacion": "Dedicated rate limits prevent contention and ensure smooth scaling."
+    },
+    {
+      "pregunta": "Your monitoring dashboard displays a stop_reason value of max_tokens before a summary finishes. What action fixes this?",
+      "opciones": [
+        "Use a different model.",
+        "Increase the max_tokens parameter.",
+        "Decrease the max_tokens parameter.",
+        "Enable streaming."
+      ],
+      "respuesta": 1,
+      "explicacion": "Raising the max_tokens cap allows the model to complete longer texts, preventing abrupt cutoffs mid-sentence."
+    },
+    {
+      "pregunta": "Your app needs to retrieve outputs from a finished asynchronous bulk job. Which unique identifier do you use?",
+      "opciones": [
+        "The job name.",
+        "The timestamp.",
+        "The user ID.",
+        "The batch ID string."
+      ],
+      "respuesta": 3,
+      "explicacion": "The batch ID string is returned with every bulk request and is used to retrieve results from the retrieval endpoint."
+    },
+    {
+      "pregunta": "Logging infrastructure requires separating text generation token logs from cache usage stats. Where are these split metrics located?",
+      "opciones": [
+        "The response usage object.",
+        "The request headers.",
+        "The model's system prompt.",
+        "The error message body."
+      ],
+      "respuesta": 0,
+      "explicacion": "The usage dictionary separates standard input, output, and cached token data, making cost audits accurate."
+    },
+    {
+      "pregunta": "While building a medical coding tool, you notice Claude hallucinates formatting rules. How do you enforce structured outputs?",
+      "opciones": [
+        "Enable streaming.",
+        "Increase temperature.",
+        "Provide an input JSON schema.",
+        "Use a longer system prompt."
+      ],
+      "respuesta": 2,
+      "explicacion": "Defining a strict JSON schema forces the model to respond using exact keys, simplifying programmatic parsing and reducing hallucinations."
+    },
+    {
+      "pregunta": "The Batch API returns what unique object to track status?",
+      "opciones": [
+        "A status code.",
+        "A session token.",
+        "A result array.",
+        "A batch ID string."
+      ],
+      "respuesta": 3,
+      "explicacion": "Use the batch ID string to check processing completion, allowing pulling of compiled JSON logs once the task completes."
+    },
+    {
+      "pregunta": "Your tool integration logic breaks because an argument name is missing. Where do you find mandatory field rules?",
+      "opciones": [
+        "The API response headers.",
+        "The required parameters array.",
+        "The model's system prompt.",
+        "The tool description field."
+      ],
+      "respuesta": 1,
+      "explicacion": "The JSON tool definition uses a required field list specifying exactly which variables Claude must provide."
+    },
+    {
+      "pregunta": "What stop reason indicates the model requires tool execution?",
+      "opciones": [
+        "max_tokens.",
+        "stop_sequence.",
+        "tool_use.",
+        "end_turn."
+      ],
+      "respuesta": 2,
+      "explicacion": "The tool_use stop reason signals that Claude has chosen a function for execution."
+    },
+    {
+      "pregunta": "Every request seeking data extraction should leverage what parameter tool safety?",
+      "opciones": [
+        "Max tokens limit.",
+        "Stop sequences.",
+        "Temperature settings.",
+        "Schema enforcement structures."
+      ],
+      "respuesta": 3,
+      "explicacion": "Schema enforcement structures define precise keys to force predictable outputs, simplifying parsing and preventing random deviations."
+    },
+    {
+      "pregunta": "Tracking live responses chunk by chunk requires what protocol configuration?",
+      "opciones": [
+        "WebSocket connection.",
+        "HTTP/2 push.",
+        "Server-Sent Events streaming.",
+        "Long polling."
+      ],
+      "respuesta": 2,
+      "explicacion": "Server-Sent Events streaming allows real-time data transmission for live responses."
+    },
+    {
+      "pregunta": "Select the parameter that stops generation at custom markers.",
+      "opciones": [
+        "The stop_sequences array.",
+        "The top_p parameter.",
+        "The max_tokens parameter.",
+        "The temperature setting."
+      ],
+      "respuesta": 0,
+      "explicacion": "The stop_sequences array cuts off output when specified strings appear, preventing wasted resources on unwanted boilerplate text."
+    },
+    {
+      "pregunta": "Live chat interfaces freeze because the backend waits for the complete text generation. How do you fix the UI?",
+      "opciones": [
+        "Increase the timeout duration.",
+        "Cache previous responses.",
+        "Reduce the max tokens.",
+        "Use Server-Sent Events."
+      ],
+      "respuesta": 3,
+      "explicacion": "Using Server-Sent Events enables streaming, sending text chunks instantly to keep the UI responsive."
+    },
+    {
+      "pregunta": "To scale operations, an app sets a cache breakpoint on a tiny 200-token system instruction. Why does it fail to cache?",
+      "opciones": [
+        "The breakpoint is set incorrectly.",
+        "Caching only works for user messages.",
+        "Threshold requires 1000 tokens.",
+        "Caching is disabled by default."
+      ],
+      "respuesta": 2,
+      "explicacion": "Prompt caching requires a minimum token depth, typically 1000 tokens, so small blocks do not activate caching."
+    },
+    {
+      "pregunta": "Engineering teams passing system rules inside the user messages array experience validation errors. Where must they move it?",
+      "opciones": [
+        "Assistant messages array.",
+        "Tool result block.",
+        "User messages array.",
+        "Top-level system parameter."
+      ],
+      "respuesta": 3,
+      "explicacion": "System parameters must remain separate from the message list to guarantee proper configuration and avoid validation errors."
+    },
+    {
+      "pregunta": "Describe what happens when the max_tokens limit is reached.",
+      "opciones": [
+        "Generation cuts off abruptly.",
+        "Tokens are recycled from the start.",
+        "An error is returned.",
+        "The model continues until complete."
+      ],
+      "respuesta": 0,
+      "explicacion": "The response ends instantly when token usage hits this cap, and the stop_reason field changes to reflect this limit."
+    },
+    {
+      "pregunta": "Your enterprise backend requires guaranteed uptime across massive parallel processing pipelines. How do you handle capacity?",
+      "opciones": [
+        "Reduce the number of parallel requests.",
+        "Implement client-side throttling.",
+        "Use a slower model.",
+        "Request a tier upgrade."
+      ],
+      "respuesta": 3,
+      "explicacion": "Requesting a tier upgrade lifts tokens-per-minute limits, providing bandwidth for high volumes."
+    },
+    {
+      "pregunta": "If temperature is set to zero, how does output behave?",
+      "opciones": [
+        "It becomes completely deterministic.",
+        "It doubles the token count.",
+        "It ignores the prompt.",
+        "It becomes highly random."
+      ],
+      "respuesta": 0,
+      "explicacion": "The model selects the highest probability token at every step, producing identical responses for identical inputs."
+    },
+    {
+      "pregunta": "High-latency network errors like HTTP 529 signal what problem?",
+      "opciones": [
+        "Rate limit exceeded.",
+        "Invalid API key.",
+        "Network timeout.",
+        "Temporary server overload."
+      ],
+      "respuesta": 3,
+      "explicacion": "HTTP 529 indicates temporary server overload, requiring retry with backoff."
+    },
+    {
+      "pregunta": "An engineering firm needs to process engineering blueprints alongside text instructions. How do you construct the payload?",
+      "opciones": [
+        "Use text descriptions only.",
+        "Use a URL reference.",
+        "Base64 encode the images.",
+        "Send images as separate API calls."
+      ],
+      "respuesta": 2,
+      "explicacion": "Convert visual files to base64 strings and include them directly inside the content block array for processing alongside text."
+    },
+    {
+      "pregunta": "Your server logs display a recurring HTTP 529 code during peak business hours. What does this indicate?",
+      "opciones": [
+        "Temporary Anthropic server overload.",
+        "Rate limit exceeded by user.",
+        "Invalid API key error.",
+        "Client-side network timeout."
+      ],
+      "respuesta": 0,
+      "explicacion": "HTTP 529 indicates temporary server overload, and the correct response is to pause and retry."
+    },
+    {
+      "pregunta": "During peak traffic, your server receives multiple concurrent HTTP 429 errors from Anthropic. How should your application handle retries?",
+      "opciones": [
+        "Exponential backoff with jitter.",
+        "Increase request rate.",
+        "Immediate retry with fixed delay.",
+        "Ignore the errors and continue."
+      ],
+      "respuesta": 0,
+      "explicacion": "Exponential backoff with jitter spreads out retry attempts dynamically, preventing overwhelming the endpoint during traffic spikes."
+    },
+    {
+      "pregunta": "Clear identification tags for billing are passed in which field?",
+      "opciones": [
+        "The user field.",
+        "The headers field.",
+        "The tags field.",
+        "The metadata parameter block."
+      ],
+      "respuesta": 3,
+      "explicacion": "The metadata parameter block accepts custom key-value pairs for tracking and billing allocation."
+    },
+    {
+      "pregunta": "Your application requires verifying the exact API version date string before deployment. Where is this configured?",
+      "opciones": [
+        "The authentication token.",
+        "The API endpoint URL.",
+        "The anthropic-version header field.",
+        "The request body parameters."
+      ],
+      "respuesta": 2,
+      "explicacion": "The anthropic-version header field locks requests to a specific API release date, ensuring consistent backend behavior."
+    },
+    {
+      "pregunta": "Content processing data sent via the commercial API follows what training policy?",
+      "opciones": [
+        "Opt-in training allowed.",
+        "Full training allowed.",
+        "Zero model training allowed.",
+        "Anonymous training allowed."
+      ],
+      "respuesta": 2,
+      "explicacion": "Anthropic ensures commercial inputs remain private, so operational workflows are never used to train future public models."
+    },
+    {
+      "pregunta": "Your application sends a single 150,000-token PDF textbook to Claude 3.5 Sonnet. How many cache breakpoints can you add?",
+      "opciones": [
+        "Up to four points.",
+        "Up to one point.",
+        "Unlimited points.",
+        "Up to ten points."
+      ],
+      "respuesta": 0,
+      "explicacion": "The API permits up to four distinct cache control markers, allowing splitting massive documents into cached blocks."
+    },
+    {
+      "pregunta": "How does prompt caching lower production costs?",
+      "opciones": [
+        "Eliminates API call fees.",
+        "Reduces input token charges.",
+        "Increases model efficiency.",
+        "Reduces output token charges."
+      ],
+      "respuesta": 1,
+      "explicacion": "Reusing large text blocks costs less than processing them fresh, lowering operational bills for long prompts."
+    },
+    {
+      "pregunta": "Data pipelines needing to strip out trailing boilerplate text when a specific delimiter is printed use what configuration?",
+      "opciones": [
+        "Increase the temperature.",
+        "Use a post-processing script.",
+        "Define stop_sequences arrays.",
+        "Set a low max tokens limit."
+      ],
+      "respuesta": 2,
+      "explicacion": "Defining stop_sequences arrays stops generation immediately upon matching a delimiter, saving tokens."
+    },
+    {
+      "pregunta": "To achieve the lowest latency for short text, choose which model?",
+      "opciones": [
+        "Claude 3 Opus.",
+        "Claude 3.5 Sonnet.",
+        "Claude 3.5 Haiku.",
+        "Claude 2.1."
+      ],
+      "respuesta": 2,
+      "explicacion": "This version focuses on maximum operational speed, operating efficiently for fast, repetitive text transformations."
+    },
+    {
+      "pregunta": "Your document processing pipeline handles thousands of legal archives overnight with no real-time constraint. Which API feature should you select?",
+      "opciones": [
+        "Message Batches API.",
+        "Tool use execution loop.",
+        "Streaming API.",
+        "Prompt caching."
+      ],
+      "respuesta": 0,
+      "explicacion": "The Message Batches API processes non-urgent requests within 24 hours and cuts token expenses by half."
+    },
+    {
+      "pregunta": "A timeout configuration error on massive files requires what fix?",
+      "opciones": [
+        "Increase server timeout",
+        "Disable timeout",
+        "Reduce file size",
+        "Extend client-side limits"
+      ],
+      "respuesta": 3,
+      "explicacion": "Extending client-side timeout limits accommodates longer processing times for large files."
+    },
+    {
+      "pregunta": "Translation software requires the lowest possible latency for short phrases. Which model should you deploy?",
+      "opciones": [
+        "Claude 2.1.",
+        "Claude 3 Opus.",
+        "Claude 3.5 Haiku.",
+        "Claude 3.5 Sonnet."
+      ],
+      "respuesta": 2,
+      "explicacion": "Claude 3.5 Haiku delivers extremely fast response speeds, making it ideal for high-frequency text updates with low latency."
+    },
+    {
+      "pregunta": "Name the header required to lock the API version.",
+      "opciones": [
+        "anthropic-version.",
+        "x-api-key.",
+        "content-type.",
+        "accept-encoding."
+      ],
+      "respuesta": 0,
+      "explicacion": "The anthropic-version header accepts a specific date format string, ensuring your application behavior changes only when you decide."
+    },
+    {
+      "pregunta": "Mobile clients uploading photos face structural bandwidth caps. What is the maximum allowed image file size?",
+      "opciones": [
+        "One megabyte per image.",
+        "Five megabytes per image.",
+        "Twenty megabytes per image.",
+        "Ten megabytes per image."
+      ],
+      "respuesta": 1,
+      "explicacion": "Individual images cannot exceed five megabytes; compress files on the client side to avoid transmission errors."
+    },
+    {
+      "pregunta": "System designers restricting token choices to only the absolute top three most likely words adjust what value?",
+      "opciones": [
+        "Set the temperature parameter.",
+        "Set the max_tokens parameter.",
+        "Set the top_k parameter.",
+        "Set the top_p parameter."
+      ],
+      "respuesta": 2,
+      "explicacion": "Setting top_k to 3 limits the token pool to the top three most likely words, severely restricting conversational paths."
+    },
+    {
+      "pregunta": "Image files sent via the API must use what formatting?",
+      "opciones": [
+        "JSON object.",
+        "Binary file upload.",
+        "URL reference.",
+        "Base64 string data."
+      ],
+      "respuesta": 3,
+      "explicacion": "Images must be converted to Base64 string data with explicit media parameters for API transmission."
+    },
+    {
+      "pregunta": "Specify the HTTP status code returned for rate limit errors.",
+      "opciones": [
+        "HTTP 200.",
+        "HTTP 403.",
+        "HTTP 429.",
+        "HTTP 500."
+      ],
+      "respuesta": 2,
+      "explicacion": "This code indicates your application sent too many requests, and implementing a backoff strategy resolves the bottleneck."
+    },
+    {
+      "pregunta": "API version updates require testing application code because of what?",
+      "opciones": [
+        "Deprecated features",
+        "New endpoints",
+        "Authentication changes",
+        "Shifting default behavior rules"
+      ],
+      "respuesta": 3,
+      "explicacion": "New API versions may change default behaviors, breaking existing code without explicit pinning."
+    },
+    {
+      "pregunta": "Define the primary function of the Batch API.",
+      "opciones": [
+        "Real-time streaming of responses.",
+        "Asynchronous processing at lower cost.",
+        "Caching frequently used prompts.",
+        "Synchronous high-priority requests."
+      ],
+      "respuesta": 1,
+      "explicacion": "The Batch API is designed for asynchronous processing at a lower cost, handling bulk tasks within a day when immediate responses are not required."
+    },
+    {
+      "pregunta": "In standard chat layouts, what stop reason shows natural conclusion?",
+      "opciones": [
+        "stop_sequence",
+        "content_filter",
+        "max_tokens",
+        "end_turn string"
+      ],
+      "respuesta": 3,
+      "explicacion": "The 'end_turn' stop reason indicates the model finished its response naturally without interruption."
+    },
+    {
+      "pregunta": "System headers must contain what data when declaring tool objects?",
+      "opciones": [
+        "XML parameter tags.",
+        "YAML configuration.",
+        "Valid JSON schema definitions.",
+        "Plain text descriptions."
+      ],
+      "respuesta": 2,
+      "explicacion": "Tools require valid JSON schema definitions for Claude to understand arguments and types."
+    },
+    {
+      "pregunta": "Validation errors trigger immediately if your message list starts with what?",
+      "opciones": [
+        "An assistant role block.",
+        "A tool role block.",
+        "A user role block.",
+        "A system role block."
+      ],
+      "respuesta": 0,
+      "explicacion": "Conversations must originate from the user side, so starting with an assistant message violates endpoint structure rules."
+    },
+    {
+      "pregunta": "Engineers updating code safely before an older model version reaches its official end-of-life date use what approach?",
+      "opciones": [
+        "Wait until the end-of-life date.",
+        "Use a custom API wrapper.",
+        "Hardcode the model version string.",
+        "Use generic model aliases."
+      ],
+      "respuesta": 3,
+      "explicacion": "Using generic model aliases handles routing automatically, avoiding hardcoded model failures."
+    },
+    {
+      "pregunta": "Choose the image format that the API rejects.",
+      "opciones": [
+        "PNG files.",
+        "WebP files.",
+        "TIFF files.",
+        "JPEG files."
+      ],
+      "respuesta": 2,
+      "explicacion": "The endpoint accepts JPEG, PNG, WebP, and GIF, so unsupported types like TIFF must be converted before transmission."
+    },
+    {
+      "pregunta": "An analytics engine needs to count exact token lengths before hitting rate limits. What endpoint do you call?",
+      "opciones": [
+        "Token Counting API endpoint.",
+        "The health check endpoint.",
+        "The model generation endpoint.",
+        "The billing summary endpoint."
+      ],
+      "respuesta": 0,
+      "explicacion": "The Token Counting API endpoint checks exact payload length beforehand, preventing context limit issues."
+    },
+    {
+      "pregunta": "An automated system needs to pull real-time inventory levels from a database during a chat session. What mechanism enables this?",
+      "opciones": [
+        "Message Batches API.",
+        "System parameter injection.",
+        "Prompt caching.",
+        "Tool use execution loop."
+      ],
+      "respuesta": 3,
+      "explicacion": "The model detects missing data and outputs a tool call, allowing your application to query the database in real time."
+    },
+    {
+      "pregunta": "Banking bots need to execute a financial transfer tool only when explicitly requested. How do you refine selection accuracy?",
+      "opciones": [
+        "Provide few-shot examples.",
+        "Use a larger model.",
+        "Increase the temperature.",
+        "Set max tokens to a low value."
+      ],
+      "respuesta": 0,
+      "explicacion": "Adding few-shot examples in the prompt clarifies tool usage, preventing accidental function execution."
+    },
+    {
+      "pregunta": "Identify the maximum image size permitted per payload.",
+      "opciones": [
+        "Twenty megabytes.",
+        "Five megabytes.",
+        "Ten megabytes.",
+        "One megabyte."
+      ],
+      "respuesta": 1,
+      "explicacion": "Uploads exceeding five megabytes return errors, so high-resolution images must be compressed before transmission."
+    },
+    {
+      "pregunta": "Modifying the very first word of a cached prompt has what result?",
+      "opciones": [
+        "Only affects the first token.",
+        "Triggers a partial cache hit.",
+        "Has no effect on caching.",
+        "Invalidates the entire cache."
+      ],
+      "respuesta": 3,
+      "explicacion": "Caching requires an identical prefix, so changing the first word invalidates the entire cache."
+    },
+    {
+      "pregunta": "Base64 formatting requires declaring which accompanying sub-property?",
+      "opciones": [
+        "The encoding type.",
+        "The media_type parameter.",
+        "The file name.",
+        "The file size."
+      ],
+      "respuesta": 1,
+      "explicacion": "You must specify the exact mime format like image/jpeg, enabling the multi-modal parser to decode data."
+    },
+    {
+      "pregunta": "Multiple content blocks inside a single message allow what behavior?",
+      "opciones": [
+        "Sending multiple messages.",
+        "Batch processing.",
+        "Parallel API calls.",
+        "Mixing text and images."
+      ],
+      "respuesta": 3,
+      "explicacion": "The array format accepts distinct data types simultaneously, enabling combination of multi-modal inputs in one step."
+    },
+    {
+      "pregunta": "Disconnecting an active stream prevents what financial penalty?",
+      "opciones": [
+        "Latency penalties",
+        "Accruing extra output token costs",
+        "Input token costs",
+        "Storage fees"
+      ],
+      "respuesta": 1,
+      "explicacion": "Closing a stream stops token generation, avoiding charges for abandoned output."
+    },
+    {
+      "pregunta": "Your team wants to restrict tool outputs to plain text instead of structured JSON objects. What parameter changes?",
+      "opciones": [
+        "Change the API endpoint.",
+        "Set the model temperature.",
+        "Modify the system prompt.",
+        "Set tool_result type parameter."
+      ],
+      "respuesta": 3,
+      "explicacion": "Adjust the content type within the tool result message block to allow passing raw string outputs."
+    },
+    {
+      "pregunta": "Developers must pass the tool result back using what specific wrapper?",
+      "opciones": [
+        "An assistant message.",
+        "A tool_result block.",
+        "A user message.",
+        "A system message."
+      ],
+      "respuesta": 1,
+      "explicacion": "The application captures function outputs and builds a specific response message using a tool_result block to continue the tool interaction loop."
+    },
+    {
+      "pregunta": "Strict structural constraints for strict workflows are best defined where?",
+      "opciones": [
+        "User message",
+        "Function call",
+        "The system prompt",
+        "Assistant message"
+      ],
+      "respuesta": 2,
+      "explicacion": "System prompts enforce operational boundaries and resist user injection."
+    },
+    {
+      "pregunta": "Your automated script needs to detect when a natural conversation turn ends successfully. What value indicates this?",
+      "opciones": [
+        "The error stop reason.",
+        "The stop_sequence stop reason.",
+        "The max_tokens stop reason.",
+        "The end_turn stop reason."
+      ],
+      "respuesta": 3,
+      "explicacion": "The end_turn stop reason signals that the conversation segment concluded normally, confirming the model finished its response naturally."
+    },
+    {
+      "pregunta": "An automated reviewer needs to confirm if Claude successfully processed a specific function call. Which field confirms this?",
+      "opciones": [
+        "The tool_use type field.",
+        "The stop_reason field.",
+        "The error field.",
+        "The model field."
+      ],
+      "respuesta": 0,
+      "explicacion": "Inspecting the content block type verifies a tool request and confirms the model triggered the right function."
+    },
+    {
+      "pregunta": "Web platforms displaying incomplete summaries hit the default token generation floor. How do you adjust this output ceiling?",
+      "opciones": [
+        "Change the stop_sequence.",
+        "Change the top_p value.",
+        "Change the max_tokens value.",
+        "Change the temperature value."
+      ],
+      "respuesta": 2,
+      "explicacion": "Increasing the max_tokens value gives the model sufficient runway to finish generating large texts."
+    },
+    {
+      "pregunta": "To stop the model from selecting low-probability words, adjust what setting?",
+      "opciones": [
+        "Raise max tokens.",
+        "Tune the top_k parameter.",
+        "Increase temperature.",
+        "Adjust stop sequences."
+      ],
+      "respuesta": 1,
+      "explicacion": "Lowering the top_k value limits choices to a tight pool of likely words, keeping answers highly focused."
+    },
+    {
+      "pregunta": "Extraction systems needing to find entities and output them as distinct structural blocks perform best under what layout?",
+      "opciones": [
+        "Markdown tables.",
+        "JSON array format.",
+        "Plain comma-separated values.",
+        "Standard XML tags."
+      ],
+      "respuesta": 3,
+      "explicacion": "Claude processes XML tags exceptionally well, making them ideal for structured entity extraction."
+    },
+    {
+      "pregunta": "Zero temperature minimizes what specific undesirable outcome?",
+      "opciones": [
+        "Slow response times.",
+        "Token limit errors.",
+        "Random output variations.",
+        "Context window overflow."
+      ],
+      "respuesta": 2,
+      "explicacion": "Forcing deterministic text generation locks the model to top answers, ensuring consistent responses across identical calls."
+    },
+    {
+      "pregunta": "An image indexing bot processes thousands of mixed formats daily. Which visual format is unsupported by the API?",
+      "opciones": [
+        "PNG image files.",
+        "JPEG image files.",
+        "WebP image files.",
+        "Standard TIFF image files."
+      ],
+      "respuesta": 3,
+      "explicacion": "The API supports JPEG, PNG, WebP, and GIF, but not TIFF, so TIFF files must be converted before sending."
+    },
+    {
+      "pregunta": "Account tier upgrades are necessary primarily to raise what metric?",
+      "opciones": [
+        "Rate limits thresholds.",
+        "Data retention period.",
+        "Model accuracy.",
+        "Maximum response length."
+      ],
+      "respuesta": 0,
+      "explicacion": "Higher tiers increase rate limit thresholds, enabling more requests per minute."
+    },
+    {
+      "pregunta": "Reduced pricing for prompt caching requires what minimum size milestone?",
+      "opciones": [
+        "One hundred tokens.",
+        "Five hundred tokens.",
+        "One thousand tokens.",
+        "Two thousand tokens."
+      ],
+      "respuesta": 2,
+      "explicacion": "Small prompts do not qualify for caching benefits, as optimization triggers only after meeting the size baseline of one thousand tokens."
+    },
+    {
+      "pregunta": "Testing a new prompt shows varied responses for identical inputs. How do you make the output fully predictable?",
+      "opciones": [
+        "Set temperature to zero.",
+        "Increase the max tokens.",
+        "Use a different model version.",
+        "Add more examples to the prompt."
+      ],
+      "respuesta": 0,
+      "explicacion": "Setting temperature to zero eliminates randomness, ensuring the model returns the same output for the same input."
+    },
+    {
+      "pregunta": "Which structural markup does Claude parse with highest accuracy?",
+      "opciones": [
+        "YAML blocks.",
+        "JSON formatting.",
+        "Standard XML tags.",
+        "Markdown headers."
+      ],
+      "respuesta": 2,
+      "explicacion": "Standard XML tags were heavily used in training, making them most reliable for Claude."
+    }
+  ]
+}
