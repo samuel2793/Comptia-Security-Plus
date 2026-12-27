@@ -1,0 +1,3580 @@
+{
+  "dominio": "dominio-1",
+  "count": 35,
+  "items": [
+    {
+      "id": "pbq-d1-001",
+      "sourceId": "pbq-1-001",
+      "dominio": "dominio-1",
+      "objetivo": "1.1",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Multi-step Scenario (1.1)",
+        "prompt": "A manufacturing company is standing up a new data center and must choose controls that fit its written security policy. Work the control-selection chain: identify the right physical access control, pick the control that should have caught an impossible-travel login, and choose the strongest physical control for each area.",
+        "context": "The security manager must satisfy SOC 2 Type II while minimizing operational overhead. Three requirements stand out: restrict physical entry to the data center, detect anomalous authentication, and protect server-room, wiring-closet, employee-entrance, and rack areas.",
+        "hint": "For each task, match the goal to the control that serves it: limit who can walk in, surface abnormal login behavior, and pick the most accountable barrier for each location.",
+        "explanation": "Physical and logical controls reinforce each other. Strong authentication plus a mantrap restricts data-center entry; user-behavior analytics detects impossible-travel; and the right physical control for each area balances restriction with accountability."
+      },
+      "es": {
+        "title": "Escenario multipaso (1.1)",
+        "prompt": "Una empresa de manufactura está instalando un nuevo centro de datos y debe elegir controles que se ajusten a su política de seguridad escrita. Completa la cadena de selección de controles: identifica el control de acceso físico adecuado, elige el control que habría detectado un inicio de sesión con viaje imposible (impossible travel) y selecciona el control físico más sólido para cada área.",
+        "context": "El gerente de seguridad debe cumplir con SOC 2 Type II minimizando la carga operativa. Destacan tres requisitos: restringir la entrada física al centro de datos, detectar autenticaciones anómalas y proteger la sala de servidores, el armario de cableado, la entrada de empleados y las áreas de racks.",
+        "hint": "En cada tarea, asocia el objetivo con el control que lo cumple: limitar quién puede entrar físicamente, detectar comportamientos anómalos de inicio de sesión y elegir la barrera con mayor trazabilidad y control para cada ubicación.",
+        "explanation": "Los controles físicos y lógicos se refuerzan mutuamente. Una autenticación sólida junto con una esclusa de seguridad (mantrap) restringe la entrada al centro de datos; el análisis del comportamiento de usuarios detecta el viaje imposible; y el control físico adecuado para cada área equilibra la restricción con la rendición de cuentas."
+      },
+      "tipo": "multi-step",
+      "steps": [
+        {
+          "id": "step-1-1",
+          "prompt": "Which control is MOST appropriate for the single physical entry point to the data center?",
+          "explanation": "Biometric authentication combined with a mantrap provides strong physical access control with individual accountability, appropriate for SOC 2 compliance.",
+          "tipo": "choice",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "a",
+              "text": "Install a biometric hand scanner combined with a mantrap at the single entry point",
+              "rationale": "Biometric plus mantrap gives strong physical access control with individual accountability, appropriate for SOC 2."
+            },
+            {
+              "id": "b",
+              "text": "Require employees to sign a paper log sheet at the reception desk",
+              "rationale": "A log sheet is detective only and provides no real restriction of entry."
+            },
+            {
+              "id": "c",
+              "text": "Install a locked gate opened by a single shared PIN for all staff",
+              "rationale": "A shared PIN offers no individual accountability and is a weak control."
+            },
+            {
+              "id": "d",
+              "text": "Store the door key in a deposit box outside the data center",
+              "rationale": "Key storage outside the secured area is a physical vulnerability, not a control."
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "step-1-2",
+          "prompt": "Review of authentication logs shows a contractor account logging in from three countries within 30 minutes. Which control should have flagged this immediately?",
+          "explanation": "UBA detects impossible-travel where one account authenticates from distant locations within minutes, alerting the SOC immediately.",
+          "tipo": "choice",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "a",
+              "text": "User behavior analytics configured to flag impossible-travel scenarios",
+              "rationale": "UBA detects anomalous patterns like impossible travel and alerts the SOC at once."
+            },
+            {
+              "id": "b",
+              "text": "A firewall rule blocking all non-domestic IP ranges",
+              "rationale": "Blocking by geography is preventive and would also block legitimate remote users."
+            },
+            {
+              "id": "c",
+              "text": "Requiring all contractors to use a VPN",
+              "rationale": "A VPN does not reveal geographically impossible authentication patterns."
+            },
+            {
+              "id": "d",
+              "text": "Disabling contractor accounts after 90 days of inactivity",
+              "rationale": "Inactivity disablement is a lifecycle rule, not a real-time detection control."
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "step-1-3",
+          "prompt": "Select the most appropriate physical control for each area.",
+          "explanation": "Server-room entry needs a mantrap plus biometric (a). Wiring closets need a locked, logged entry (a). Employee entrances scale best with a badged turnstile (c). Rack access is best served by an electronically logged latch (b).",
+          "tipo": "configuration",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "Data center server-room entry",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Mantrap with badge reader plus biometric palm scanner"
+                },
+                {
+                  "id": "b",
+                  "text": "Electronic badge reader with a shared four-digit PIN"
+                },
+                {
+                  "id": "c",
+                  "text": "Keycard verified by a roving security guard"
+                },
+                {
+                  "id": "d",
+                  "text": "Biometric palm scanner with anti-passback logging"
+                }
+              ],
+              "correctOptionId": "a"
+            },
+            {
+              "id": "f2",
+              "label": "Wiring closet",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Electronic lock with a centralized audit log"
+                },
+                {
+                  "id": "b",
+                  "text": "Mechanical cipher lock with a keypad PIN"
+                },
+                {
+                  "id": "c",
+                  "text": "Biometric fingerprint reader"
+                },
+                {
+                  "id": "d",
+                  "text": "Proximity smart-card reader"
+                }
+              ],
+              "correctOptionId": "a"
+            },
+            {
+              "id": "f3",
+              "label": "Employee entrance",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Security guard who manually checks each badge"
+                },
+                {
+                  "id": "b",
+                  "text": "Receptionist maintaining a visitor sign-in log"
+                },
+                {
+                  "id": "c",
+                  "text": "Electronic turnstile that requires a valid badge"
+                },
+                {
+                  "id": "d",
+                  "text": "Video intercom with remote unlock"
+                }
+              ],
+              "correctOptionId": "c"
+            },
+            {
+              "id": "f4",
+              "label": "Rack-mounted server access",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Locked cabinet with a logged mechanical key"
+                },
+                {
+                  "id": "b",
+                  "text": "Electronic latch that writes every open to an audit trail"
+                },
+                {
+                  "id": "c",
+                  "text": "Tamper-evident seal plus overhead camera"
+                },
+                {
+                  "id": "d",
+                  "text": "Biometric latch limited to authorized technicians"
+                }
+              ],
+              "correctOptionId": "b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-002",
+      "sourceId": "pbq-1-002",
+      "dominio": "dominio-1",
+      "objetivo": "1.3",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Multi-step Scenario (1.3)",
+        "prompt": "A critical security patch must be applied to the production payroll server. Work the change management process the way a controlled change is executed, from request through closure.",
+        "context": "The payroll server supports the monthly payroll run and cannot be unavailable during business hours. The patch fixes a remotely exploitable flaw in the payroll application. Policy requires documented scope, risk, rollback, and CAB approval before any production change.",
+        "hint": "Move through the change the way a controlled process runs: document and assess, get approval and a window, protect the current state, make the change, then prove it worked before you close.",
+        "explanation": "Change management follows a disciplined lifecycle: request with rollback, risk assessment, CAB approval and scheduling, a verified backup before the change, implementation in the window, then verification and closure. A failed verification triggers rollback to the pre-change state."
+      },
+      "es": {
+        "title": "Escenario multipaso (1.3)",
+        "prompt": "Se debe aplicar un parche de seguridad crítico en el servidor de nómina en producción. Recorre el proceso de gestión de cambios tal como se ejecuta un cambio controlado, desde la solicitud hasta el cierre.",
+        "context": "El servidor de nómina da soporte al procesamiento mensual de nómina y no puede quedar fuera de servicio durante el horario laboral. El parche corrige una vulnerabilidad explotable de forma remota en la aplicación de nómina. La política exige alcance documentado, evaluación de riesgos, plan de reversión (rollback) y aprobación del CAB antes de cualquier cambio en producción.",
+        "hint": "Avanza por el cambio como funciona un proceso controlado: documenta y evalúa, obtén aprobación y ventana de mantenimiento, protege el estado actual, aplica el cambio y luego comprueba que funcionó antes de cerrar.",
+        "explanation": "La gestión de cambios sigue un ciclo de vida disciplinado: solicitud con plan de rollback, evaluación de riesgos, aprobación del CAB y programación, respaldo verificado antes del cambio, implementación dentro de la ventana, y finalmente verificación y cierre. Una verificación fallida activa la reversión al estado previo al cambio."
+      },
+      "tipo": "multi-step",
+      "steps": [
+        {
+          "id": "step-2-1",
+          "prompt": "Arrange the change management steps in the correct sequence.",
+          "explanation": "Request and document rollback first; assess impact; gain CAB approval and a window; snapshot the current state; implement; then verify and close.",
+          "tipo": "ordering",
+          "items": [
+            {
+              "id": "c1",
+              "text": "Submit a change request documenting scope, risk, and a tested rollback plan"
+            },
+            {
+              "id": "c2",
+              "text": "Perform an impact and risk assessment with the system owner"
+            },
+            {
+              "id": "c3",
+              "text": "Obtain Change Advisory Board approval and schedule a maintenance window"
+            },
+            {
+              "id": "c4",
+              "text": "Capture a verified backup and configuration snapshot before applying the change"
+            },
+            {
+              "id": "c5",
+              "text": "Apply the patch during the approved window following the runbook"
+            },
+            {
+              "id": "c6",
+              "text": "Verify functionality, update the change record, and close the request"
+            }
+          ],
+          "correctOrder": [
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c5",
+            "c6"
+          ]
+        },
+        {
+          "id": "step-2-2",
+          "prompt": "During post-change verification the payroll application fails to start. What is the correct action?",
+          "explanation": "A failed verification triggers rollback to the pre-change backup and configuration snapshot, restoring the known-good state before re-planning the fix.",
+          "tipo": "choice",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "a",
+              "text": "Roll back to the pre-change backup and configuration snapshot",
+              "rationale": "A failed verification means the change did not succeed; rollback restores the known-good state."
+            },
+            {
+              "id": "b",
+              "text": "Leave the application down and notify the team next business day",
+              "rationale": "Delaying recovery of a payroll system violates availability and change policy."
+            },
+            {
+              "id": "c",
+              "text": "Apply an unrelated cumulative update to the server",
+              "rationale": "Adding another untested change increases risk and is not rollback."
+            },
+            {
+              "id": "d",
+              "text": "Reboot the server and hope the service recovers",
+              "rationale": "An unsupported reboot is not a controlled rollback and may lose forensic state."
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "step-2-3",
+          "prompt": "Which TWO items MUST be documented in the change request to satisfy policy? (Select TWO.)",
+          "explanation": "Policy requires a tested rollback procedure and a post-change validation/test plan so the change can be reversed and its success confirmed.",
+          "tipo": "choice",
+          "selectCount": 2,
+          "options": [
+            {
+              "id": "a",
+              "text": "A tested rollback procedure",
+              "rationale": "A documented, tested rollback is required so the change can be reversed safely."
+            },
+            {
+              "id": "b",
+              "text": "The administrator's on-call mobile number",
+              "rationale": "Contact details are operational but not a required policy element of the change request."
+            },
+            {
+              "id": "c",
+              "text": "A post-change validation and test plan",
+              "rationale": "A test plan is required so success can be verified before closure."
+            },
+            {
+              "id": "d",
+              "text": "A list of unrelated active projects",
+              "rationale": "Unrelated projects are not part of the change scope."
+            },
+            {
+              "id": "e",
+              "text": "An emergency change bypass code",
+              "rationale": "Bypass codes are not a standard element of a normal change request."
+            },
+            {
+              "id": "f",
+              "text": "The preferred lunch order for the CAB",
+              "rationale": "Irrelevant to the change record."
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-003",
+      "sourceId": "pbq-1-003",
+      "dominio": "dominio-1",
+      "objetivo": "1.4",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Sequence Ordering (1.4)",
+        "prompt": "Arrange the public key infrastructure (PKI) certificate lifecycle steps in the correct chronological order, from key generation through revocation.",
+        "context": "A web platform team must obtain and operate TLS certificates for several public endpoints. The issuing certificate authority follows a strict request, validation, issuance, and revocation workflow.",
+        "hint": "Consider what has to exist before a certificate can be trusted, and what happens at the very end of its useful life.",
+        "explanation": "The lifecycle starts with key generation and a CSR, then identity validation and CA issuance. The certificate is deployed and operated, renewed before it expires, and revoked if the private key is ever compromised. Getting the sequencing right prevents outages and trust failures."
+      },
+      "es": {
+        "title": "Ordenamiento de secuencia (1.4)",
+        "prompt": "Ordena los pasos del ciclo de vida de un certificado de infraestructura de clave pública (PKI) en la secuencia cronológica correcta, desde la generación de claves hasta la revocación.",
+        "context": "Un equipo de plataforma web debe obtener y operar certificados TLS para varios endpoints públicos. La autoridad certificadora (CA) emisora sigue un flujo estricto de solicitud, validación, emisión y revocación.",
+        "hint": "Considera qué debe existir antes de que se pueda confiar en un certificado y qué ocurre al final de su vida útil.",
+        "explanation": "El ciclo de vida comienza con la generación de claves y una CSR, seguido por la validación de identidad y la emisión por parte de la CA. El certificado se implementa y opera, se renueva antes de expirar y se revoca si la clave privada llega a verse comprometida. Acertar el orden evita interrupciones de servicio y fallos de confianza."
+      },
+      "tipo": "ordering",
+      "items": [
+        {
+          "id": "i1",
+          "text": "Generate the key pair (public and private key)"
+        },
+        {
+          "id": "i2",
+          "text": "Submit a certificate signing request (CSR) to the CA"
+        },
+        {
+          "id": "i3",
+          "text": "CA registration authority validates the requester's identity"
+        },
+        {
+          "id": "i4",
+          "text": "CA signs and issues the certificate"
+        },
+        {
+          "id": "i5",
+          "text": "Deploy the certificate to the server and publish the revocation information"
+        },
+        {
+          "id": "i6",
+          "text": "Monitor validity and renew the certificate before expiration"
+        },
+        {
+          "id": "i7",
+          "text": "Revoke the certificate if the private key is compromised"
+        }
+      ],
+      "correctOrder": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6",
+        "i7"
+      ]
+    },
+    {
+      "id": "pbq-d1-004",
+      "sourceId": "pbq-1-004",
+      "dominio": "dominio-1",
+      "objetivo": "1.4",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Configuration (1.4)",
+        "prompt": "Configure each TLS parameter to meet the organization's security baseline for a public web service.",
+        "context": "The service terminates HTTPS for customers and must use modern, forward-secret, authenticated encryption. Legacy protocols and weak primitives are prohibited by policy.",
+        "hint": "Favor the newest protocol, an authenticated encryption mode, and a key exchange that provides forward secrecy.",
+        "explanation": "A modern baseline uses TLS 1.3 with AES-256-GCM, ephemeral ECDHE for forward secrecy, a strong SHA-2 MAC, and an ECDSA-signed certificate. RSA key transport, CBC-only modes, SHA-1/MD5, and SSL/TLS 1.0 are deprecated and weaken the channel."
+      },
+      "es": {
+        "title": "Configuración (1.4)",
+        "prompt": "Configura cada parámetro de TLS para cumplir con la línea base de seguridad de la organización en un servicio web público.",
+        "context": "El servicio termina conexiones HTTPS para clientes y debe usar cifrado autenticado moderno con confidencialidad directa (forward secrecy). La política prohíbe protocolos heredados y primitivas débiles.",
+        "hint": "Prioriza el protocolo más reciente, un modo de cifrado autenticado y un intercambio de claves que proporcione forward secrecy.",
+        "explanation": "Una línea base moderna utiliza TLS 1.3 con AES-256-GCM, ECDHE efímero para forward secrecy, un MAC fuerte de la familia SHA-2 y un certificado firmado con ECDSA. El transporte de claves RSA, los modos solo CBC, SHA-1/MD5 y SSL/TLS 1.0 están obsoletos y debilitan el canal."
+      },
+      "tipo": "configuration",
+      "fields": [
+        {
+          "id": "f1",
+          "label": "Protocol version",
+          "options": [
+            {
+              "id": "a",
+              "text": "TLS 1.3"
+            },
+            {
+              "id": "b",
+              "text": "TLS 1.2"
+            },
+            {
+              "id": "c",
+              "text": "TLS 1.0"
+            },
+            {
+              "id": "d",
+              "text": "SSL 3.0"
+            }
+          ],
+          "correctOptionId": "a"
+        },
+        {
+          "id": "f2",
+          "label": "Symmetric cipher",
+          "options": [
+            {
+              "id": "a",
+              "text": "AES-256-GCM"
+            },
+            {
+              "id": "b",
+              "text": "AES-CBC"
+            },
+            {
+              "id": "c",
+              "text": "3DES"
+            },
+            {
+              "id": "d",
+              "text": "RC4"
+            }
+          ],
+          "correctOptionId": "a"
+        },
+        {
+          "id": "f3",
+          "label": "Key exchange",
+          "options": [
+            {
+              "id": "a",
+              "text": "ECDHE (ephemeral)"
+            },
+            {
+              "id": "b",
+              "text": "RSA key transport"
+            },
+            {
+              "id": "c",
+              "text": "Static DH"
+            },
+            {
+              "id": "d",
+              "text": "None (cleartext)"
+            }
+          ],
+          "correctOptionId": "a"
+        },
+        {
+          "id": "f4",
+          "label": "Hash / MAC",
+          "options": [
+            {
+              "id": "a",
+              "text": "SHA-384"
+            },
+            {
+              "id": "b",
+              "text": "SHA-256"
+            },
+            {
+              "id": "c",
+              "text": "SHA-1"
+            },
+            {
+              "id": "d",
+              "text": "MD5"
+            }
+          ],
+          "correctOptionId": "a"
+        },
+        {
+          "id": "f5",
+          "label": "Certificate signature algorithm",
+          "options": [
+            {
+              "id": "a",
+              "text": "ECDSA"
+            },
+            {
+              "id": "b",
+              "text": "RSA-2048"
+            },
+            {
+              "id": "c",
+              "text": "RSA-4096"
+            },
+            {
+              "id": "d",
+              "text": "DSA"
+            }
+          ],
+          "correctOptionId": "a"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-005",
+      "sourceId": "pbq-1-005",
+      "dominio": "dominio-1",
+      "objetivo": "1.1",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Matching (1.1)",
+        "prompt": "Match each security control description to the control type it BEST represents. Each type is used once.",
+        "context": "A security architect is documenting the organization's control inventory for an audit.",
+        "hint": "Classify each control by its effect: discourage, stop, restore, reveal, or stand in when the preferred option is unavailable. Match the description to the category that best fits its primary function.",
+        "explanation": "Signs deter; firewall rules prevent; backups restore (corrective); log reviews detect; a temporary guard substitutes for a failed control (compensating)."
+      },
+      "es": {
+        "title": "Emparejamiento (1.1)",
+        "prompt": "Asocia cada descripción de control de seguridad con el tipo de control que MEJOR representa. Cada tipo se utiliza una sola vez.",
+        "context": "Un arquitecto de seguridad está documentando el inventario de controles de la organización para una auditoría.",
+        "hint": "Clasifica cada control según su efecto: desalentar, detener, restaurar, revelar o sustituir cuando la opción preferida no está disponible. Relaciona la descripción con la categoría que mejor refleje su función principal.",
+        "explanation": "Los letreros disuaden (deterrent); las reglas de firewall previenen (preventive); las copias de seguridad restauran (corrective); las revisiones de logs detectan (detective); y un guardia temporal sustituye a un control fallido (compensating)."
+      },
+      "tipo": "matching",
+      "options": [
+        {
+          "id": "t1",
+          "text": "Deterrent"
+        },
+        {
+          "id": "t2",
+          "text": "Preventive"
+        },
+        {
+          "id": "t3",
+          "text": "Corrective"
+        },
+        {
+          "id": "t4",
+          "text": "Detective"
+        },
+        {
+          "id": "t5",
+          "text": "Compensating"
+        },
+        {
+          "id": "t6",
+          "text": "Directive"
+        },
+        {
+          "id": "t7",
+          "text": "Managerial"
+        }
+      ],
+      "rows": [
+        {
+          "id": "p1",
+          "label": "Signage warning that the premises are monitored",
+          "correctOptionId": "t1"
+        },
+        {
+          "id": "p2",
+          "label": "A firewall rule blocking inbound traffic on port 23 (Telnet)",
+          "correctOptionId": "t2"
+        },
+        {
+          "id": "p3",
+          "label": "A backup restore after a ransomware incident",
+          "correctOptionId": "t3"
+        },
+        {
+          "id": "p4",
+          "label": "A quarterly review of authentication logs for anomalies",
+          "correctOptionId": "t4"
+        },
+        {
+          "id": "p5",
+          "label": "A temporary guard posted while the biometric reader is being repaired",
+          "correctOptionId": "t5"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-006",
+      "sourceId": "pbq-1-006",
+      "dominio": "dominio-1",
+      "objetivo": "1.4",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "The organization's standard uses AES-256 for symmetric encryption",
+        "prompt": "The organization's standard uses AES-256 for symmetric encryption. When evaluating an RSA key for the TLS handshake, which RSA modulus size (in bits) is the recommended minimum that provides at least 128-bit symmetric-equivalent strength?",
+        "context": "NIST guidance maps asymmetric key sizes to symmetric-equivalent security strength. Drag the slider to the recommended minimum modulus size.",
+        "hint": "RSA modulus recommendations have moved upward as factoring power grows. The target is at least 128-bit symmetric-equivalent strength, so consider where modern guidance sits above the older 2048-bit baseline.",
+        "explanation": "Per NIST SP 800-57, RSA-3072 provides about 128 bits of symmetric-equivalent security; RSA-2048 provides only about 112 bits."
+      },
+      "es": {
+        "title": "El estándar de la organización usa AES-256 para cifrado simétrico",
+        "prompt": "El estándar de la organización utiliza AES-256 para cifrado simétrico. Al evaluar una clave RSA para el handshake TLS, ¿cuál es el tamaño mínimo recomendado de módulo RSA (en bits) que ofrece una fortaleza equivalente a al menos 128 bits en cifrado simétrico?",
+        "context": "Las guías del NIST asignan los tamaños de clave asimétrica a su nivel de seguridad equivalente en cifrado simétrico. Arrastra el deslizador hasta el tamaño mínimo de módulo recomendado.",
+        "hint": "Las recomendaciones para el módulo RSA han aumentado a medida que crece la capacidad de factorización. El objetivo es al menos una fortaleza equivalente a 128 bits simétricos, así que considera dónde se ubica la guía moderna por encima de la antigua línea base de 2048 bits.",
+        "explanation": "Según NIST SP 800-57, RSA-3072 proporciona alrededor de 128 bits de seguridad equivalente simétrica; RSA-2048 solo ofrece aproximadamente 112 bits."
+      },
+      "tipo": "slider",
+      "min": 1024,
+      "max": 8192,
+      "step": 512,
+      "unit": "bits",
+      "correctValue": 3072,
+      "tolerance": 256
+    },
+    {
+      "id": "pbq-d1-007",
+      "sourceId": "pbq-1-007",
+      "dominio": "dominio-1",
+      "objetivo": "1.2",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Sequence Ordering (1.2)",
+        "prompt": "Arrange the steps of a Zero Trust access request in the correct order, from the user's request to an established, continuously verified session.",
+        "context": "A user attempts to reach an internal application through an identity-aware proxy in a Zero Trust architecture (NIST SP 800-207).",
+        "hint": "Trace one access attempt from start to finish: the request reaches the enforcement point, a decision is made, credentials are prepared, the session opens, and trust is re-checked.",
+        "explanation": "The PEP receives the request, the policy engine (control plane) decides, the policy administrator provisions the path, the PEP enforces the session, and continuous verification re-evaluates trust (NIST SP 800-207)."
+      },
+      "es": {
+        "title": "Ordenamiento de secuencia (1.2)",
+        "prompt": "Ordena los pasos de una solicitud de acceso Zero Trust en la secuencia correcta, desde la petición del usuario hasta una sesión establecida y verificada de forma continua.",
+        "context": "Un usuario intenta acceder a una aplicación interna mediante un proxy consciente de la identidad en una arquitectura Zero Trust (NIST SP 800-207).",
+        "hint": "Sigue un intento de acceso de principio a fin: la solicitud llega al punto de aplicación (PEP), se toma una decisión, se preparan las credenciales, se abre la sesión y se reevalúa la confianza.",
+        "explanation": "El PEP recibe la solicitud, el motor de políticas (plano de control) decide, el administrador de políticas aprovisiona la ruta, el PEP aplica la sesión y la verificación continua reevalúa la confianza (NIST SP 800-207)."
+      },
+      "tipo": "ordering",
+      "items": [
+        {
+          "id": "i1",
+          "text": "User initiates an access request to the resource via the policy enforcement point"
+        },
+        {
+          "id": "i2",
+          "text": "The policy enforcement point forwards request context (identity, device posture) to the policy engine"
+        },
+        {
+          "id": "i3",
+          "text": "The policy engine evaluates identity, device health, and policy to make a decision"
+        },
+        {
+          "id": "i4",
+          "text": "The policy administrator issues a short-lived, scoped token for the approved path"
+        },
+        {
+          "id": "i5",
+          "text": "The policy enforcement point establishes the session and enforces access to the resource"
+        },
+        {
+          "id": "i6",
+          "text": "Continuous monitoring re-evaluates trust and can revoke the session"
+        }
+      ],
+      "correctOrder": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6"
+      ]
+    },
+    {
+      "id": "pbq-d1-008",
+      "sourceId": "pbq-1-008",
+      "dominio": "dominio-1",
+      "objetivo": "1.4",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Multi-step Scenario (1.4)",
+        "prompt": "Two offices must exchange files over the internet with confidentiality, integrity, authentication of both parties, and replay protection. Answer each step of the secure transfer design.",
+        "context": "Requirements: confidentiality, integrity, authentication of both parties, and protection against replay.",
+        "hint": "The transfer must satisfy several goals at once: keep the data secret in transit, prove the received file matches the sent file, and bind the file to its sender. Match each goal to the mechanism designed for it.",
+        "explanation": "TLS 1.3 protects data in transit with authenticated encryption; a cryptographic hash verifies integrity; a digital signature provides non-repudiation by binding the file to the sender's private key."
+      },
+      "es": {
+        "title": "Escenario multipaso (1.4)",
+        "prompt": "Dos oficinas deben intercambiar archivos por internet garantizando confidencialidad, integridad, autenticación de ambas partes y protección contra repetición (replay). Responde cada paso del diseño de transferencia segura.",
+        "context": "Requisitos: confidencialidad, integridad, autenticación de ambas partes y protección contra ataques de repetición.",
+        "hint": "La transferencia debe cumplir varios objetivos simultáneamente: mantener los datos secretos en tránsito, demostrar que el archivo recibido coincide con el enviado y vincular el archivo con su remitente. Asocia cada objetivo con el mecanismo diseñado para él.",
+        "explanation": "TLS 1.3 protege los datos en tránsito con cifrado autenticado; un hash criptográfico verifica la integridad; y una firma digital aporta no repudio al vincular el archivo con la clave privada del remitente."
+      },
+      "tipo": "multi-step",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "Which protocol suite should protect the file transfer in transit?",
+          "explanation": "TLS 1.3 (or SFTP/FTPS) provides confidentiality, integrity, and authentication for data in transit.",
+          "tipo": "choice",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "a",
+              "text": "TLS 1.3",
+              "rationale": "TLS 1.3 provides authenticated encryption, forward secrecy, and integrity."
+            },
+            {
+              "id": "b",
+              "text": "Telnet",
+              "rationale": "Telnet is plaintext and provides no security."
+            },
+            {
+              "id": "c",
+              "text": "FTP alone",
+              "rationale": "FTP transmits credentials and data in cleartext."
+            },
+            {
+              "id": "d",
+              "text": "SNMPv1",
+              "rationale": "SNMP is for network management, not secure file transfer."
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "s2",
+          "prompt": "To verify file integrity after transfer, which mechanism should be used?",
+          "explanation": "A cryptographic hash (SHA-2/SHA-3) verifies integrity; CRC and size comparisons are insufficient against tampering.",
+          "tipo": "choice",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "a",
+              "text": "Compare a SHA-256 hash computed at both ends",
+              "rationale": "Matching hashes prove the file was not modified in transit."
+            },
+            {
+              "id": "b",
+              "text": "Compare file sizes",
+              "rationale": "File size can match while content differs."
+            },
+            {
+              "id": "c",
+              "text": "Check the modification timestamp",
+              "rationale": "Timestamps can be spoofed and do not verify content."
+            },
+            {
+              "id": "d",
+              "text": "Use a checksum like CRC32",
+              "rationale": "CRC32 is too weak to detect intentional tampering."
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "s3",
+          "prompt": "Which mechanism provides non-repudiation for the sender?",
+          "explanation": "Digital signatures provide authenticity and non-repudiation: the signature verifies with the sender's public key, proving the sender signed it.",
+          "tipo": "choice",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "a",
+              "text": "Digitally sign the file with the sender's private key",
+              "rationale": "A signature binds the sender to the content; only the sender's private key produces a verifiable signature."
+            },
+            {
+              "id": "b",
+              "text": "Encrypt the file with the receiver's public key",
+              "rationale": "Encryption provides confidentiality, not proof of origin."
+            },
+            {
+              "id": "c",
+              "text": "Use a shared secret password",
+              "rationale": "Shared secrets do not identify which party acted."
+            },
+            {
+              "id": "d",
+              "text": "Compress the file",
+              "rationale": "Compression is not a security control."
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-009",
+      "sourceId": "pbq-1-009",
+      "dominio": "dominio-1",
+      "objetivo": "1.4",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Word Bank (1.4)",
+        "prompt": "Complete each statement about cryptography by selecting the correct word from the bank. Place each word exactly once.\n1. ____ keeps data secret from unauthorized parties.\n2. ____ keeps data correct and unaltered.\n3. ____ keeps data accessible to authorized users.\n4. ____ proves the origin of a message and prevents denial.\n5. ____ confirms a user is who they claim to be.\n6. ____ hides data within other data.",
+        "context": "A study guide summarizes how cryptographic primitives support the CIA triad.",
+        "hint": "Match each word to the security property it is best known for describing.",
+        "explanation": "Confidentiality keeps data secret, integrity keeps it unaltered, and availability keeps it accessible. Non-repudiation proves origin and prevents denial, authentication confirms identity, and steganography conceals data within other data. Redundancy and tokenization are related but do not fit these specific definitions."
+      },
+      "es": {
+        "title": "Banco de palabras (1.4)",
+        "prompt": "Completa cada enunciado sobre criptografía seleccionando la palabra correcta del banco. Coloca cada palabra exactamente una vez.\n1. La ____ mantiene los datos secretos frente a partes no autorizadas.\n2. La ____ mantiene los datos correctos y sin alteraciones.\n3. La ____ mantiene los datos accesibles para los usuarios autorizados.\n4. El ____ demuestra el origen de un mensaje e impide su negación.\n5. La ____ confirma que un usuario es quien afirma ser.\n6. La ____ oculta datos dentro de otros datos.",
+        "context": "Una guía de estudio resume cómo las primitivas criptográficas respaldan la tríada CIA.",
+        "hint": "Asocia cada término con la propiedad de seguridad que mejor describe.",
+        "explanation": "La confidencialidad mantiene los datos en secreto, la integridad los conserva sin alteraciones y la disponibilidad los mantiene accesibles. El no repudio demuestra el origen e impide la negación, la autenticación confirma la identidad y la esteganografía oculta datos dentro de otros datos. La redundancia y la tokenización están relacionadas, pero no encajan en estas definiciones específicas."
+      },
+      "tipo": "word-bank",
+      "bank": [
+        {
+          "id": "w1",
+          "text": "Confidentiality"
+        },
+        {
+          "id": "w2",
+          "text": "Integrity"
+        },
+        {
+          "id": "w3",
+          "text": "Availability"
+        },
+        {
+          "id": "w4",
+          "text": "Non-repudiation"
+        },
+        {
+          "id": "w5",
+          "text": "Authentication"
+        },
+        {
+          "id": "w6",
+          "text": "Steganography"
+        },
+        {
+          "id": "w7",
+          "text": "Redundancy"
+        },
+        {
+          "id": "w8",
+          "text": "Tokenization"
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "label": "Keeps data secret",
+          "correctOptionId": "w1"
+        },
+        {
+          "id": "b2",
+          "label": "Keeps data correct",
+          "correctOptionId": "w2"
+        },
+        {
+          "id": "b3",
+          "label": "Keeps data accessible",
+          "correctOptionId": "w3"
+        },
+        {
+          "id": "b4",
+          "label": "Proves origin, prevents denial",
+          "correctOptionId": "w4"
+        },
+        {
+          "id": "b5",
+          "label": "Confirms who a user is",
+          "correctOptionId": "w5"
+        },
+        {
+          "id": "b6",
+          "label": "Hides data inside other data",
+          "correctOptionId": "w6"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-010",
+      "sourceId": "pbq-1-010",
+      "dominio": "dominio-1",
+      "objetivo": "1.2",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Word Bank (1.2)",
+        "prompt": "Complete the CIA triad and related concepts by selecting the correct word from the bank. Each word is used exactly once.\n1. ____ protects secrecy.\n2. ____ protects accuracy.\n3. ____ protects access.\n4. ____ is a safeguard that supports all three.\n5. ____ is one strong control category.\n6. ____ is a continuous-verification architecture.",
+        "context": "An onboarding slide explains the core security principles every control should support.",
+        "hint": "Start from the three letters of the triad, then fit the control categories around them.",
+        "explanation": "The CIA triad is confidentiality, integrity, and availability. A security control is any safeguard that supports them; administrative controls are one category (policy, training). Zero trust is a continuous-verification architecture. Obfuscation and compliance are not the core triad terms here."
+      },
+      "es": {
+        "title": "Banco de palabras (1.2)",
+        "prompt": "Completa la tríada CIA y los conceptos relacionados seleccionando la palabra correcta del banco. Cada palabra se usa exactamente una vez.\n1. La ____ protege el secreto de la información.\n2. La ____ protege la exactitud de la información.\n3. La ____ protege el acceso a la información.\n4. Un ____ es una salvaguarda que respalda a las tres propiedades.\n5. Los ____ constituyen una categoría clave de controles.\n6. ____ es una arquitectura basada en verificación continua.",
+        "context": "Una diapositiva de inducción explica los principios fundamentales de seguridad que todo control debe respaldar.",
+        "hint": "Parte de los tres pilares de la tríada CIA y luego ubica las categorías y conceptos de control alrededor de ellos.",
+        "explanation": "La tríada CIA está formada por confidencialidad, integridad y disponibilidad. Un control de seguridad es cualquier salvaguarda que las respalde; los controles administrativos son una categoría (políticas, capacitación). Zero Trust es una arquitectura de verificación continua. La ofuscación y el cumplimiento no son los términos centrales solicitados aquí."
+      },
+      "tipo": "word-bank",
+      "bank": [
+        {
+          "id": "w1",
+          "text": "Confidentiality"
+        },
+        {
+          "id": "w2",
+          "text": "Integrity"
+        },
+        {
+          "id": "w3",
+          "text": "Availability"
+        },
+        {
+          "id": "w4",
+          "text": "Security control"
+        },
+        {
+          "id": "w5",
+          "text": "Administrative control"
+        },
+        {
+          "id": "w6",
+          "text": "Zero trust"
+        },
+        {
+          "id": "w7",
+          "text": "Obfuscation"
+        },
+        {
+          "id": "w8",
+          "text": "Compliance"
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "label": "Protects secrecy",
+          "correctOptionId": "w1"
+        },
+        {
+          "id": "b2",
+          "label": "Protects accuracy",
+          "correctOptionId": "w2"
+        },
+        {
+          "id": "b3",
+          "label": "Protects access",
+          "correctOptionId": "w3"
+        },
+        {
+          "id": "b4",
+          "label": "A safeguard for all three",
+          "correctOptionId": "w4"
+        },
+        {
+          "id": "b5",
+          "label": "One strong control type",
+          "correctOptionId": "w5"
+        },
+        {
+          "id": "b6",
+          "label": "Continuous verification model",
+          "correctOptionId": "w6"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-011",
+      "sourceId": "pbq-1-011",
+      "dominio": "dominio-1",
+      "objetivo": "1.1",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Complete each statement about foundational security concepts",
+        "prompt": "Complete each statement about foundational security concepts. Select the correct term from the bank and use each word once.\n1. ____ keeps data secret from unauthorized parties.\n2. ____ keeps data correct and complete.\n3. ____ ensures systems are usable by authorized parties.\n4. A control that verifies 'who you are' provides ____.",
+        "context": "The CIA triad and the AAA model are the vocabulary of security concepts.",
+        "hint": "Apply the principle that most directly satisfies the requirement described.",
+        "explanation": "Confidentiality protects secrecy, integrity protects accuracy, availability protects access, and authentication confirms identity. Accounting and non-repudiation are related AAA/triad concepts but not the requested fits."
+      },
+      "es": {
+        "title": "Completa cada enunciado sobre conceptos fundamentales de seguridad",
+        "prompt": "Completa cada enunciado sobre conceptos fundamentales de seguridad. Selecciona el término correcto del banco y usa cada palabra una sola vez.\n1. La ____ mantiene los datos secretos frente a partes no autorizadas.\n2. La ____ mantiene los datos correctos y completos.\n3. La ____ garantiza que los sistemas puedan ser utilizados por partes autorizadas.\n4. Un control que verifica 'quién eres' proporciona ____.",
+        "context": "La tríada CIA y el modelo AAA conforman el vocabulario base de los conceptos de seguridad.",
+        "hint": "Aplica el principio que satisface de forma más directa el requisito descrito.",
+        "explanation": "La confidencialidad protege el secreto, la integridad protege la exactitud, la disponibilidad protege el acceso y la autenticación confirma la identidad. La contabilidad (accounting) y el no repudio son conceptos relacionados de AAA y de la tríada, pero no corresponden a los espacios solicitados."
+      },
+      "tipo": "word-bank",
+      "bank": [
+        {
+          "id": "w1",
+          "text": "confidentiality"
+        },
+        {
+          "id": "w2",
+          "text": "integrity"
+        },
+        {
+          "id": "w3",
+          "text": "availability"
+        },
+        {
+          "id": "w4",
+          "text": "authentication"
+        },
+        {
+          "id": "w5",
+          "text": "accounting"
+        },
+        {
+          "id": "w6",
+          "text": "non-repudiation"
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "label": "Keeps data secret",
+          "correctOptionId": "w1"
+        },
+        {
+          "id": "b2",
+          "label": "Keeps data correct",
+          "correctOptionId": "w2"
+        },
+        {
+          "id": "b3",
+          "label": "Keeps systems usable",
+          "correctOptionId": "w3"
+        },
+        {
+          "id": "b4",
+          "label": "Verifies identity",
+          "correctOptionId": "w4"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-012",
+      "sourceId": "pbq-1-012",
+      "dominio": "dominio-1",
+      "objetivo": "1.4",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Word Bank (1.4)",
+        "prompt": "Complete each statement about when cryptography is the appropriate control. Select the correct term from the bank and use each word once.\n1. To keep a file confidential at rest on a laptop, apply ____.\n2. To prove a downloaded update has not been altered, verify its ____.\n3. To confirm a website's identity and establish a secure channel, use ____.\n4. To store a password so it cannot be reversed to plaintext, use a salted ____.",
+        "context": "Cryptography is the right control for confidentiality, integrity, authentication, and password storage.",
+        "hint": "Apply the principle that most directly satisfies the requirement described.",
+        "explanation": "Encryption protects data at rest, a digital signature proves integrity/origin of an update, TLS authenticates the server and secures the session, and a salted hash stores passwords irreversibly. Tokenization and steganography are different techniques not fitting these gaps."
+      },
+      "es": {
+        "title": "Banco de palabras (1.4)",
+        "prompt": "Completa cada enunciado sobre cuándo la criptografía es el control adecuado. Selecciona el término correcto del banco y usa cada palabra una sola vez.\n1. Para mantener un archivo confidencial en reposo en un portátil, aplica ____.\n2. Para comprobar que una actualización descargada no ha sido alterada, verifica su ____.\n3. Para confirmar la identidad de un sitio web y establecer un canal seguro, utiliza ____.\n4. Para almacenar una contraseña de modo que no pueda revertirse a texto plano, usa un ____ con sal (salted).",
+        "context": "La criptografía es el control adecuado para la confidencialidad, la integridad, la autenticación y el almacenamiento de contraseñas.",
+        "hint": "Aplica el mecanismo que satisface de forma más directa el requisito descrito.",
+        "explanation": "El cifrado protege los datos en reposo, una firma digital demuestra la integridad y el origen de una actualización, TLS autentica al servidor y asegura la sesión, y un hash con sal almacena contraseñas de forma irreversible. La tokenización y la esteganografía son técnicas distintas que no encajan en estos casos."
+      },
+      "tipo": "word-bank",
+      "bank": [
+        {
+          "id": "w1",
+          "text": "encryption"
+        },
+        {
+          "id": "w2",
+          "text": "digital signature"
+        },
+        {
+          "id": "w3",
+          "text": "TLS"
+        },
+        {
+          "id": "w4",
+          "text": "hash"
+        },
+        {
+          "id": "w5",
+          "text": "tokenization"
+        },
+        {
+          "id": "w6",
+          "text": "steganography"
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "label": "Confidentiality at rest",
+          "correctOptionId": "w1"
+        },
+        {
+          "id": "b2",
+          "label": "Prove no alteration",
+          "correctOptionId": "w2"
+        },
+        {
+          "id": "b3",
+          "label": "Website identity + channel",
+          "correctOptionId": "w3"
+        },
+        {
+          "id": "b4",
+          "label": "Irreversible password store",
+          "correctOptionId": "w4"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-013",
+      "sourceId": "pbq-1-013",
+      "dominio": "dominio-1",
+      "objetivo": "1.4",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Configuration (1.4)",
+        "prompt": "A security architect is selecting cryptographic algorithms for a new product. For EACH stated need, select the BEST algorithm family from the options.",
+        "context": "The product stores customer data at rest, signs transactions for non-repudiation, agrees on session keys, verifies file integrity, and runs on constrained IoT sensors.",
+        "hint": "Think about whether the need is hiding data, proving identity, agreeing on a key, checking integrity, or running on small hardware.",
+        "explanation": "Use symmetric AES-256 for bulk data, RSA (or ECDSA) for signatures, ECDH for forward-secret key agreement, SHA-2 for integrity, and ECC on constrained IoT devices. Asymmetric ciphers are too slow for bulk data, and DES/RC4/3DES are deprecated."
+      },
+      "es": {
+        "title": "Configuración (1.4)",
+        "prompt": "Un arquitecto de seguridad está seleccionando algoritmos criptográficos para un nuevo producto. Para CADA necesidad indicada, selecciona la MEJOR familia de algoritmos entre las opciones.",
+        "context": "El producto almacena datos de clientes en reposo, firma transacciones para lograr no repudio, acuerda claves de sesión, verifica la integridad de archivos y se ejecuta en sensores IoT con recursos limitados.",
+        "hint": "Piensa si la necesidad consiste en ocultar datos, demostrar identidad, acordar una clave, comprobar integridad o ejecutarse en hardware reducido.",
+        "explanation": "Usa AES-256 simétrico para grandes volúmenes de datos, RSA (o ECDSA) para firmas, ECDH para acuerdo de claves con forward secrecy, SHA-2 para integridad y ECC en dispositivos IoT con recursos limitados. Los cifrados asimétricos son demasiado lentos para datos masivos, y DES/RC4/3DES están obsoletos."
+      },
+      "tipo": "configuration",
+      "fields": [
+        {
+          "id": "f1",
+          "label": "Bulk encryption of data at rest",
+          "options": [
+            {
+              "id": "a",
+              "text": "AES-256 (symmetric)"
+            },
+            {
+              "id": "b",
+              "text": "RSA-4096 (asymmetric)"
+            },
+            {
+              "id": "c",
+              "text": "SHA-256 (hash)"
+            },
+            {
+              "id": "d",
+              "text": "ECDH (key agreement)"
+            }
+          ],
+          "correctOptionId": "a"
+        },
+        {
+          "id": "f2",
+          "label": "Digital signatures / non-repudiation",
+          "options": [
+            {
+              "id": "a",
+              "text": "RSA-4096 (asymmetric)"
+            },
+            {
+              "id": "b",
+              "text": "AES-256 (symmetric)"
+            },
+            {
+              "id": "c",
+              "text": "SHA-256 (hash)"
+            },
+            {
+              "id": "d",
+              "text": "Blowfish (symmetric)"
+            }
+          ],
+          "correctOptionId": "a"
+        },
+        {
+          "id": "f3",
+          "label": "Session key agreement (forward secret)",
+          "options": [
+            {
+              "id": "a",
+              "text": "ECDH (elliptic-curve DH)"
+            },
+            {
+              "id": "b",
+              "text": "AES-GCM"
+            },
+            {
+              "id": "c",
+              "text": "SHA-3"
+            },
+            {
+              "id": "d",
+              "text": "RSA encryption"
+            }
+          ],
+          "correctOptionId": "a"
+        },
+        {
+          "id": "f4",
+          "label": "Integrity verification of a file",
+          "options": [
+            {
+              "id": "a",
+              "text": "SHA-256 (hash)"
+            },
+            {
+              "id": "b",
+              "text": "AES-256"
+            },
+            {
+              "id": "c",
+              "text": "RSA encryption"
+            },
+            {
+              "id": "d",
+              "text": "3DES"
+            }
+          ],
+          "correctOptionId": "a"
+        },
+        {
+          "id": "f5",
+          "label": "Lightweight operation on constrained IoT devices",
+          "options": [
+            {
+              "id": "a",
+              "text": "ECC P-256 (elliptic curve)"
+            },
+            {
+              "id": "b",
+              "text": "RSA-4096"
+            },
+            {
+              "id": "c",
+              "text": "DES"
+            },
+            {
+              "id": "d",
+              "text": "RC4"
+            }
+          ],
+          "correctOptionId": "a"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-014",
+      "sourceId": "pbq-1-014",
+      "dominio": "dominio-1",
+      "objetivo": "1.4",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "A PKI administrator is issuing certificates for several use cases",
+        "prompt": "A PKI administrator is issuing certificates for several use cases. Match each use case to the certificate type that BEST fits it. Each type is used once.",
+        "context": "The organization needs certificates for public websites, code distribution, VPN user authentication, and legal-entity assurance.",
+        "hint": "Focus on what each certificate is meant to prove: a domain, a company, a publisher, a user, or a server.",
+        "explanation": "DV proves domain control (fast, automated). EV shows the verified legal entity. Code-signing certs vouch for binary publishers. Client certs authenticate users (mutual TLS VPN). Server certs encrypt HTTPS. OV and root CA certs are valid types but do not match these specific use cases."
+      },
+      "es": {
+        "title": "Un administrador de PKI está emitiendo certificados para varios casos de uso",
+        "prompt": "Un administrador de PKI está emitiendo certificados para varios casos de uso. Asocia cada caso de uso con el tipo de certificado que MEJOR se adapte. Cada tipo se utiliza una sola vez.",
+        "context": "La organización necesita certificados para sitios web públicos, distribución de código, autenticación de usuarios VPN y verificación de entidad legal.",
+        "hint": "Concéntrate en qué debe demostrar cada certificado: un dominio, una empresa, un publicador, un usuario o un servidor.",
+        "explanation": "DV demuestra el control del dominio (rápido y automatizado). EV muestra la entidad legal verificada. Los certificados de firma de código avalan a los editores de binarios. Los certificados de cliente autentican usuarios (VPN con TLS mutuo). Los certificados de servidor cifran HTTPS. Los certificados OV y Root CA son tipos válidos, pero no corresponden a estos casos de uso específicos."
+      },
+      "tipo": "matching",
+      "options": [
+        {
+          "id": "t1",
+          "text": "Domain-validated (DV) certificate"
+        },
+        {
+          "id": "t2",
+          "text": "Extended-validation (EV) certificate"
+        },
+        {
+          "id": "t3",
+          "text": "Code-signing certificate"
+        },
+        {
+          "id": "t4",
+          "text": "Client certificate"
+        },
+        {
+          "id": "t5",
+          "text": "SSL/TLS server certificate"
+        },
+        {
+          "id": "t6",
+          "text": "Organization-validated (OV) certificate"
+        },
+        {
+          "id": "t7",
+          "text": "Root CA certificate"
+        }
+      ],
+      "rows": [
+        {
+          "id": "p1",
+          "label": "Prove domain control for a public website quickly and automatically",
+          "correctOptionId": "t1"
+        },
+        {
+          "id": "p2",
+          "label": "Show the registered legal entity name in the browser address bar",
+          "correctOptionId": "t2"
+        },
+        {
+          "id": "p3",
+          "label": "Sign software binaries so users can verify the publisher",
+          "correctOptionId": "t3"
+        },
+        {
+          "id": "p4",
+          "label": "Authenticate a remote VPN user to the network",
+          "correctOptionId": "t4"
+        },
+        {
+          "id": "p5",
+          "label": "Encrypt HTTPS traffic for a public web server",
+          "correctOptionId": "t5"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-015",
+      "sourceId": "pbq-1-015",
+      "dominio": "dominio-1",
+      "objetivo": "1.3",
+      "origen": "bank-105",
+      "origenLabel": "Banco PBQ SY0-701",
+      "en": {
+        "title": "Your team is documenting its change-management process",
+        "prompt": "Your team is documenting its change-management process. Complete each statement by placing the correct term in the blank. Click a word chip, then click the blank to assign it. Each word is used once; two extra words are distractors.\n\n1. Before a change is applied, a formal ____ gives the right people a chance to review and authorize it.\n\n2. The change is verified through ____ in a staging environment before it is released to production.\n\n3. If a change fails in production, the ____ describes how to restore the system to its previous known-good state.\n\n4. Updated diagrams, policies, and procedures are captured as ____ so future operators know how the system is configured.\n\n5. ____ tracks revisions of configuration files so any change can be compared with earlier versions and reverted when needed.",
+        "context": "Click a word chip, then click the blank to assign it. Each word is used once; extra words are distractors.",
+        "hint": "Walk through the change lifecycle from start to finish: who gives permission before a change is applied, how it is verified before reaching production, what happens if it fails, and how the final state is captured and tracked for the team.",
+        "explanation": "The approval process gives stakeholders a formal review point before any change is authorized. Testing in staging verifies the change works before production. The backout plan defines how to restore the previous known-good state if the change fails. Documentation records updated diagrams, policies, and procedures. Version control tracks configuration revisions so changes can be compared or reverted. The maintenance window schedules when a change may occur, and impact analysis estimates its effects before approval — both real change-management concepts but not the terms these statements describe."
+      },
+      "es": {
+        "title": "Tu equipo está documentando su proceso de gestión de cambios",
+        "prompt": "Tu equipo está documentando su proceso de gestión de cambios. Completa cada enunciado colocando el término correcto en el espacio en blanco. Haz clic en una ficha de palabra y luego en el espacio correspondiente para asignarla. Cada palabra se usa una vez; dos palabras adicionales son distractores.\n\n1. Antes de aplicar un cambio, un ____ formal brinda a las personas indicadas la oportunidad de revisarlo y autorizarlo.\n\n2. El cambio se verifica mediante ____ en un entorno de preproducción (staging) antes de liberarse a producción.\n\n3. Si un cambio falla en producción, el ____ describe cómo restaurar el sistema a su estado conocido correcto anterior.\n\n4. Los diagramas, políticas y procedimientos actualizados se registran como ____ para que los futuros operadores sepan cómo está configurado el sistema.\n\n5. El ____ rastrea las revisiones de los archivos de configuración para poder comparar cualquier cambio con versiones anteriores y revertirlo cuando sea necesario.",
+        "context": "Haz clic en una ficha de palabra y luego en el espacio en blanco para asignarla. Cada palabra se usa una sola vez; las palabras extra son distractores.",
+        "hint": "Recorre el ciclo de vida del cambio de principio a fin: quién otorga permiso antes de aplicar un cambio, cómo se verifica antes de llegar a producción, qué sucede si falla y cómo se registra y rastrea el estado final para el equipo.",
+        "explanation": "El proceso de aprobación ofrece a las partes interesadas un punto formal de revisión antes de autorizar cualquier cambio. Las pruebas en staging verifican que el cambio funcione antes de pasar a producción. El plan de reversión (backout plan) define cómo restaurar el estado previo conocido correcto si el cambio falla. La documentación registra diagramas, políticas y procedimientos actualizados. El control de versiones rastrea revisiones de configuración para comparar o revertir cambios. La ventana de mantenimiento programa cuándo puede ejecutarse un cambio y el análisis de impacto estima sus efectos antes de aprobarlo; ambos son conceptos reales de gestión de cambios, pero no los descritos en estos enunciados."
+      },
+      "tipo": "word-bank",
+      "bank": [
+        {
+          "id": "w1",
+          "text": "Approval process"
+        },
+        {
+          "id": "w2",
+          "text": "Testing"
+        },
+        {
+          "id": "w3",
+          "text": "Backout plan"
+        },
+        {
+          "id": "w4",
+          "text": "Documentation"
+        },
+        {
+          "id": "w5",
+          "text": "Version control"
+        },
+        {
+          "id": "w6",
+          "text": "Maintenance window"
+        },
+        {
+          "id": "w7",
+          "text": "Impact analysis"
+        }
+      ],
+      "blanks": [
+        {
+          "id": "b1",
+          "label": "1. Review and authorization before applying",
+          "correctOptionId": "w1"
+        },
+        {
+          "id": "b2",
+          "label": "2. Verification in a staging environment",
+          "correctOptionId": "w2"
+        },
+        {
+          "id": "b3",
+          "label": "3. Restore to previous state after failure",
+          "correctOptionId": "w3"
+        },
+        {
+          "id": "b4",
+          "label": "4. Record updated diagrams and procedures",
+          "correctOptionId": "w4"
+        },
+        {
+          "id": "b5",
+          "label": "5. Track and compare configuration revisions",
+          "correctOptionId": "w5"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-016",
+      "sourceId": "ib-pbq3",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "matching",
+      "origen": "interactive-bank",
+      "origenLabel": "Banco interactivo",
+      "en": {
+        "title": "Control function",
+        "prompt": "Classify each security control by its FUNCTION.",
+        "context": "",
+        "hint": "",
+        "explanation": "Preventive stops it (lock, firewall) · Detective finds it (CCTV, IDS) · Corrective fixes it (restore) · Deterrent discourages it (sign)."
+      },
+      "es": {
+        "title": "Función del control",
+        "prompt": "Clasifica cada control de seguridad según su FUNCIÓN.",
+        "context": "",
+        "hint": "",
+        "explanation": "Preventivo lo detiene (cerradura, firewall) · Detectivo lo descubre (CCTV, IDS) · Correctivo lo corrige o restaura (restauración) · Disuasorio lo desalienta (letrero)."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "text": "Preventive"
+        },
+        {
+          "id": "o2",
+          "text": "Detective"
+        },
+        {
+          "id": "o3",
+          "text": "Corrective"
+        },
+        {
+          "id": "o4",
+          "text": "Deterrent"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "label": "Door lock",
+          "correctOptionId": "o1"
+        },
+        {
+          "id": "r2",
+          "label": "CCTV camera",
+          "correctOptionId": "o2"
+        },
+        {
+          "id": "r3",
+          "label": "Data backup restore",
+          "correctOptionId": "o3"
+        },
+        {
+          "id": "r4",
+          "label": "\"Beware of dog\" sign",
+          "correctOptionId": "o4"
+        },
+        {
+          "id": "r5",
+          "label": "Intrusion Detection System",
+          "correctOptionId": "o2"
+        },
+        {
+          "id": "r6",
+          "label": "Firewall rule",
+          "correctOptionId": "o1"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-017",
+      "sourceId": "ib-pbq4",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "matching",
+      "origen": "interactive-bank",
+      "origenLabel": "Banco interactivo",
+      "en": {
+        "title": "Control category",
+        "prompt": "Classify each control by CATEGORY (the type of control).",
+        "context": "",
+        "hint": "",
+        "explanation": "Technical = tech-enforced (AV, encryption) · Managerial = policy/risk · Operational = people-run processes (training, IR) · Physical = tangible (fences)."
+      },
+      "es": {
+        "title": "Categoría del control",
+        "prompt": "Clasifica cada control según su CATEGORÍA (el tipo de control).",
+        "context": "",
+        "hint": "",
+        "explanation": "Técnico = aplicado por tecnología (AV, cifrado) · Gerencial (Managerial) = políticas/riesgos · Operativo (Operational) = procesos ejecutados por personas (capacitación, IR) · Físico (Physical) = tangible (cercas)."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "text": "Technical"
+        },
+        {
+          "id": "o2",
+          "text": "Managerial"
+        },
+        {
+          "id": "o3",
+          "text": "Operational"
+        },
+        {
+          "id": "o4",
+          "text": "Physical"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "label": "Antivirus software",
+          "correctOptionId": "o1"
+        },
+        {
+          "id": "r2",
+          "label": "Risk assessment policy",
+          "correctOptionId": "o2"
+        },
+        {
+          "id": "r3",
+          "label": "Bollards / fences",
+          "correctOptionId": "o4"
+        },
+        {
+          "id": "r4",
+          "label": "Security awareness training",
+          "correctOptionId": "o3"
+        },
+        {
+          "id": "r5",
+          "label": "Encryption",
+          "correctOptionId": "o1"
+        },
+        {
+          "id": "r6",
+          "label": "Incident response procedure",
+          "correctOptionId": "o3"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-018",
+      "sourceId": "ib-pbq12",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "matching",
+      "origen": "interactive-bank",
+      "origenLabel": "Banco interactivo",
+      "en": {
+        "title": "Cryptography",
+        "prompt": "Match each algorithm/primitive to the cryptographic concept it represents.",
+        "context": "",
+        "hint": "",
+        "explanation": "AES = symmetric · RSA = asymmetric · SHA-256 = hashing · Diffie-Hellman = key exchange · HMAC = message authentication."
+      },
+      "es": {
+        "title": "Criptografía",
+        "prompt": "Asocia cada algoritmo o primitiva con el concepto criptográfico que representa.",
+        "context": "",
+        "hint": "",
+        "explanation": "AES = simétrico · RSA = asimétrico · SHA-256 = hashing · Diffie-Hellman = intercambio de claves · HMAC = autenticación de mensajes."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "text": "Symmetric encryption"
+        },
+        {
+          "id": "o2",
+          "text": "Asymmetric encryption"
+        },
+        {
+          "id": "o3",
+          "text": "Hashing"
+        },
+        {
+          "id": "o4",
+          "text": "Key exchange"
+        },
+        {
+          "id": "o5",
+          "text": "Message authentication"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "label": "AES",
+          "correctOptionId": "o1"
+        },
+        {
+          "id": "r2",
+          "label": "RSA",
+          "correctOptionId": "o2"
+        },
+        {
+          "id": "r3",
+          "label": "SHA-256",
+          "correctOptionId": "o3"
+        },
+        {
+          "id": "r4",
+          "label": "Diffie-Hellman",
+          "correctOptionId": "o4"
+        },
+        {
+          "id": "r5",
+          "label": "HMAC",
+          "correctOptionId": "o5"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-019",
+      "sourceId": "ib-pbq18",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "matching",
+      "origen": "interactive-bank",
+      "origenLabel": "Banco interactivo",
+      "en": {
+        "title": "PKI enrollment",
+        "prompt": "Order the certificate enrollment steps. Assign a position (1–5) to each step.",
+        "context": "",
+        "hint": "",
+        "explanation": "Key pair → CSR → CA validates → CA issues cert → install. The private key never leaves the requester."
+      },
+      "es": {
+        "title": "Inscripción en PKI",
+        "prompt": "Ordena los pasos de inscripción (enrollment) de un certificado. Asigna una posición (1–5) a cada paso.",
+        "context": "",
+        "hint": "",
+        "explanation": "Par de claves → CSR → la CA valida → la CA emite el certificado → instalación. La clave privada nunca sale del solicitante."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "text": "1"
+        },
+        {
+          "id": "o2",
+          "text": "2"
+        },
+        {
+          "id": "o3",
+          "text": "3"
+        },
+        {
+          "id": "o4",
+          "text": "4"
+        },
+        {
+          "id": "o5",
+          "text": "5"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "label": "Generate a public/private key pair",
+          "correctOptionId": "o1"
+        },
+        {
+          "id": "r2",
+          "label": "Create a Certificate Signing Request (CSR)",
+          "correctOptionId": "o2"
+        },
+        {
+          "id": "r3",
+          "label": "CA verifies the requester identity",
+          "correctOptionId": "o3"
+        },
+        {
+          "id": "r4",
+          "label": "CA issues the signed certificate",
+          "correctOptionId": "o4"
+        },
+        {
+          "id": "r5",
+          "label": "Install the certificate on the server",
+          "correctOptionId": "o5"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-020",
+      "sourceId": "ib-pbq23",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "matching",
+      "origen": "interactive-bank",
+      "origenLabel": "Banco interactivo",
+      "en": {
+        "title": "Control classification (2 dimensions)",
+        "prompt": "A security architect is documenting controls for a corporate office environment. Classify each control by selecting the answer that correctly identifies BOTH its TYPE (Technical / Administrative / Physical) and its primary FUNCTION (Preventive / Detective / Corrective / Deterrent / Compensating).\n\nType: Technical = technology-enforced | Administrative = policy/procedure-based | Physical = tangible, physical barrier\nFunction: Preventive = stops the event | Detective = identifies the event | Corrective = recovers after the event | Deterrent = discourages the event without technically stopping it | Compensating = substitute control when a primary control is not feasible",
+        "context": "",
+        "hint": "",
+        "explanation": "AUP → Administrative / Deterrent: policy-based (administrative), and it discourages behavior through documented consequences but cannot technically stop a violation from occurring (not Preventive). | Mantrap → Physical / Preventive: a tangible mechanism that physically stops unauthorized entry — no human detection required (not Detective), no recovery function (not Corrective). | IDS → Technical / Detective: detects and alerts on matching traffic but generates no automatic blocks — this distinguishes IDS from IPS, which is Technical / Preventive. | Backup + restore → Technical / Corrective: automated backup software is technology-enforced (Technical) and restores normal operation after a data loss event (Corrective). It prevents nothing and detects nothing by itself. | Monitored CCTV → Physical / Detective: cameras are a physical presence; the staffed monitoring function detects events in real time. Common wrong answer: Physical / Deterrent — cameras do deter, but the PRIMARY function of a monitored system is detection and response. An unmonitored camera with no recording is Deterrent. | Security awareness training → Administrative / Preventive: a people-process program (Administrative) whose goal is changing behavior to prevent incidents. Common wrong answers: Administrative / Deterrent (training aims to change behavior permanently, not just discourage through threat of consequence); Operational / Preventive (SY0-701 uses the Technical/Administrative/Physical triad, not Operational). | Firewall rule set → Technical / Preventive: technology-enforced and actively blocks non-whitelisted traffic before it reaches internal systems. | Distractors — Technical / Deterrent (e.g., a login warning banner: real, but not in this set) · Administrative / Detective (e.g., a quarterly access review procedure: real, but not in this set) · Physical / Deterrent (e.g., \"Authorized Personnel Only\" signage: real, but not in this set)."
+      },
+      "es": {
+        "title": "Clasificación de controles (2 dimensiones)",
+        "prompt": "Un arquitecto de seguridad está documentando controles para un entorno de oficina corporativa. Clasifica cada control seleccionando la respuesta que identifica correctamente TANTO su TIPO (Technical / Administrative / Physical: Técnico / Administrativo / Físico) como su FUNCIÓN principal (Preventive / Detective / Corrective / Deterrent / Compensating: Preventivo / Detectivo / Correctivo / Disuasorio / Compensatorio).\n\nTipo: Technical = aplicado por tecnología | Administrative = basado en políticas o procedimientos | Physical = barrera física tangible\nFunción: Preventive = detiene el evento | Detective = identifica el evento | Corrective = recupera tras el evento | Deterrent = desalienta el evento sin bloquearlo técnicamente | Compensating = control sustituto cuando un control primario no es viable",
+        "context": "",
+        "hint": "",
+        "explanation": "AUP → Administrative / Deterrent: basado en políticas (administrativo), desalienta conductas indebidas mediante consecuencias documentadas, pero no puede impedir técnicamente una infracción (no es Preventive). | Mantrap (esclusa) → Physical / Preventive: mecanismo tangible que impide físicamente el acceso no autorizado sin requerir detección humana (no es Detective) ni función de recuperación (no es Corrective). | IDS → Technical / Detective: detecta y genera alertas sobre tráfico coincidente, pero no bloquea automáticamente; esto distingue al IDS del IPS, que es Technical / Preventive. | Respaldo + restauración → Technical / Corrective: el software automatizado de respaldo se aplica por tecnología (Technical) y restaura la operación normal tras una pérdida de datos (Corrective); por sí solo no previene ni detecta. | CCTV monitoreado → Physical / Detective: las cámaras son un elemento físico; el monitoreo con personal detecta eventos en tiempo real. Error común: Physical / Deterrent; aunque las cámaras disuaden, la función PRINCIPAL de un sistema monitoreado es la detección y respuesta (una cámara sin monitoreo ni grabación sería Deterrent). | Capacitación en concientización de seguridad → Administrative / Preventive: programa de procesos de personas (Administrative) orientado a cambiar hábitos para prevenir incidentes. Errores comunes: Administrative / Deterrent (busca un cambio permanente de comportamiento, no solo intimidar con sanciones) y Operational / Preventive (SY0-701 usa la tríada Technical/Administrative/Physical, no Operational). | Conjunto de reglas de firewall → Technical / Preventive: aplicado por tecnología y bloquea activamente tráfico no permitido antes de que alcance sistemas internos. | Distractores: Technical / Deterrent (p. ej., banner de advertencia al iniciar sesión: válido, pero no está en este conjunto) · Administrative / Detective (p. ej., revisión trimestral de accesos: válido, no está en este conjunto) · Physical / Deterrent (p. ej., letrero de 'Solo personal autorizado': válido, no está en este conjunto)."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "text": "Technical / Preventive"
+        },
+        {
+          "id": "o2",
+          "text": "Technical / Detective"
+        },
+        {
+          "id": "o3",
+          "text": "Technical / Corrective"
+        },
+        {
+          "id": "o4",
+          "text": "Technical / Deterrent"
+        },
+        {
+          "id": "o5",
+          "text": "Administrative / Preventive"
+        },
+        {
+          "id": "o6",
+          "text": "Administrative / Deterrent"
+        },
+        {
+          "id": "o7",
+          "text": "Administrative / Detective"
+        },
+        {
+          "id": "o8",
+          "text": "Physical / Preventive"
+        },
+        {
+          "id": "o9",
+          "text": "Physical / Detective"
+        },
+        {
+          "id": "o10",
+          "text": "Physical / Deterrent"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "label": "Acceptable Use Policy (AUP): employees sign annually; documents prohibited behaviors and disciplinary consequences.",
+          "correctOptionId": "o6"
+        },
+        {
+          "id": "r2",
+          "label": "Mantrap (double-door vestibule): a badge scan opens the outer door; the inner door will not release until the outer door has fully closed and the badge is valid.",
+          "correctOptionId": "o8"
+        },
+        {
+          "id": "r3",
+          "label": "Network-based IDS: compares traffic against signature databases and pages the SOC team when a match is found. It generates no automatic blocks.",
+          "correctOptionId": "o2"
+        },
+        {
+          "id": "r4",
+          "label": "Automated nightly off-site backup with monthly full-restore drills performed by the operations team.",
+          "correctOptionId": "o3"
+        },
+        {
+          "id": "r5",
+          "label": "24/7 monitored CCTV: cameras at all badge-reader entry points stream live to a staffed security desk that immediately radios a response when tailgating is detected.",
+          "correctOptionId": "o9"
+        },
+        {
+          "id": "r6",
+          "label": "Annual security awareness training for all employees covering phishing recognition, password policy, and clean desk procedures.",
+          "correctOptionId": "o5"
+        },
+        {
+          "id": "r7",
+          "label": "Perimeter firewall with a default-deny rule set that allows only explicitly whitelisted ports and protocols on both inbound and outbound traffic.",
+          "correctOptionId": "o1"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-021",
+      "sourceId": "ib-pbq24",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "matching",
+      "origen": "interactive-bank",
+      "origenLabel": "Banco interactivo",
+      "en": {
+        "title": "Cloud & remote work control classification (2 dimensions)",
+        "prompt": "A security architect is classifying controls for a cloud-first, remote-work environment. Select the answer that correctly identifies BOTH the TYPE and the primary FUNCTION of each control.\n\nType: Technical = technology-enforced | Administrative = policy/procedure-based\nFunction: Preventive = stops the event | Detective = identifies the event | Corrective = recovers or restores after the event | Deterrent = discourages without technically blocking | Compensating = substitute control used when the ideal control is not feasible",
+        "context": "",
+        "hint": "",
+        "explanation": "CSPM → Technical / Detective: software tool (Technical) that identifies misconfigurations and alerts — it does not automatically remediate, so it is Detective, not Corrective or Preventive. Common wrong: Technical / Preventive — CSPM in alert-only mode finds problems; it does not stop the misconfiguration from occurring. Some CSPM tools have auto-remediation (Corrective), but alert mode is Detective. | Always-on VPN → Technical / Preventive: routes all traffic through security controls before it reaches external destinations, actively preventing data exfiltration and unfiltered internet access (Preventive). Common wrong: Administrative / Preventive — the VPN policy is administrative, but the enforcement mechanism described is the VPN client itself (Technical). | MDM remote wipe → Technical / Corrective: software-enforced (Technical) and responds after a loss/theft event by restoring the security state (Corrective — removes corporate data, prevents further compromise). Common wrong: Technical / Preventive — wiping is a response action, not a pre-event prevention. | Vendor pentest contract clause → Administrative / Detective: a contractual requirement (Administrative) whose output — the penetration test — identifies vulnerabilities (Detective). Common wrong: Administrative / Preventive — the clause itself does not prevent breaches; the pentest findings must be remediated separately. | Two-person approval policy → Administrative / Preventive: a human-enforced policy (Administrative) that prevents unauthorized or accidental production changes from proceeding (Preventive). Common wrong: Technical / Preventive — the policy is the control; if a ticketing system enforced it automatically, that component would be Technical. | Read-only reporting dashboard for contractors → Technical / Compensating: a technology-enforced alternative (Technical) deployed specifically because the ideal control (direct DB access) is not available due to a constraint (data residency). The 30-day renewal cadence confirms it is a managed workaround. Common wrong: Technical / Preventive — a Compensating control is only used when the primary control cannot be implemented; it reduces risk within that constraint. | Distractors — Technical / Deterrent (cloud console login warning banner: valid classification, not in this set) · Administrative / Corrective (disaster recovery runbook: valid, not in this set) · Administrative / Deterrent (remote work AUP: valid, not in this set)."
+      },
+      "es": {
+        "title": "Clasificación de controles en la nube y trabajo remoto (2 dimensiones)",
+        "prompt": "Un arquitecto de seguridad está clasificando controles para un entorno cloud-first y de trabajo remoto. Selecciona la respuesta que identifica correctamente TANTO el TIPO como la FUNCIÓN principal de cada control.\n\nTipo: Technical = aplicado por tecnología | Administrative = basado en políticas o procedimientos\nFunción: Preventive = detiene el evento | Detective = identifica el evento | Corrective = recupera o restaura tras el evento | Deterrent = desalienta sin bloquear técnicamente | Compensating = control sustituto usado cuando el control ideal no es viable",
+        "context": "",
+        "hint": "",
+        "explanation": "CSPM → Technical / Detective: herramienta de software (Technical) que identifica configuraciones erróneas y genera alertas; no remedia automáticamente, por lo que es Detective y no Corrective ni Preventive. Error común: Technical / Preventive; en modo solo alerta detecta problemas, no impide que ocurra la mala configuración (algunas herramientas CSPM tienen autocorrección, que sería Corrective). | VPN siempre activa (Always-on VPN) → Technical / Preventive: enruta todo el tráfico a través de controles de seguridad antes de salir a destinos externos, previniendo activamente la exfiltración y el acceso sin filtrado (Preventive). Error común: Administrative / Preventive; la política de VPN es administrativa, pero el mecanismo descrito es el propio cliente VPN (Technical). | Borrado remoto MDM → Technical / Corrective: aplicado por software (Technical) y responde tras una pérdida o robo restaurando un estado seguro (Corrective: elimina datos corporativos y evita mayor compromiso). Error común: Technical / Preventive; el borrado es una acción de respuesta, no prevención previa. | Cláusula contractual de pentest a proveedores → Administrative / Detective: requisito contractual (Administrative) cuyo resultado —la prueba de penetración— identifica vulnerabilidades (Detective). Error común: Administrative / Preventive; la cláusula por sí sola no previene brechas, sus hallazgos deben remediarse aparte. | Política de aprobación por dos personas → Administrative / Preventive: política aplicada por personas (Administrative) que impide cambios no autorizados o accidentales en producción (Preventive). Error común: Technical / Preventive; la política es el control; si un sistema de tickets la forzara automáticamente, ese componente sería Technical. | Panel de reportes de solo lectura para contratistas → Technical / Compensating: alternativa tecnológica (Technical) implementada específicamente porque el control ideal (acceso directo a la BD) no está disponible por una restricción (residencia de datos); la renovación cada 30 días confirma que es una medida temporal gestionada. Error común: Technical / Preventive; un control Compensating solo se usa cuando el control primario no puede implementarse y reduce el riesgo bajo esa limitación. | Distractores: Technical / Deterrent (banner de advertencia en consola cloud: clasificación válida, fuera de este conjunto) · Administrative / Corrective (runbook de recuperación ante desastres: válido, fuera de este conjunto) · Administrative / Deterrent (AUP de trabajo remoto: válido, fuera de este conjunto)."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "text": "Technical / Preventive"
+        },
+        {
+          "id": "o2",
+          "text": "Technical / Detective"
+        },
+        {
+          "id": "o3",
+          "text": "Technical / Corrective"
+        },
+        {
+          "id": "o4",
+          "text": "Technical / Compensating"
+        },
+        {
+          "id": "o5",
+          "text": "Technical / Deterrent"
+        },
+        {
+          "id": "o6",
+          "text": "Administrative / Preventive"
+        },
+        {
+          "id": "o7",
+          "text": "Administrative / Detective"
+        },
+        {
+          "id": "o8",
+          "text": "Administrative / Corrective"
+        },
+        {
+          "id": "o9",
+          "text": "Administrative / Deterrent"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "label": "Cloud Security Posture Management (CSPM) tool: continuously evaluates cloud resource configurations against a security baseline and alerts the security team when S3 buckets are publicly accessible or IAM policies violate least privilege.",
+          "correctOptionId": "o2"
+        },
+        {
+          "id": "r2",
+          "label": "Always-on VPN policy: all remote worker internet traffic must route through the corporate security stack (firewall, proxy, DLP) before reaching external destinations.",
+          "correctOptionId": "o1"
+        },
+        {
+          "id": "r3",
+          "label": "MDM policy: after 10 consecutive failed PIN attempts, or when a theft is reported via the self-service portal, all corporate app data and profiles are remotely wiped from the device.",
+          "correctOptionId": "o3"
+        },
+        {
+          "id": "r4",
+          "label": "Vendor security contract clause: all cloud providers processing company data must submit a third-party penetration test report and remediation evidence to the security team every quarter.",
+          "correctOptionId": "o7"
+        },
+        {
+          "id": "r5",
+          "label": "Change management policy: all production cloud infrastructure changes require approval from two separate team members and a documented rollback procedure before deployment is authorized.",
+          "correctOptionId": "o6"
+        },
+        {
+          "id": "r6",
+          "label": "Contractor data access procedure: when a contractor cannot be granted direct database access due to data residency restrictions, they are provisioned a read-only reporting dashboard covering only the fields their role requires. This substitute access is reviewed and renewed every 30 days.",
+          "correctOptionId": "o4"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-022",
+      "sourceId": "ib-pbq25",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "matching",
+      "origen": "interactive-bank",
+      "origenLabel": "Banco interactivo",
+      "en": {
+        "title": "Cryptographic hash matching",
+        "prompt": "A security engineer is documenting the organization's cryptographic standards. Match each hash algorithm or keyed primitive to the use-case description that BEST fits its design purpose. (One option is a distractor — it does not match any algorithm listed.)",
+        "context": "",
+        "hint": "",
+        "explanation": "MD5 → Non-security checksum: MD5 collisions were demonstrated in 1996 and made practical by Wang et al. in 2004 — two different files can be crafted with the same MD5 hash, making it untrustworthy for any security-critical integrity check. It persists only in legacy non-security contexts. | SHA-1 → Deprecated cert fingerprinting: the SHAttered attack (2017, Google/CWI) produced the first real-world chosen-prefix SHA-1 collision; browsers stopped accepting SHA-1 TLS certificates in 2017. MD5 and SHA-1 are BOTH deprecated but for different reasons — MD5 was broken earlier and more completely; SHA-1 took until 2017 for a practical full collision. | SHA-256 → Current PKI standard: part of the SHA-2 family (same Merkle-Damgård construction as SHA-1, but with a longer output and additional rounds); no practical collision attack exists against SHA-256. | SHA-3 → Keccak sponge: SHA-3 was standardized in 2015 NOT because SHA-2 was broken, but as insurance — a different mathematical construction that would survive if a fundamental flaw were discovered in the Merkle-Damgård family. Common confusion: candidates think SHA-3 \"replaced\" SHA-2 because it has a higher number. | bcrypt → Password hashing with work factor: unlike general-purpose hashes (SHA-256), bcrypt is deliberately slow and cannot be parallelized on GPUs the same way — the configurable cost parameter (rounds) lets admins increase difficulty as hardware speeds improve without changing the algorithm. | HMAC-SHA256 → Keyed message authentication: HMAC requires a shared secret key — it cannot be computed without that key. Compare with bcrypt: bcrypt is one-way password storage (no shared key); HMAC is a symmetric MAC (shared key required by both parties). | Distractor — PBKDF2 (key derivation): PBKDF2 stretches a passphrase into an encryption key, not a stored password hash — it produces output intended for use as a cryptographic key, not for direct storage and comparison as bcrypt does."
+      },
+      "es": {
+        "title": "Emparejamiento de hashes criptográficos",
+        "prompt": "Un ingeniero de seguridad está documentando los estándares criptográficos de la organización. Asocia cada algoritmo hash o primitiva con clave con la descripción de caso de uso que MEJOR se ajusta a su propósito de diseño. (Una opción es un distractor y no corresponde a ningún algoritmo listado.)",
+        "context": "",
+        "hint": "",
+        "explanation": "MD5 → Suma de verificación (checksum) no segura: las colisiones en MD5 se demostraron en 1996 y Wang et al. las hicieron prácticas en 2004; es posible crear dos archivos distintos con el mismo hash MD5, por lo que no es confiable para integridad crítica y solo persiste en contextos heredados sin fines de seguridad. | SHA-1 → Huella de certificado obsoleta: el ataque SHAttered (2017, Google/CWI) produjo la primera colisión real con prefijo elegido en SHA-1 y los navegadores dejaron de aceptar certificados TLS con SHA-1 en 2017. Tanto MD5 como SHA-1 están obsoletos, pero MD5 cayó antes y de forma más completa, mientras SHA-1 tardó hasta 2017 en sufrir una colisión práctica completa. | SHA-256 → Estándar actual de PKI: forma parte de la familia SHA-2 (misma construcción Merkle-Damgård que SHA-1, pero con salida más larga y más rondas); no existe ningún ataque práctico de colisión contra SHA-256. | SHA-3 → Esponja Keccak: SHA-3 se estandarizó en 2015 NO porque SHA-2 estuviera roto, sino como respaldo preventivo: una construcción matemática distinta que sobreviviría si se hallara una falla fundamental en la familia Merkle-Damgård. Confusión común: pensar que SHA-3 'reemplazó' a SHA-2 solo por tener un número mayor. | bcrypt → Hashing de contraseñas con factor de trabajo: a diferencia de los hashes de propósito general (SHA-256), bcrypt es intencionalmente lento y no puede paralelizarse igual en GPU; el parámetro de costo configurable (rondas) permite aumentar la dificultad conforme mejora el hardware sin cambiar el algoritmo. | HMAC-SHA256 → Autenticación de mensajes con clave: HMAC requiere una clave secreta compartida y no puede calcularse sin ella. Compáralo con bcrypt: bcrypt es almacenamiento unidireccional de contraseñas (sin clave compartida), mientras HMAC es un MAC simétrico (ambas partes requieren la clave compartida). | Distractor — PBKDF2 (derivación de claves): PBKDF2 estira una frase de contraseña para generar una clave de cifrado, no un hash almacenado para comparación directa de contraseñas como hace bcrypt."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "text": "Non-security file checksum — deprecated for integrity assurance due to practical collision attacks, but still found in legacy package-verification scripts where tampering is not a concern"
+        },
+        {
+          "id": "o2",
+          "text": "Certificate fingerprinting (legacy, deprecated) — used in early PKI and code signing until a chosen-prefix collision was demonstrated against it in 2017, allowing two different files to produce identical hashes"
+        },
+        {
+          "id": "o3",
+          "text": "Digital signatures and TLS certificate hashing — the current dominant standard in PKI, used in X.509 certificates, code signing, and most modern integrity-verification workflows"
+        },
+        {
+          "id": "o4",
+          "text": "Algorithmic diversity backup to SHA-2 — built on a fundamentally different internal construction (Keccak sponge function rather than Merkle-Damgård) to ensure that a structural weakness in SHA-2 does not compromise the entire hash ecosystem"
+        },
+        {
+          "id": "o5",
+          "text": "Password storage — incorporates a per-password random salt and a configurable work factor (cost parameter) that is deliberately tuned to be slow, making offline GPU-accelerated cracking economically infeasible as hardware improves"
+        },
+        {
+          "id": "o6",
+          "text": "Message authentication with a shared secret key — produces an authentication tag that simultaneously verifies data integrity AND proves the sender holds the pre-shared key; used in API request signing, JWT validation, and webhook payload verification"
+        },
+        {
+          "id": "o7",
+          "text": "Password-based key derivation — stretches a low-entropy passphrase into a fixed-length cryptographic key using a salted, iterated hash function (PBKDF2); designed to produce encryption keys, not to store passwords directly"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "label": "MD5",
+          "correctOptionId": "o1"
+        },
+        {
+          "id": "r2",
+          "label": "SHA-1",
+          "correctOptionId": "o2"
+        },
+        {
+          "id": "r3",
+          "label": "SHA-256",
+          "correctOptionId": "o3"
+        },
+        {
+          "id": "r4",
+          "label": "SHA-3",
+          "correctOptionId": "o4"
+        },
+        {
+          "id": "r5",
+          "label": "bcrypt",
+          "correctOptionId": "o5"
+        },
+        {
+          "id": "r6",
+          "label": "HMAC-SHA256",
+          "correctOptionId": "o6"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-023",
+      "sourceId": "ib-pbq38",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "matching",
+      "origen": "interactive-bank",
+      "origenLabel": "Banco interactivo",
+      "en": {
+        "title": "Zero Trust components",
+        "prompt": "A security architect is documenting the organization’s Zero Trust design. Match each element to its role in the architecture.",
+        "context": "",
+        "hint": "",
+        "explanation": "Zero Trust separates DECIDING from ENFORCING. The Policy Engine decides, using identity, device posture, resource sensitivity, and behavioral risk; the Policy Administrator carries out that decision by establishing or tearing down the session; the Policy Enforcement Point is the component actually in the traffic path applying it. Those decision components live in the CONTROL plane, deliberately separated from the DATA plane where approved traffic flows — so compromising the traffic path does not grant the ability to rewrite policy. The implicit trust zone is precisely what Zero Trust eliminates: the flat internal network where one compromised workstation can reach everything, which is why threat scope reduction is a core Zero Trust goal."
+      },
+      "es": {
+        "title": "Componentes de Zero Trust",
+        "prompt": "Un arquitecto de seguridad está documentando el diseño Zero Trust de la organización. Asocia cada elemento con su rol dentro de la arquitectura.",
+        "context": "",
+        "hint": "",
+        "explanation": "Zero Trust separa DECIDIR de APLICAR. El Policy Engine (motor de políticas) decide evaluando identidad, postura del dispositivo, sensibilidad del recurso y riesgo conductual; el Policy Administrator ejecuta esa decisión estableciendo o cerrando la sesión; el Policy Enforcement Point (PEP) es el componente ubicado en la ruta del tráfico que la aplica. Esos componentes de decisión viven en el plano de CONTROL (Control Plane), separados deliberadamente del plano de DATOS (Data Plane) por donde fluye el tráfico aprobado, de modo que comprometer la ruta de tráfico no permita reescribir las políticas. La zona de confianza implícita es exactamente lo que Zero Trust elimina: la red interna plana donde una estación de trabajo comprometida puede alcanzar todo, razón por la cual reducir el alcance de las amenazas es un objetivo central de Zero Trust."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "text": "Policy Engine"
+        },
+        {
+          "id": "o2",
+          "text": "Policy Administrator"
+        },
+        {
+          "id": "o3",
+          "text": "Policy Enforcement Point"
+        },
+        {
+          "id": "o4",
+          "text": "Control Plane"
+        },
+        {
+          "id": "o5",
+          "text": "Data Plane"
+        },
+        {
+          "id": "o6",
+          "text": "Implicit trust zone"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "label": "Evaluates each access request against policy and decides permit, deny, or step up authentication",
+          "correctOptionId": "o1"
+        },
+        {
+          "id": "r2",
+          "label": "Executes the Policy Engine’s decision by establishing or terminating the session",
+          "correctOptionId": "o2"
+        },
+        {
+          "id": "r3",
+          "label": "Sits in the traffic path and enforces the decision at the point of access to the resource",
+          "correctOptionId": "o3"
+        },
+        {
+          "id": "r4",
+          "label": "The portion of the architecture where policy decisions are made, separated from where traffic flows",
+          "correctOptionId": "o4"
+        },
+        {
+          "id": "r5",
+          "label": "The portion of the architecture where approved traffic actually travels to the resource",
+          "correctOptionId": "o5"
+        },
+        {
+          "id": "r6",
+          "label": "The legacy assumption that anything already inside the network perimeter can be trusted",
+          "correctOptionId": "o6"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-024",
+      "sourceId": "pbq_mix_01",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "multi-step",
+      "origen": "advanced-labs",
+      "origenLabel": "Escenarios avanzados",
+      "en": {
+        "title": "TLS Configuration Selection Lab",
+        "prompt": "Analyze the scenario below and answer every step.",
+        "context": "A security engineer is configuring TLS for a new internal REST API used by a mobile banking application. The API handles authentication tokens, session management, and account data. Regulatory context: PCI-DSS 4.0, FFIEC guidance on internet banking security, and the organization's internal security baseline.\n\nFor each configuration parameter below, select the MOST appropriate value for this banking API deployment.",
+        "hint": "",
+        "explanation": "Review each step's explanation for the architectural and operational reasoning."
+      },
+      "es": {
+        "title": "Laboratorio de selección de configuración TLS",
+        "prompt": "Analiza el escenario siguiente y responde cada paso.",
+        "context": "Un ingeniero de seguridad está configurando TLS para una nueva API REST interna utilizada por una aplicación de banca móvil. La API gestiona tokens de autenticación, administración de sesiones y datos de cuentas. Contexto regulatorio: PCI-DSS 4.0, directrices FFIEC sobre seguridad en banca por internet y la línea base interna de seguridad de la organización.\n\nPara cada parámetro de configuración siguiente, selecciona el valor MÁS adecuado para este despliegue de API bancaria.",
+        "hint": "",
+        "explanation": "Revisa la explicación de cada paso para consultar el razonamiento arquitectónico y operativo."
+      },
+      "steps": [
+        {
+          "id": "q1",
+          "tipo": "choice",
+          "prompt": "Minimum TLS Version: Which version should be set as the minimum accepted protocol version?",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "A",
+              "text": "TLS 1.0",
+              "rationale": ""
+            },
+            {
+              "id": "B",
+              "text": "TLS 1.1",
+              "rationale": ""
+            },
+            {
+              "id": "C",
+              "text": "TLS 1.2",
+              "rationale": ""
+            },
+            {
+              "id": "D",
+              "text": "TLS 1.3",
+              "rationale": ""
+            }
+          ],
+          "correctOptionIds": [
+            "D"
+          ],
+          "explanation": "D is correct: TLS 1.3 is required for any new banking API deployment. TLS 1.0 and 1.1 are formally deprecated by RFC 8996 (2021) and explicitly prohibited by PCI-DSS 4.0 Req 6.2.4. TLS 1.3 eliminates all cipher suites vulnerable to BEAST, LUCKY13, POODLE, and RC4 attacks; removes CBC cipher modes; mandates AEAD ciphers; enforces forward secrecy in every session via ephemeral key exchange; and reduces the handshake from 2 round trips to 1. For a new deployment where both client and server are under your control, there is no justification for permitting anything below TLS 1.3. | C (TLS 1.2): Acceptable as a fallback minimum when legacy clients must be supported, but PCI-DSS 4.0 recommends TLS 1.3 for new deployments. | A and B: Prohibited by RFC 8996 and PCI-DSS — both are vulnerable to downgrade attacks."
+        },
+        {
+          "id": "q2",
+          "tipo": "choice",
+          "prompt": "Cipher Suite Priority: Which cipher suite should have the HIGHEST priority in the server preference list?",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "A",
+              "text": "RC4-SHA",
+              "rationale": ""
+            },
+            {
+              "id": "B",
+              "text": "AES-128-CBC-SHA",
+              "rationale": ""
+            },
+            {
+              "id": "C",
+              "text": "AES-256-GCM-SHA384",
+              "rationale": ""
+            },
+            {
+              "id": "D",
+              "text": "3DES-EDE-CBC",
+              "rationale": ""
+            }
+          ],
+          "correctOptionIds": [
+            "C"
+          ],
+          "explanation": "C is correct: AES-256-GCM-SHA384 is an AEAD (Authenticated Encryption with Associated Data) cipher suite providing confidentiality (AES-256) and integrity (GCM authentication tag). AEAD ciphers are immune to padding oracle attacks (LUCKY13, POODLE) that affect CBC-mode ciphers because there is no padding to attack. AES-GCM is hardware-accelerated via AES-NI on all modern processors. SHA-384 for the MAC and key derivation is stronger than SHA-1. | A (RC4-SHA): RC4 prohibited by RFC 7465 in 2015 due to statistical biases enabling practical decryption — removed from all modern TLS libraries, banned by PCI-DSS. | B (AES-128-CBC-SHA): CBC mode is susceptible to BEAST and LUCKY13 timing attacks; SHA-1 MAC is deprecated. Even in TLS 1.2, AES-GCM must be preferred over AES-CBC. | D (3DES-EDE-CBC): Deprecated by NIST (effective 2023) due to SWEET32 birthday attack at 64-bit block size — also prohibited by PCI-DSS 4.0."
+        },
+        {
+          "id": "q3",
+          "tipo": "choice",
+          "prompt": "Certificate Type: Which certificate type is MOST appropriate for this banking API?",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "A",
+              "text": "Self-signed certificate",
+              "rationale": ""
+            },
+            {
+              "id": "B",
+              "text": "DV (Domain Validated) certificate",
+              "rationale": ""
+            },
+            {
+              "id": "C",
+              "text": "OV (Organization Validated) certificate",
+              "rationale": ""
+            },
+            {
+              "id": "D",
+              "text": "EV (Extended Validation) certificate",
+              "rationale": ""
+            }
+          ],
+          "correctOptionIds": [
+            "C"
+          ],
+          "explanation": "C is correct: OV certificates are the minimum appropriate type for a financial services API. The CA verifies domain control AND organizational identity — confirming the requesting entity legally exists and is authorized for this domain. Mobile app clients need assurance they are connecting to a verified organizational entity, not just any domain holder. OV satisfies this without the operational overhead of EV. | A (Self-signed): Every client must be manually configured to trust the specific certificate — operationally infeasible for a banking mobile app and creates MITM risk. | B (DV): Verifies only domain control, not organizational identity. Any person controlling the domain can obtain a DV certificate. Insufficient for financial services per FFIEC and NIST 800-52. | D (EV): Provides the highest verification level but for a back-end API with no browser-facing component, EV's additional verification overhead provides no material security benefit over OV. EV is appropriate for consumer-facing banking websites, not back-end APIs."
+        },
+        {
+          "id": "q4",
+          "tipo": "choice",
+          "prompt": "Certificate Key Length: Which RSA key length is MOST appropriate for a banking API certificate with a 2-year validity period?",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "A",
+              "text": "512-bit RSA",
+              "rationale": ""
+            },
+            {
+              "id": "B",
+              "text": "1024-bit RSA",
+              "rationale": ""
+            },
+            {
+              "id": "C",
+              "text": "2048-bit RSA",
+              "rationale": ""
+            },
+            {
+              "id": "D",
+              "text": "4096-bit RSA",
+              "rationale": ""
+            }
+          ],
+          "correctOptionIds": [
+            "D"
+          ],
+          "explanation": "D is correct: 4096-bit RSA is most appropriate for a banking application. NIST SP 800-57 specifies 2048-bit as the minimum through 2030, but banking applications should use 4096-bit because: (1) financial regulatory guidance (FFIEC) recommends it for financial systems; (2) a certificate issued today must remain secure for its full 2-year validity period — 4096-bit provides a larger security margin against improving factoring attacks; (3) RSA asymmetric operations occur only during the TLS handshake, not bulk data encryption — the performance overhead of 4096-bit vs 2048-bit is one-time per session. For a banking API where security margin outweighs slight handshake overhead, 4096-bit is justified. | A (512-bit): Factored in 1999. Completely insecure. | B (1024-bit): Feasible to factor with nation-state resources — browsers stopped issuing 1024-bit certs in 2013-2014. | C (2048-bit): The correct MINIMUM for any new deployment, but \"minimum acceptable\" is not \"most appropriate for a banking API.\""
+        },
+        {
+          "id": "q5",
+          "tipo": "choice",
+          "prompt": "Forward Secrecy: Which key exchange mechanism should be configured to ensure forward secrecy for all sessions?",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "A",
+              "text": "Disabled",
+              "rationale": ""
+            },
+            {
+              "id": "B",
+              "text": "RSA key exchange (static RSA)",
+              "rationale": ""
+            },
+            {
+              "id": "C",
+              "text": "ECDHE (Elliptic Curve Diffie-Hellman Ephemeral) key exchange",
+              "rationale": ""
+            }
+          ],
+          "correctOptionIds": [
+            "C"
+          ],
+          "explanation": "C is correct: ECDHE provides forward secrecy — each TLS session uses a fresh ephemeral (one-time) key pair generated for that session only. The session key is never derivable from the server's long-term private key. If an attacker records all encrypted banking API traffic today and later compromises the server's private key (theft, legal compulsion, breach), they cannot decrypt any previously recorded session. Each ephemeral key is destroyed after the session ends. | B (Static RSA): The client encrypts a pre-master secret with the server's RSA public key. If the private key is ever compromised, ALL previously recorded sessions — potentially years of banking transactions — can be decrypted retroactively. This \"crack now, decrypt later\" risk is unacceptable for banking. Static RSA is explicitly removed from TLS 1.3. | A (Disabled): No forward secrecy means all sessions are vulnerable to retroactive decryption upon private key compromise. TLS 1.3 mandates ephemeral key exchange for this reason."
+        },
+        {
+          "id": "q6",
+          "tipo": "choice",
+          "prompt": "Certificate Pinning: Which pinning approach BEST balances security and operational maintainability for a banking mobile application?",
+          "selectCount": 1,
+          "options": [
+            {
+              "id": "A",
+              "text": "Not implemented — rely on the device OS trust store",
+              "rationale": ""
+            },
+            {
+              "id": "B",
+              "text": "Public key pinning — pin the hash of the server's public key",
+              "rationale": ""
+            },
+            {
+              "id": "C",
+              "text": "Certificate pinning — pin the hash of the complete server certificate",
+              "rationale": ""
+            }
+          ],
+          "correctOptionIds": [
+            "B"
+          ],
+          "explanation": "B is correct: Public key pinning ties the mobile app to a specific public key, not a specific certificate. When the certificate expires and is renewed (typically every 1-2 years), the same key pair can be retained — the public key hash remains constant and the pin remains valid without a mobile app update. Operators can embed backup pins (hashes of secondary key pairs) so that if the primary key must be replaced, existing app installs already trust the backup. OWASP MASTG recommends public key pinning for mobile financial applications. | C (Certificate pinning): Pins the full certificate hash. When the certificate expires — even if the key pair is unchanged — the new certificate has a different serial number and validity period, producing a different hash. The pin is invalid and the mobile app refuses to connect until an app update ships the new pin. Certificate renewals become operational crises. For a mobile banking app, an expired pin causing the app to refuse connections is a critical business continuity failure. | A (Not implemented): Without pinning, any certificate from any of the hundreds of globally trusted CAs is accepted. A rogue or compromised CA can issue a certificate for the banking domain that the app will accept — enabling a perfect undetectable MITM attack intercepting auth tokens."
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-025",
+      "sourceId": "ops-5",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "sort",
+      "origen": "firewall-ops-labs",
+      "origenLabel": "Labs Firewall / Cloud / Ops",
+      "en": {
+        "title": "Control Placement",
+        "prompt": "Assign each item to the correct category.",
+        "context": "",
+        "hint": "Drag each component into the zone where it belongs.",
+        "explanation": "Three words decide most placement fields: HOST-BASED or AGENT means endpoint. PUBLIC or PUBLIC-FACING means screened subnet. DATA or DIRECTORY means internal."
+      },
+      "es": {
+        "title": "Ubicación de controles",
+        "prompt": "Asigna cada elemento a la categoría correcta.",
+        "context": "",
+        "hint": "Arrastra cada componente hacia la zona a la que pertenece.",
+        "explanation": "Tres pistas deciden la mayoría de las ubicaciones: HOST-BASED o AGENT indica endpoint; PUBLIC o PUBLIC-FACING indica subred perimetral (screened subnet); DATA o DIRECTORY indica red interna."
+      },
+      "buckets": [
+        {
+          "id": "b0",
+          "label": "Internet edge"
+        },
+        {
+          "id": "b1",
+          "label": "Screened subnet (DMZ)"
+        },
+        {
+          "id": "b2",
+          "label": "Internal network"
+        },
+        {
+          "id": "b3",
+          "label": "Endpoint"
+        }
+      ],
+      "items": [
+        {
+          "id": "a",
+          "text": "Public-facing web server",
+          "correctBucketId": "b1",
+          "rationale": "Internet-reachable service. A compromise must stay contained away from internal systems."
+        },
+        {
+          "id": "b",
+          "text": "Domain controller",
+          "correctBucketId": "b2",
+          "rationale": "Identity infrastructure is the highest-value target and must never be internet-reachable."
+        },
+        {
+          "id": "c",
+          "text": "EDR agent",
+          "correctBucketId": "b3",
+          "rationale": "The word AGENT means it runs on the device itself."
+        },
+        {
+          "id": "d",
+          "text": "Border IPS / DDoS scrubbing",
+          "correctBucketId": "b0",
+          "rationale": "First inspection point before traffic enters any internal zone."
+        },
+        {
+          "id": "e",
+          "text": "Jump / bastion host",
+          "correctBucketId": "b1",
+          "rationale": "A hardened, audited chokepoint between untrusted access and trusted systems."
+        },
+        {
+          "id": "f",
+          "text": "Host-based firewall",
+          "correctBucketId": "b3",
+          "rationale": "HOST-BASED means it runs on the individual machine."
+        },
+        {
+          "id": "g",
+          "text": "Customer records database",
+          "correctBucketId": "b2",
+          "rationale": "Crown-jewel data. Only the application tier should reach it."
+        },
+        {
+          "id": "h",
+          "text": "Reverse proxy terminating TLS",
+          "correctBucketId": "b1",
+          "rationale": "Faces the internet on behalf of internal servers and hides the origin."
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-026",
+      "sourceId": "ops-8",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "configuration",
+      "origen": "firewall-ops-labs",
+      "origenLabel": "Labs Firewall / Cloud / Ops",
+      "en": {
+        "title": "Certificate Troubleshooting",
+        "prompt": "Select the most appropriate answer for each field below.",
+        "context": "",
+        "hint": "",
+        "explanation": "1. Dates are valid and the name matches. The client trusts the ROOT but was given only the leaf, so it cannot build a path from leaf to root without the intermediate.\n2. Some clients cache intermediates or fetch them via the Authority Information Access extension. This is exactly why an incomplete chain produces inconsistent, hard-to-diagnose reports.\n3. The server must present leaf plus intermediate. Distributing the leaf to clients does not scale and breaks at every renewal.\n4. A wildcard covers unlimited subdomains of ONE domain, so it cannot include other-brand.net. Multiple different domains require SAN entries.\n5. P7B carries certificates and chain only. PFX/P12 bundles the PRIVATE key and must never be shared. A CSR is a request, not a certificate.\n6. With stapling the SERVER obtains a signed, time-stamped OCSP response and attaches it to the handshake. This removes the client-to-CA request, fixing both the privacy leak and the CA load."
+      },
+      "es": {
+        "title": "Resolución de problemas de certificados",
+        "prompt": "Selecciona la respuesta más adecuada para cada campo siguiente.",
+        "context": "",
+        "hint": "",
+        "explanation": "1. Las fechas son válidas y el nombre coincide. El cliente confía en la CA raíz (ROOT), pero solo recibió el certificado hoja (leaf), por lo que no puede construir la ruta desde la hoja hasta la raíz sin el certificado intermedio.\n2. Algunos clientes almacenan en caché los intermedios o los descargan mediante la extensión Authority Information Access (AIA). Por eso una cadena incompleta genera reportes inconsistentes y difíciles de diagnosticar.\n3. El servidor debe presentar el certificado hoja más el intermedio. Distribuir el certificado hoja a los clientes no escala y falla en cada renovación.\n4. Un certificado wildcard cubre subdominios ilimitados de UN solo dominio, por lo que no puede incluir other-brand.net. Varios dominios distintos requieren entradas SAN.\n5. P7B contiene únicamente certificados y la cadena. PFX/P12 empaqueta la clave PRIVADA y nunca debe compartirse. Una CSR es una solicitud, no un certificado.\n6. Con OCSP stapling, el SERVIDOR obtiene una respuesta OCSP firmada y con marca de tiempo y la adjunta al handshake. Esto elimina la petición del cliente hacia la CA, resolviendo tanto la fuga de privacidad como la carga sobre la CA."
+      },
+      "artifact": {
+        "label": "Scenario / Output",
+        "format": "log",
+        "lines": [
+          {
+            "id": "l1",
+            "text": "Users report a browser warning on https://portal.example.com"
+          },
+          {
+            "id": "l2",
+            "text": ""
+          },
+          {
+            "id": "l3",
+            "text": "  Subject CN ......... portal.example.com"
+          },
+          {
+            "id": "l4",
+            "text": "  SAN ................ portal.example.com, www.example.com"
+          },
+          {
+            "id": "l5",
+            "text": "  Issuer ............. Example Corp Issuing CA 02"
+          },
+          {
+            "id": "l6",
+            "text": "  Valid .............. 2026-02-01 to 2027-02-01  (today 2026-08-16)"
+          },
+          {
+            "id": "l7",
+            "text": "  Chain presented .... leaf certificate only"
+          },
+          {
+            "id": "l8",
+            "text": "  Client trust store . contains \"Example Corp Root CA\" only"
+          }
+        ]
+      },
+      "fields": [
+        {
+          "id": "q1",
+          "label": "What is the cause of the warning?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "The name does not match"
+            },
+            {
+              "id": "o1",
+              "text": "An incomplete chain — the intermediate was not installed on the server"
+            },
+            {
+              "id": "o2",
+              "text": "The certificate has been revoked"
+            },
+            {
+              "id": "o3",
+              "text": "The certificate has expired"
+            }
+          ],
+          "correctOptionId": "o1",
+          "explanation": "Dates are valid and the name matches. The client trusts the ROOT but was given only the leaf, so it cannot build a path from leaf to root without the intermediate."
+        },
+        {
+          "id": "q2",
+          "label": "Why does the site load without warning for some users?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "They are using a different DNS server"
+            },
+            {
+              "id": "o1",
+              "text": "Those users disabled certificate checking"
+            },
+            {
+              "id": "o2",
+              "text": "Their browsers cached the intermediate from a previous site and can complete the chain"
+            },
+            {
+              "id": "o3",
+              "text": "Their clocks are set differently"
+            }
+          ],
+          "correctOptionId": "o2",
+          "explanation": "Some clients cache intermediates or fetch them via the Authority Information Access extension. This is exactly why an incomplete chain produces inconsistent, hard-to-diagnose reports."
+        },
+        {
+          "id": "q3",
+          "label": "What is the correct fix?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Add the leaf certificate to every client trust store"
+            },
+            {
+              "id": "o1",
+              "text": "Install the intermediate CA certificate on the web server so the full chain is presented"
+            },
+            {
+              "id": "o2",
+              "text": "Disable OCSP checking"
+            },
+            {
+              "id": "o3",
+              "text": "Reissue as a wildcard certificate"
+            }
+          ],
+          "correctOptionId": "o1",
+          "explanation": "The server must present leaf plus intermediate. Distributing the leaf to clients does not scale and breaks at every renewal."
+        },
+        {
+          "id": "q4",
+          "label": "A second site needs to cover shop.example.com, blog.example.com and store.other-brand.net on one certificate. What is required?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "A wildcard *.example.com"
+            },
+            {
+              "id": "o1",
+              "text": "A certificate pinned to the root CA"
+            },
+            {
+              "id": "o2",
+              "text": "Three self-signed certificates"
+            },
+            {
+              "id": "o3",
+              "text": "A SAN certificate listing all three names"
+            }
+          ],
+          "correctOptionId": "o3",
+          "explanation": "A wildcard covers unlimited subdomains of ONE domain, so it cannot include other-brand.net. Multiple different domains require SAN entries."
+        },
+        {
+          "id": "q5",
+          "label": "Which file format would you send to a partner who needs the certificate chain but must NOT receive the private key?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "P7B / PKCS#7"
+            },
+            {
+              "id": "o1",
+              "text": "PFX / PKCS#12"
+            },
+            {
+              "id": "o2",
+              "text": "A CSR"
+            },
+            {
+              "id": "o3",
+              "text": "A PEM containing the key"
+            }
+          ],
+          "correctOptionId": "o0",
+          "explanation": "P7B carries certificates and chain only. PFX/P12 bundles the PRIVATE key and must never be shared. A CSR is a request, not a certificate."
+        },
+        {
+          "id": "q6",
+          "label": "The security team wants revocation checked without the client contacting the CA on every connection. Which mechanism?",
+          "options": [
+            {
+              "id": "o0",
+              "text": "OCSP stapling"
+            },
+            {
+              "id": "o1",
+              "text": "Certificate pinning"
+            },
+            {
+              "id": "o2",
+              "text": "Key escrow"
+            },
+            {
+              "id": "o3",
+              "text": "Downloading the full CRL on each connection"
+            }
+          ],
+          "correctOptionId": "o0",
+          "explanation": "With stapling the SERVER obtains a signed, time-stamped OCSP response and attaches it to the handshake. This removes the client-to-CA request, fixing both the privacy leak and the CA load."
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-027",
+      "sourceId": "term-1",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "configuration",
+      "origen": "terminal-labs",
+      "origenLabel": "Labs de configuración / consola",
+      "en": {
+        "title": "Lab 01: Implementing Network Security Controls",
+        "prompt": "Explore the full taxonomy of security controls, from managerial and operational to technical and physical, and apply them to realistic enterprise scenarios. You classify controls by category and by functional type, then validate your mapping against an audit scenario.",
+        "context": "Host: acme-sec01",
+        "hint": "Distinguish among Managerial, Operational, Technical, and Physical control categories.",
+        "explanation": "- Distinguish among Managerial, Operational, Technical, and Physical control categories.\n- Classify controls by functional type (Preventive, Detective, Corrective, Deterrent, Directive, Compensating).\n- Apply both frameworks to real-world scenarios.\nCommand `list categories`: [CTRL] Managerial [CTRL] Operational [CTRL] Technical [CTRL] Physical\nCommand `show findings`: [AUDIT] 3 open findings across categories.\nCommand `show status`: Framework engine nominal."
+      },
+      "es": {
+        "title": "Laboratorio 01: Implementación de controles de seguridad de red",
+        "prompt": "Explora la taxonomía completa de los controles de seguridad, desde gerenciales y operativos hasta técnicos y físicos, y aplícalos a escenarios empresariales realistas. Clasifica controles por categoría y por tipo funcional, y valida tu asignación frente a un escenario de auditoría.",
+        "context": "Host: acme-sec01",
+        "hint": "Distingue entre las categorías de controles Managerial, Operational, Technical y Physical.",
+        "explanation": "- Distinguir entre las categorías de controles Managerial, Operational, Technical y Physical.\n- Clasificar controles por tipo funcional (Preventive, Detective, Corrective, Deterrent, Directive, Compensating).\n- Aplicar ambos marcos a escenarios del mundo real.\nComando `list categories`: [CTRL] Managerial [CTRL] Operational [CTRL] Technical [CTRL] Physical\nComando `show findings`: [AUDIT] 3 open findings across categories.\nComando `show status`: Framework engine nominal."
+      },
+      "artifact": {
+        "label": "Console (acme-sec01)",
+        "format": "log",
+        "lines": [
+          {
+            "id": "b1",
+            "text": "[SYS] Control framework lab online."
+          },
+          {
+            "id": "b2",
+            "text": "[SYS] Scenario loaded: ACME Financial audit."
+          },
+          {
+            "id": "c1",
+            "text": "$ list categories\n[CTRL] Managerial\n[CTRL] Operational\n[CTRL] Technical\n[CTRL] Physical"
+          },
+          {
+            "id": "c2",
+            "text": "$ show findings\n[AUDIT] 3 open findings across categories."
+          },
+          {
+            "id": "c3",
+            "text": "$ show status\nFramework engine nominal."
+          }
+        ]
+      },
+      "fields": [
+        {
+          "id": "c1",
+          "label": "Category for an acceptable use policy",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Technical"
+            },
+            {
+              "id": "o1",
+              "text": "Managerial"
+            },
+            {
+              "id": "o2",
+              "text": "Physical"
+            },
+            {
+              "id": "o3",
+              "text": "Operational"
+            }
+          ],
+          "correctOptionId": "o1"
+        },
+        {
+          "id": "c2",
+          "label": "Functional type for a CCTV camera (recording only)",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Preventive"
+            },
+            {
+              "id": "o1",
+              "text": "Detective"
+            },
+            {
+              "id": "o2",
+              "text": "Deterrent"
+            },
+            {
+              "id": "o3",
+              "text": "Corrective"
+            }
+          ],
+          "correctOptionId": "o1"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-028",
+      "sourceId": "term-2",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "configuration",
+      "origen": "terminal-labs",
+      "origenLabel": "Labs de configuración / consola",
+      "en": {
+        "title": "Lab 02: Basic Encryption",
+        "prompt": "Put cryptographic theory into practice: work with symmetric and asymmetric algorithms, generate MD5 hashes, and match encryption methods to real-world use cases. You select algorithms for given scenarios and verify integrity with a hash calculator.",
+        "context": "Host: acme-crypto1",
+        "hint": "Demonstrate symmetric and asymmetric encryption, choosing the correct algorithm for a scenario.",
+        "explanation": "- Demonstrate symmetric and asymmetric encryption, choosing the correct algorithm for a scenario.\n- Generate an MD5 hash using a hashing calculator.\n- Match cipher choices to confidentiality and integrity needs.\nCommand `list algorithms`: [CRYPTO] Symmetric: AES, 3DES, ChaCha20 [CRYPTO] Asymmetric: RSA, ECC, DH [CRYPTO] Hash: MD5, SHA-256\nCommand `show keysize aes`: [CRYPTO] AES supports 128, 192, 256 bit keys.\nCommand `show status`: Crypto engine nominal."
+      },
+      "es": {
+        "title": "Laboratorio 02: Cifrado básico",
+        "prompt": "Lleva la teoría criptográfica a la práctica: trabaja con algoritmos simétricos y asimétricos, genera hashes MD5 y asocia métodos de cifrado con casos de uso reales. Selecciona algoritmos para escenarios dados y verifica la integridad con una calculadora de hashes.",
+        "context": "Host: acme-crypto1",
+        "hint": "Demuestra el uso de cifrado simétrico y asimétrico eligiendo el algoritmo correcto para cada escenario.",
+        "explanation": "- Demostrar el cifrado simétrico y asimétrico eligiendo el algoritmo correcto para un escenario.\n- Generar un hash MD5 usando una calculadora de hashes.\n- Asociar la elección de cifrado con las necesidades de confidencialidad e integridad.\nComando `list algorithms`: [CRYPTO] Symmetric: AES, 3DES, ChaCha20 [CRYPTO] Asymmetric: RSA, ECC, DH [CRYPTO] Hash: MD5, SHA-256\nComando `show keysize aes`: [CRYPTO] AES supports 128, 192, 256 bit keys.\nComando `show status`: Crypto engine nominal."
+      },
+      "artifact": {
+        "label": "Console (acme-crypto1)",
+        "format": "log",
+        "lines": [
+          {
+            "id": "b1",
+            "text": "[SYS] Crypto sandbox initialized."
+          },
+          {
+            "id": "b2",
+            "text": "[SYS] Algorithm library loaded: AES, RSA, MD5, SHA-256."
+          },
+          {
+            "id": "c1",
+            "text": "$ list algorithms\n[CRYPTO] Symmetric: AES, 3DES, ChaCha20\n[CRYPTO] Asymmetric: RSA, ECC, DH\n[CRYPTO] Hash: MD5, SHA-256"
+          },
+          {
+            "id": "c2",
+            "text": "$ show keysize aes\n[CRYPTO] AES supports 128, 192, 256 bit keys."
+          },
+          {
+            "id": "c3",
+            "text": "$ show status\nCrypto engine nominal."
+          }
+        ]
+      },
+      "fields": [
+        {
+          "id": "c1",
+          "label": "Cipher for fast bulk disk encryption",
+          "options": [
+            {
+              "id": "o0",
+              "text": "RSA-2048"
+            },
+            {
+              "id": "o1",
+              "text": "AES-256"
+            },
+            {
+              "id": "o2",
+              "text": "MD5"
+            },
+            {
+              "id": "o3",
+              "text": "Diffie-Hellman"
+            }
+          ],
+          "correctOptionId": "o1"
+        },
+        {
+          "id": "c2",
+          "label": "Algorithm for secure key exchange",
+          "options": [
+            {
+              "id": "o0",
+              "text": "AES-256"
+            },
+            {
+              "id": "o1",
+              "text": "RSA-2048"
+            },
+            {
+              "id": "o2",
+              "text": "SHA-256"
+            },
+            {
+              "id": "o3",
+              "text": "RC4"
+            }
+          ],
+          "correctOptionId": "o1"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-029",
+      "sourceId": "term-13",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "configuration",
+      "origen": "terminal-labs",
+      "origenLabel": "Labs de configuración / consola",
+      "en": {
+        "title": "Lab 13: Public Key Infrastructure and Certificates",
+        "prompt": "Build and operate a PKI: generate key pairs, submit certificate signing requests, validate trust chains, and handle revocation. You issue an X.509 certificate and verify it against a certificate authority and CRL.",
+        "context": "Host: acme-pki01",
+        "hint": "Explain the roles of CA, RA, CSR, and certificate trust chains.",
+        "explanation": "- Explain the roles of CA, RA, CSR, and certificate trust chains.\n- Generate a key pair and issue an X.509 certificate.\n- Validate certificate status using CRL and OCSP.\nCommand `openssl verify www.acme.com.crt`: [PKI] Chain: Root CA -> Intermediate -> Leaf [PKI] Result: www.acme.com.crt OK\nCommand `show crl`: [PKI] CRL last updated 2026-06-27, 3 revoked serials listed.\nCommand `show status`: PKI nominal."
+      },
+      "es": {
+        "title": "Laboratorio 13: Infraestructura de clave pública y certificados",
+        "prompt": "Construye y opera una PKI: genera pares de claves, envía solicitudes de firma de certificado (CSR), valida cadenas de confianza y gestiona la revocación. Emite un certificado X.509 y verifícalo frente a una autoridad certificadora (CA) y una CRL.",
+        "context": "Host: acme-pki01",
+        "hint": "Explica los roles de CA, RA, CSR y las cadenas de confianza de certificados.",
+        "explanation": "- Explicar los roles de CA, RA, CSR y las cadenas de confianza de certificados.\n- Generar un par de claves y emitir un certificado X.509.\n- Validar el estado de un certificado mediante CRL y OCSP.\nComando `openssl verify www.acme.com.crt`: [PKI] Chain: Root CA -> Intermediate -> Leaf [PKI] Result: www.acme.com.crt OK\nComando `show crl`: [PKI] CRL last updated 2026-06-27, 3 revoked serials listed.\nComando `show status`: PKI nominal."
+      },
+      "artifact": {
+        "label": "Console (acme-pki01)",
+        "format": "log",
+        "lines": [
+          {
+            "id": "b1",
+            "text": "[SYS] PKI console online."
+          },
+          {
+            "id": "b2",
+            "text": "[SYS] Root CA and intermediate CA loaded."
+          },
+          {
+            "id": "c1",
+            "text": "$ openssl verify www.acme.com.crt\n[PKI] Chain: Root CA -> Intermediate -> Leaf\n[PKI] Result: www.acme.com.crt OK"
+          },
+          {
+            "id": "c2",
+            "text": "$ show crl\n[PKI] CRL last updated 2026-06-27, 3 revoked serials listed."
+          },
+          {
+            "id": "c3",
+            "text": "$ show status\nPKI nominal."
+          }
+        ]
+      },
+      "fields": [
+        {
+          "id": "c1",
+          "label": "Component that validates requester identity before issuance",
+          "options": [
+            {
+              "id": "o0",
+              "text": "CRL"
+            },
+            {
+              "id": "o1",
+              "text": "Registration Authority"
+            },
+            {
+              "id": "o2",
+              "text": "OCSP responder"
+            },
+            {
+              "id": "o3",
+              "text": "Key escrow"
+            }
+          ],
+          "correctOptionId": "o1"
+        },
+        {
+          "id": "c2",
+          "label": "Method providing real-time revocation status",
+          "options": [
+            {
+              "id": "o0",
+              "text": "CRL download"
+            },
+            {
+              "id": "o1",
+              "text": "OCSP"
+            },
+            {
+              "id": "o2",
+              "text": "Self-signed check"
+            },
+            {
+              "id": "o3",
+              "text": "DNS lookup"
+            }
+          ],
+          "correctOptionId": "o1"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-030",
+      "sourceId": "term-14",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "configuration",
+      "origen": "terminal-labs",
+      "origenLabel": "Labs de configuración / consola",
+      "en": {
+        "title": "Lab 14: Hashing and File Integrity Verification",
+        "prompt": "Apply cryptographic hashing to guarantee integrity: compute SHA-256 digests, compare hashes to detect tampering, and use HMAC for authenticated integrity. You verify a downloaded file against its published checksum.",
+        "context": "Host: acme-hash01",
+        "hint": "Differentiate hashing from encryption and explain integrity guarantees.",
+        "explanation": "- Differentiate hashing from encryption and explain integrity guarantees.\n- Compute and compare SHA-256 digests to detect tampering.\n- Apply HMAC and salting to strengthen integrity and password storage.\nCommand `compare published computed`: [HASH] Published: 9f86d0...0a08 [HASH] Computed: 9f86d0...0a08 [HASH] Match: file integrity verified, no tampering.\nCommand `list algorithms`: [HASH] MD5(broken), SHA-1(weak), SHA-256, SHA-3, HMAC\nCommand `show status`: Hash console nominal."
+      },
+      "es": {
+        "title": "Laboratorio 14: Hashing y verificación de integridad de archivos",
+        "prompt": "Aplica el hashing criptográfico para garantizar la integridad: calcula resúmenes SHA-256, compara hashes para detectar manipulaciones y usa HMAC para integridad autenticada. Verifica un archivo descargado frente a su suma de verificación publicada.",
+        "context": "Host: acme-hash01",
+        "hint": "Diferencia entre hashing y cifrado y explica las garantías de integridad.",
+        "explanation": "- Diferenciar entre hashing y cifrado y explicar las garantías de integridad.\n- Calcular y comparar resúmenes SHA-256 para detectar manipulaciones.\n- Aplicar HMAC y salting para reforzar la integridad y el almacenamiento de contraseñas.\nComando `compare published computed`: [HASH] Published: 9f86d0...0a08 [HASH] Computed: 9f86d0...0a08 [HASH] Match: file integrity verified, no tampering.\nComando `list algorithms`: [HASH] MD5(broken), SHA-1(weak), SHA-256, SHA-3, HMAC\nComando `show status`: Hash console nominal."
+      },
+      "artifact": {
+        "label": "Console (acme-hash01)",
+        "format": "log",
+        "lines": [
+          {
+            "id": "b1",
+            "text": "[SYS] Integrity verification console online."
+          },
+          {
+            "id": "b2",
+            "text": "[SYS] Hash library: MD5, SHA-1, SHA-256, HMAC."
+          },
+          {
+            "id": "c1",
+            "text": "$ compare published computed\n[HASH] Published: 9f86d0...0a08\n[HASH] Computed: 9f86d0...0a08\n[HASH] Match: file integrity verified, no tampering."
+          },
+          {
+            "id": "c2",
+            "text": "$ list algorithms\n[HASH] MD5(broken), SHA-1(weak), SHA-256, SHA-3, HMAC"
+          },
+          {
+            "id": "c3",
+            "text": "$ show status\nHash console nominal."
+          }
+        ]
+      },
+      "fields": [
+        {
+          "id": "c1",
+          "label": "Security property a hash function provides",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Confidentiality"
+            },
+            {
+              "id": "o1",
+              "text": "Integrity"
+            },
+            {
+              "id": "o2",
+              "text": "Availability"
+            },
+            {
+              "id": "o3",
+              "text": "Non-repudiation alone"
+            }
+          ],
+          "correctOptionId": "o1"
+        },
+        {
+          "id": "c2",
+          "label": "Technique combining a secret key with a hash",
+          "options": [
+            {
+              "id": "o0",
+              "text": "Salting"
+            },
+            {
+              "id": "o1",
+              "text": "HMAC"
+            },
+            {
+              "id": "o2",
+              "text": "Base64"
+            },
+            {
+              "id": "o3",
+              "text": "Nonce"
+            }
+          ],
+          "correctOptionId": "o1"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-031",
+      "sourceId": "tax-1",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "sort",
+      "origen": "taxonomy",
+      "origenLabel": "Taxonomía NIST / Controles",
+      "en": {
+        "title": "Security Control Categories",
+        "prompt": "Sort each real implementation into its NIST control category.",
+        "context": "",
+        "hint": "Classify each item by its primary function or category.",
+        "explanation": "Correct distribution across: Technical, Managerial, Operational, Physical."
+      },
+      "es": {
+        "title": "Categorías de controles de seguridad",
+        "prompt": "Clasifica cada implementación real dentro de su categoría de control del NIST.",
+        "context": "",
+        "hint": "Clasifica cada elemento según su función o categoría principal.",
+        "explanation": "Distribución correcta entre: Technical (Técnico), Managerial (Gerencial), Operational (Operativo), Physical (Físico)."
+      },
+      "buckets": [
+        {
+          "id": "technical",
+          "label": "Technical"
+        },
+        {
+          "id": "managerial",
+          "label": "Managerial"
+        },
+        {
+          "id": "operational",
+          "label": "Operational"
+        },
+        {
+          "id": "physical",
+          "label": "Physical"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Installing a firewall",
+          "correctBucketId": "technical"
+        },
+        {
+          "id": "i2",
+          "text": "Enabling MFA",
+          "correctBucketId": "technical"
+        },
+        {
+          "id": "i3",
+          "text": "Antivirus software",
+          "correctBucketId": "technical"
+        },
+        {
+          "id": "i4",
+          "text": "Encryption",
+          "correctBucketId": "technical"
+        },
+        {
+          "id": "i5",
+          "text": "Writing an acceptable use policy",
+          "correctBucketId": "managerial"
+        },
+        {
+          "id": "i6",
+          "text": "Conducting a risk assessment",
+          "correctBucketId": "managerial"
+        },
+        {
+          "id": "i7",
+          "text": "Security policies",
+          "correctBucketId": "managerial"
+        },
+        {
+          "id": "i8",
+          "text": "Vendor risk management program",
+          "correctBucketId": "managerial"
+        },
+        {
+          "id": "i9",
+          "text": "Security awareness training",
+          "correctBucketId": "operational"
+        },
+        {
+          "id": "i10",
+          "text": "Running background checks",
+          "correctBucketId": "operational"
+        },
+        {
+          "id": "i11",
+          "text": "Incident response procedures",
+          "correctBucketId": "operational"
+        },
+        {
+          "id": "i12",
+          "text": "Change management process",
+          "correctBucketId": "operational"
+        },
+        {
+          "id": "i13",
+          "text": "Installing security cameras",
+          "correctBucketId": "physical"
+        },
+        {
+          "id": "i14",
+          "text": "Biometric door lock",
+          "correctBucketId": "physical"
+        },
+        {
+          "id": "i15",
+          "text": "Bollards",
+          "correctBucketId": "physical"
+        },
+        {
+          "id": "i16",
+          "text": "Fencing",
+          "correctBucketId": "physical"
+        },
+        {
+          "id": "i17",
+          "text": "Access badge reader",
+          "correctBucketId": "physical"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-032",
+      "sourceId": "tax-2",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "sort",
+      "origen": "taxonomy",
+      "origenLabel": "Taxonomía NIST / Controles",
+      "en": {
+        "title": "Cryptographic Functions",
+        "prompt": "Classify each algorithm or concept by its cryptographic family.",
+        "context": "",
+        "hint": "Classify each item by its primary function or category.",
+        "explanation": "Correct distribution across: Symmetric, Asymmetric, Hashing."
+      },
+      "es": {
+        "title": "Funciones criptográficas",
+        "prompt": "Clasifica cada algoritmo o concepto según su familia criptográfica.",
+        "context": "",
+        "hint": "Clasifica cada elemento según su función o categoría principal.",
+        "explanation": "Distribución correcta entre: Symmetric (Simétrico), Asymmetric (Asimétrico), Hashing."
+      },
+      "buckets": [
+        {
+          "id": "symmetric",
+          "label": "Symmetric"
+        },
+        {
+          "id": "asymmetric",
+          "label": "Asymmetric"
+        },
+        {
+          "id": "hashing",
+          "label": "Hashing"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "AES",
+          "correctBucketId": "symmetric"
+        },
+        {
+          "id": "i2",
+          "text": "3DES",
+          "correctBucketId": "symmetric"
+        },
+        {
+          "id": "i3",
+          "text": "ChaCha20",
+          "correctBucketId": "symmetric"
+        },
+        {
+          "id": "i4",
+          "text": "A single shared secret key",
+          "correctBucketId": "symmetric"
+        },
+        {
+          "id": "i5",
+          "text": "Blowfish",
+          "correctBucketId": "symmetric"
+        },
+        {
+          "id": "i6",
+          "text": "RSA",
+          "correctBucketId": "asymmetric"
+        },
+        {
+          "id": "i7",
+          "text": "ECC",
+          "correctBucketId": "asymmetric"
+        },
+        {
+          "id": "i8",
+          "text": "Diffie-Hellman",
+          "correctBucketId": "asymmetric"
+        },
+        {
+          "id": "i9",
+          "text": "Public and private key pair",
+          "correctBucketId": "asymmetric"
+        },
+        {
+          "id": "i10",
+          "text": "Digital signatures",
+          "correctBucketId": "asymmetric"
+        },
+        {
+          "id": "i11",
+          "text": "SHA-256",
+          "correctBucketId": "hashing"
+        },
+        {
+          "id": "i12",
+          "text": "MD5",
+          "correctBucketId": "hashing"
+        },
+        {
+          "id": "i13",
+          "text": "HMAC",
+          "correctBucketId": "hashing"
+        },
+        {
+          "id": "i14",
+          "text": "Fixed-length digest",
+          "correctBucketId": "hashing"
+        },
+        {
+          "id": "i15",
+          "text": "One-way irreversible function",
+          "correctBucketId": "hashing"
+        },
+        {
+          "id": "i16",
+          "text": "Bcrypt",
+          "correctBucketId": "hashing"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-033",
+      "sourceId": "tax-4",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "sort",
+      "origen": "taxonomy",
+      "origenLabel": "Taxonomía NIST / Controles",
+      "en": {
+        "title": "Security Control Impact Classifications",
+        "prompt": "Sort security measures by operational posture and engineering objective.",
+        "context": "",
+        "hint": "Classify each item by its primary function or category.",
+        "explanation": "Correct distribution across: Physical Defense, Technical/Logical, Managerial Oversight."
+      },
+      "es": {
+        "title": "Clasificaciones de impacto de controles de seguridad",
+        "prompt": "Ordena las medidas de seguridad según su postura operativa y objetivo de ingeniería.",
+        "context": "",
+        "hint": "Clasifica cada elemento según su función o categoría principal.",
+        "explanation": "Distribución correcta entre: Physical Defense (Defensa física), Technical/Logical (Técnico/Lógico), Managerial Oversight (Supervisión gerencial)."
+      },
+      "buckets": [
+        {
+          "id": "physical",
+          "label": "Physical Defense"
+        },
+        {
+          "id": "technical",
+          "label": "Technical/Logical"
+        },
+        {
+          "id": "managerial",
+          "label": "Managerial Oversight"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Mantrap entry vestibule",
+          "correctBucketId": "physical"
+        },
+        {
+          "id": "i2",
+          "text": "Bollards blocking vehicles",
+          "correctBucketId": "physical"
+        },
+        {
+          "id": "i3",
+          "text": "Biometric door scanner",
+          "correctBucketId": "physical"
+        },
+        {
+          "id": "i4",
+          "text": "Security guard patrol",
+          "correctBucketId": "physical"
+        },
+        {
+          "id": "i5",
+          "text": "Firewall ACL rules",
+          "correctBucketId": "technical"
+        },
+        {
+          "id": "i6",
+          "text": "Encryption at rest",
+          "correctBucketId": "technical"
+        },
+        {
+          "id": "i7",
+          "text": "Multifactor authentication",
+          "correctBucketId": "technical"
+        },
+        {
+          "id": "i8",
+          "text": "Intrusion prevention system",
+          "correctBucketId": "technical"
+        },
+        {
+          "id": "i9",
+          "text": "Risk assessment program",
+          "correctBucketId": "managerial"
+        },
+        {
+          "id": "i10",
+          "text": "Acceptable use policy",
+          "correctBucketId": "managerial"
+        },
+        {
+          "id": "i11",
+          "text": "Vendor security review",
+          "correctBucketId": "managerial"
+        },
+        {
+          "id": "i12",
+          "text": "Background check requirement",
+          "correctBucketId": "managerial"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-034",
+      "sourceId": "tax-5",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "sort",
+      "origen": "taxonomy",
+      "origenLabel": "Taxonomía NIST / Controles",
+      "en": {
+        "title": "Cryptographic Keys and PKI Lifecycle",
+        "prompt": "Map data protection mechanisms to their PKI implementation phase or component.",
+        "context": "",
+        "hint": "Classify each item by its primary function or category.",
+        "explanation": "Correct distribution across: Certificate Authority (CA Root), Revocation (CRL/OCSP), Key Generation (CSR), Hardware Protection (TPM/HSM)."
+      },
+      "es": {
+        "title": "Claves criptográficas y ciclo de vida PKI",
+        "prompt": "Asocia los mecanismos de protección de datos con su fase o componente de implementación en PKI.",
+        "context": "",
+        "hint": "Clasifica cada elemento según su función o categoría principal.",
+        "explanation": "Distribución correcta entre: Certificate Authority (CA Root), Revocation (CRL/OCSP), Key Generation (CSR), Hardware Protection (TPM/HSM)."
+      },
+      "buckets": [
+        {
+          "id": "ca",
+          "label": "Certificate Authority (CA Root)"
+        },
+        {
+          "id": "revoke",
+          "label": "Revocation (CRL/OCSP)"
+        },
+        {
+          "id": "keygen",
+          "label": "Key Generation (CSR)"
+        },
+        {
+          "id": "hardware",
+          "label": "Hardware Protection (TPM/HSM)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Signs subordinate certificates",
+          "correctBucketId": "ca"
+        },
+        {
+          "id": "i2",
+          "text": "Self-signed trust anchor",
+          "correctBucketId": "ca"
+        },
+        {
+          "id": "i3",
+          "text": "Issues end-entity certs",
+          "correctBucketId": "ca"
+        },
+        {
+          "id": "i4",
+          "text": "Maintains chain of trust",
+          "correctBucketId": "ca"
+        },
+        {
+          "id": "i5",
+          "text": "Published revoked serial list",
+          "correctBucketId": "revoke"
+        },
+        {
+          "id": "i6",
+          "text": "Real-time status responder",
+          "correctBucketId": "revoke"
+        },
+        {
+          "id": "i7",
+          "text": "OCSP stapling response",
+          "correctBucketId": "revoke"
+        },
+        {
+          "id": "i8",
+          "text": "Compromised key invalidation",
+          "correctBucketId": "revoke"
+        },
+        {
+          "id": "i9",
+          "text": "Public private keypair created",
+          "correctBucketId": "keygen"
+        },
+        {
+          "id": "i10",
+          "text": "Signing request to CA",
+          "correctBucketId": "keygen"
+        },
+        {
+          "id": "i11",
+          "text": "Subject distinguished name",
+          "correctBucketId": "keygen"
+        },
+        {
+          "id": "i12",
+          "text": "Entropy seeded randomness",
+          "correctBucketId": "keygen"
+        },
+        {
+          "id": "i13",
+          "text": "Tamper-resistant key storage",
+          "correctBucketId": "hardware"
+        },
+        {
+          "id": "i14",
+          "text": "Secure boot attestation",
+          "correctBucketId": "hardware"
+        },
+        {
+          "id": "i15",
+          "text": "FIPS 140-2 module",
+          "correctBucketId": "hardware"
+        },
+        {
+          "id": "i16",
+          "text": "Dedicated crypto coprocessor",
+          "correctBucketId": "hardware"
+        }
+      ]
+    },
+    {
+      "id": "pbq-d1-035",
+      "sourceId": "tax-10",
+      "dominio": "dominio-1",
+      "objetivo": "",
+      "tipo": "sort",
+      "origen": "taxonomy",
+      "origenLabel": "Taxonomía NIST / Controles",
+      "en": {
+        "title": "Change Management Process Steps",
+        "prompt": "Sort activities into the sequential change control checkpoint.",
+        "context": "",
+        "hint": "Classify each item by its primary function or category.",
+        "explanation": "Correct distribution across: Request (Impact Analysis), Review (CAB Approval), Implementation (Deployment), Backout (Rollback)."
+      },
+      "es": {
+        "title": "Pasos del proceso de gestión de cambios",
+        "prompt": "Ordena las actividades en el punto de control secuencial correspondiente de la gestión de cambios.",
+        "context": "",
+        "hint": "Clasifica cada elemento según su función o categoría principal.",
+        "explanation": "Distribución correcta entre: Request (Impact Analysis), Review (CAB Approval), Implementation (Deployment), Backout (Rollback)."
+      },
+      "buckets": [
+        {
+          "id": "request",
+          "label": "Request (Impact Analysis)"
+        },
+        {
+          "id": "review",
+          "label": "Review (CAB Approval)"
+        },
+        {
+          "id": "implement",
+          "label": "Implementation (Deployment)"
+        },
+        {
+          "id": "backout",
+          "label": "Backout (Rollback)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Document affected systems",
+          "correctBucketId": "request"
+        },
+        {
+          "id": "i2",
+          "text": "Estimate downtime risk",
+          "correctBucketId": "request"
+        },
+        {
+          "id": "i3",
+          "text": "Submit change ticket",
+          "correctBucketId": "request"
+        },
+        {
+          "id": "i4",
+          "text": "Identify dependencies",
+          "correctBucketId": "request"
+        },
+        {
+          "id": "i5",
+          "text": "Advisory board sign-off",
+          "correctBucketId": "review"
+        },
+        {
+          "id": "i6",
+          "text": "Stakeholder approval vote",
+          "correctBucketId": "review"
+        },
+        {
+          "id": "i7",
+          "text": "Schedule the change",
+          "correctBucketId": "review"
+        },
+        {
+          "id": "i8",
+          "text": "Authorize the request",
+          "correctBucketId": "review"
+        },
+        {
+          "id": "i9",
+          "text": "Apply during maintenance window",
+          "correctBucketId": "implement"
+        },
+        {
+          "id": "i10",
+          "text": "Execute deployment runbook",
+          "correctBucketId": "implement"
+        },
+        {
+          "id": "i11",
+          "text": "Push to production",
+          "correctBucketId": "implement"
+        },
+        {
+          "id": "i12",
+          "text": "Validate post-change tests",
+          "correctBucketId": "implement"
+        },
+        {
+          "id": "i13",
+          "text": "Restore previous version",
+          "correctBucketId": "backout"
+        },
+        {
+          "id": "i14",
+          "text": "Revert failed update",
+          "correctBucketId": "backout"
+        },
+        {
+          "id": "i15",
+          "text": "Recover from snapshot",
+          "correctBucketId": "backout"
+        },
+        {
+          "id": "i16",
+          "text": "Roll back database migration",
+          "correctBucketId": "backout"
+        }
+      ]
+    }
+  ]
+}

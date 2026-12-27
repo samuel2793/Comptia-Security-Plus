@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "es": {
+    "title": "Guía rápida y metodología para PBQs (SY0-701)",
+    "intro": "El examen CompTIA Security+ (SY0-701) suele comenzar con 2 a 5 preguntas basadas en rendimiento (PBQ) de alto peso. Gestiona bien el tiempo y sigue un método sistemático.",
+    "sections": [
+      {
+        "title": "1. Estrategia de tiempo y método general",
+        "bullets": [
+          "Lee el enunciado y las restricciones primero; ignora la narrativa decorativa.",
+          "Si un PBQ parece muy largo al principio, márcalo para revisar (Flag) y resuelve antes las preguntas tipo test para asegurar tiempo.",
+          "Resuelve siempre por partes: en muchos PBQs se obtiene puntuación parcial por cada campo o fila correcta.",
+          "Usa el botón ES / EN en cualquier ejercicio para contrastar con el enunciado original en inglés del examen."
+        ]
+      },
+      {
+        "title": "2. Las 6 reglas de oro para ordenar reglas de Firewall",
+        "bullets": [
+          "Lógica First-Match Wins: el firewall evalúa de arriba hacia abajo y se detiene en la primera coincidencia. El número de fila manda sobre la especificidad.",
+          "Las reglas específicas y las excepciones van SIEMPRE por encima de las reglas amplias a las que contradicen.",
+          "Una regla DENY de bloqueo debe ir por encima de cualquier ALLOW amplio que pueda coincidir con ese mismo tráfico.",
+          "Si una regla es demasiado permisiva (p. ej. Any → Any ALLOW), debe ELIMINARSE, no moverse abajo: cualquier ALLOW sobre el DENY final sigue abriendo un agujero.",
+          "Mantén un DENY explícito con logging al final para visibilidad en el SIEM (el DENY implícito suele no registrar eventos).",
+          "Distingue Stateful (Security Groups: solo ALLOW, recuerdan sesiones) frente a Stateless (NACLs: permiten DENY explícito, evalúan ida y vuelta y puertos efímeros)."
+        ]
+      },
+      {
+        "title": "3. Windows Event IDs clave en análisis de logs",
+        "bullets": [
+          "4624 / 4625: inicio de sesión exitoso / fallido (múltiples 4625 seguidos de 4624 sugieren fuerza bruta exitosa).",
+          "4648: inicio de sesión usando credenciales explícitas (posible movimiento lateral).",
+          "4672: privilegios especiales asignados (elevación / sesión administrativa).",
+          "4688: creación de un nuevo proceso (buscar cmd.exe, powershell.exe -enc, rundll32).",
+          "4720: creación de cuenta de usuario (persistencia).",
+          "1102: borrado del registro de auditoría (evasión / anti-forense).",
+          "7045: instalación de nuevo servicio en el sistema (persistencia)."
+        ]
+      },
+      {
+        "title": "4. Orden de Respuesta a Incidentes (PICERL) y Volatilidad Forense",
+        "bullets": [
+          "Respuesta a incidentes: 1) Preparación → 2) Identificación/Detección → 3) Contención → 4) Erradicación → 5) Recuperación → 6) Lecciones aprendidas.",
+          "Orden de volatilidad (RFC 3227, de más volátil a menos): registros/caché CPU → RAM y tablas de enrutamiento/ARP → archivos temporales y swap → discos duros/SSD → logs remotos y backups de archivo."
+        ]
+      },
+      {
+        "title": "5. Formatos PKI y colocación de dispositivos de red",
+        "bullets": [
+          "PKI: .pem (Base64 ASCII, texto), .cer/.crt/.der (certificado binario o PEM), .pfx/.p12 (certificado + clave privada protegida por contraseña), .csr (solicitud de firma), .crl (lista de revocación).",
+          "Colocación: Firewall perimetral entre Internet y DMZ; WAF delante de servidores web; IPS inline tras el firewall; Proxy/SWG para tráfico saliente; Jump Host / Bastion para administración segura."
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "PBQ Quick Guide & Working Method (SY0-701)",
+    "intro": "The CompTIA Security+ (SY0-701) exam typically opens with 2 to 5 high-weight Performance-Based Questions (PBQs). Manage time carefully and apply a repeatable method.",
+    "sections": [
+      {
+        "title": "1. Time Strategy & General Approach",
+        "bullets": [
+          "Read the exact requirement and constraints first; skip decorative backstory.",
+          "If a PBQ looks time-consuming at the start, flag it and finish multiple-choice questions first so you protect your clock.",
+          "Work item by item: complete every slot, row, or rule to capture partial credit.",
+          "Use the ES / EN toggle on any exercise to compare against the original English exam wording."
+        ]
+      },
+      {
+        "title": "2. The Six Firewall Rule-Ordering Rules",
+        "bullets": [
+          "First-Match Wins: firewalls evaluate top to bottom and stop at the first match. Row position beats specificity.",
+          "More specific rules and exceptions must ALWAYS sit above broader rules they override.",
+          "A specific DENY rule must sit above any broader ALLOW that could match the same packet.",
+          "Over-permissive rules (e.g. Any → Any ALLOW) must be DELETED, never moved down: any surviving ALLOW above the final deny remains an open hole.",
+          "Keep an explicit DENY with logging at the bottom so blocked traffic appears in the SIEM (implicit deny typically does not log).",
+          "Distinguish Stateful (Security Groups: ALLOW-only, track sessions) vs. Stateless (NACLs: support explicit DENY, evaluate inbound and outbound including ephemeral ports)."
+        ]
+      },
+      {
+        "title": "3. Key Windows Event IDs for Log Analysis",
+        "bullets": [
+          "4624 / 4625: successful / failed logon (repeated 4625 followed by 4624 suggests brute force success).",
+          "4648: logon using explicit credentials (possible lateral movement).",
+          "4672: special privileges assigned (elevated / admin logon).",
+          "4688: new process created (watch for cmd.exe, powershell.exe -enc, rundll32).",
+          "4720: user account created (persistence).",
+          "1102: audit log cleared (defense evasion / anti-forensics).",
+          "7045: new service installed (persistence)."
+        ]
+      },
+      {
+        "title": "4. Incident Response Order (PICERL) & Order of Volatility",
+        "bullets": [
+          "Incident Response: 1) Preparation → 2) Identification/Detection → 3) Containment → 4) Eradication → 5) Recovery → 6) Lessons Learned.",
+          "Order of Volatility (RFC 3227, most volatile first): CPU registers/cache → RAM & routing/ARP tables → temporary files & swap → local disks/SSD → remote logs & archival backups."
+        ]
+      },
+      {
+        "title": "5. PKI File Formats & Network Device Placement",
+        "bullets": [
+          "PKI: .pem (Base64 ASCII text), .cer/.crt/.der (binary or PEM certificate), .pfx/.p12 (certificate + password-protected private key), .csr (signing request), .crl (revocation list).",
+          "Placement: perimeter firewall between Internet and DMZ; WAF in front of web servers; inline IPS behind firewall; Proxy/SWG for outbound egress; Jump Host / Bastion for privileged administration."
+        ]
+      }
+    ]
+  }
+}

@@ -73,33 +73,274 @@ const menu = document.querySelector("#domainMenu");
 const tocList = document.querySelector("#tocList");
 const content = document.querySelector("#content");
 const searchInput = document.querySelector("#searchInput");
+const globalSearchToggle = document.querySelector("#globalSearchToggle");
+const toolsMenuButton = document.querySelector("#toolsMenuButton");
+const toolsMenu = document.querySelector("#toolsMenu");
+const themeToggleButton = document.querySelector("#themeToggleButton");
+const shortcutsHelpButton = document.querySelector("#shortcutsHelpButton");
+const shortcutsDialog = document.querySelector("#shortcutsDialog");
+const closeShortcutsBtn = document.querySelector("#closeShortcutsBtn");
 const epubButton = document.querySelector("#epubButton");
 const printButton = document.querySelector("#printButton");
+const exportProgressButton = document.querySelector("#exportProgressButton");
+const importProgressButton = document.querySelector("#importProgressButton");
+const importProgressInput = document.querySelector("#importProgressInput");
 const summaryMenuButton = document.querySelector("#summaryMenuButton");
 const testMenuButton = document.querySelector("#testMenuButton");
+const pbqMenuButton = document.querySelector("#pbqMenuButton");
+const glossaryMenuButton = document.querySelector("#glossaryMenuButton");
+const boundaryMenuButton = document.querySelector("#boundaryMenuButton");
+const progressMenuButton = document.querySelector("#progressMenuButton");
 const menuToggle = document.querySelector("#menuToggle");
 const menuBackdrop = document.querySelector("#menuBackdrop");
 
 let activeDomain = null;
 let activeLessons = [];
+let activeSummary = null;
 let testBatteries = [];
 let currentTestRun = null;
 let activeTestSelection = null;
-let officialMockRun = null;
-let officialMockTimer = null;
-let testPopoverOutsideHandler = null;
 let testDomainResizeHandler = null;
+let viewRequestId = 0;
+let activeMarks = [];
+let activeMarkIndex = -1;
+let globalSearchEnabled = false;
+let globalSearchCorpus = null;
+let globalSearchSeq = 0;
+let pendingGlobalJump = null;
 const textEncoder = new TextEncoder();
 const baseUrl = new URL(".", document.baseURI);
 const OFFICIAL_PASSING_SCORE = 750;
 const OFFICIAL_SCORE_MIN = 100;
 const OFFICIAL_SCORE_MAX = 900;
+const EPUB_COVER_IMAGE = null;
 const TEST_ORIGIN_ORDER = ["oficial", "gpt-2026", "udemy", "github", "piratebay", "otros"];
+const TEST_PROGRESS_KEY = "secplus_test_progress_v1";
+const TEST_SESSION_KEY = "secplus_test_session_v1";
+const THEME_STORAGE_KEY = "secplus_theme";
+let testLang = "es";
+
+function readInitialTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === "dark" || saved === "light") return saved;
+  } catch {}
+  return window.matchMedia?.("(prefers-color-scheme: dark)")?.matches ? "dark" : "light";
+}
+
+function applyTheme(theme, persist = false) {
+  const next = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = next;
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute("content", next === "dark" ? "#171316" : "#c43b43");
+  if (themeToggleButton) {
+    themeToggleButton.textContent = next === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
+  }
+  if (persist) {
+    try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch {}
+  }
+}
+
+function isEditableTarget(el) {
+  if (!el) return false;
+  const tag = el.tagName?.toLowerCase();
+  return tag === "input" || tag === "textarea" || tag === "select" || el.isContentEditable;
+}
+
+function toggleActiveLanguageShortcut() {
+  const switchPair = (esSel, enSel) => {
+    const esBtn = document.querySelector(esSel);
+    const enBtn = document.querySelector(enSel);
+    if (!esBtn || !enBtn) return false;
+    const isEnActive = enBtn.classList.contains("active");
+    (isEnActive ? esBtn : enBtn).click();
+    return true;
+  };
+  if (switchPair("#mockLangEs", "#mockLangEn")) return true;
+  if (switchPair("#pbqLangEs", "#pbqLangEn")) return true;
+  if (switchPair("#glossaryLangEs", "#glossaryLangEn")) return true;
+  if (switchPair("#boundaryLangEs", "#boundaryLangEn")) return true;
+  return switchPair('[data-test-lang="es"]', '[data-test-lang="en"]');
+}
+
+function nextViewRequest() {
+  viewRequestId += 1;
+  return viewRequestId;
+}
+
+function clearTestSession() {
+  try { localStorage.removeItem(TEST_SESSION_KEY); } catch {}
+}
+
+function saveTestSession() {
+  if (!currentTestRun || (currentTestRun.answers.length === 0 && currentTestRun.position === 0 && !currentTestRun.completed)) {
+    clearTestSession();
+    return;
+  }
+  const { battery, order, position, correct, currentAnswer, completed, answers } = currentTestRun;
+  const orderRefs = order.map((idx) => {
+    const q = battery.preguntas[idx];
+    return q?.batteryId !== undefined ? `${q.batteryId}#${q.sourceIndex}` : null;
+  });
+  if (orderRefs.some((ref) => !ref)) return;
+  const payload = {
+    version: 1,
+    savedAt: new Date().toISOString(),
+    mode: battery.id === "missed-review" ? "missed-review" : "standard",
+    selection: activeTestSelection,
+    orderRefs,
+    position,
+    correct,
+    currentAnswer,
+    completed,
+    answers: answers.map((a) => ({
+      orderPos: Number.isInteger(a.orderPos) ? a.orderPos : 0,
+      selected: a.selected,
+      correct: Boolean(a.correct)
+    }))
+  };
+  try { localStorage.setItem(TEST_SESSION_KEY, JSON.stringify(payload)); } catch {}
+}
+
+function restoreTestSession(batteries) {
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(TEST_SESSION_KEY) || "null");
+  } catch {
+    clearTestSession();
+    return false;
+  }
+  if (!saved || typeof saved !== "object" || !Array.isArray(saved.orderRefs) || !saved.orderRefs.length) {
+    return false;
+  }
+  const qMap = new Map();
+  batteries.forEach((b) => {
+    b.preguntas.forEach((q, idx) => {
+      qMap.set(`${q.batteryId ?? b.id}#${q.sourceIndex ?? idx}`, q);
+    });
+  });
+  const preguntas = saved.orderRefs.map((ref) => qMap.get(ref)).filter(Boolean);
+  if (!preguntas.length) {
+    clearTestSession();
+    return false;
+  }
+  const order = preguntas.map((_, idx) => idx);
+  const pos = Math.min(Math.max(0, Number(saved.position) || 0), order.length - 1);
+  const answers = (Array.isArray(saved.answers) ? saved.answers : [])
+    .filter((a) => a && Number.isInteger(a.orderPos) && a.orderPos >= 0 && a.orderPos < order.length && Number.isInteger(a.selected))
+    .map((a) => ({
+      orderPos: a.orderPos,
+      questionIndex: a.orderPos,
+      selected: a.selected,
+      correct: Boolean(a.correct)
+    }));
+  const correctCount = answers.filter((a) => a.correct).length;
+  const isMissed = saved.mode === "missed-review";
+  if (saved.selection && typeof saved.selection === "object") {
+    activeTestSelection = saved.selection;
+  }
+  currentTestRun = {
+    battery: {
+      id: isMissed ? "missed-review" : "restored-session",
+      titulo: isMissed ? `Repaso de fallos (${preguntas.length})` : `Sesión recuperada (${preguntas.length})`,
+      descripcion: isMissed ? "Preguntas falladas anteriormente en Tests o Simulacros." : "Continuación de tu intento guardado.",
+      procedencia: isMissed ? "Banco local de fallos" : "Sesión restaurada",
+      preguntas
+    },
+    order,
+    position: pos,
+    correct: correctCount,
+    answers,
+    currentAnswer: Number.isInteger(saved.currentAnswer) ? saved.currentAnswer : null,
+    completed: Boolean(saved.completed),
+    restoredFromReload: true
+  };
+  return true;
+}
+
+function readTestProgress() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(TEST_PROGRESS_KEY) || "{}");
+    return {
+      byDomain: raw.byDomain && typeof raw.byDomain === "object" ? raw.byDomain : {},
+      missed: raw.missed && typeof raw.missed === "object" ? raw.missed : {}
+    };
+  } catch {
+    return { byDomain: {}, missed: {} };
+  }
+}
+
+function writeTestProgress(tp) {
+  try { localStorage.setItem(TEST_PROGRESS_KEY, JSON.stringify(tp)); } catch {}
+}
+
+function missedStats(tp = readTestProgress()) {
+  const entries = Object.values(tp.missed || {});
+  const srs = window.SecPlusSRS;
+  const due = entries.filter((e) => !srs || srs.isDue(e)).length;
+  return { total: entries.length, due };
+}
+
+function missedButtonLabel(tp = readTestProgress()) {
+  const { total, due } = missedStats(tp);
+  return total === 0 ? "Repasar solo fallos (0)" : `Repasar fallos SRS (${due} hoy / ${total})`;
+}
+
+function sortedMissedKeys(tp = readTestProgress()) {
+  const srs = window.SecPlusSRS;
+  return Object.keys(tp.missed || {}).sort((ka, kb) => {
+    const a = tp.missed[ka];
+    const b = tp.missed[kb];
+    const da = !srs || srs.isDue(a) ? 0 : 1;
+    const db = !srs || srs.isDue(b) ? 0 : 1;
+    if (da !== db) return da - db;
+    const ba = srs ? srs.boxOf(a) : 1;
+    const bb = srs ? srs.boxOf(b) : 1;
+    return ba - bb;
+  });
+}
+
+function recordTestAnswer(batteryId, qIdx, question, isCorrect) {
+  if (!batteryId) return;
+  const tp = readTestProgress();
+  const dom = question.dominio || "unknown";
+  if (!tp.byDomain[dom]) tp.byDomain[dom] = { answered: 0, correct: 0 };
+  tp.byDomain[dom].answered += 1;
+  if (isCorrect) tp.byDomain[dom].correct += 1;
+
+  window.SecPlusSRS?.recordStudyActivity(dom);
+
+  const key = `${batteryId}#${qIdx}`;
+  const srs = window.SecPlusSRS;
+  if (!isCorrect) {
+    const prev = tp.missed[key] || { batteryId, index: qIdx, dominio: dom };
+    const nextSrs = srs ? srs.advance(prev, false) : { box: 1, nextDue: new Date().toISOString() };
+    tp.missed[key] = {
+      ...prev,
+      ...nextSrs,
+      batteryId,
+      index: qIdx,
+      dominio: dom,
+      missedAt: new Date().toISOString()
+    };
+  } else if (tp.missed[key]) {
+    const prev = tp.missed[key];
+    if (srs) {
+      const nextSrs = srs.advance(prev, true);
+      if (nextSrs.box >= 5) delete tp.missed[key];
+      else tp.missed[key] = { ...prev, ...nextSrs };
+    } else {
+      delete tp.missed[key];
+    }
+  }
+  writeTestProgress(tp);
+}
+
 const TEST_ORIGIN_LABELS = {
   oficial: "Oficial",
-  "gpt-2026": "GPT · CC 2026",
+  "gpt-2026": "GPT · SY0-701",
   udemy: "Udemy",
-  github: "GitHub",
+  github: "GitHub · MIT",
   piratebay: "PirateBay",
   otros: "Otros"
 };
@@ -155,12 +396,12 @@ const SUMMARIES = [
     available: true
   },
   {
-    id: "resumen-simulacro-2026",
+    id: "resumen-simulacro-sy0-701",
     number: "Examen final",
-    title: "Simulacro oficial CC 2026",
-    file: "Resumenes y chuletas/Simulacro oficial CC 2026.json",
+    title: "Simulacro oficial SY0-701",
+    file: "Resumenes y chuletas/Simulacro oficial SY0-701.json",
     type: "exam",
-    available: false
+    available: true
   }
 ];
 
@@ -241,8 +482,80 @@ function renderVideoBlock(html, basePath, options = {}) {
 
   return `<video class="lesson-video" controls preload="metadata">
   <source src="${resolvedSrc}" type="${escapeHtml(type)}">${tracks}
-  Tu navegador no soporta la reproduccion de video.
+  Tu navegador no soporta la reproducción de video.
 </video>`;
+}
+
+function getLineIndent(line) {
+  let indent = 0;
+  for (let i = 0; i < line.length; i += 1) {
+    if (line[i] === " ") indent += 1;
+    else if (line[i] === "\t") indent += 2;
+    else break;
+  }
+  return indent;
+}
+
+function parseListBlock(lines, startIndex, baseIndent, listType, basePath, options = {}) {
+  const itemRegex = listType === "ol" ? /^\d+\.\s+(.*)$/ : /^[-*]\s+(.*)$/;
+  const anyListRegex = /^(?:[-*]|\d+\.)\s+/;
+  const items = [];
+  let index = startIndex;
+
+  while (index < lines.length) {
+    const raw = lines[index];
+    const trimmed = raw.trim();
+    if (!trimmed) {
+      let lookahead = index + 1;
+      while (lookahead < lines.length && !lines[lookahead].trim()) lookahead += 1;
+      if (
+        lookahead < lines.length &&
+        getLineIndent(lines[lookahead]) === baseIndent &&
+        itemRegex.test(lines[lookahead].trim())
+      ) {
+        index = lookahead;
+        continue;
+      }
+      break;
+    }
+
+    const indent = getLineIndent(raw);
+    if (indent !== baseIndent) break;
+
+    const match = trimmed.match(itemRegex);
+    if (!match) break;
+
+    let itemHtml = parseInline(match[1], basePath, options);
+    index += 1;
+
+    while (index < lines.length) {
+      let lookahead = index;
+      while (lookahead < lines.length && !lines[lookahead].trim()) lookahead += 1;
+      if (lookahead >= lines.length) {
+        index = lookahead;
+        break;
+      }
+      const nextRaw = lines[lookahead];
+      const nextTrimmed = nextRaw.trim();
+      const nextIndent = getLineIndent(nextRaw);
+
+      if (nextIndent > baseIndent && anyListRegex.test(nextTrimmed)) {
+        const subType = /^\d+\.\s+/.test(nextTrimmed) ? "ol" : "ul";
+        const sub = parseListBlock(lines, lookahead, nextIndent, subType, basePath, options);
+        itemHtml += sub.html;
+        index = sub.nextIndex;
+        continue;
+      }
+      break;
+    }
+
+    items.push(`<li>${itemHtml}</li>`);
+  }
+
+  return {
+    html: `<${listType}>${items.join("")}</${listType}>`,
+    nextIndex: index
+  };
 }
 
 function renderMarkdown(markdown, basePath, options = {}) {
@@ -256,6 +569,18 @@ function renderMarkdown(markdown, basePath, options = {}) {
 
     if (!trimmed) {
       index += 1;
+      continue;
+    }
+
+    if (/^```/.test(trimmed)) {
+      const codeLines = [];
+      index += 1;
+      while (index < lines.length && !/^```/.test(lines[index].trim())) {
+        codeLines.push(lines[index]);
+        index += 1;
+      }
+      if (index < lines.length) index += 1;
+      blocks.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
       continue;
     }
 
@@ -310,7 +635,7 @@ function renderMarkdown(markdown, basePath, options = {}) {
     }
 
     if (/^(?:(?:\*\s*){3,}|(?:-\s*){3,}|(?:_\s*){3,})$/.test(trimmed)) {
-      blocks.push("<hr>");
+      blocks.push(options.xhtml ? "<hr />" : "<hr>");
       index += 1;
       continue;
     }
@@ -336,27 +661,54 @@ function renderMarkdown(markdown, basePath, options = {}) {
       continue;
     }
 
-    if (trimmed.startsWith("- ")) {
-      const items = [];
-      while (index < lines.length && lines[index].trim().startsWith("- ")) {
-        items.push(`<li>${parseInline(lines[index].trim().slice(2), basePath, options)}</li>`);
-        index += 1;
-      }
-      blocks.push(`<ul>${items.join("")}</ul>`);
+    if (/^[-*]\s+/.test(trimmed)) {
+      const list = parseListBlock(lines, index, getLineIndent(line), "ul", basePath, options);
+      blocks.push(list.html);
+      index = list.nextIndex;
       continue;
     }
 
-    const paragraph = [trimmed];
+    if (/^\d+\.\s+/.test(trimmed)) {
+      const list = parseListBlock(lines, index, getLineIndent(line), "ol", basePath, options);
+      blocks.push(list.html);
+      index = list.nextIndex;
+      continue;
+    }
+
+    const paragraphLines = [line];
     index += 1;
     while (index < lines.length) {
-      const next = lines[index].trim();
-      if (!next || next.startsWith("#") || next.startsWith("- ") || next.startsWith("![") || /^\[!BADGE:/i.test(next) || /^<video\b/i.test(next)) {
+      const nextRaw = lines[index];
+      const next = nextRaw.trim();
+      if (
+        !next ||
+        next.startsWith("#") ||
+        next.startsWith("> ") ||
+        next.startsWith("|") ||
+        /^```/.test(next) ||
+        /^[-*]\s+/.test(next) ||
+        /^\d+\.\s+/.test(next) ||
+        /^(?:(?:\*\s*){3,}|(?:-\s*){3,}|(?:_\s*){3,})$/.test(next) ||
+        next.startsWith("![") ||
+        /^\[!BADGE:/i.test(next) ||
+        /^<video\b/i.test(next)
+      ) {
         break;
       }
-      paragraph.push(next);
+      paragraphLines.push(nextRaw);
       index += 1;
     }
-    blocks.push(`<p>${parseInline(paragraph.join(" "), basePath, options)}</p>`);
+    const brTag = options.xhtml ? "<br />" : "<br>";
+    const paragraphHtml = paragraphLines
+      .map((rawLine, lineIdx) => {
+        const rendered = parseInline(rawLine.trim(), basePath, options);
+        if (lineIdx < paragraphLines.length - 1) {
+          return rendered + (/ {2,}$/.test(rawLine) ? brTag : " ");
+        }
+        return rendered;
+      })
+      .join("");
+    blocks.push(`<p>${paragraphHtml}</p>`);
   }
 
   return blocks.join("\n");
@@ -390,7 +742,7 @@ function domainFromHash(hash) {
 function setMobileMenuOpen(isOpen) {
   document.body.classList.toggle("menu-open", isOpen);
   menuToggle?.setAttribute("aria-expanded", String(isOpen));
-  menuToggle?.setAttribute("aria-label", isOpen ? "Cerrar menu" : "Abrir menu");
+  menuToggle?.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
 }
 
 function closeMobileMenu() {
@@ -433,12 +785,29 @@ function renderToc(domain, lessons = []) {
   }).join("");
 }
 
+function closeSecondaryEngines() {
+  window.PBQEngine?.close();
+  window.GlossaryEngine?.close();
+  window.BoundaryEngine?.close();
+  window.ProgressEngine?.close();
+  window.MockExamEngine?.stop();
+}
+
+function clearSidebarActive() {
+  document.querySelectorAll(".domain-button").forEach((button) => button.classList.remove("active"));
+  summaryMenuButton.classList.remove("active");
+  testMenuButton.classList.remove("active");
+  pbqMenuButton?.classList.remove("active");
+  glossaryMenuButton?.classList.remove("active");
+  boundaryMenuButton?.classList.remove("active");
+  progressMenuButton?.classList.remove("active");
+}
+
 function setActiveButton(domainId) {
+  clearSidebarActive();
   document.querySelectorAll(".domain-button").forEach((button) => {
     button.classList.toggle("active", button.dataset.domain === domainId);
   });
-  summaryMenuButton.classList.remove("active");
-  testMenuButton.classList.remove("active");
 }
 
 async function fetchLesson(domain, file) {
@@ -454,16 +823,290 @@ async function fetchLesson(domain, file) {
   };
 }
 
+function setToolsMenuOpen(isOpen) {
+  if (!toolsMenu || !toolsMenuButton) return;
+  toolsMenu.hidden = !isOpen;
+  toolsMenuButton.setAttribute("aria-expanded", String(isOpen));
+}
+
+function closeToolsMenu() {
+  setToolsMenuOpen(false);
+}
+
+function normalizeSearchText(value) {
+  return String(value || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+function pluralize(count, singular, plural) {
+  return `${count} ${count === 1 ? singular : plural}`;
+}
+
+function cleanupTestListeners() {
+  if (testDomainResizeHandler) {
+    window.removeEventListener("resize", testDomainResizeHandler);
+    testDomainResizeHandler = null;
+  }
+}
+
+function clearActiveMarks() {
+  activeMarks = [];
+  activeMarkIndex = -1;
+}
+
+function setActiveMark(index, shouldScroll = true) {
+  if (!activeMarks.length) return;
+  const total = activeMarks.length;
+  activeMarkIndex = ((index % total) + total) % total;
+  activeMarks.forEach((mark, i) => {
+    mark.classList.toggle("is-current-mark", i === activeMarkIndex);
+  });
+  const counter = document.querySelector("#searchMarkCounter");
+  if (counter) counter.textContent = `${activeMarkIndex + 1}/${total}`;
+  if (shouldScroll) {
+    activeMarks[activeMarkIndex]?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+function renderSearchStatusHtml(statusText, marksCount) {
+  const navHtml = marksCount > 0 ? `
+    <span class="search-nav-controls">
+      <button id="searchPrevMarkBtn" class="search-nav-btn" type="button" title="Coincidencia anterior (Shift+Enter)">↑ Anterior</button>
+      <span id="searchMarkCounter" class="search-nav-counter">1/${marksCount}</span>
+      <button id="searchNextMarkBtn" class="search-nav-btn" type="button" title="Siguiente coincidencia (Enter)">Siguiente ↓</button>
+    </span>
+  ` : "";
+  return `<p class="summary-search-status" role="status"><span>${statusText}</span>${navHtml}</p>`;
+}
+
+function bindSearchMarkNav(scopeEl, initialIndex = 0) {
+  activeMarks = scopeEl ? [...scopeEl.querySelectorAll("mark")] : [];
+  activeMarkIndex = -1;
+  if (!activeMarks.length) return;
+  document.querySelector("#searchPrevMarkBtn")?.addEventListener("click", () => setActiveMark(activeMarkIndex - 1, true));
+  document.querySelector("#searchNextMarkBtn")?.addEventListener("click", () => setActiveMark(activeMarkIndex + 1, true));
+  setActiveMark(initialIndex, true);
+}
+
+function setGlobalSearchAvailable(available) {
+  if (!globalSearchToggle) return;
+  globalSearchToggle.hidden = !available;
+  if (!available) {
+    globalSearchEnabled = false;
+    globalSearchToggle.setAttribute("aria-pressed", "false");
+    globalSearchToggle.classList.remove("active");
+  }
+}
+
+function setGlobalSearchEnabled(enabled) {
+  globalSearchEnabled = Boolean(enabled);
+  if (globalSearchToggle) {
+    globalSearchToggle.setAttribute("aria-pressed", String(globalSearchEnabled));
+    globalSearchToggle.classList.toggle("active", globalSearchEnabled);
+  }
+  if (globalSearchEnabled) {
+    searchInput.disabled = false;
+    searchInput.placeholder = "Buscar en los 5 dominios y las 5 chuletas";
+    runGlobalSearch(searchInput.value);
+  } else if (activeDomain) {
+    searchInput.placeholder = "Buscar en el dominio actual";
+    renderDomain(activeDomain, activeLessons);
+    filterLessons();
+  } else if (activeSummary) {
+    searchInput.placeholder = "Buscar en la chuleta actual";
+    filterSummary();
+  }
+}
+
+function stripMarkdownForSearch(markdown) {
+  return String(markdown || "")
+    .replace(/```[^\n]*\n?/g, " ")
+    .replace(/<video[\s\S]*?<\/video>/gi, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/^\[!BADGE:\s*([^\]]+)\]/gim, "$1")
+    .replace(/^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/gm, " ")
+    .replace(/[|`*_>#]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+async function loadGlobalSearchCorpus() {
+  if (globalSearchCorpus) return globalSearchCorpus;
+  const entries = [];
+  for (const domain of DOMAINS) {
+    const lessons = await Promise.all(domain.files.map((file) => fetchLesson(domain, file)));
+    lessons.forEach((lesson) => {
+      const title = titleFromFile(lesson.file);
+      const plainText = stripMarkdownForSearch(lesson.markdown);
+      entries.push({
+        kind: "domain",
+        domainId: domain.id,
+        domainNumber: domain.number,
+        lessonId: lessonId(domain.id, lesson.file),
+        badge: domain.number,
+        title,
+        plainText,
+        normText: normalizeSearchText(`${title} ${plainText}`)
+      });
+    });
+  }
+  const mdSummaries = SUMMARIES.filter((s) => s.available && s.type !== "exam");
+  for (const summary of mdSummaries) {
+    const response = await fetch(siteUrl(summary.file));
+    if (!response.ok) continue;
+    const markdown = await response.text();
+    const title = `${summary.number}: ${summary.title}`;
+    const plainText = stripMarkdownForSearch(markdown);
+    entries.push({
+      kind: "summary",
+      summaryId: summary.id,
+      badge: "Chuleta",
+      title,
+      plainText,
+      normText: normalizeSearchText(`${title} ${plainText}`)
+    });
+  }
+  globalSearchCorpus = entries;
+  return entries;
+}
+
+function buildSnippetHtml(plainText, rawQuery) {
+  const normQuery = normalizeSearchText(rawQuery);
+  const { normalized, starts, ends } = normalizedTextWithMap(plainText);
+  const pos = normalized.indexOf(normQuery);
+  if (pos === -1) return escapeHtml(plainText.slice(0, 160));
+  const origStart = starts[pos];
+  const origEnd = ends[pos + normQuery.length - 1];
+  const winStart = Math.max(0, origStart - 60);
+  const winEnd = Math.min(plainText.length, origEnd + 110);
+  const prefix = winStart > 0 ? "…" : "";
+  const suffix = winEnd < plainText.length ? "…" : "";
+  return `${prefix}${escapeHtml(plainText.slice(winStart, origStart))}<mark>${escapeHtml(plainText.slice(origStart, origEnd))}</mark>${escapeHtml(plainText.slice(origEnd, winEnd))}${suffix}`;
+}
+
+function countOccurrences(haystack, needle) {
+  if (!needle) return 0;
+  let count = 0;
+  let idx = haystack.indexOf(needle);
+  while (idx !== -1) {
+    count += 1;
+    idx = haystack.indexOf(needle, idx + needle.length);
+  }
+  return count;
+}
+
+async function runGlobalSearch(rawInput) {
+  const reqSeq = ++globalSearchSeq;
+  const rawQuery = String(rawInput || "").trim();
+  const normQuery = normalizeSearchText(rawQuery);
+  clearActiveMarks();
+
+  if (!normQuery) {
+    content.innerHTML = `
+      <section class="global-search-panel">
+        <header class="global-search-header">
+          <h1>Búsqueda global</h1>
+          <p>Escribe un término para buscar en los 5 dominios (28 temas) y las 5 chuletas.</p>
+        </header>
+      </section>
+    `;
+    return;
+  }
+
+  content.innerHTML = '<div class="loading-state">Buscando en los 5 dominios y las 5 chuletas...</div>';
+  try {
+    const corpus = await loadGlobalSearchCorpus();
+    if (!globalSearchEnabled || reqSeq !== globalSearchSeq) return;
+
+    const results = [];
+    let totalOccurrences = 0;
+    corpus.forEach((entry) => {
+      const count = countOccurrences(entry.normText, normQuery);
+      if (count > 0) {
+        totalOccurrences += count;
+        results.push({ entry, count });
+      }
+    });
+
+    if (!results.length) {
+      content.innerHTML = `
+        <section class="global-search-panel">
+          <header class="global-search-header">
+            <h1>Búsqueda global</h1>
+            <p>Sin coincidencias para "${escapeHtml(rawQuery)}".</p>
+          </header>
+          <div class="empty-state">No se encontraron coincidencias para "${escapeHtml(rawQuery)}" en ningún dominio ni chuleta.</div>
+        </section>
+      `;
+      return;
+    }
+
+    const cards = results.map(({ entry, count }, idx) => `
+      <button class="global-result-card" type="button" data-global-result="${idx}">
+        <div class="global-result-meta">
+          <span class="global-result-badge${entry.kind === "summary" ? " is-summary" : ""}">${escapeHtml(entry.badge)}</span>
+          <span class="global-result-count">${pluralize(count, "coincidencia", "coincidencias")}</span>
+        </div>
+        <span class="global-result-title">${escapeHtml(entry.title)}</span>
+        <p class="global-result-snippet">${buildSnippetHtml(entry.plainText, rawQuery)}</p>
+      </button>
+    `).join("");
+
+    content.innerHTML = `
+      <section class="global-search-panel">
+        <header class="global-search-header">
+          <h1>Búsqueda global</h1>
+          <p>${pluralize(totalOccurrences, "coincidencia", "coincidencias")} en ${pluralize(results.length, "sección", "secciones")} para "${escapeHtml(rawQuery)}".</p>
+        </header>
+        <div class="global-search-list">${cards}</div>
+      </section>
+    `;
+
+    content.querySelectorAll("[data-global-result]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const picked = results[Number(btn.dataset.globalResult)]?.entry;
+        if (!picked) return;
+        globalSearchEnabled = false;
+        if (globalSearchToggle) {
+          globalSearchToggle.setAttribute("aria-pressed", "false");
+          globalSearchToggle.classList.remove("active");
+        }
+        pendingGlobalJump = {
+          query: rawQuery,
+          lessonId: picked.lessonId || null
+        };
+        if (picked.kind === "domain") {
+          loadDomain(picked.domainId, true, picked.lessonId);
+        } else {
+          loadSummariesView(true, picked.summaryId);
+        }
+      });
+    });
+  } catch (error) {
+    if (!globalSearchEnabled || reqSeq !== globalSearchSeq) return;
+    content.innerHTML = `<div class="error-state">${escapeHtml(error.message)}</div>`;
+  }
+}
+
 async function loadDomain(domainId, updateHash = true, scrollTarget = null) {
-  stopOfficialMockTimer();
-  officialMockRun = null;
+  const reqId = nextViewRequest();
+  cleanupTestListeners();
+  closeSecondaryEngines();
+  activeSummary = null;
+  clearActiveMarks();
   const domain = DOMAINS.find((item) => item.id === domainId) || DOMAINS[0];
+  const jump = pendingGlobalJump;
+  pendingGlobalJump = null;
 
   activeDomain = domain;
   activeLessons = [];
   setActiveButton(domain.id);
+  setGlobalSearchAvailable(true);
   renderToc(domain);
-  searchInput.value = "";
+  searchInput.value = jump ? jump.query : "";
   searchInput.disabled = false;
   searchInput.placeholder = "Buscar en el dominio actual";
 
@@ -471,6 +1114,7 @@ async function loadDomain(domainId, updateHash = true, scrollTarget = null) {
 
   try {
     const lessons = await Promise.all(domain.files.map((file) => fetchLesson(domain, file)));
+    if (reqId !== viewRequestId) return;
     activeLessons = lessons;
     renderToc(domain, lessons);
     renderDomain(domain, lessons);
@@ -479,19 +1123,22 @@ async function loadDomain(domainId, updateHash = true, scrollTarget = null) {
       history.replaceState(null, "", `#${domain.id}`);
     }
 
-    if (scrollTarget) {
+    if (jump?.query) {
+      filterLessons(jump.lessonId || scrollTarget);
+    } else if (scrollTarget) {
       requestAnimationFrame(() => {
         document.getElementById(scrollTarget)?.scrollIntoView();
       });
     }
   } catch (error) {
+    if (reqId !== viewRequestId) return;
     content.innerHTML = `<div class="error-state">${escapeHtml(error.message)}</div>`;
   }
 }
 
 function renderDomain(domain, lessons) {
   const body = lessons.map((lesson) => `
-    <article id="${lessonId(domain.id, lesson.file)}" class="lesson markdown" data-search="${escapeHtml((titleFromFile(lesson.file) + " " + lesson.markdown).toLowerCase())}">
+    <article id="${lessonId(domain.id, lesson.file)}" class="lesson markdown" data-title-search="${escapeHtml(normalizeSearchText(titleFromFile(lesson.file)))}">
       ${renderMarkdown(lesson.markdown, domain.path)}
     </article>
   `).join("");
@@ -505,12 +1152,34 @@ function renderDomain(domain, lessons) {
   `;
 }
 
+function normalizedTextWithMap(text) {
+  let normalized = "";
+  const starts = [];
+  const ends = [];
+
+  for (let i = 0; i < text.length; ) {
+    const codePoint = text.codePointAt(i);
+    const char = String.fromCodePoint(codePoint);
+    const nextIdx = i + char.length;
+    const stripped = char.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    for (let j = 0; j < stripped.length; j += 1) {
+      normalized += stripped[j];
+      starts.push(i);
+      ends.push(nextIdx);
+    }
+    i = nextIdx;
+  }
+
+  return { normalized, starts, ends };
+}
+
 function highlightText(container, query) {
-  if (!query) return;
+  const normQuery = normalizeSearchText(query);
+  if (!normQuery) return 0;
 
   const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
-      if (!node.nodeValue.toLowerCase().includes(query)) return NodeFilter.FILTER_REJECT;
+      if (!normalizeSearchText(node.nodeValue).includes(normQuery)) return NodeFilter.FILTER_REJECT;
       if (node.parentElement.closest("script, style, mark")) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     }
@@ -519,40 +1188,128 @@ function highlightText(container, query) {
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
 
+  let matchCount = 0;
   nodes.forEach((node) => {
     const text = node.nodeValue;
-    const lower = text.toLowerCase();
+    const { normalized, starts, ends } = normalizedTextWithMap(text);
     const fragment = document.createDocumentFragment();
-    let start = 0;
-    let match = lower.indexOf(query);
+    let origCursor = 0;
+    let normPos = normalized.indexOf(normQuery);
 
-    while (match !== -1) {
-      fragment.append(document.createTextNode(text.slice(start, match)));
+    while (normPos !== -1) {
+      const origStart = starts[normPos];
+      const origEnd = ends[normPos + normQuery.length - 1];
+      fragment.append(document.createTextNode(text.slice(origCursor, origStart)));
       const mark = document.createElement("mark");
-      mark.textContent = text.slice(match, match + query.length);
+      mark.textContent = text.slice(origStart, origEnd);
       fragment.append(mark);
-      start = match + query.length;
-      match = lower.indexOf(query, start);
+      matchCount += 1;
+      origCursor = origEnd;
+      normPos = normalized.indexOf(normQuery, normPos + normQuery.length);
     }
 
-    fragment.append(document.createTextNode(text.slice(start)));
+    fragment.append(document.createTextNode(text.slice(origCursor)));
     node.parentNode.replaceChild(fragment, node);
   });
+
+  return matchCount;
 }
 
-function filterLessons() {
+function filterLessons(focusLessonId = null) {
   if (!activeDomain || activeLessons.length === 0) return;
 
   renderDomain(activeDomain, activeLessons);
+  clearActiveMarks();
 
-  const query = searchInput.value.trim().toLowerCase();
+  const rawQuery = searchInput.value.trim();
+  const query = normalizeSearchText(rawQuery);
   if (!query) return;
 
+  let visibleCount = 0;
+  let totalMarks = 0;
   document.querySelectorAll(".lesson").forEach((lesson) => {
-    const visible = lesson.dataset.search.includes(query);
+    const haystack = normalizeSearchText(`${lesson.dataset.titleSearch || ""} ${lesson.textContent || ""}`);
+    const visible = haystack.includes(query);
     lesson.hidden = !visible;
-    if (visible) highlightText(lesson, query);
+    if (visible) {
+      visibleCount += 1;
+      totalMarks += highlightText(lesson, rawQuery);
+    }
   });
+
+  const doc = content.querySelector(".document");
+  if (!doc) return;
+
+  if (visibleCount === 0) {
+    doc.insertAdjacentHTML("beforeend", `<div class="empty-state">No se encontraron coincidencias para "${escapeHtml(rawQuery)}" en este dominio.</div>`);
+    return;
+  }
+
+  const statusText = totalMarks > 0
+    ? `${pluralize(totalMarks, "coincidencia encontrada", "coincidencias encontradas")} en ${pluralize(visibleCount, "sección", "secciones")} para "${escapeHtml(rawQuery)}".`
+    : `Coincidencia encontrada en ${pluralize(visibleCount, "sección", "secciones")} para "${escapeHtml(rawQuery)}".`;
+  doc.insertAdjacentHTML("afterbegin", renderSearchStatusHtml(statusText, totalMarks));
+  let initialIdx = 0;
+  if (focusLessonId && totalMarks > 0) {
+    const allMarks = [...doc.querySelectorAll("mark")];
+    const targetLesson = document.getElementById(focusLessonId);
+    if (targetLesson) {
+      const idx = allMarks.findIndex((m) => targetLesson.contains(m));
+      if (idx >= 0) initialIdx = idx;
+    }
+  }
+  bindSearchMarkNav(doc, initialIdx);
+}
+
+function filterSummary() {
+  if (!activeSummary) return;
+  const mount = document.querySelector("#summaryDocument");
+  if (!mount) return;
+
+  clearActiveMarks();
+  const rawQuery = searchInput.value.trim();
+  const normQuery = normalizeSearchText(rawQuery);
+  mount.innerHTML = `<article class="markdown">${renderMarkdown(activeSummary.markdown, "Resumenes y chuletas")}</article>`;
+
+  if (!normQuery) return;
+
+  const article = mount.querySelector("article");
+  const matches = article ? highlightText(article, rawQuery) : 0;
+
+  if (matches === 0) {
+    const plainMatch = Boolean(article && normalizeSearchText(article.textContent || "").includes(normQuery));
+    if (plainMatch) {
+      mount.insertAdjacentHTML(
+        "afterbegin",
+        renderSearchStatusHtml(`Coincidencia encontrada en esta chuleta para "${escapeHtml(rawQuery)}".`, 0)
+      );
+      return;
+    }
+    mount.innerHTML = `<div class="empty-state">No se encontraron coincidencias para "${escapeHtml(rawQuery)}" en esta chuleta.</div>`;
+    return;
+  }
+
+  mount.insertAdjacentHTML(
+    "afterbegin",
+    renderSearchStatusHtml(`${pluralize(matches, "coincidencia encontrada", "coincidencias encontradas")} para "${escapeHtml(rawQuery)}".`, matches)
+  );
+  bindSearchMarkNav(article, 0);
+}
+
+function handleSearchInput() {
+  if (globalSearchEnabled && !globalSearchToggle?.hidden) {
+    runGlobalSearch(searchInput.value);
+  } else if (window.PBQEngine?.isOpen()) {
+    window.PBQEngine.setSearchQuery(searchInput.value);
+  } else if (window.GlossaryEngine?.isOpen()) {
+    window.GlossaryEngine.setSearchQuery(searchInput.value);
+  } else if (window.BoundaryEngine?.isOpen()) {
+    window.BoundaryEngine.setSearchQuery(searchInput.value);
+  } else if (activeDomain) {
+    filterLessons();
+  } else if (activeSummary) {
+    filterSummary();
+  }
 }
 
 function resolveTestPath(file) {
@@ -597,9 +1354,9 @@ function testOriginFromPath(path) {
   return TEST_ORIGIN_ORDER.includes(origin) ? origin : "otros";
 }
 
-function normalizeBattery(raw, sourceName, group = null, origin = "otros") {
+function normalizeBattery(raw, sourceName, group = null, origin = "otros", domainMap = null) {
   if (!raw || typeof raw !== "object") {
-    throw new Error(`${sourceName}: la bateria no es un objeto JSON valido`);
+    throw new Error(`${sourceName}: la batería no es un objeto JSON válido`);
   }
 
   if (!raw.procedencia || typeof raw.procedencia !== "string") {
@@ -612,7 +1369,7 @@ function normalizeBattery(raw, sourceName, group = null, origin = "otros") {
 
   const preguntas = raw.preguntas.map((question, index) => {
     if (!question || typeof question !== "object") {
-      throw new Error(`${sourceName}: la pregunta ${index + 1} no es valida`);
+      throw new Error(`${sourceName}: la pregunta ${index + 1} no es válida`);
     }
 
     const texto = question.pregunta || question.enunciado;
@@ -631,24 +1388,33 @@ function normalizeBattery(raw, sourceName, group = null, origin = "otros") {
       opciones: opciones.map(String),
       respuesta: question.respuesta ?? question.correcta,
       explicacion: question.explicacion ? String(question.explicacion) : "",
-      dominio: normalizeQuestionDomain(question.dominio ?? question.domain ?? question.dominioId ?? question.domainId)
+      dominio: normalizeQuestionDomain(
+        question.dominio ?? question.domain ?? question.dominioId ?? question.domainId ?? domainMap?.[index]
+      ),
+      batteryId: sourceName,
+      sourceIndex: index,
+      ...(question.en && typeof question.en === "object" ? { en: question.en } : {})
     };
 
     const correct = answerIndex(normalized);
     if (correct < 0 || correct >= normalized.opciones.length) {
-      throw new Error(`${sourceName}: la respuesta de la pregunta ${index + 1} no coincide con ninguna opcion`);
+      throw new Error(`${sourceName}: la respuesta de la pregunta ${index + 1} no coincide con ninguna opción`);
     }
 
     return normalized;
   });
 
+  const isLegacy601 = /sy0-?601/i.test(sourceName);
+
   return {
-    id: `${sourceName}-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+    id: sourceName,
     titulo: raw.titulo || sourceName.replace(/\.json$/i, ""),
     descripcion: raw.descripcion || "",
     procedencia: raw.procedencia,
     origen: origin,
     grupo: group,
+    versionTag: isLegacy601 ? "Base 601" : "SY0-701",
+    isLegacy601,
     preguntas
   };
 }
@@ -659,13 +1425,26 @@ async function fetchJson(path) {
   return response.json();
 }
 
+async function tryFetchJson(path) {
+  try {
+    const response = await fetch(siteUrl(path));
+    if (!response.ok) return null;
+    return await response.json();
+  } catch {
+    return null;
+  }
+}
+
 async function loadTestBatteries() {
-  const manifest = await fetchJson("tests/manifest.json");
+  const [manifest, domainIndex] = await Promise.all([
+    fetchJson("tests/manifest.json"),
+    tryFetchJson("tests/domain-index.json")
+  ]);
   const entries = [];
 
   function pushEntry(file, group = null) {
     if (typeof file !== "string" || !file.trim()) {
-      throw new Error('tests/manifest.json contiene una bateria sin ruta valida');
+      throw new Error('tests/manifest.json contiene una batería sin ruta válida');
     }
     entries.push({ file, group });
   }
@@ -726,24 +1505,26 @@ async function loadTestBatteries() {
   const batteries = await Promise.all(entries.map(async ({ file, group }) => {
     const path = resolveTestPath(file);
     const raw = await fetchJson(path);
-    return normalizeBattery(raw, path, group, testOriginFromPath(path));
+    const domainMap = domainIndex?.batteries?.[path] || null;
+    return normalizeBattery(raw, path, group, testOriginFromPath(path), domainMap);
   }));
 
   return batteries;
 }
 
 function setTestViewActive(updateHash = true) {
+  closeSecondaryEngines();
+  clearActiveMarks();
+  setGlobalSearchAvailable(false);
   activeDomain = null;
   activeLessons = [];
-  document.querySelectorAll(".domain-button").forEach((button) => {
-    button.classList.remove("active");
-  });
-  summaryMenuButton.classList.remove("active");
+  activeSummary = null;
+  clearSidebarActive();
   testMenuButton.classList.add("active");
   tocList.innerHTML = "";
   searchInput.value = "";
   searchInput.disabled = true;
-  searchInput.placeholder = "Busca dentro de un dominio";
+  searchInput.placeholder = "Busca en dominios, chuletas, PBQs o glosario";
 
   if (updateHash) {
     history.replaceState(null, "", "#tests");
@@ -751,17 +1532,130 @@ function setTestViewActive(updateHash = true) {
 }
 
 function setSummaryViewActive(updateHash = true) {
+  closeSecondaryEngines();
+  clearActiveMarks();
+  setGlobalSearchAvailable(true);
   activeDomain = null;
   activeLessons = [];
-  document.querySelectorAll(".domain-button").forEach((button) => button.classList.remove("active"));
+  clearSidebarActive();
   summaryMenuButton.classList.add("active");
-  testMenuButton.classList.remove("active");
+  tocList.innerHTML = "";
+  searchInput.value = "";
+  searchInput.disabled = false;
+  searchInput.placeholder = "Buscar en la chuleta actual";
+
+  if (updateHash) history.replaceState(null, "", "#resumenes");
+}
+
+function setPbqViewActive(updateHash = true) {
+  cleanupTestListeners();
+  clearActiveMarks();
+  setGlobalSearchAvailable(false);
+  window.GlossaryEngine?.close();
+  window.BoundaryEngine?.close();
+  window.ProgressEngine?.close();
+  window.MockExamEngine?.stop();
+  activeDomain = null;
+  activeLessons = [];
+  activeSummary = null;
+  clearSidebarActive();
+  pbqMenuButton?.classList.add("active");
+  tocList.innerHTML = "";
+  searchInput.value = "";
+  searchInput.disabled = false;
+  searchInput.placeholder = "Buscar PBQ por título, tema o término";
+
+  if (updateHash) history.replaceState(null, "", "#pbqs");
+}
+
+async function loadPbqsView(updateHash = true, filterOpts = null) {
+  nextViewRequest();
+  setPbqViewActive(updateHash);
+  if (filterOpts) await window.PBQEngine?.openWithFilter(filterOpts);
+  else await window.PBQEngine?.open();
+}
+
+function setGlossaryViewActive(updateHash = true) {
+  cleanupTestListeners();
+  clearActiveMarks();
+  setGlobalSearchAvailable(false);
+  window.PBQEngine?.close();
+  window.BoundaryEngine?.close();
+  window.ProgressEngine?.close();
+  window.MockExamEngine?.stop();
+  activeDomain = null;
+  activeLessons = [];
+  activeSummary = null;
+  clearSidebarActive();
+  glossaryMenuButton?.classList.add("active");
+  tocList.innerHTML = "";
+  searchInput.value = "";
+  searchInput.disabled = false;
+  searchInput.placeholder = "Buscar acrónimo, término o puerto";
+
+  if (updateHash) history.replaceState(null, "", "#glosario");
+}
+
+async function loadGlossaryView(updateHash = true, filterOpts = null) {
+  nextViewRequest();
+  setGlossaryViewActive(updateHash);
+  if (filterOpts) await window.GlossaryEngine?.openWithFilter(filterOpts);
+  else await window.GlossaryEngine?.open();
+}
+
+function setBoundaryViewActive(updateHash = true) {
+  cleanupTestListeners();
+  clearActiveMarks();
+  setGlobalSearchAvailable(false);
+  window.PBQEngine?.close();
+  window.GlossaryEngine?.close();
+  window.ProgressEngine?.close();
+  window.MockExamEngine?.stop();
+  activeDomain = null;
+  activeLessons = [];
+  activeSummary = null;
+  clearSidebarActive();
+  boundaryMenuButton?.classList.add("active");
+  tocList.innerHTML = "";
+  searchInput.value = "";
+  searchInput.disabled = false;
+  searchInput.placeholder = "Buscar escenario o límite conceptual";
+
+  if (updateHash) history.replaceState(null, "", "#limites");
+}
+
+async function loadBoundaryView(updateHash = true, filterOpts = null) {
+  nextViewRequest();
+  setBoundaryViewActive(updateHash);
+  if (filterOpts) await window.BoundaryEngine?.openWithFilter(filterOpts);
+  else await window.BoundaryEngine?.open();
+}
+
+function setProgressViewActive(updateHash = true) {
+  cleanupTestListeners();
+  clearActiveMarks();
+  setGlobalSearchAvailable(false);
+  window.PBQEngine?.close();
+  window.GlossaryEngine?.close();
+  window.BoundaryEngine?.close();
+  window.MockExamEngine?.stop();
+  activeDomain = null;
+  activeLessons = [];
+  activeSummary = null;
+  clearSidebarActive();
+  progressMenuButton?.classList.add("active");
   tocList.innerHTML = "";
   searchInput.value = "";
   searchInput.disabled = true;
-  searchInput.placeholder = "Los resúmenes no necesitan búsqueda";
+  searchInput.placeholder = "Busca en dominios, chuletas, PBQs o glosario";
 
-  if (updateHash) history.replaceState(null, "", "#resumenes");
+  if (updateHash) history.replaceState(null, "", "#progreso");
+}
+
+async function loadProgressView(updateHash = true) {
+  nextViewRequest();
+  setProgressViewActive(updateHash);
+  await window.ProgressEngine?.open();
 }
 
 function renderSummaryHome(errorMessage = "", activeSummaryId = "resumen-dominio-1") {
@@ -801,219 +1695,18 @@ function renderSummaryHome(errorMessage = "", activeSummaryId = "resumen-dominio
 }
 
 
-function stopOfficialMockTimer() {
-  if (officialMockTimer) window.clearInterval(officialMockTimer);
-  officialMockTimer = null;
-}
-
-function formatMockTime(milliseconds) {
-  const totalSeconds = Math.max(0, Math.ceil(milliseconds / 1000));
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-}
-
-function mockDomainName(domainId) {
-  return TEST_DOMAIN_OPTIONS.find((domain) => domain.id === domainId)?.label || domainId;
-}
-
-function renderOfficialMockIntro(battery, mount) {
-  officialMockRun = null;
-  stopOfficialMockTimer();
-  mount.innerHTML = `
-    <article class="markdown">
-      <h1>${escapeHtml(battery.titulo)}</h1>
-      <blockquote>${escapeHtml(battery.descripcion)}</blockquote>
-      <h2>Formato</h2>
-      <table>
-        <thead><tr><th>Dominio</th><th>Peso oficial</th><th>Preguntas</th></tr></thead>
-        <tbody>
-          <tr><td>1. Principios de Seguridad</td><td>24%</td><td>24</td></tr>
-          <tr><td>2. Gobernanza de la Seguridad</td><td>17,3%</td><td>17</td></tr>
-          <tr><td>3. IAM</td><td>20%</td><td>20</td></tr>
-          <tr><td>4. Redes y nube</td><td>21,3%</td><td>22</td></tr>
-          <tr><td>5. Operaciones y respuesta</td><td>17,3%</td><td>17</td></tr>
-        </tbody>
-      </table>
-      <p>El examen real es CAT: dura hasta 2 horas, presenta entre 100 y 125 \u00EDtems e incluye 25 preguntas de pretest no identificables. Este simulacro usa la longitud m\u00EDnima oficial de 100 preguntas y el redondeo entero m\u00E1s fiel de los pesos medios. No intenta fingir la adaptaci\u00F3n psicom\u00E9trica de ISC2.</p>
-      <p><a href="https://www.isc2.org/certifications/cc/cc-certification-exam-outline" target="_blank" rel="noopener noreferrer">Esquema oficial CC</a> · <a href="https://www.isc2.org/certifications/computerized-adaptive-testing" target="_blank" rel="noopener noreferrer">Funcionamiento oficial del CAT</a></p>
-      <h2>Reglas de la sesi\u00F3n</h2>
-      <ul>
-        <li>120 minutos y orden aleatorio.</li>
-        <li>Una sola respuesta por pregunta; al confirmar no se puede volver atr\u00E1s.</li>
-        <li>No hay correcci\u00F3n inmediata. Los fallos y explicaciones aparecen al finalizar.</li>
-        <li>Criterio de preparaci\u00F3n integral: al menos 80% total y 70% en cada dominio. No equivale a la puntuaci\u00F3n oficial 700/1000.</li>
-      </ul>
-      <p><button id="startOfficialMockButton" class="action-button" type="button">Comenzar simulacro</button></p>
-    </article>
-  `;
-  mount.querySelector("#startOfficialMockButton")?.addEventListener("click", () => startOfficialMock(battery, mount));
-}
-
-function startOfficialMock(battery, mount) {
-  const targetPositions = shuffle(battery.preguntas.map((_, index) => index % 4));
-  const randomizedQuestions = battery.preguntas.map((question, questionIndex) => {
-    const correctIndex = answerIndex(question);
-    const correctOption = question.opciones[correctIndex];
-    const opciones = shuffle(question.opciones.filter((_, optionIndex) => optionIndex !== correctIndex));
-    opciones.splice(targetPositions[questionIndex], 0, correctOption);
-    return { ...question, opciones, respuesta: targetPositions[questionIndex] };
-  });
-  const randomizedBattery = { ...battery, preguntas: randomizedQuestions };
-  officialMockRun = {
-    battery: randomizedBattery,
-    mount,
-    order: shuffle(randomizedQuestions.map((_, index) => index)),
-    position: 0,
-    selected: null,
-    answers: [],
-    startedAt: Date.now(),
-    endsAt: Date.now() + 120 * 60 * 1000
-  };
-  stopOfficialMockTimer();
-  officialMockTimer = window.setInterval(() => {
-    if (!officialMockRun) return stopOfficialMockTimer();
-    if (Date.now() >= officialMockRun.endsAt) {
-      finishOfficialMock(true);
-      return;
-    }
-    const timer = document.querySelector("#officialMockTimer");
-    if (timer) timer.textContent = formatMockTime(officialMockRun.endsAt - Date.now());
-  }, 1000);
-  renderOfficialMockQuestion();
-}
-
-function renderOfficialMockQuestion() {
-  const run = officialMockRun;
-  if (!run) return;
-  const questionIndex = run.order[run.position];
-  const question = run.battery.preguntas[questionIndex];
-  const options = question.opciones.map((option, index) => `
-    <label class="option-item">
-      <input type="radio" name="officialMockAnswer" value="${index}" ${run.selected === index ? "checked" : ""}>
-      <span class="option-index">${String.fromCharCode(65 + index)}</span>
-      <span class="option-copy">${escapeHtml(option)}</span>
-    </label>
-  `).join("");
-  const progress = Math.round((run.position / run.order.length) * 100);
-
-  run.mount.innerHTML = `
-    <section class="test-stage">
-      <div class="test-statusbar">
-        <span class="test-badge">Pregunta ${run.position + 1}/${run.order.length}</span>
-        <span id="officialMockTimer" class="test-badge">${formatMockTime(run.endsAt - Date.now())}</span>
-      </div>
-      <div class="test-progress">
-        <span>Progreso</span>
-        <div class="test-progress-meter" aria-hidden="true"><div class="test-progress-fill" style="width: ${progress}%"></div></div>
-        <span>${progress}%</span>
-      </div>
-      <article class="question-card">
-        <div class="question-eyebrow">
-          <span class="question-chip">Modo examen</span>
-          <span class="question-chip muted">Sin revisi\u00F3n ni feedback inmediato</span>
-        </div>
-        <p class="question-title">${escapeHtml(question.pregunta)}</p>
-        <div class="option-list">${options}</div>
-        <div class="test-actions">
-          <button id="confirmOfficialMockButton" class="action-button" type="button" ${run.selected === null ? "disabled" : ""}>Confirmar y continuar</button>
-        </div>
-      </article>
-    </section>
-  `;
-
-  run.mount.querySelectorAll('input[name="officialMockAnswer"]').forEach((input) => {
-    input.addEventListener("change", () => {
-      run.selected = Number(input.value);
-      run.mount.querySelector("#confirmOfficialMockButton").disabled = false;
-    });
-  });
-  run.mount.querySelector("#confirmOfficialMockButton")?.addEventListener("click", confirmOfficialMockAnswer);
-}
-
-function confirmOfficialMockAnswer() {
-  const run = officialMockRun;
-  if (!run || run.selected === null) return;
-  const questionIndex = run.order[run.position];
-  const question = run.battery.preguntas[questionIndex];
-  run.answers.push({
-    questionIndex,
-    selected: run.selected,
-    correct: run.selected === answerIndex(question)
-  });
-  if (run.position + 1 >= run.order.length) {
-    finishOfficialMock(false);
-    return;
-  }
-  run.position += 1;
-  run.selected = null;
-  renderOfficialMockQuestion();
-}
-
-function finishOfficialMock(timedOut = false) {
-  const run = officialMockRun;
-  if (!run) return;
-  stopOfficialMockTimer();
-
-  const byDomain = TEST_DOMAIN_OPTIONS.map((domain) => {
-    const answers = run.answers.filter((answer) => run.battery.preguntas[answer.questionIndex].dominio === domain.id);
-    const correct = answers.filter((answer) => answer.correct).length;
-    const total = run.battery.preguntas.filter((question) => question.dominio === domain.id).length;
-    const percent = total ? Math.round((correct / total) * 100) : 0;
-    return { ...domain, correct, total, percent };
-  });
-  const correct = run.answers.filter((answer) => answer.correct).length;
-  const percent = Math.round((correct / run.battery.preguntas.length) * 100);
-  const passed = run.answers.length === run.battery.preguntas.length
-    && percent >= 80
-    && byDomain.every((domain) => domain.percent >= 70);
-  const rows = byDomain.map((domain) => `
-    <tr><td>${escapeHtml(domain.label)}</td><td>${domain.correct}/${domain.total}</td><td>${domain.percent}%</td><td>${domain.percent >= 70 ? "Superado" : "Repasar"}</td></tr>
-  `).join("");
-  const answersByQuestion = new Map(run.answers.map((answer) => [answer.questionIndex, answer]));
-  const missed = run.battery.preguntas.map((question, questionIndex) => ({
-    question,
-    answer: answersByQuestion.get(questionIndex)
-  })).filter(({ answer }) => !answer?.correct).map(({ question, answer }, index) => {
-    const correctIndex = answerIndex(question);
-    const selectedText = answer ? question.opciones[answer.selected] : "Sin responder";
-    return `
-      <article class="question-card">
-        <div class="question-eyebrow"><span class="question-chip muted">Fallo ${index + 1} · ${escapeHtml(mockDomainName(question.dominio))}</span></div>
-        <p class="question-title">${escapeHtml(question.pregunta)}</p>
-        <p><strong>Tu respuesta:</strong> ${escapeHtml(selectedText)}</p>
-        <p><strong>Respuesta correcta:</strong> ${escapeHtml(question.opciones[correctIndex])}</p>
-        <p>${escapeHtml(question.explicacion)}</p>
-      </article>
-    `;
-  }).join("");
-
-  run.mount.innerHTML = `
-    <article class="markdown">
-      <h1>Resultado del simulacro</h1>
-      ${timedOut ? "<blockquote>Tiempo agotado: las preguntas no respondidas cuentan como incorrectas.</blockquote>" : ""}
-      <p class="score-box">${passed ? "Preparaci\u00F3n integral superada" : "A\u00FAn no superado"}: ${correct}/${run.battery.preguntas.length} \u00B7 ${percent}%</p>
-      <p>El criterio de esta herramienta exige 80% global y 70% en cada dominio. Es deliberadamente conservador y no convierte aciertos linealmente a la escala oficial.</p>
-      <table><thead><tr><th>Dominio</th><th>Aciertos</th><th>Resultado</th><th>Estado</th></tr></thead><tbody>${rows}</tbody></table>
-      <p><button id="restartOfficialMockButton" class="action-button" type="button">Repetir con otro orden</button></p>
-      <h2>Revisi\u00F3n de respuestas incorrectas</h2>
-      ${missed || "<p>No hay respuestas incorrectas.</p>"}
-    </article>
-  `;
-  run.mount.querySelector("#restartOfficialMockButton")?.addEventListener("click", () => startOfficialMock(run.battery, run.mount));
-}
-
 async function loadOfficialMock(summary, mount) {
-  const raw = await fetchJson(summary.file);
-  const battery = normalizeBattery(raw, summary.file, null, "gpt-2026");
-  renderOfficialMockIntro(battery, mount);
+  if (!window.MockExamEngine) {
+    throw new Error("El motor del simulacro oficial no está disponible.");
+  }
+  window.MockExamEngine.renderIn(mount);
 }
 
 async function loadSummary(summaryId = "resumen-dominio-1", updateHash = true) {
-  stopOfficialMockTimer();
-  officialMockRun = null;
+  const reqId = nextViewRequest();
   const summary = SUMMARIES.find((item) => item.id === summaryId && item.available) || SUMMARIES[0];
+  const jump = pendingGlobalJump;
+  pendingGlobalJump = null;
   setSummaryViewActive(false);
   renderSummaryHome("", summary.id);
   document.querySelectorAll("[data-summary]").forEach((button) => {
@@ -1023,35 +1716,52 @@ async function loadSummary(summaryId = "resumen-dominio-1", updateHash = true) {
   const mount = document.querySelector("#summaryDocument");
   try {
     if (summary.type === "exam") {
+      activeSummary = null;
+      setGlobalSearchAvailable(false);
+      searchInput.disabled = true;
+      searchInput.placeholder = "Búsqueda no disponible en modo simulacro";
       await loadOfficialMock(summary, mount);
+      if (reqId !== viewRequestId) return;
     } else {
+      setGlobalSearchAvailable(true);
       const response = await fetch(siteUrl(summary.file));
       if (!response.ok) throw new Error(`No se pudo cargar la chuleta (${response.status})`);
       const markdown = await response.text();
-      mount.innerHTML = `<article class="markdown">${renderMarkdown(markdown, "Resumenes y chuletas")}</article>`;
+      if (reqId !== viewRequestId) return;
+      activeSummary = { summary, markdown };
+      if (jump?.query) {
+        searchInput.value = jump.query;
+        filterSummary();
+      } else {
+        mount.innerHTML = `<article class="markdown">${renderMarkdown(markdown, "Resumenes y chuletas")}</article>`;
+      }
     }
     if (updateHash) history.replaceState(null, "", `#${summary.id}`);
   } catch (error) {
+    if (reqId !== viewRequestId) return;
+    activeSummary = null;
     mount.innerHTML = `<div class="error-state">${escapeHtml(error.message)}</div>`;
   }
 }
 
 async function loadSummariesView(updateHash = true, summaryId = "resumen-dominio-1") {
-  setSummaryViewActive(updateHash);
-  renderSummaryHome();
-  await loadSummary(summaryId, false);
+  cleanupTestListeners();
+  await loadSummary(summaryId, updateHash);
 }
 
 async function loadTestsView(updateHash = true) {
-  stopOfficialMockTimer();
-  officialMockRun = null;
+  const reqId = nextViewRequest();
   setTestViewActive(updateHash);
-  content.innerHTML = '<div class="loading-state">Cargando baterias de test...</div>';
+  content.innerHTML = '<div class="loading-state">Cargando baterías de test...</div>';
 
   try {
-    testBatteries = await loadTestBatteries();
+    const batteries = await loadTestBatteries();
+    if (reqId !== viewRequestId) return;
+    testBatteries = batteries;
+    if (!currentTestRun) restoreTestSession(testBatteries);
     renderTestHome();
   } catch (error) {
+    if (reqId !== viewRequestId) return;
     testBatteries = [];
     renderTestHome(error.message);
   }
@@ -1067,6 +1777,7 @@ function renderTestHome(errorMessage = "") {
         title: TEST_ORIGIN_LABELS[originId] || originId,
         icon: TEST_ORIGIN_ICONS[originId] || TEST_ORIGIN_ICONS.otros,
         items: [],
+        groups: new Map(),
         questions: 0
       });
     }
@@ -1074,28 +1785,79 @@ function renderTestHome(errorMessage = "") {
     const origin = origins.get(originId);
     origin.items.push({ battery, index });
     origin.questions += battery.preguntas.length;
+
+    const groupId = battery.grupo?.id || `${originId}-general`;
+    const groupTitle = battery.grupo?.titulo || origin.title;
+    if (!origin.groups.has(groupId)) {
+      origin.groups.set(groupId, {
+        id: groupId,
+        title: groupTitle,
+        originId,
+        batteries: [],
+        questions: 0,
+        isLegacy601: false
+      });
+    }
+    const groupEntry = origin.groups.get(groupId);
+    groupEntry.batteries.push({ battery, index });
+    groupEntry.questions += battery.preguntas.length;
+    if (battery.isLegacy601) groupEntry.isLegacy601 = true;
+
     return origins;
   }, new Map());
   const orderedOrigins = [
     ...TEST_ORIGIN_ORDER.filter((origin) => groupedByOrigin.has(origin)).map((origin) => groupedByOrigin.get(origin)),
     ...[...groupedByOrigin.values()].filter((origin) => !TEST_ORIGIN_ORDER.includes(origin.id))
   ];
-  const originControls = orderedOrigins.map((origin) => `
-    <label class="origin-toggle" data-origin="${escapeHtml(origin.id)}">
-      <input type="checkbox" name="testOriginOption" value="${escapeHtml(origin.id)}" ${!activeTestSelection || activeTestSelection.originIds.includes(origin.id) ? "checked" : ""}>
+  const orderedGroups = orderedOrigins.flatMap((origin) => [...origin.groups.values()]);
+  const hasGroupSelection = Array.isArray(activeTestSelection?.groupIds);
+  const originControls = orderedOrigins.map((origin) => {
+    const checked = hasGroupSelection
+      ? [...origin.groups.values()].some((g) => activeTestSelection.groupIds.includes(g.id))
+      : !activeTestSelection || activeTestSelection.originIds.includes(origin.id);
+    return `
+    <label class="origin-toggle${checked ? " active" : ""}" data-origin="${escapeHtml(origin.id)}">
+      <input type="checkbox" name="testOriginOption" value="${escapeHtml(origin.id)}" ${checked ? "checked" : ""}>
       <span class="origin-toggle-icon" aria-hidden="true">${escapeHtml(origin.icon)}</span>
       <span class="origin-toggle-copy">
         <span class="origin-toggle-title">${escapeHtml(origin.title)}</span>
-        <span class="origin-toggle-meta">${origin.items.length} baterias · ${origin.questions} preguntas</span>
+        <span class="origin-toggle-meta">${pluralize(origin.groups.size, "curso", "cursos")} · ${pluralize(origin.items.length, "batería", "baterías")} · ${origin.questions} preguntas</span>
       </span>
       <span class="origin-toggle-check" aria-hidden="true"></span>
     </label>
-  `).join("");
-  const hiddenBatteryInputs = orderedOrigins.flatMap((origin) => (
-    origin.items.map(({ battery, index }) => (
-      `<input type="checkbox" name="testBatteryOption" value="${index}" ${!activeTestSelection || activeTestSelection.batteryIds.includes(battery.id) ? "checked" : ""} hidden data-origin-id="${escapeHtml(origin.id)}">`
-    ))
+  `;
+  }).join("");
+  const groupControls = orderedGroups.map((group) => {
+    const checked = hasGroupSelection
+      ? activeTestSelection.groupIds.includes(group.id)
+      : !activeTestSelection || activeTestSelection.originIds.includes(group.originId);
+    const badgeLabel = group.isLegacy601 ? "Base 601" : "SY0-701";
+    const badgeClass = group.isLegacy601 ? "group-version-badge legacy" : "group-version-badge";
+    return `
+    <label class="group-option${checked ? " active" : ""}" data-group-id="${escapeHtml(group.id)}" data-origin-id="${escapeHtml(group.originId)}" data-legacy="${group.isLegacy601}">
+      <input type="checkbox" name="testGroupOption" value="${escapeHtml(group.id)}" data-origin-id="${escapeHtml(group.originId)}" data-legacy="${group.isLegacy601}" ${checked ? "checked" : ""}>
+      <span class="group-option-copy">
+        <span class="group-option-title">${escapeHtml(group.title)}</span>
+        <span class="group-option-meta">${pluralize(group.batteries.length, "batería", "baterías")} · ${group.questions} preguntas</span>
+      </span>
+      <span class="${badgeClass}">${badgeLabel}</span>
+    </label>
+  `;
+  }).join("");
+  const hiddenBatteryInputs = orderedGroups.flatMap((group) => (
+    group.batteries.map(({ battery, index }) => {
+      const checked = hasGroupSelection
+        ? activeTestSelection.groupIds.includes(group.id)
+        : !activeTestSelection || activeTestSelection.batteryIds.includes(battery.id);
+      return `<input type="checkbox" name="testBatteryOption" value="${index}" ${checked ? "checked" : ""} hidden data-origin-id="${escapeHtml(group.originId)}" data-group-id="${escapeHtml(group.id)}">`;
+    })
   )).join("");
+  const resumeText = currentTestRun
+    ? (currentTestRun.completed
+      ? `Resultado conservado: ${pluralize(currentTestRun.answers.length, "respuesta guardada", "respuestas guardadas")}. Pulsa Reiniciar test para empezar otro intento.`
+      : `${currentTestRun.restoredFromReload ? "Sesión recuperada tras recarga" : "Sesión conservada"}: pregunta ${currentTestRun.position + 1}/${currentTestRun.order.length}, ${pluralize(currentTestRun.answers.length, "respuesta guardada", "respuestas guardadas")}. Pulsa Reiniciar test para empezar de nuevo.`)
+    : "";
+  const missedCount = Object.keys(readTestProgress().missed).length;
 
   content.innerHTML = `
     <div class="test-panel">
@@ -1104,7 +1866,11 @@ function renderTestHome(errorMessage = "") {
           <div class="test-heading">
             <span class="test-kicker">Simulador CompTIA Security+</span>
             <h1>Tests</h1>
-            <p>Practica por dominio y origen. El progreso y las respuestas se conservan al cambiar de seccion; puedes consultar el historial.</p>
+            <p>Practica por dominio, origen y curso. El progreso y las respuestas se conservan al cambiar de sección; puedes consultar el historial.</p>
+            <div class="test-quick-links">
+              <button id="openOfficialMockBtn" class="pbq-btn-primary" type="button">Simulacro oficial (90q / 90 min)</button>
+              <button id="reviewMissedTestsBtn" class="pbq-btn-secondary" type="button"${missedCount === 0 ? " disabled" : ""}>${escapeHtml(missedButtonLabel())}</button>
+            </div>
           </div>
 
           <div class="test-selector">
@@ -1114,31 +1880,47 @@ function renderTestHome(errorMessage = "") {
               </select>
             </label>
 
-            <label class="field-label">
+            <div class="field-label">
               Orígenes activos
               <div id="testOriginPicker" class="origin-picker">
                 ${originControls || '<p class="test-meta">No hay orígenes cargados.</p>'}
               </div>
               <div id="testBatteryPicker" class="hidden-battery-picker" aria-hidden="true">${hiddenBatteryInputs}</div>
-            </label>
+            </div>
+
+            ${orderedGroups.length ? `
+            <details id="testGroupPanel" class="group-picker-panel" open>
+              <summary class="group-picker-summary">
+                <span>Cursos / baterías activas</span>
+                <span id="testGroupSummary" class="group-picker-count"></span>
+              </summary>
+              <div class="group-picker-actions">
+                <button id="selectAllGroupsBtn" class="group-action-btn" type="button">Todos</button>
+                <button id="selectNoneGroupsBtn" class="group-action-btn" type="button">Ninguno</button>
+                <button id="selectOnly701Btn" class="group-action-btn" type="button">Solo SY0-701</button>
+              </div>
+              <div id="testGroupPicker" class="group-picker-list">
+                ${groupControls}
+              </div>
+            </details>` : ""}
           </div>
         </section>
 
         ${errorMessage ? `<div class="error-state">${escapeHtml(errorMessage)}</div>` : ""}
-  ${currentTestRun ? `<p class="test-resume-notice" role="status">${currentTestRun.completed ? `Resultado conservado: ${currentTestRun.answers.length} respuestas guardadas. Pulsa Reiniciar test para empezar otro intento.` : `Sesión conservada: pregunta ${currentTestRun.position + 1}/${currentTestRun.order.length}, ${currentTestRun.answers.length} respuestas guardadas. Pulsa Reiniciar test para empezar de nuevo.`}</p>` : ""}
+        ${resumeText ? `<p class="test-resume-notice" role="status">${resumeText}</p>` : ""}
 
         <section class="test-dashboard">
           <div class="test-stat test-stat-emphasis">
-            <span class="test-stat-value">${orderedOrigins.length}</span>
-            <span class="test-stat-label">Orígenes cargados</span>
+            <span id="statOriginsCount" class="test-stat-value">${orderedGroups.length}</span>
+            <span class="test-stat-label">Cursos disponibles</span>
           </div>
           <div class="test-stat">
-            <span class="test-stat-value">${testBatteries.length}</span>
-            <span class="test-stat-label">Baterías disponibles</span>
+            <span id="statBatteriesCount" class="test-stat-value">${testBatteries.length}</span>
+            <span class="test-stat-label">Baterías activas</span>
           </div>
           <div class="test-stat">
-            <span class="test-stat-value">${totalQuestions}</span>
-            <span class="test-stat-label">Preguntas disponibles</span>
+            <span id="statQuestionsCount" class="test-stat-value">${totalQuestions}</span>
+            <span class="test-stat-label">Preguntas activas</span>
           </div>
           <div class="test-stat">
             <span class="test-stat-value">${OFFICIAL_PASSING_SCORE}/${OFFICIAL_SCORE_MAX}</span>
@@ -1154,25 +1936,40 @@ function renderTestHome(errorMessage = "") {
   `;
 
   const originPicker = document.querySelector("#testOriginPicker");
+  const groupPicker = document.querySelector("#testGroupPicker");
   const domainFilter = document.querySelector("#testDomainFilter");
+  const selectAllBtn = document.querySelector("#selectAllGroupsBtn");
+  const selectNoneBtn = document.querySelector("#selectNoneGroupsBtn");
+  const selectOnly701Btn = document.querySelector("#selectOnly701Btn");
 
-  if (testPopoverOutsideHandler) {
-    document.removeEventListener("click", testPopoverOutsideHandler);
-    testPopoverOutsideHandler = null;
-  }
-  if (testDomainResizeHandler) {
-    window.removeEventListener("resize", testDomainResizeHandler);
-    testDomainResizeHandler = null;
-  }
+  cleanupTestListeners();
 
   function originInputs() {
     return [...document.querySelectorAll('input[name="testOriginOption"]')];
   }
 
-  function syncBatterySelectionsFromOrigins() {
+  function groupInputs() {
+    return [...document.querySelectorAll('input[name="testGroupOption"]')];
+  }
+
+  function syncGroupsFromOrigins() {
     const selectedOrigins = new Set(originInputs().filter((input) => input.checked).map((input) => input.value));
-    batteryInputs().forEach((input) => {
+    groupInputs().forEach((input) => {
       input.checked = selectedOrigins.has(input.dataset.originId);
+    });
+  }
+
+  function syncOriginsFromGroups() {
+    const activeOrigins = new Set(groupInputs().filter((input) => input.checked).map((input) => input.dataset.originId));
+    originInputs().forEach((input) => {
+      input.checked = activeOrigins.has(input.value);
+    });
+  }
+
+  function syncBatterySelectionsFromGroups() {
+    const selectedGroups = new Set(groupInputs().filter((input) => input.checked).map((input) => input.value));
+    batteryInputs().forEach((input) => {
+      input.checked = selectedGroups.has(input.dataset.groupId);
     });
   }
 
@@ -1197,46 +1994,119 @@ function renderTestHome(errorMessage = "") {
 
     const selectedValue = selectedTestDomain() || activeTestSelection?.domainId || "";
     const counts = selectedDomainCounts();
-    const totalSelectedQuestions = Object.values(counts).reduce((sum, count) => sum + count, 0);
+    const totalSelectedQuestions = selectedBatteries().reduce((sum, battery) => sum + battery.preguntas.length, 0);
     const useCompactLabels = window.matchMedia("(max-width: 560px)").matches;
 
     domainFilter.innerHTML = `
       <option value="">Todos los dominios (${totalSelectedQuestions})</option>
-      ${TEST_DOMAIN_OPTIONS.map((domain) => `
-        <option value="${domain.id}">${escapeHtml(useCompactLabels ? domain.shortLabel : domain.label)} (${counts[domain.id] || 0})</option>
-      `).join("")}
+      ${TEST_DOMAIN_OPTIONS.map((domain) => {
+        const count = counts[domain.id] || 0;
+        return `<option value="${domain.id}"${count === 0 ? " disabled" : ""}>${escapeHtml(useCompactLabels ? domain.shortLabel : domain.label)} (${count})</option>`;
+      }).join("")}
     `;
-    domainFilter.value = selectedValue;
+    domainFilter.value = selectedValue && (counts[selectedValue] || 0) > 0 ? selectedValue : "";
   }
 
-  function updateOriginCards() {
+  function updateSelectionVisuals() {
     originInputs().forEach((input) => {
       input.closest(".origin-toggle")?.classList.toggle("active", input.checked);
     });
+    groupInputs().forEach((input) => {
+      input.closest(".group-option")?.classList.toggle("active", input.checked);
+    });
+    const activeGroupsCount = groupInputs().filter((input) => input.checked).length;
+    const selectedList = selectedBatteries();
+    const selectedQuestionsCount = selectedList.reduce((sum, battery) => sum + battery.preguntas.length, 0);
+    const summaryEl = document.querySelector("#testGroupSummary");
+    if (summaryEl) {
+      summaryEl.textContent = `${activeGroupsCount}/${orderedGroups.length} · ${selectedQuestionsCount} preguntas`;
+    }
+    const statBatteries = document.querySelector("#statBatteriesCount");
+    const statQuestions = document.querySelector("#statQuestionsCount");
+    if (statBatteries) statBatteries.textContent = String(selectedList.length);
+    if (statQuestions) statQuestions.textContent = String(selectedQuestionsCount);
   }
 
-  function applyOriginSelectionChange() {
-    syncBatterySelectionsFromOrigins();
-    updateOriginCards();
+  function applySelectionChange() {
+    syncBatterySelectionsFromGroups();
+    updateSelectionVisuals();
     updateDomainOptions();
     startSelectedBatteries();
   }
 
-  originPicker?.addEventListener("change", applyOriginSelectionChange);
+  originPicker?.addEventListener("change", () => {
+    syncGroupsFromOrigins();
+    applySelectionChange();
+  });
+  document.querySelector("#openOfficialMockBtn")?.addEventListener("click", () => {
+    loadSummariesView(true, "resumen-simulacro-sy0-701");
+  });
+  document.querySelector("#reviewMissedTestsBtn")?.addEventListener("click", () => {
+    const tp = readTestProgress();
+    const missedKeys = sortedMissedKeys(tp);
+    if (!missedKeys.length) return;
+    const byId = new Map(testBatteries.map((b) => [b.id, b]));
+    const srs = window.SecPlusSRS;
+    const missedQuestions = [];
+    missedKeys.forEach((k) => {
+      const entry = tp.missed[k];
+      const bat = byId.get(entry.batteryId);
+      const q = bat?.preguntas?.[entry.index];
+      if (q) {
+        missedQuestions.push({
+          ...q,
+          srsBox: srs ? srs.boxOf(entry) : 1
+        });
+      }
+    });
+    if (!missedQuestions.length) return;
+    startBattery({
+      id: "missed-review",
+      titulo: `Repaso de fallos SRS (${missedQuestions.length})`,
+      descripcion: "Ordenado por cajas Leitner y vencimiento de hoy.",
+      procedencia: "Banco local de fallos (SRS)",
+      preguntas: missedQuestions
+    });
+  });
+  groupPicker?.addEventListener("change", () => {
+    syncOriginsFromGroups();
+    applySelectionChange();
+  });
+  selectAllBtn?.addEventListener("click", () => {
+    groupInputs().forEach((input) => {
+      input.checked = true;
+    });
+    syncOriginsFromGroups();
+    applySelectionChange();
+  });
+  selectNoneBtn?.addEventListener("click", () => {
+    groupInputs().forEach((input) => {
+      input.checked = false;
+    });
+    syncOriginsFromGroups();
+    applySelectionChange();
+  });
+  selectOnly701Btn?.addEventListener("click", () => {
+    groupInputs().forEach((input) => {
+      input.checked = input.dataset.legacy !== "true";
+    });
+    syncOriginsFromGroups();
+    applySelectionChange();
+  });
   domainFilter?.addEventListener("change", startSelectedBatteries);
   testDomainResizeHandler = updateDomainOptions;
   window.addEventListener("resize", testDomainResizeHandler);
 
   if (testBatteries.length) {
-    syncBatterySelectionsFromOrigins();
-    updateOriginCards();
+    syncBatterySelectionsFromGroups();
+    updateSelectionVisuals();
     updateDomainOptions();
-        if (currentTestRun) {
-          if (currentTestRun.completed) renderTestResult();
-          else renderCurrentQuestion();
-        } else {
-          startSelectedBatteries();
-        }
+    if (currentTestRun) {
+      if (currentTestRun.completed) renderTestResult();
+      else renderCurrentQuestion();
+    } else {
+      startSelectedBatteries();
+    }
   }
 }
 
@@ -1259,9 +2129,10 @@ function startBattery(battery) {
     correct: 0,
     answers: [],
     currentAnswer: null,
-    completed: false
+    completed: false,
+    restoredFromReload: false
   };
-
+  clearTestSession();
   renderCurrentQuestion();
 }
 
@@ -1287,12 +2158,12 @@ function combineBatteries(batteries, domainId = "") {
 
   return {
     id: batteries.map((battery) => battery.id).join("+"),
-    titulo: batteries.length === 1 && !domainId ? batteries[0].titulo : `Bateria combinada (${batteries.length})`,
+    titulo: batteries.length === 1 && !domainId ? batteries[0].titulo : `Batería combinada (${batteries.length})`,
     descripcion: domainLabel
       ? `Preguntas filtradas por ${domainLabel}.`
       : batteries.length === 1
       ? batteries[0].descripcion
-      : "Union de varias baterias seleccionadas.",
+      : "Unión de varias baterías seleccionadas.",
     procedencia: batteries.map((battery) => battery.procedencia).join(" | "),
     dominioFiltro: domainId || null,
     preguntas: questions
@@ -1305,6 +2176,7 @@ function startSelectedBatteries() {
   const domainLabel = TEST_DOMAIN_OPTIONS.find((domain) => domain.id === domainId)?.label || "";
   activeTestSelection = {
     originIds: [...document.querySelectorAll('input[name="testOriginOption"]:checked')].map((input) => input.value),
+    groupIds: [...document.querySelectorAll('input[name="testGroupOption"]:checked')].map((input) => input.value),
     batteryIds: batteries.map((battery) => battery.id),
     domainId
   };
@@ -1312,9 +2184,10 @@ function startSelectedBatteries() {
   if (!batteries.length) {
     const mount = document.querySelector("#testMount");
     if (mount) {
-      mount.innerHTML = '<div class="empty-state">Selecciona al menos una bateria para empezar el test.</div>';
+      mount.innerHTML = '<div class="empty-state">Selecciona al menos una batería para empezar el test.</div>';
     }
     currentTestRun = null;
+    clearTestSession();
     return;
   }
 
@@ -1322,34 +2195,14 @@ function startSelectedBatteries() {
   if (!combined.preguntas.length) {
     const mount = document.querySelector("#testMount");
     if (mount) {
-      mount.innerHTML = `<div class="empty-state">No hay preguntas etiquetadas para ${escapeHtml(domainLabel)} en las baterias seleccionadas.</div>`;
+      mount.innerHTML = `<div class="empty-state">No hay preguntas etiquetadas para ${escapeHtml(domainLabel)} en las baterías seleccionadas.</div>`;
     }
     currentTestRun = null;
+    clearTestSession();
     return;
   }
 
   startBattery(combined);
-}
-
-function setAllBatterySelections(checked) {
-  batteryInputs().forEach((input) => {
-    input.checked = checked;
-  });
-  startSelectedBatteries();
-}
-
-function setBatterySelectionsByOrigin(originId, checked) {
-  batteryInputs().forEach((input) => {
-    if (input.dataset.originId === originId) input.checked = checked;
-  });
-  startSelectedBatteries();
-}
-
-function setBatterySelectionsByGroup(groupId, checked) {
-  batteryInputs().forEach((input) => {
-    if (input.dataset.groupId === groupId) input.checked = checked;
-  });
-  startSelectedBatteries();
 }
 
 function currentQuestion() {
@@ -1413,7 +2266,12 @@ function renderCurrentQuestion() {
   const score = scoreSnapshot(currentTestRun);
   const questionDomainLabel = TEST_DOMAIN_OPTIONS.find((domain) => domain.id === question.dominio)?.label || "";
 
-  const options = question.opciones.map((option, optionIndex) => {
+  const isEn = testLang === "en" && Boolean(question.en);
+  const qText = isEn ? question.en.pregunta : question.pregunta;
+  const qOptions = isEn ? question.en.opciones : question.opciones;
+  const qExp = isEn ? question.en.explicacion : question.explicacion;
+
+  const options = qOptions.map((option, optionIndex) => {
     let optionClass = "";
     if (answered && optionIndex === correctIndex) optionClass = " correct";
     if (answered && optionIndex === currentAnswer && optionIndex !== correctIndex) optionClass = " incorrect";
@@ -1431,8 +2289,8 @@ function renderCurrentQuestion() {
   const feedback = answered ? `
     <p class="question-feedback">
       <strong>${isCorrect ? "Correcto." : "Incorrecto."}</strong>
-      La respuesta correcta es <strong>${escapeHtml(question.opciones[correctIndex])}</strong>.
-      ${question.explicacion ? `<br>${escapeHtml(question.explicacion)}` : ""}
+      La respuesta correcta es <strong>${escapeHtml(qOptions[correctIndex])}</strong>.
+      ${qExp ? `<br>${escapeHtml(qExp)}` : ""}
     </p>
   ` : "";
 
@@ -1456,9 +2314,11 @@ function renderCurrentQuestion() {
           <div class="question-eyebrow">
             <span class="question-chip">Sesión activa</span>
             ${questionDomainLabel ? `<span class="question-chip muted">${escapeHtml(questionDomainLabel)}</span>` : ""}
+            ${question.srsBox ? `<span class="question-chip srs-box-badge box-${question.srsBox}">Caja ${question.srsBox}/5</span>` : ""}
             ${battery.descripcion ? `<span class="question-chip muted">${escapeHtml(battery.descripcion)}</span>` : ""}
+            ${question.en ? `<span class="pbq-inline-lang"><button type="button" class="pbq-lang-btn${testLang === "es" ? " active" : ""}" data-test-lang="es">ES</button><button type="button" class="pbq-lang-btn${testLang === "en" ? " active" : ""}" data-test-lang="en">EN</button></span>` : ""}
           </div>
-          <p class="question-title">${escapeHtml(question.pregunta)}</p>
+          <p class="question-title">${escapeHtml(qText)}</p>
           <div class="option-list">${options}</div>
           ${feedback}
           <div class="test-actions">
@@ -1495,6 +2355,12 @@ function renderCurrentQuestion() {
   mount.querySelectorAll('input[name="currentQuestion"]').forEach((input) => {
     input.addEventListener("change", () => answerCurrentQuestion(Number(input.value)));
   });
+  mount.querySelectorAll("[data-test-lang]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      testLang = btn.dataset.testLang === "en" ? "en" : "es";
+      renderCurrentQuestion();
+    });
+  });
   mount.querySelector("#nextQuestionButton")?.addEventListener("click", nextQuestion);
   mount.querySelector("#restartTestButton")?.addEventListener("click", () => startBattery(battery));
 }
@@ -1506,12 +2372,21 @@ function answerCurrentQuestion(optionIndex) {
   const isCorrect = optionIndex === answerIndex(question);
   currentTestRun.currentAnswer = optionIndex;
   currentTestRun.answers.push({
+    orderPos: currentTestRun.position,
     questionIndex: currentTestRun.order[currentTestRun.position],
     selected: optionIndex,
     correct: isCorrect
   });
 
   if (isCorrect) currentTestRun.correct += 1;
+  recordTestAnswer(question.batteryId, question.sourceIndex, question, isCorrect);
+  saveTestSession();
+  const reviewBtn = document.querySelector("#reviewMissedTestsBtn");
+  if (reviewBtn) {
+    const tpNow = readTestProgress();
+    reviewBtn.textContent = missedButtonLabel(tpNow);
+    reviewBtn.disabled = missedStats(tpNow).total === 0;
+  }
   renderCurrentQuestion();
 }
 
@@ -1520,12 +2395,14 @@ function nextQuestion() {
 
   if (currentTestRun.position + 1 >= currentTestRun.order.length) {
     currentTestRun.completed = true;
+    saveTestSession();
     renderTestResult();
     return;
   }
 
   currentTestRun.position += 1;
   currentTestRun.currentAnswer = null;
+  saveTestSession();
   renderCurrentQuestion();
 }
 
@@ -1539,7 +2416,7 @@ function renderTestResult() {
   mount.innerHTML = `
     <section class="test-stage">
       <div class="test-statusbar">
-        <span class="test-badge">Sesion completada</span>
+        <span class="test-badge">Sesión completada</span>
         <span class="test-badge ${score.passStatus ? "success" : "error"}">${score.passStatus ? "Apto" : "No apto"}</span>
       </div>
       <div class="test-main">
@@ -1732,6 +2609,12 @@ async function fetchBinary(path) {
   return new Uint8Array(await response.arrayBuffer());
 }
 
+async function tryFetchBinary(path) {
+  const response = await fetch(siteUrl(path));
+  if (!response.ok) return null;
+  return new Uint8Array(await response.arrayBuffer());
+}
+
 function epubDocument(title, body) {
   return `<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE html>
@@ -1753,16 +2636,18 @@ function chapterName(index) {
 
 function buildNav(chapters) {
   const items = chapters.map((chapter) => {
-    const lessons = chapter.lessons.map((lesson) => (
-      `<li><a href="${chapter.href}#${lesson.id}">${escapeHtml(titleFromFile(lesson.file))}</a></li>`
-    )).join("");
+    const lessonsList = Array.isArray(chapter.lessons) && chapter.lessons.length
+      ? `<ol>${chapter.lessons.map((lesson) => (
+        `<li><a href="${chapter.href}#${lesson.id}">${escapeHtml(lesson.title || titleFromFile(lesson.file))}</a></li>`
+      )).join("")}</ol>`
+      : "";
 
-    return `<li><a href="${chapter.href}">${escapeHtml(chapter.title)}</a><ol>${lessons}</ol></li>`;
+    return `<li><a href="${chapter.href}">${escapeHtml(chapter.title)}</a>${lessonsList}</li>`;
   }).join("");
 
-  return epubDocument("Indice", `
+  return epubDocument("Índice", `
     <nav epub:type="toc" id="toc">
-      <h1>Indice</h1>
+      <h1>Índice</h1>
       <ol>
         <li><a href="cover.xhtml">Portada</a></li>
         ${items}
@@ -1775,12 +2660,12 @@ function buildNcx(chapters) {
   const navPoints = chapters.map((chapter) => {
     const chapterOrder = order;
     order += 1;
-    const lessons = chapter.lessons.map((lesson) => {
+    const lessons = (chapter.lessons || []).map((lesson) => {
       const playOrder = order;
       order += 1;
       return `
     <navPoint id="${lesson.id}" playOrder="${playOrder}">
-      <navLabel><text>${escapeHtml(titleFromFile(lesson.file))}</text></navLabel>
+      <navLabel><text>${escapeHtml(lesson.title || titleFromFile(lesson.file))}</text></navLabel>
       <content src="${chapter.href}#${lesson.id}" />
     </navPoint>`;
     }).join("");
@@ -1795,18 +2680,18 @@ function buildNcx(chapters) {
   return `<?xml version="1.0" encoding="utf-8"?>
 <ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1">
   <head>
-    <meta name="dtb:uid" content="urn:uuid:isc2-cc-es" />
+    <meta name="dtb:uid" content="urn:uuid:comptia-security-plus-es" />
     <meta name="dtb:depth" content="2" />
     <meta name="dtb:totalPageCount" content="0" />
     <meta name="dtb:maxPageNumber" content="0" />
   </head>
-  <docTitle><text>ISC2 CC - Contenido completo</text></docTitle>
+  <docTitle><text>CompTIA Security+ - Contenido completo</text></docTitle>
   <navMap>${navPoints}
   </navMap>
 </ncx>`;
 }
 
-function buildOpf(chapters, imageItems) {
+function buildOpf(chapters, imageItems, hasCoverImage = false) {
   const modified = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
   const chapterItems = chapters.map((chapter) => (
     `<item id="${chapter.id}" href="${chapter.href}" media-type="application/xhtml+xml" />`
@@ -1815,20 +2700,22 @@ function buildOpf(chapters, imageItems) {
     `<item id="${image.id}" href="${image.href}" media-type="${image.mediaType}" />`
   )).join("\n    ");
   const spineItems = chapters.map((chapter) => `<itemref idref="${chapter.id}" />`).join("\n    ");
+  const coverItem = hasCoverImage
+    ? '\n    <item id="cover-image" href="cover.jpg" media-type="image/jpeg" properties="cover-image" />'
+    : "";
 
   return `<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="book-id">
   <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
-    <dc:identifier id="book-id">urn:uuid:isc2-cc-es</dc:identifier>
-    <dc:title>ISC2 CC - Contenido completo</dc:title>
+    <dc:identifier id="book-id">urn:uuid:comptia-security-plus-es</dc:identifier>
+    <dc:title>CompTIA Security+ - Contenido completo</dc:title>
     <dc:language>es</dc:language>
     <meta property="dcterms:modified">${modified}</meta>
   </metadata>
   <manifest>
     <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav" />
     <item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml" />
-    <item id="style" href="styles.css" media-type="text/css" />
-    <item id="cover-image" href="cover.jpg" media-type="image/jpeg" properties="cover-image" />
+    <item id="style" href="styles.css" media-type="text/css" />${coverItem}
     <item id="cover-page" href="cover.xhtml" media-type="application/xhtml+xml" />
     ${chapterItems}
     ${manifestImages}
@@ -1854,8 +2741,10 @@ async function buildEpub() {
     }
   ];
 
-  const cover = await fetchBinary("portada.jpg");
-  entries.push({ name: "OEBPS/cover.jpg", data: cover });
+  const cover = EPUB_COVER_IMAGE ? await tryFetchBinary(EPUB_COVER_IMAGE) : null;
+  if (cover) {
+    entries.push({ name: "OEBPS/cover.jpg", data: cover });
+  }
 
   const imageItems = [];
   const imageData = new Map();
@@ -1911,6 +2800,90 @@ async function buildEpub() {
     });
   }
 
+  // Appendix A: Resúmenes y chuletas (Dominios 1–5)
+  const summaryEntries = SUMMARIES.filter((s) => s.available && s.type !== "exam");
+  const summarySections = [];
+  const summaryNavLessons = [];
+  for (const s of summaryEntries) {
+    const mdRes = await fetch(siteUrl(s.file));
+    if (!mdRes.ok) continue;
+    const mdText = await mdRes.text();
+    summarySections.push(`<section id="${escapeHtml(s.id)}">${renderMarkdown(mdText, "Resumenes y chuletas", { xhtml: true })}</section>`);
+    summaryNavLessons.push({ id: s.id, title: `${s.number}: ${s.title}` });
+  }
+  if (summarySections.length) {
+    const href = chapterName(chapters.length);
+    entries.push({
+      name: `OEBPS/${href}`,
+      data: epubDocument("Apéndice A: Resúmenes y chuletas", `<section><h1>Apéndice A: Resúmenes y chuletas (SY0-701)</h1>${summarySections.join("\n")}</section>`)
+    });
+    chapters.push({
+      id: `chapter-${chapters.length + 1}`,
+      href,
+      title: "Apéndice A: Resúmenes y chuletas",
+      lessons: summaryNavLessons
+    });
+  }
+
+  // Appendix B: Guía rápida y metodología PBQ
+  const methodJson = await tryFetchJson("pbqs/metodologia.json");
+  if (methodJson?.es) {
+    const m = methodJson.es;
+    const methodBody = `
+      <section>
+        <h1>Apéndice B: ${escapeHtml(m.title)}</h1>
+        <p>${escapeHtml(m.intro)}</p>
+        ${(m.sections || []).map((sec) => `
+          <h2>${escapeHtml(sec.title)}</h2>
+          <ul>${(sec.bullets || []).map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+        `).join("\n")}
+      </section>`;
+    const href = chapterName(chapters.length);
+    entries.push({
+      name: `OEBPS/${href}`,
+      data: epubDocument("Apéndice B: Metodología PBQ", methodBody)
+    });
+    chapters.push({
+      id: `chapter-${chapters.length + 1}`,
+      href,
+      title: "Apéndice B: Metodología PBQ",
+      lessons: []
+    });
+  }
+
+  // Appendix C: Tabla de puertos y protocolos clave (SY0-701)
+  const glossaryJson = await tryFetchJson("data/glosario-sy0-701.json");
+  if (Array.isArray(glossaryJson?.ports) && glossaryJson.ports.length) {
+    const portRows = glossaryJson.ports.map((p) => `
+      <tr>
+        <td><code>${escapeHtml(String(p.port))}</code></td>
+        <td>${escapeHtml(p.transport)}</td>
+        <td><strong>${escapeHtml(p.protocol)}</strong></td>
+        <td>${escapeHtml(p.secure ? "Seguro / cifrable" : "Texto plano / riesgo")}</td>
+        <td>${escapeHtml(p.es?.use || p.en?.use || "")}</td>
+      </tr>`).join("");
+    const portsBody = `
+      <section>
+        <h1>Apéndice C: Puertos y protocolos clave (SY0-701)</h1>
+        <p>Referencia rápida de los ${glossaryJson.ports.length} puertos más preguntados en CompTIA Security+ (SY0-701).</p>
+        <table>
+          <thead><tr><th>Puerto</th><th>Transporte</th><th>Protocolo</th><th>Seguridad</th><th>Uso en SY0-701</th></tr></thead>
+          <tbody>${portRows}</tbody>
+        </table>
+      </section>`;
+    const href = chapterName(chapters.length);
+    entries.push({
+      name: `OEBPS/${href}`,
+      data: epubDocument("Apéndice C: Puertos clave SY0-701", portsBody)
+    });
+    chapters.push({
+      id: `chapter-${chapters.length + 1}`,
+      href,
+      title: "Apéndice C: Puertos clave SY0-701",
+      lessons: []
+    });
+  }
+
   for (const image of imageData.values()) {
     const data = await fetchBinary(image.source);
     imageItems.push({
@@ -1923,9 +2896,15 @@ async function buildEpub() {
 
   entries.push({
     name: "OEBPS/cover.xhtml",
-    data: epubDocument("Portada", `
+    data: epubDocument("Portada", cover
+      ? `
     <section class="cover">
       <img src="cover.jpg" alt="Portada" />
+    </section>`
+      : `
+    <section class="cover">
+      <h1>CompTIA Security+</h1>
+      <p>SY0-701 · Guía de estudio completa</p>
     </section>`)
   });
   entries.push({
@@ -1956,6 +2935,60 @@ h1 {
   color: #8f2028;
 }
 
+blockquote {
+  border-left: 3px solid #8f2028;
+  margin: 1em 0;
+  padding: 0.4em 0.9em;
+  background: #f7eeee;
+}
+
+ol,
+ul {
+  margin: 0.5em 0 1em 1.4em;
+  padding: 0;
+}
+
+li > ul,
+li > ol {
+  margin: 0.35em 0 0.45em 1.2em;
+}
+
+pre {
+  background: #f3eaea;
+  border: 1px solid #dfd7d6;
+  overflow-x: auto;
+  padding: 0.75em;
+  font-size: 0.9em;
+}
+
+code {
+  background: #f3eaea;
+  padding: 0.08em 0.25em;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;
+  margin: 1em 0;
+  width: 100%;
+}
+
+th,
+td {
+  border: 1px solid #dfd7d6;
+  padding: 0.4em 0.6em;
+  text-align: left;
+}
+
+th {
+  background: #f3eaea;
+  color: #8f2028;
+}
+
 img {
   display: block;
   height: auto;
@@ -1964,6 +2997,7 @@ img {
 }
 
 .cover {
+  margin-top: 25vh;
   text-align: center;
 }
 
@@ -1973,7 +3007,7 @@ img {
   });
   entries.push({
     name: "OEBPS/content.opf",
-    data: buildOpf(chapters, imageItems)
+    data: buildOpf(chapters, imageItems, Boolean(cover))
   });
 
   return new Blob([createZip(entries)], { type: "application/epub+zip" });
@@ -1992,29 +3026,170 @@ function downloadBlob(blob, filename) {
 
 async function downloadEpub() {
   epubButton.disabled = true;
-  epubButton.textContent = "Generando...";
+  epubButton.textContent = "Generando EPUB...";
 
   try {
     const epub = await buildEpub();
-    downloadBlob(epub, "isc2-cc-completo.epub");
+    downloadBlob(epub, "comptia-security-plus-completo.epub");
   } catch (error) {
     content.innerHTML = `<div class="error-state">${escapeHtml(error.message)}</div>`;
   } finally {
     epubButton.disabled = false;
-    epubButton.textContent = "EPUB completo";
+    epubButton.textContent = "Descargar EPUB completo";
+    closeToolsMenu();
   }
 }
 
-searchInput.addEventListener("input", filterLessons);
+function showToast(message, isError = false) {
+  let toast = document.querySelector("#appToast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "appToast";
+    toast.className = "app-toast";
+    toast.setAttribute("role", "status");
+    document.body.append(toast);
+  }
+  toast.textContent = message;
+  toast.classList.toggle("is-error", isError);
+  toast.classList.add("is-visible");
+  window.clearTimeout(toast._timer);
+  toast._timer = window.setTimeout(() => toast.classList.remove("is-visible"), 3500);
+}
+
+function exportProgressJson() {
+  const storage = {};
+  for (let i = 0; i < localStorage.length; i += 1) {
+    const key = localStorage.key(i);
+    if (key && key.startsWith("secplus_")) {
+      storage[key] = localStorage.getItem(key);
+    }
+  }
+  const payload = {
+    app: "comptia-security-plus",
+    schemaVersion: 1,
+    exportedAt: new Date().toISOString(),
+    storage
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  downloadBlob(blob, "comptia-security-plus-progreso.json");
+  closeToolsMenu();
+  showToast(`Progreso exportado (${Object.keys(storage).length} claves).`);
+}
+
+async function importProgressFile(file) {
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    if (!parsed || parsed.app !== "comptia-security-plus" || !parsed.storage || typeof parsed.storage !== "object") {
+      throw new Error("El archivo no es una copia válida de progreso de CompTIA Security+.");
+    }
+    let count = 0;
+    for (const [k, v] of Object.entries(parsed.storage)) {
+      if (k.startsWith("secplus_") && typeof v === "string") {
+        localStorage.setItem(k, v);
+        count += 1;
+      }
+    }
+    window.PBQEngine?.refreshStorage?.();
+    window.GlossaryEngine?.refreshStorage?.();
+    window.BoundaryEngine?.refreshStorage?.();
+    window.MockExamEngine?.refreshStorage?.();
+    window.ProgressEngine?.refreshStorage?.();
+    applyTheme(readInitialTheme(), false);
+    const reviewBtn = document.querySelector("#reviewMissedTestsBtn");
+    if (reviewBtn) {
+      const tpNow = readTestProgress();
+      reviewBtn.textContent = missedButtonLabel(tpNow);
+      reviewBtn.disabled = missedStats(tpNow).total === 0;
+    }
+    showToast(`Progreso importado correctamente (${count} claves).`);
+  } catch (err) {
+    showToast(err.message || "Error al importar el archivo.", true);
+  }
+}
+
+searchInput.addEventListener("input", handleSearchInput);
+searchInput.addEventListener("search", () => {
+  if (!searchInput.value) handleSearchInput();
+});
+searchInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !globalSearchEnabled && activeMarks.length > 0) {
+    event.preventDefault();
+    setActiveMark(activeMarkIndex + (event.shiftKey ? -1 : 1), true);
+  }
+});
+globalSearchToggle?.addEventListener("click", () => {
+  if (globalSearchToggle.hidden) return;
+  setGlobalSearchEnabled(!globalSearchEnabled);
+  searchInput.focus();
+});
+toolsMenuButton?.addEventListener("click", (event) => {
+  event.stopPropagation();
+  const isOpen = toolsMenu?.hidden ?? true;
+  setToolsMenuOpen(isOpen);
+});
+themeToggleButton?.addEventListener("click", () => {
+  const isDark = document.documentElement.dataset.theme === "dark";
+  applyTheme(isDark ? "light" : "dark", true);
+  closeToolsMenu();
+});
+shortcutsHelpButton?.addEventListener("click", () => {
+  closeToolsMenu();
+  if (shortcutsDialog?.showModal && !shortcutsDialog.open) shortcutsDialog.showModal();
+});
+closeShortcutsBtn?.addEventListener("click", () => shortcutsDialog?.close());
+shortcutsDialog?.addEventListener("click", (event) => {
+  if (event.target === shortcutsDialog) shortcutsDialog.close();
+});
 epubButton.addEventListener("click", downloadEpub);
-printButton.addEventListener("click", () => window.print());
+printButton.addEventListener("click", () => {
+  closeToolsMenu();
+  window.print();
+});
+exportProgressButton?.addEventListener("click", exportProgressJson);
+importProgressButton?.addEventListener("click", () => {
+  closeToolsMenu();
+  importProgressInput?.click();
+});
+importProgressInput?.addEventListener("change", () => {
+  const file = importProgressInput.files?.[0];
+  importProgressInput.value = "";
+  importProgressFile(file);
+});
+document.addEventListener("click", (event) => {
+  if (toolsMenu && !toolsMenu.hidden && !event.target.closest(".toolbar-menu")) {
+    closeToolsMenu();
+  }
+});
 summaryMenuButton.addEventListener("click", () => {
   loadSummariesView();
   closeMobileMenu();
+  closeToolsMenu();
 });
 testMenuButton.addEventListener("click", () => {
   loadTestsView();
   closeMobileMenu();
+  closeToolsMenu();
+});
+pbqMenuButton?.addEventListener("click", () => {
+  loadPbqsView();
+  closeMobileMenu();
+  closeToolsMenu();
+});
+glossaryMenuButton?.addEventListener("click", () => {
+  loadGlossaryView();
+  closeMobileMenu();
+  closeToolsMenu();
+});
+boundaryMenuButton?.addEventListener("click", () => {
+  loadBoundaryView();
+  closeMobileMenu();
+  closeToolsMenu();
+});
+progressMenuButton?.addEventListener("click", () => {
+  loadProgressView();
+  closeMobileMenu();
+  closeToolsMenu();
 });
 menuToggle.addEventListener("click", () => {
   setMobileMenuOpen(!document.body.classList.contains("menu-open"));
@@ -2024,7 +3199,91 @@ tocList.addEventListener("click", (event) => {
   if (event.target.closest("a")) closeMobileMenu();
 });
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeMobileMenu();
+  if (event.key === "Escape") {
+    if (shortcutsDialog?.open) {
+      shortcutsDialog.close();
+      return;
+    }
+    if (document.activeElement === searchInput) {
+      if (searchInput.value) {
+        searchInput.value = "";
+        handleSearchInput();
+        return;
+      }
+      if (globalSearchEnabled) {
+        setGlobalSearchEnabled(false);
+        return;
+      }
+    }
+    closeMobileMenu();
+    closeToolsMenu();
+    return;
+  }
+
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (isEditableTarget(event.target)) return;
+
+  const key = event.key;
+  const lower = key.toLowerCase();
+
+  if (key === "?") {
+    if (shortcutsDialog?.showModal) {
+      if (shortcutsDialog.open) shortcutsDialog.close();
+      else shortcutsDialog.showModal();
+    }
+    return;
+  }
+
+  if (shortcutsDialog?.open) return;
+
+  // 1-4 or A-D select option in Tests, Mock MCQ, Boundary, or Glossary Quiz
+  const optionIdx = ["1", "2", "3", "4"].indexOf(key) !== -1
+    ? Number(key) - 1
+    : ["a", "b", "c", "d"].indexOf(lower);
+  if (optionIdx >= 0) {
+    const mockRadio = document.querySelectorAll('input[name="mockMcqAnswer"]')[optionIdx];
+    if (mockRadio) { mockRadio.click(); return; }
+    const testRadio = document.querySelectorAll('input[name="currentQuestion"]:not(:disabled)')[optionIdx];
+    if (testRadio) { testRadio.click(); return; }
+    const bdBtn = document.querySelectorAll(".bd-option-btn:not(:disabled)")[optionIdx];
+    if (bdBtn) { bdBtn.click(); return; }
+    const glQuizBtn = document.querySelectorAll(".gl-quiz-option:not(:disabled)")[optionIdx];
+    if (glQuizBtn) { glQuizBtn.click(); return; }
+  }
+
+  if (lower === "f") {
+    const flagBtn = document.querySelector("#flagMockQuestionBtn");
+    if (flagBtn) { flagBtn.click(); return; }
+  }
+
+  if (lower === "l") {
+    if (toggleActiveLanguageShortcut()) return;
+  }
+
+  if (key === " ") {
+    const flipBtn = document.querySelector("#glFlipBtn");
+    if (flipBtn) {
+      event.preventDefault();
+      flipBtn.click();
+      return;
+    }
+  }
+
+  if (key === "ArrowLeft") {
+    const prev = document.querySelector("#mockPrevMcqBtn:not(:disabled), #mockPbqPrevBtn:not(:disabled), #pbqPrevBtn:not(:disabled), #bdPrevBtn:not(:disabled)");
+    if (prev) { prev.click(); return; }
+  }
+
+  if (key === "ArrowRight" || key === "Enter") {
+    if (key === "Enter") {
+      const checkBtn = document.querySelector("#bdCheckBtn:not(:disabled)");
+      if (checkBtn) { checkBtn.click(); return; }
+    }
+    const next = document.querySelector("#nextQuestionButton:not(:disabled), #mockNextMcqBtn:not(:disabled), #mockPbqNextBtn:not(:disabled), #bdNextInlineBtn:not(:disabled), #bdNextBtn:not(:disabled), #glNextCardBtn:not(:disabled), #pbqNextBtn:not(:disabled)");
+    if (next && (key === "ArrowRight" || !event.target.closest("button, a"))) {
+      next.click();
+    }
+  }
 });
 window.addEventListener("resize", () => {
   if (window.innerWidth > 920) closeMobileMenu();
@@ -2034,6 +3293,26 @@ window.addEventListener("hashchange", () => {
 
   if (hash === "tests") {
     loadTestsView(false);
+    return;
+  }
+
+  if (hash === "pbqs") {
+    loadPbqsView(false);
+    return;
+  }
+
+  if (hash === "glosario") {
+    loadGlossaryView(false);
+    return;
+  }
+
+  if (hash === "limites") {
+    loadBoundaryView(false);
+    return;
+  }
+
+  if (hash === "progreso") {
+    loadProgressView(false);
     return;
   }
 
@@ -2055,13 +3334,76 @@ window.addEventListener("hashchange", () => {
   loadDomain(domain.id, false, hash !== domain.id ? hash : null);
 });
 
+const sharedEngineDeps = {
+  siteUrl,
+  escapeHtml,
+  normalizeSearchText,
+  pluralize,
+  DOMAINS,
+  content,
+  loadTestBatteries,
+  recordTestAnswer,
+  openMockExam() {
+    loadSummariesView(true, "resumen-simulacro-sy0-701");
+  },
+  openTestsForDomain(domainId) {
+    currentTestRun = null;
+    clearTestSession();
+    activeTestSelection = {
+      originIds: [...TEST_ORIGIN_ORDER],
+      groupIds: null,
+      batteryIds: [],
+      domainId: domainId || ""
+    };
+    loadTestsView(true);
+  },
+  async openMissedTests() {
+    currentTestRun = null;
+    clearTestSession();
+    await loadTestsView(true);
+    document.querySelector("#reviewMissedTestsBtn")?.click();
+  },
+  openPbqsForDomain(domainId) {
+    loadPbqsView(true, { domain: domainId || "" });
+  },
+  openBoundaryForDomain(domainId) {
+    loadBoundaryView(true, { domain: domainId || "" });
+  },
+  openBoundaryDue() {
+    loadBoundaryView(true, { status: "due" });
+  },
+  openGlossaryDue() {
+    loadGlossaryView(true, { tab: "practice", pool: "due" });
+  }
+};
+window.PBQEngine?.init(sharedEngineDeps);
+window.GlossaryEngine?.init(sharedEngineDeps);
+window.BoundaryEngine?.init(sharedEngineDeps);
+window.MockExamEngine?.init(sharedEngineDeps);
+window.ProgressEngine?.init(sharedEngineDeps);
+
+applyTheme(readInitialTheme(), false);
 renderMenu();
 const initialHash = location.hash.slice(1);
 if (initialHash === "tests") {
   loadTestsView(false);
+} else if (initialHash === "pbqs") {
+  loadPbqsView(false);
+} else if (initialHash === "glosario") {
+  loadGlossaryView(false);
+} else if (initialHash === "limites") {
+  loadBoundaryView(false);
+} else if (initialHash === "progreso") {
+  loadProgressView(false);
 } else if (initialHash === "resumenes" || initialHash.startsWith("resumen-")) {
   loadSummariesView(false, initialHash === "resumenes" ? "resumen-dominio-1" : initialHash);
 } else {
   const initialDomain = domainFromHash(initialHash);
   loadDomain(initialDomain?.id || DOMAINS[0].id, false, initialDomain && initialHash !== initialDomain.id ? initialHash : null);
+}
+
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => undefined);
+  });
 }
