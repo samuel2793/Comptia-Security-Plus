@@ -418,7 +418,7 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     await setSearch("");
     logPass("Domain search verified (accented, accent-free, ñ-insensitive, cross-bold phrase, status banner, no matches, clear)");
 
-    // 3. Summaries view + tables/nested lists/hard breaks + Search in summaries (5 chuletas + 1 Simulacro oficial = 6 cards)
+    // 3. Summaries view + tables/nested lists/hard breaks + Search in summaries (5 domain summaries)
     await cdp.eval('document.querySelector("#summaryMenuButton").click()');
     await cdp.waitFor('document.querySelectorAll("[data-summary]").length === 6 && document.querySelector("#summaryDocument .markdown")', 10000, "Summaries view");
 
@@ -528,6 +528,9 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     // 5. Tests view: GitHub MIT origin, domain counts, filtering, course groups, Solo SY0-701, answering, grammar, restart
     await cdp.eval('document.querySelector("#testMenuButton").click()');
     await cdp.waitFor('document.querySelector("#testMount .question-card") && document.querySelectorAll("#testDomainFilter option").length === 6', 15000, "Tests view load");
+    const testSettingsClosed = await cdp.eval('document.querySelector("#testGroupPanel")?.open === false');
+    assert.equal(testSettingsClosed, true, "Test settings should be collapsed by default");
+    await cdp.eval('document.querySelector("#testGroupPanel").open = true');
 
     const originLabels = await cdp.eval('[...document.querySelectorAll(".origin-toggle-title")].map((el) => el.textContent.trim())');
     assert.ok(originLabels.includes("Udemy"), "Expected Udemy origin card");
@@ -740,11 +743,14 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     assert.equal(await cdp.eval('localStorage.getItem("secplus_test_session_v1")'), null, "Restarting test should clear saved session");
     logPass("Test session reload persistence verified (Page.reload -> restored -> restart clears)");
 
-    // 9. Official Mock Exam (race-free click, 90q/90min + PBQs, Flag, Page.reload resume, results + history)
-    await cdp.eval('document.querySelector("#summaryMenuButton").click(); document.querySelector(\'[data-summary="resumen-simulacro-sy0-701"]\')?.click();');
-    await cdp.waitFor('Boolean(document.querySelector("#startOfficialMockButton"))', 10000, "Mock exam setup without race overwrite");
-    await new Promise((r) => setTimeout(r, 250));
-    assert.equal(await cdp.eval('Boolean(document.querySelector("#startOfficialMockButton"))'), true, "Stale summary fetch must not overwrite mock exam view");
+    // 9. Official Mock Exam (opened from Tests, 90q/90min + PBQs, Flag, Page.reload resume, results + history)
+    await cdp.eval('document.querySelector("#summaryMenuButton").click();');
+    await cdp.waitFor('document.querySelectorAll("[data-summary]").length === 5', 10000, "Five domain summaries");
+    assert.equal(await cdp.eval('Boolean(document.querySelector(\'[data-summary="resumen-simulacro-sy0-701"]\'))'), false, "Official mock exam should not appear among summaries");
+    await cdp.eval('document.querySelector("#testMenuButton").click();');
+    await cdp.waitFor('Boolean(document.querySelector("#openOfficialMockBtn"))', 10000, "Tests view before official mock exam");
+    await cdp.eval('document.querySelector("#openOfficialMockBtn").click();');
+    await cdp.waitFor('Boolean(document.querySelector("#startOfficialMockButton"))', 10000, "Mock exam setup from Tests");
     await cdp.eval('document.querySelector("#startOfficialMockButton").click()');
     await cdp.waitFor('Boolean(document.querySelector("#mockSwitchToMcqBtn"))', 15000, "Mock exam PBQ phase");
     // Verify ES/EN switch in PBQ phase
@@ -784,11 +790,7 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
 
     // Reload and resume Official Mock Exam
     await cdp.send("Page.reload");
-    await cdp.waitFor('Boolean(document.querySelector(\'[data-summary="resumen-simulacro-sy0-701"]\')) || Boolean(document.querySelector("#summaryMenuButton"))', 10000, "Reload after mock exam start");
-    await cdp.eval('document.querySelector("#summaryMenuButton").click()');
-    await cdp.waitFor('Boolean(document.querySelector(\'[data-summary="resumen-simulacro-sy0-701"]\'))', 10000, "Summaries after reload");
-    await cdp.eval('document.querySelector(\'[data-summary="resumen-simulacro-sy0-701"]\').click()');
-    await cdp.waitFor('Boolean(document.querySelector("#resumeOfficialMockBtn"))', 10000, "Resume mock exam banner");
+    await cdp.waitFor('Boolean(document.querySelector("#resumeOfficialMockBtn"))', 15000, "Resume mock exam banner after direct reload");
     await cdp.eval('document.querySelector("#resumeOfficialMockBtn").click()');
     await cdp.waitFor('document.querySelectorAll(".mock-nav-cell").length === 90', 15000, "Resumed mock exam MCQ view");
     const resumedMockText = await cdp.eval('document.querySelector(".mock-topbar").textContent');
