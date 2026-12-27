@@ -5,7 +5,7 @@ Aplicación web de estudio para la certificación **CompTIA Security+ (SY0-701)*
 ## Contenido
 - **Dominios 1–5**: Temario completo en Markdown (28 temas SY0-701), listas anidadas, saltos de línea y buscador insensible a tildes y `ñ`.
 - **Resúmenes / chuletas**: Repaso rápido por dominio (5 chuletas) con buscador integrado y acceso al **Simulacro oficial SY0-701** (90 preguntas ponderadas / 90 min, 3–5 PBQs de los 10 tipos interactivos, conmutador **ES / EN**, *Flag* de revisión, escala orientativa 100–900 e historial).
-- **Tests**: Simulador interactivo con 42 baterías (4.114 preguntas: `Udemy` y `GitHub · MIT`), clasificación por dominios en `tests/domain-index.json`, filtros por origen/curso, acceso rápido `Solo SY0-701` y modo **Repasar fallos (Leitner SRS)**.
+- **Tests**: Simulador interactivo con 220 baterías (19.527 preguntas de Udemy, PirateBay y bancos `GitHub · MIT`), clasificación por dominios en `tests/domain-index.json`, filtros por origen/curso, acceso rápido `Solo SY0-701` y modo **Repasar fallos (Leitner SRS)**.
 - **PBQs**: Laboratorio interactivo con 231 escenarios bilingües ES/EN en `pbqs/` (10 tipos), guía metodológica y progreso en `localStorage`.
 - **Glosario / Acrónimos**: 1.123 términos (licencia MIT), tabla de 35 puertos y protocolos clave, filtros y modo **Flashcards / Quiz** bilingüe ES/EN con cajas **Leitner SRS**.
 - **Trampas / Límites**: Entrenador *Boundary Drill* con 47 límites conceptuales y 338 escenarios bilingües ES/EN con contraste frente al distractor y repaso **Leitner SRS**.

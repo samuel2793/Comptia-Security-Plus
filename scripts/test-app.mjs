@@ -43,7 +43,8 @@ function runSyntaxAndStaticChecks() {
   for (const group of manifest.grupos) {
     for (const file of group.baterias) allFiles.push(file);
   }
-  assert.equal(allFiles.length, 42, `Expected 42 batteries, got ${allFiles.length}`);
+  assert.ok(allFiles.length > 0, "Expected at least one test battery");
+  assert.equal(Object.keys(domainIndex.batteries).length, allFiles.length, "Domain index battery count must match the test manifest");
 
   const domainCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
   let totalQuestions = 0;
@@ -58,7 +59,7 @@ function runSyntaxAndStaticChecks() {
       totalQuestions += 1;
     }
   }
-  assert.equal(totalQuestions, 4114, `Expected 4114 questions, got ${totalQuestions}`);
+  assert.equal(totalQuestions, domainIndex.totalQuestions, "Domain index question count must match the manifest batteries");
   for (const d of [1, 2, 3, 4, 5]) {
     assert.ok(domainCounts[d] > 0, `Domain ${d} has 0 classified questions`);
   }
