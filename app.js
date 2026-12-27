@@ -1889,7 +1889,7 @@ function renderTestHome(errorMessage = "") {
             </div>
 
             ${orderedGroups.length ? `
-            <details id="testGroupPanel" class="group-picker-panel" open>
+            <details id="testGroupPanel" class="group-picker-panel">
               <summary class="group-picker-summary">
                 <span>Cursos / baterías activas</span>
                 <span id="testGroupSummary" class="group-picker-count"></span>
