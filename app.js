@@ -94,12 +94,13 @@ const baseUrl = new URL(".", document.baseURI);
 const OFFICIAL_PASSING_SCORE = 750;
 const OFFICIAL_SCORE_MIN = 100;
 const OFFICIAL_SCORE_MAX = 900;
-const TEST_ORIGIN_ORDER = ["oficial", "gpt-2026", "udemy", "github", "otros"];
+const TEST_ORIGIN_ORDER = ["oficial", "gpt-2026", "udemy", "github", "piratebay", "otros"];
 const TEST_ORIGIN_LABELS = {
   oficial: "Oficial",
   "gpt-2026": "GPT · CC 2026",
   udemy: "Udemy",
   github: "GitHub",
+  piratebay: "PirateBay",
   otros: "Otros"
 };
 const TEST_ORIGIN_ICONS = {
@@ -107,6 +108,7 @@ const TEST_ORIGIN_ICONS = {
   "gpt-2026": "✦",
   udemy: "🎓",
   github: "⌘",
+  piratebay: "🏴‍☠️",
   otros: "⋯"
 };
 const TEST_DOMAIN_OPTIONS = DOMAINS.map((domain, index) => ({
