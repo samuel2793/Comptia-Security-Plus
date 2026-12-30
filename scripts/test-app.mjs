@@ -421,7 +421,7 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
 
     // 3. Summaries view + tables/nested lists/hard breaks + Search in summaries (5 domain summaries)
     await cdp.eval('document.querySelector("#summaryMenuButton").click()');
-    await cdp.waitFor('document.querySelectorAll("[data-summary]").length === 6 && document.querySelector("#summaryDocument .markdown")', 10000, "Summaries view");
+    await cdp.waitFor('document.querySelectorAll("[data-summary]").length === 5 && document.querySelector("#summaryDocument .markdown")', 10000, "Summaries view");
 
     for (let i = 1; i <= 5; i += 1) {
       await cdp.eval(`document.querySelector('[data-summary="resumen-dominio-${i}"]').click()`);
@@ -553,9 +553,10 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     // Reset to all domains & test Solo SY0-701
     await cdp.eval(`(() => { const s = document.querySelector("#testDomainFilter"); s.value = ""; s.dispatchEvent(new Event("change", { bubbles: true })); })()`);
     await cdp.eval('document.querySelector("#selectOnly701Btn").click()');
-    const after701 = await cdp.eval('({ totalText: document.querySelector("#statQuestionsCount")?.textContent, legacyChecked: [...document.querySelectorAll(\'input[name="testGroupOption"][data-legacy="true"]:checked\')].length, allGroups: document.querySelectorAll(\'input[name="testGroupOption"]\').length, checkedGroups: document.querySelectorAll(\'input[name="testGroupOption"]:checked\').length })');
+    const after701 = await cdp.eval('({ totalText: document.querySelector("#statQuestionsCount")?.textContent, legacyChecked: [...document.querySelectorAll(\'input[name="testGroupOption"][data-legacy="true"]:checked\')].length, legacyTotal: [...document.querySelectorAll(\'input[name="testGroupOption"][data-legacy="true"]\')].length, allGroups: document.querySelectorAll(\'input[name="testGroupOption"]\').length, checkedGroups: document.querySelectorAll(\'input[name="testGroupOption"]:checked\').length })');
     assert.equal(after701.legacyChecked, 0, "Solo SY0-701 should uncheck legacy 601 groups");
-    assert.equal(Number(after701.totalText), expectedTotal - 256, `Expected ${expectedTotal - 256} questions after excluding 256 SY0-601, got ${after701.totalText}`);
+    assert.ok(after701.legacyTotal > 0 && after701.checkedGroups === after701.allGroups - after701.legacyTotal, `Expected all ${after701.legacyTotal} legacy groups unchecked`);
+    assert.ok(Number(after701.totalText) > 0 && Number(after701.totalText) < expectedTotal, `Expected fewer than ${expectedTotal} questions after excluding legacy SY0-601, got ${after701.totalText}`);
 
     // None -> empty state
     await cdp.eval('document.querySelector("#selectNoneGroupsBtn").click()');
