@@ -1,0 +1,854 @@
+{
+  "titulo": "CompTIA Security+ SY0-701 Practice Exams — Test 6",
+  "procedencia": "Udemy — CompTIA Security+ SY0-701 Practice Exams",
+  "descripcion": "Batería de práctica 6 para la preparación del examen CompTIA Security+ SY0-701.",
+  "preguntas": [
+    {
+      "pregunta": "[PBQ Set 1 - Branch Office Firewall | Task 2 of 5] Scenario The administrator must now order the following four firewall rules. The firewall processes rules top-down and stops at the first match: (W) Deny all traffic from any source to any destination, (X) Permit outbound TCP 443 from the internal subnet to any destination, (Y) Deny outbound TCP 443 from the guest VLAN to any destination, (Z) Permit inbound TCP 22 from the administrator subnet to the firewall. The guest VLAN is part of the internal subnet address space.  Task Which rule order enforces all requirements correctly?",
+      "opciones": [
+        "X, Y, Z, W",
+        "Y, X, Z, W",
+        "W, Y, X, Z",
+        "Z, W, X, Y"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Y, X, Z, W\n\nBecause the firewall stops at the first matching rule, the more specific rule must precede the more general one. The guest VLAN lives inside the internal subnet range, so the specific deny (Y) must come before the broad permit (X); otherwise guest traffic would match X first and be allowed. Z can sit anywhere before the final deny because no other rule matches inbound SSH. The explicit deny-all (W) is always last, mirroring the implicit deny that terminates every access control list (ACL).\n\nIncorrect Answers:\nA. X, Y, Z, W places the broad permit first - guest VLAN HTTPS traffic matches X and is allowed, so the deny in Y is never reached. This is the top-down trap the exam loves.\nC. W, Y, X, Z puts deny-all first, which blocks every packet immediately; no later rule is ever evaluated.\nD. Z, W, X, Y also places deny-all (W) before the permits, blocking all web and guest traffic.\n\n💡 Security+ Exam Tip: Firewall rule ordering follows one rule: specific before general, deny-all last. If a subset network (guest VLAN inside internal) needs different treatment, its rule must sit above the parent network's rule.\n\n(Course ref: Firewall Rules and Secure Protocols | Exam objective 4.5)"
+    },
+    {
+      "pregunta": "[PBQ Set 1 - Branch Office Firewall | Task 3 of 5] Scenario which shows the perimeter firewall's active rule base, processed top-down. After deployment, users report they cannot reach the company's external web application, while general web browsing works. The web application listens on TCP port 8443.  Review the exhibit.  TaskWhich action resolves the issue while preserving the security posture?",
+      "opciones": [
+        "Delete Rule 5 (the implicit deny) so that any unmatched traffic is permitted by default",
+        "Move Rule 2 to the bottom of the rule base, below the implicit deny in Rule 5",
+        "Replace Rule 2 with: Permit outbound TCP 8443 from internal subnet to the web application's IP address only",
+        "Change Rule 1 to permit all outbound TCP ports from the internal subnet to any destination"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Replace Rule 2 with a permit scoped to the web application's IP\n\nThe application uses TCP 8443, which Rule 2 explicitly denies. The fix is a narrowly scoped permit - specific port, specific destination - which restores access while keeping every other 8443 destination blocked. This is least privilege applied to rule remediation.\n\nIncorrect Answers:\nA. Deleting the implicit/explicit deny converts the firewall to default-allow, the single worst change possible; everything not explicitly denied would now pass.\nB. Moving Rule 2 below Rule 5 is meaningless - nothing is evaluated after a deny-all, so the deny on 8443 effectively disappears along with any control over that port... and unmatched 8443 traffic to any destination would then hit the deny-all anyway, leaving the app still unreachable.\nD. Permitting all outbound TCP resolves the symptom by demolishing the perimeter - an over-permissive \"any\" rule is the exam's signature wrong answer.\n\n💡 Security+ Exam Tip: When a needed service is blocked, the correct fix is always the narrowest possible permit (exact port + exact destination). Any option that deletes deny-all, or permits \"any/all,\" is automatically wrong.\n\n(Course ref: Firewall Rules and Secure Protocols | Exam objective 4.5)"
+    },
+    {
+      "pregunta": "[PBQ Set 1 - Branch Office Firewall | Task 4 of 5] Scenario Headquarters now requires the branch to transfer nightly financial batch files to an HQ server. Security policy mandates that the transfer be encrypted and that the solution use a single TCP port to simplify the firewall rule. Task Which protocol and port should the administrator permit?",
+      "opciones": [
+        "FTP over TCP 21",
+        "TFTP over UDP 69",
+        "FTPS implicit mode over TCP 990 and a passive data port range",
+        "SFTP over TCP 22"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. SFTP over TCP 22\n\nSecure Shell File Transfer Protocol (SFTP) runs entirely inside an SSH session on a single port, TCP 22, providing encryption, integrity, and authentication - exactly matching both the encryption mandate and the single-port constraint.\n\nIncorrect Answers:\nA. FTP (TCP 21) transmits credentials and data in cleartext - fails the encryption requirement outright.\nB. TFTP (UDP 69) has no authentication or encryption at all; it is for LAN device provisioning, never secure transfers.\nC. FTPS (TCP 990) is encrypted, but it is the trap here: FTP over TLS still uses separate control and data channels, requiring a passive port range through the firewall - violating the single-port requirement. Distinguishing FTPS from SFTP is a favorite exam discrimination.\n\n💡 Security+ Exam Tip: SFTP = SSH = one port (22). FTPS = FTP + TLS = multiple ports (990 + data range). When the stem says \"single port\" or \"firewall-friendly,\" the answer is SFTP.\n\n(Course ref: Secure Protocol and Port Selection | Exam objective 4.5)"
+    },
+    {
+      "pregunta": "[PBQ Set 1 - Branch Office Firewall | Task 5 of 5]\n\nScenario\nA week later, the administrator adds a rule permitting a new videoconferencing service. Users immediately report that the service connects but no audio or video flows. The administrator confirms the permit rule matches the vendor's documented TCP signaling port, and the vendor documentation notes that media streams use dynamically negotiated UDP ports.\n\nTask\nWhy is the traffic failing, and what firewall capability BEST resolves it?",
+      "opciones": [
+        "The implicit deny is blocking the negotiated UDP media ports; enable stateful/application-aware inspection so related media sessions are permitted dynamically",
+        "The TCP signaling rule is ordered below the implicit deny; move the signaling rule to the very top of the rule base",
+        "UDP traffic cannot traverse stateful firewalls; tunnel the audio and video media streams through TCP 443 instead",
+        "The rule needs separate inbound and outbound entries for the signaling port; add a mirrored TCP rule for return traffic"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Implicit deny is dropping the dynamic UDP ports; use stateful/application-aware inspection\n\nSignaling succeeds because its TCP port is explicitly permitted, but the media streams negotiate random UDP ports that match no permit rule - so they fall through to the implicit deny. A stateful, application-aware (Layer 7 / next-generation) firewall tracks the signaling session and dynamically opens the related media ports, permitting exactly the negotiated streams and nothing more.\n\nIncorrect Answers:\nB. Nothing can be ordered below implicit deny - it is always last by definition, and signaling already works, proving the rule matches.\nC. UDP traverses firewalls constantly (DNS on UDP 53 being the obvious example); forcing real-time media into TCP 443 adds latency and is a workaround, not a firewall capability.\nD. The symptom is failing UDP media, not TCP signaling - mirroring the TCP rule changes nothing.\n\n💡 Security+ Exam Tip: \"Connects but no audio/video\" = signaling permitted, dynamic media ports hitting implicit deny. The answer is stateful or application-aware (Layer 7) inspection - never \"open all UDP.\"\n\n(Course ref: Firewall Types and Layer 4 vs Layer 7 Inspection | Exam objective 3.2)"
+    },
+    {
+      "pregunta": "[PBQ Set 2 - Compromised Endpoint Investigation | Task 1 of 5] Scenario A security analyst at a regional insurance firm is alerted to a locked account. which shows the identity provider's authentication log for the affected user. Each failed attempt used a different password value.  Review the exhibit.  Task Which attack does the log BEST indicate?",
+      "opciones": [
+        "Password spraying across many accounts",
+        "Credential stuffing using breached username/password pairs",
+        "Online brute-force attack against a single account",
+        "Credential replay of a captured authentication session"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Online brute-force attack against a single account\n\nThe exhibit shows the inverse of spraying: many different passwords hammered against one username (j.park) from a single source at one-second intervals until the lockout threshold trips. Rapid-fire failures on a single account plus a triggered lockout is the classic online brute-force signature - attackers who fear lockouts spray instead.\n\nIncorrect Answers:\nA. Password spraying is one password tried across many accounts to stay under lockout thresholds - the log shows one account and a lockout, the opposite pattern.\nB. Credential stuffing replays breached username:password pairs, typically one or two attempts per account across many accounts from distributed sources - not dozens of guesses against one user.\nD. Credential replay reuses a captured valid session or credential; it produces successful or protocol-level anomalies, not a stream of bad-password failures.\n\n💡 Security+ Exam Tip: Read the ratio: many passwords x one account = brute force; one password x many accounts = spraying; breached pairs x many accounts = stuffing. A triggered lockout points to brute force - spraying is designed to avoid it.\n\n(Course ref: Password Attack Indicators | Exam objective 2.4)"
+    },
+    {
+      "pregunta": "[PBQ Set 2 - Compromised Endpoint Investigation | Task 2 of 5]\n\nScenario\nThe investigation widens: an attacker gained an internal foothold via a phishing email. which shows the correlated endpoint detection and response (EDR) alert timeline.\n\nReview the exhibit.\n\nTask\nWhich host is \"patient zero\" for the malware infection?",
+      "opciones": [
+        "FS-01",
+        "WS-114",
+        "WS-208",
+        "The external host 198.51.100.7"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. WS-114\n\nPatient zero is the first host compromised inside the environment. The timeline shows the initial execution vector (malicious macro) detonated on WS-114 at 08:31, and every subsequent detection traces back to binaries copied from WS-114. Earliest infection time plus outward propagation pattern = patient zero.\n\nIncorrect Answers:\nA. FS-01 and C. WS-208 are downstream victims of lateral movement - infected later, via the admin share, by the binary originating on WS-114.\nD. 198.51.100.7 is the attacker's command-and-control (C2) endpoint - part of the attack infrastructure, not an infected internal host. Choosing the C2 address is the planted trap.\n\n💡 Security+ Exam Tip: In timeline PBQs, patient zero = earliest internal detection tied to the initial access vector (phish/macro/USB). External IPs are attacker infrastructure, never patient zero.\n\n(Course ref: Investigation Data Sources | Exam objective 4.9)"
+    },
+    {
+      "pregunta": "[PBQ Set 2 - Compromised Endpoint Investigation | Task 3 of 5] Scenario The beacon on WS-114 is confirmed active and exfiltrating data to the command-and-control server. Management has approved the incident response plan. According to the incident response lifecycle, what should the analyst do FIRST?  Task Complete the requested task.",
+      "opciones": [
+        "Re-image WS-114 and restore the user's files from last night's backup",
+        "Draft the lessons-learned report while details are fresh",
+        "Interview e.silva to determine why the macro was opened",
+        "Isolate WS-114 and the other affected hosts from the network"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Isolate the affected hosts (containment)\n\nDetection and analysis are complete - the compromise is confirmed and active exfiltration is in progress. The next lifecycle phase is containment: network isolation (EDR quarantine, VLAN move, or port shutdown) immediately stops the data loss and lateral movement while preserving the host's state for forensics.\n\nIncorrect Answers:\nA. Re-imaging is eradication/recovery - performed after containment; doing it first destroys volatile evidence and leaves other infected hosts beaconing.\nB. Lessons learned is the final phase, after recovery.\nC. Interviewing the user feeds root-cause analysis but does nothing to stop active exfiltration - containment always outranks investigation convenience during an active incident.\n\n💡 Security+ Exam Tip: \"Confirmed active compromise + what FIRST?\" = contain (isolate). Re-image = eradicate/recover, report = lessons learned. Never pick an option that powers off or wipes the host before evidence capture.\n\n(Course ref: Incident Response Activities | Exam objective 4.8)"
+    },
+    {
+      "pregunta": "[PBQ Set 2 - Compromised Endpoint Investigation | Task 4 of 5] ScenarioAfter the incident is resolved, the analyst documents the engagement for a junior team member and asks them to order the phases of the incident response lifecycle.  Task Which sequence is correct?",
+      "opciones": [
+        "Preparation → Detection → Analysis → Containment → Eradication → Recovery → Lessons learned",
+        "Detection → Preparation → Containment → Analysis → Recovery → Eradication → Lessons learned",
+        "Preparation → Analysis → Detection → Eradication → Containment → Lessons learned → Recovery",
+        "Detection → Containment → Preparation → Eradication → Analysis → Recovery → Lessons learned"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Preparation → Detection → Analysis → Containment → Eradication → Recovery → Lessons learned\n\nThis is the canonical lifecycle: Preparation (plans, playbooks, tooling) exists before any incident; Detection surfaces the event; Analysis confirms scope and severity; Containment stops the spread; Eradication removes the threat; Recovery restores normal operations; Lessons learned feeds improvements back into preparation.\n\nIncorrect Answers:\nB, C, D each break mandatory dependencies: preparation can never follow detection (you cannot respond with plans you have not written), containment cannot precede analysis (you must know what to contain), and eradication before containment lets the threat re-spread while you clean.\n\n💡 Security+ Exam Tip: Memorize P-D-A-C-E-R-L. Ordering PBQs plant two swaps: Preparation placed mid-sequence, and Eradication before Containment - eliminate any option containing either and one answer remains.\n\n(Course ref: Incident Response Process | Exam objective 4.8)"
+    },
+    {
+      "pregunta": "[PBQ Set 2 - Compromised Endpoint Investigation | Task 5 of 5]\n\nScenario\nLegal counsel requests forensic evidence from WS-114 for possible prosecution. The workstation is still powered on and isolated. Following the order of volatility, which evidence source should the analyst capture FIRST?\n\nTask\nComplete the requested task.",
+      "opciones": [
+        "The contents of the system drive via a bit-for-bit forensic image",
+        "System memory (RAM), including running processes and network connections",
+        "Archived logs already forwarded to the SIEM",
+        "The emailed spreadsheet stored on the mail server"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. System memory (RAM)\n\nOrder of volatility dictates capturing the most perishable evidence first. RAM vanishes at power-off and holds the live beacon process, its C2 connections, encryption keys, and injected code - evidence that exists nowhere else. A memory dump is taken before anything that might alter or shut down the system.\n\nIncorrect Answers:\nA. Disk image is essential but non-volatile - the drive's contents survive shutdown, so it is captured after RAM.\nC. SIEM-archived logs are already preserved off-host; they are among the least volatile items in scope.\nD. The email on the mail server persists independently of WS-114 and can be collected any time under legal hold.\n\n💡 Security+ Exam Tip: Volatility order = CPU/cache → RAM → swap → disk → remote logs/backups → archival media. On a live compromised host, the first capture is always memory; any answer that reboots or images the disk first loses the live evidence.\n\n(Course ref: Digital Forensics and Acquisition | Exam objective 4.8)"
+    },
+    {
+      "pregunta": "[PBQ Set 3 - Secure Network Redesign | Task 1 of 5] Scenario A security architect is redesigning a company network described as follows: an edge router connects to the internet; behind it sits the perimeter firewall; a screened subnet hosts public-facing services; the internal zone contains user VLANs; a restricted server VLAN holds the customer database. The company is deploying a public web application that must be protected specifically against SQL injection and cross-site scripting (XSS). Where should the architect place a web application firewall (WAF)?  TaskComplete the requested task.",
+      "opciones": [
+        "On the internal user VLAN, monitoring workstation traffic",
+        "Between the edge router and the internet, in front of the perimeter firewall",
+        "Inside the restricted server VLAN, in front of the database server",
+        "In the screened subnet, inline in front of the public web server"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. In the screened subnet, inline in front of the web server\n\nA WAF inspects Layer 7 HTTP/HTTPS traffic for application-layer attacks - injection, XSS, malformed requests - so it belongs directly in the request path of the application it protects: inline, in front of the public web server in the screened subnet (demilitarized zone).\n\nIncorrect Answers:\nA. User VLAN placement inspects workstation browsing, not inbound requests to the company's application.\nB. Outside the perimeter firewall wastes the WAF on raw internet noise the firewall would drop anyway, and exposes the appliance itself; the WAF sits behind the network firewall, closest to the app.\nC. In front of the database is too deep - SQL injection is delivered inside HTTP requests to the web tier; by the database tier the traffic is SQL, which a WAF does not parse. (Database activity monitoring, not a WAF, lives there.)\n\n💡 Security+ Exam Tip: Placement rule: network firewall at the perimeter, WAF inline directly in front of the web application, database protections at the data tier. \"SQLi/XSS\" in the stem always points to WAF + web tier.\n\n(Course ref: Device Placement and Web Application Firewalls | Exam objective 3.2)"
+    },
+    {
+      "pregunta": "[PBQ Set 3 - Secure Network Redesign | Task 2 of 5] Scenario The architect must decide which servers belong in the screened subnet versus the internal restricted VLAN.  Task Which placement follows best practice?",
+      "opciones": [
+        "Public web server and external DNS in the screened subnet; customer database and domain controller in the internal restricted VLAN",
+        "Customer database in the screened subnet so the web application can reach it quickly; web server internal",
+        "All servers in the screened subnet to simplify firewall rules",
+        "Domain controller in the screened subnet to authenticate external users; web server internal"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Public-facing services (web, external DNS) in the screened subnet; database and domain controller internal\n\nThe screened subnet exists to host services that must accept internet connections while keeping crown-jewel systems - customer data and identity infrastructure - behind an additional firewall layer. The web tier reaches the database through a tightly scoped firewall rule (single port, single source), preserving defense in depth.\n\nIncorrect Answers:\nB. Placing the database in the screened subnet is the classic PBQ trap: it exposes regulated customer data one hop from the internet for marginal latency gain.\nC. Consolidating everything in one zone eliminates segmentation entirely - one web-server compromise reaches every asset.\nD. A domain controller in the screened subnet hands attackers the keys to the directory; external users are authenticated via federated or reverse-proxy patterns, never by exposing the DC.\n\n💡 Security+ Exam Tip: Screened subnet = only what the internet must touch (web, mail relay, external DNS). Databases, domain controllers, and file servers are always internal - any option that moves them forward is wrong.\n\n(Course ref: Security Zones and Screened Subnets | Exam objective 3.2)"
+    },
+    {
+      "pregunta": "[PBQ Set 3 - Secure Network Redesign | Task 4 of 5] Scenario The application team asks the architect to specify cryptography for the new platform. The requirements are: (1) encrypt large volumes of customer records at rest, (2) securely establish session keys with browsers, and (3) verify that stored files have not been modified.  Task Which set of algorithms correctly matches requirements 1, 2, and 3 in order?",
+      "opciones": [
+        "RSA-4096; AES-256 in GCM mode; MD5",
+        "SHA-256; ECDHE with RSA certificates; AES-256",
+        "AES-256; ECDHE with RSA certificates; SHA-256",
+        "AES-256; SHA-256 with HMAC; RSA-4096"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. AES-256 (bulk encryption) / ECDHE with RSA certificates (key establishment) / SHA-256 (integrity)\n\nThis is the standard algorithm-to-role mapping: AES-256, a symmetric cipher, is built for fast bulk encryption of data at rest. Elliptic Curve Diffie-Hellman Ephemeral (ECDHE) establishes session keys with browsers and provides perfect forward secrecy, with RSA certificates authenticating the server. SHA-256 produces a fixed hash that changes if a single bit of a stored file changes - integrity verification.\n\nIncorrect Answers:\nA. RSA is far too slow for bulk data, AES does not establish keys by itself, and MD5 is collision-broken - deprecated for any integrity use.\nB. SHA-256 is a hash, not an encryption algorithm - it cannot encrypt records (hashing is one-way); the roles are shuffled.\nD. SHA-256 cannot establish session keys, and RSA-4096 is not an integrity mechanism.\n\n💡 Security+ Exam Tip: Role mapping never changes: symmetric (AES) = bulk encryption; asymmetric/DH (RSA, ECDHE) = key exchange and signatures; hash (SHA-2/3) = integrity only. Any option that \"encrypts\" with SHA or does bulk data with RSA is instantly wrong.\n\n(Course ref: Cryptographic Solutions | Exam objective 1.4)"
+    },
+    {
+      "pregunta": "[PBQ Set 4 - Vulnerability Management Program | Task 1 of 5] Scenario A security analyst runs an external vulnerability scan against a subnet of servers and receives surprisingly few findings. The security manager wants the next scan to log in to each host and enumerate missing patches, insecure local configurations, and installed software versions.  Task Which scan type should the analyst run?",
+      "opciones": [
+        "A credentialed scan using a dedicated service account on each host",
+        "A non-credentialed scan from a different external IP address",
+        "A passive scan that only observes network traffic to the servers",
+        "A packet capture on the subnet's core switch during business hours"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. A credentialed scan using a dedicated service account on each host\n\nCredentialed scans authenticate to each target, letting the scanner read patch levels, registry and configuration settings, and installed software from the inside - exactly the depth requested. The dedicated service account follows least privilege and makes scan activity auditable.\n\nIncorrect Answers:\nB. A non-credentialed scan from a new address still sees only the externally exposed attack surface - the same shallow results.\nC. Passive scanning infers findings from observed traffic; it cannot enumerate missing patches on hosts it never authenticates to.\nD. A packet capture collects traffic for analysis - it is an investigation data source, not a vulnerability assessment.\n\n💡 Security+ Exam Tip: \"Missing patches, local configurations, installed software\" = credentialed scan. Non-credentialed = attacker's outside view; credentialed = insider depth with fewer false positives.\n\n(Course ref: Vulnerability Scanning Methods | Exam objective 4.3)"
+    },
+    {
+      "pregunta": "[PBQ Set 4 - Vulnerability Management Program | Task 2 of 5] Scenario The quarterly scan produces four findings. Following risk-based prioritization that considers exploitability and exposure - not CVSS score alone - which finding should be remediated FIRST?  Task Complete the requested task.",
+      "opciones": [
+        "CVSS 9.8 remote code execution on a database server in an air-gapped lab network",
+        "CVSS 6.5 information disclosure on an internal print server",
+        "CVSS 7.5 unauthenticated remote code execution on the internet-facing web server",
+        "CVSS 9.1 privilege escalation requiring local console access on a locked-down kiosk"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. CVSS 7.5 unauthenticated RCE on the internet-facing web server\n\nRisk = severity x exploitability x exposure. An unauthenticated remote code execution reachable by the entire internet is the most likely finding to be exploited, so it outranks technically higher-scored findings that attackers cannot reach.\n\nIncorrect Answers:\nA. The 9.8 RCE is the planted trap: the air gap removes the attack path, collapsing real-world likelihood despite the score.\nB. Internal information disclosure is low severity and low exposure.\nD. Requiring local console access on a locked-down kiosk means an attacker must already have physical presence - low likelihood.\n\n💡 Security+ Exam Tip: When a stem says \"prioritize\" and mixes CVSS with context, exposure wins: internet-facing + unauthenticated beats a higher CVSS on an unreachable system. CVSS is severity, not risk.\n\n(Course ref: Vulnerability Prioritization and Exposure | Exam objective 4.3)"
+    },
+    {
+      "pregunta": "[PBQ Set 4 - Vulnerability Management Program | Task 3 of 5] Scenario A scan flags the customer portal for a deprecated TLS version. The application team demonstrates, with configuration evidence and an independent retest, that the protocol was disabled months ago and the scanner is misreading the service banner.  Task What should the analyst do with this finding?",
+      "opciones": [
+        "Document it as a confirmed false positive and add a tuned exception to the scan policy",
+        "Leave the finding open in every future report to maintain a conservative posture",
+        "Reclassify the finding as a false negative and escalate it to management",
+        "Patch the server again to make the finding disappear from the next scan"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Document the false positive and tune the scan policy\n\nThe finding was reported but is verifiably not present - the definition of a false positive. Correct handling is evidence-backed documentation plus a scoped scanner exception so the noise does not recur and analysts stay focused on real findings.\n\nIncorrect Answers:\nB. Leaving known-false findings open trains reviewers to ignore the report - the root cause of alert fatigue in vulnerability management.\nC. A false negative is a real vulnerability the scanner missed - the opposite situation.\nD. There is nothing to patch; re-applying fixes to a non-vulnerable system wastes a change window and does not correct the scanner's misread.\n\n💡 Security+ Exam Tip: Reported but not real = false positive (document + tune). Real but not reported = false negative (the dangerous one). Verification evidence always precedes the exception.\n\n(Course ref: Analyzing Scan Output and False Positives | Exam objective 4.3)"
+    },
+    {
+      "pregunta": "[PBQ Set 4 - Vulnerability Management Program | Task 5 of 5] Scenario The server team reports that the critical web server finding has been patched during last night's maintenance window. According to the vulnerability management lifecycle, what should the analyst do NEXT?  Task Complete the requested task.",
+      "opciones": [
+        "Close the finding immediately based on the team's change ticket",
+        "Wait for the next quarterly scan cycle to observe the result",
+        "Report the vulnerability to the software vendor's bug bounty program",
+        "Rescan the server to validate that the remediation was effective"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Rescan to validate remediation\n\nThe lifecycle does not end at \"patch applied\" - it ends at validated. A targeted rescan (or equivalent audit) confirms the fix took effect, the service restarted with the new version, and no dependency silently rolled it back. Only then is the finding closed with evidence.\n\nIncorrect Answers:\nA. Change tickets record intent, not outcome - patches fail, get superseded, or apply to the wrong instance more often than teams expect.\nB. Waiting a quarter leaves a critical, internet-facing system unverified for months.\nC. Bug bounty programs are for researchers reporting new flaws to vendors - irrelevant to confirming your own patch.\n\n💡 Security+ Exam Tip: Remediation sequence: patch -> rescan/verify -> close with evidence -> report. \"Patched\" claims are validated, never assumed - audit and verification close the loop.\n\n(Course ref: Validation of Remediation | Exam objective 4.3)"
+    },
+    {
+      "pregunta": "[PBQ Set 5 - PKI and Certificate Lifecycle | Task 1 of 5] Scenario A systems administrator is deploying a TLS certificate for a new customer portal and documents the certificate lifecycle for the operations runbook.  Task Which sequence correctly orders the steps?",
+      "opciones": [
+        "Generate key pair and CSR -> CA validates the request -> Certificate issued and installed -> Monitor, renew, or revoke",
+        "CA validates the request -> Generate key pair and CSR -> Monitor, renew, or revoke -> Certificate issued and installed",
+        "Certificate issued and installed -> Generate key pair and CSR -> CA validates the request -> Monitor, renew, or revoke",
+        "Generate key pair and CSR -> Certificate issued and installed -> CA validates the request -> Monitor, renew, or revoke"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Key pair/CSR -> CA validation -> issuance/installation -> monitor/renew/revoke\n\nThe requester first generates the key pair and a certificate signing request (CSR) containing the public key and identity details; the certificate authority (CA) validates ownership and identity; the CA then signs and issues the certificate for installation; and lifecycle management - expiry monitoring, renewal, and revocation - continues until retirement.\n\nIncorrect Answers:\nB, C, D each break a hard dependency: a CA cannot validate a request that does not exist yet, and nothing can be issued or installed before validation - the CA's signature is the product of that validation.\n\n💡 Security+ Exam Tip: The CSR always comes first and the private key never leaves the requester - only the CSR (public key + identity) goes to the CA. Any sequence with issuance before validation is instantly wrong.\n\n(Course ref: Certificate Signing Requests and Issuance | Exam objective 1.4)"
+    },
+    {
+      "pregunta": "[PBQ Set 5 - PKI and Certificate Lifecycle | Task 2 of 5] Scenario The company hosts portal.example.com, api.example.com, and mail.example.com, and expects to add more subdomains of example.com next year. The administrator wants to cover current and future subdomains with a single certificate.  Task Which certificate type BEST meets the requirement?",
+      "opciones": [
+        "A self-signed certificate generated on each server",
+        "A wildcard certificate for *.example.com",
+        "A separate domain-validated certificate for each subdomain",
+        "A code-signing certificate issued to the example.com organization"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. A wildcard certificate for *.example.com\n\nA wildcard covers every first-level subdomain of example.com - including ones created after issuance - with one certificate and one renewal, exactly matching the \"current and future subdomains\" requirement.\n\nIncorrect Answers:\nA. Self-signed certificates chain to no trusted CA, so every browser throws trust warnings - unacceptable for public services.\nC. Per-subdomain certificates work today but require a new purchase and deployment for every future subdomain - the requirement this question is testing.\nD. Code-signing certificates authenticate software publishers, not TLS servers.\n\n💡 Security+ Exam Tip: \"Many/future subdomains, one domain\" = wildcard. A fixed list of different domains = Subject Alternative Name (SAN) certificate. Know both triggers - the exam contrasts them.\n\n(Course ref: Certificate Types and Selection | Exam objective 1.4)"
+    },
+    {
+      "pregunta": "[PBQ Set 5 - PKI and Certificate Lifecycle | Task 3 of 5] Scenario Employees report that browsers flag the new internal HR application with the warning \"certificate is not trusted.\" The administrator confirms the certificate was issued yesterday by the company's internal CA, the hostname matches, and the expiry date is three years out.  Task What is the MOST likely cause?",
+      "opciones": [
+        "The certificate has already expired and must be renewed by the administrator",
+        "The certificate was revoked by the internal CA",
+        "The internal CA's root certificate is not in the employees' device trust stores",
+        "The certificate's subject name does not match the URL employees are visiting"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. The internal CA's root certificate is missing from device trust stores\n\nA certificate is only trusted if its chain terminates at a root the client already trusts. Public CAs ship in operating system trust stores; an internal CA does not - its root (and any intermediates) must be pushed to endpoints, typically via Group Policy or mobile device management. A brand-new, name-matched, unexpired certificate showing \"not trusted\" is the classic missing-root symptom.\n\nIncorrect Answers:\nA. The stem rules out expiry - three years remain.\nB. Revocation produces a distinct \"certificate revoked\" error, and revoking a day-old certificate would be unusual.\nD. The stem confirms the hostname matches; mismatches raise a name-specific warning.\n\n💡 Security+ Exam Tip: Internal CA + \"not trusted\" on every device = deploy the root/intermediate chain to trust stores. Match the browser error to the cause: expired, revoked, name mismatch, and untrusted issuer are four different messages.\n\n(Course ref: Certificate Trust Chains and Root Distribution | Exam objective 1.4)"
+    },
+    {
+      "pregunta": "[PBQ Set 5 - PKI and Certificate Lifecycle | Task 4 of 5] ScenarioThe security team requires that visitors to the customer portal receive certificate revocation status in real time, without their browsers contacting the CA directly and without adding client-side latency.  Task Which mechanism BEST meets the requirement?",
+      "opciones": [
+        "Publishing an updated certificate revocation list (CRL) weekly",
+        "OCSP stapling, with the web server attaching a signed status response to the TLS handshake",
+        "Requiring each browser to query the CA's OCSP responder for every connection",
+        "Shortening the certificate validity period to ninety days"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. OCSP stapling\n\nWith Online Certificate Status Protocol (OCSP) stapling, the server periodically fetches a signed, time-stamped status response from the CA and staples it into the TLS handshake. Clients get fresh revocation status instantly, never contact the CA, and incur no extra round-trip - satisfying all three requirements.\n\nIncorrect Answers:\nA. Weekly CRLs are the opposite of real time - a revoked certificate stays trusted until the next list is published and downloaded.\nC. Direct OCSP queries are real time but add a client-to-CA round-trip (latency) and leak browsing behavior to the CA - the two things the requirement forbids.\nD. Short-lived certificates reduce revocation exposure but provide no revocation status at all.\n\n💡 Security+ Exam Tip: CRL = periodic downloaded list; OCSP = per-certificate live query; OCSP stapling = server delivers the proof, best speed and privacy. \"Real time + no client-to-CA traffic\" always means stapling.\n\n(Course ref: Revocation: CRL, OCSP, and Stapling | Exam objective 1.4)"
+    },
+    {
+      "pregunta": "[PBQ Set 6 - Zero Trust Rollout | Task 1 of 5] Scenario A financial services firm is implementing a zero trust architecture. During a design workshop, an engineer asks which component is responsible for evaluating each access request against policy and rendering the allow-or-deny decision.  Task Which zero trust component performs this function?",
+      "opciones": [
+        "The policy enforcement point in the data plane",
+        "The implicit trust zone surrounding the resource",
+        "The policy engine in the control plane",
+        "The subject requesting access to the system"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. The policy engine\n\nIn zero trust, the control plane's policy engine is the brain: it evaluates each request against policy, identity, device posture, and threat signals, and renders the access decision. The policy administrator then communicates that decision to the enforcement point.\n\nIncorrect Answers:\nA. The policy enforcement point (PEP) is the muscle, not the brain - it sits in the data plane and executes the decision by establishing or terminating the connection.\nB. Implicit trust zones are what zero trust minimizes - segments where traffic flows unchallenged.\nD. The subject (user, service, or device) is the entity being evaluated, not the evaluator.\n\n💡 Security+ Exam Tip: Control plane decides (policy engine + policy administrator); data plane enforces (policy enforcement point). \"Who makes the decision?\" = engine. \"Who blocks the packet?\" = PEP.\n\n(Course ref: Zero Trust Control and Data Planes | Exam objective 1.2)"
+    },
+    {
+      "pregunta": "[PBQ Set 6 - Zero Trust Rollout | Task 2 of 5] Scenario A sales director who normally signs in from a managed laptop in Chicago attempts to log in from an unmanaged tablet in another country. Under the firm's zero trust policy, the login is not blocked outright; instead, the system requires additional identity proof before granting limited access.  Task Which zero trust concept does this behavior demonstrate?",
+      "opciones": [
+        "Implicit trust based on prior successful logins",
+        "Single sign-on across federated applications",
+        "Air-gapped isolation of sensitive resources",
+        "Adaptive identity with policy-driven access control"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Adaptive identity with policy-driven access control\n\nAdaptive identity evaluates context - device posture, location, behavior - in real time and adjusts authentication requirements to match risk: here, step-up verification and reduced access for an anomalous login rather than a flat allow or deny. The decision is driven by policy, recalculated per request.\n\nIncorrect Answers:\nA. Implicit trust - \"they logged in before, let them through\" - is precisely what zero trust eliminates.\nC. Air gapping physically disconnects systems; nothing here is isolated.\nB. Single sign-on addresses credential convenience across applications; it does not describe risk-based step-up decisions.\n\n💡 Security+ Exam Tip: Unusual context + step-up verification + reduced access = adaptive identity. Zero trust never answers \"allow because they are inside\" - every request is scored fresh.\n\n(Course ref: Adaptive Identity and Policy-Driven Access | Exam objective 1.2)"
+    },
+    {
+      "pregunta": "[PBQ Set 6 - Zero Trust Rollout | Task 3 of 5] Scenario The legacy network grants any device on the corporate LAN broad access to internal applications. The zero trust program's first infrastructure milestone is to shrink the area an attacker can reach from any single compromised host.  Task Which approach BEST achieves this threat scope reduction?",
+      "opciones": [
+        "Increase the strength of the perimeter firewall's internet-facing rules",
+        "Require all remote workers to use a full-tunnel VPN into the LAN",
+        "Extend the wireless network's coverage so devices roam without reconnecting",
+        "Microsegment the internal network so each workload communicates only with explicitly authorized peers"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Microsegmentation with explicit peer authorization\n\nThreat scope reduction means limiting what a compromised subject can reach. Microsegmentation collapses the flat LAN into small enforcement zones - per application, workload, or even process - where every east-west flow must be explicitly authorized, so one breached host no longer opens the whole interior.\n\nIncorrect Answers:\nA. A stronger perimeter does nothing about lateral movement inside the perimeter - the flat-LAN problem stated in the stem.\nB. A full-tunnel VPN extends the flat LAN to remote devices, arguably widening the implicit trust zone.\nC. Broader wireless coverage is a connectivity feature with no containment value.\n\n💡 Security+ Exam Tip: \"Limit lateral movement / shrink what one compromised host reaches\" = microsegmentation (threat scope reduction). Perimeter hardening answers a different question - north-south, not east-west.\n\n(Course ref: Threat Scope Reduction and Microsegmentation | Exam objective 1.2)"
+    },
+    {
+      "pregunta": "[PBQ Set 6 - Zero Trust Rollout | Task 4 of 5] Scenario Reviewing the zero trust design documents, an auditor asks the team to classify the component that sits inline with traffic and establishes, monitors, and terminates the connection between a subject and an enterprise resource. How should the team classify this component?  Task Complete the requested task.",
+      "opciones": [
+        "A control plane component: the policy administrator",
+        "A data plane component: the policy enforcement point",
+        "A control plane component: the policy engine",
+        "A data plane component: the implicit trust zone"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. A data plane component: the policy enforcement point\n\nThe description - inline with traffic, establishing, monitoring, and terminating each subject-to-resource connection - is the textbook definition of the policy enforcement point (PEP), which lives in the data plane where packets actually flow.\n\nIncorrect Answers:\nA. The policy administrator is control plane - it relays the engine's decision to the PEP but does not touch traffic.\nC. The policy engine decides; it never sits inline.\nD. An implicit trust zone is a region of unchallenged traffic - a risk zero trust minimizes, not a component that manages connections.\n\n💡 Security+ Exam Tip: Memorize the split: control plane = policy engine (decides) + policy administrator (relays); data plane = policy enforcement point (executes inline). \"Establishes/terminates the connection\" always maps to the PEP.\n\n(Course ref: Policy Enforcement Point Classification | Exam objective 1.2)"
+    },
+    {
+      "pregunta": "[PBQ Set 7 - Wireless Intrusion Investigation | Task 1 of 5]  Scenario Employees at a law firm report that their laptops occasionally connect to an open network named identically to the corporate SSID. which shows the results of a wireless scan performed near the lobby.  Review the exhibit. Task Which threat does the scan MOST likely reveal?",
+      "opciones": [
+        "A misconfigured corporate access point broadcasting on the wrong channel",
+        "A wireless jamming device disrupting the 2.4 GHz band",
+        "An evil twin access point impersonating the corporate SSID",
+        "A client device in ad hoc mode sharing its connection"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. An evil twin access point impersonating the corporate SSID\n\nThe exhibit shows two access points broadcasting the same SSID, but the second has an unknown vendor MAC prefix, open authentication instead of the corporate WPA3-Enterprise, and a strong signal near a public area - the signature of an evil twin: a rogue AP impersonating the legitimate network to lure clients into connecting so traffic can be intercepted.\n\nIncorrect Answers:\nA. A misconfigured corporate AP would still show the corporate hardware vendor and enterprise security profile - not open authentication on unknown hardware.\nB. Jamming causes interference and dropped connections; it does not appear as a joinable network in a scan.\nD. An ad hoc client shows a peer-to-peer network type, not an infrastructure AP mimicking the corporate SSID.\n\n💡 Security+ Exam Tip: Same SSID + different vendor MAC + weaker/open security + suspicious location = evil twin. Match the exhibit clue to the attack: duplicate identity is impersonation, not interference.\n\n(Course ref: Wireless Attack Indicators: Evil Twin | Exam objective 2.4)"
+    },
+    {
+      "pregunta": "[PBQ Set 7 - Wireless Intrusion Investigation | Task 2 of 5] Scenario While investigating, the analyst captures wireless management traffic near the lobby and observes a continuous flood of deauthentication frames spoofed from the corporate access point's address, targeting all associated clients. Immediately afterward, several laptops reconnect - some to the open lookalike network.  Task What is the attacker doing?",
+      "opciones": [
+        "Forcing clients off the legitimate network so they reassociate with the rogue access point",
+        "Performing a bluesnarfing attack against nearby laptops",
+        "Poisoning the DNS cache of the wireless controller",
+        "Conducting a birthday attack against the wireless encryption keys"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. A deauthentication attack driving clients to the rogue AP\n\nSpoofed deauthentication frames abuse unprotected 802.11 management traffic to knock every client off the legitimate AP. Disconnected devices immediately hunt for the strongest known SSID - and the evil twin, broadcasting the same name at high power, captures them. Deauth floods are the standard companion to an evil twin.\n\nIncorrect Answers:\nB. Bluesnarfing steals data over Bluetooth pairing - a different radio and threat entirely.\nC. DNS poisoning corrupts name resolution; it does not generate 802.11 management frames.\nD. A birthday attack exploits hash collisions in cryptographic contexts, not client associations.\n\n💡 Security+ Exam Tip: \"Flood of deauthentication/disassociation frames + clients dropping\" = wireless denial or evil-twin herding. Management frame protection (802.11w) is the mitigation to name.\n\n(Course ref: Wireless Attack Indicators: Deauthentication | Exam objective 2.4)"
+    },
+    {
+      "pregunta": "[PBQ Set 7 - Wireless Intrusion Investigation | Task 3 of 5] Scenario The analyst must now physically locate the rogue access point hidden somewhere near the lobby.  Task Which technique is BEST suited to finding the device?",
+      "opciones": [
+        "Reviewing the DHCP server's lease table for unknown hostnames",
+        "Running a port scan against the corporate access points",
+        "Disabling the corporate SSID and waiting for complaints",
+        "Performing a site survey with a directional antenna and signal-strength heat mapping"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. A site survey with directional antenna and heat mapping\n\nPhysical location is a radio problem: walking the area with a wireless analyzer, using a directional antenna to follow rising signal strength for the rogue's BSSID, and plotting readings on a heat map triangulates the transmitter to a room or ceiling tile. This is the same site-survey technique used for coverage planning, applied to hunting.\n\nIncorrect Answers:\nA. The rogue AP is not using corporate DHCP for its open network - and a lease record would not reveal a physical location anyway.\nB. Port scanning corporate APs examines legitimate infrastructure; the rogue is not among them.\nC. Disabling the corporate SSID punishes every user and pushes even more clients onto the rogue.\n\n💡 Security+ Exam Tip: \"Physically find the transmitter\" = site survey / heat map / directional antenna. Network-side records (DHCP, ARP, port scans) can confirm existence but never geolocate radio hardware.\n\n(Course ref: Site Surveys and Rogue Device Location | Exam objective 4.1)"
+    },
+    {
+      "pregunta": "[PBQ Set 7 - Wireless Intrusion Investigation | Task 4 of 5] Scenario After removing the rogue device, the security manager wants the wireless infrastructure to automatically detect future rogue access points and actively prevent clients from associating with them, with alerts sent to the SOC.  Task Which capability BEST meets this requirement?",
+      "opciones": [
+        "A wireless intrusion prevention system (WIPS) integrated with the controller",
+        "Quarterly manual walk-through scans with a handheld analyzer",
+        "MAC filtering on the corporate access points",
+        "Reducing transmit power on all corporate access points"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. A wireless intrusion prevention system (WIPS)\n\nA WIPS uses dedicated or shared radios to continuously monitor the airspace, classify unauthorized APs and evil twins, alert the SOC, and actively contain threats - for example, by preventing client associations with the rogue. Continuous detection + automatic prevention + alerting is the WIPS feature set verbatim.\n\nIncorrect Answers:\nB. Quarterly manual scans leave months of blind time - detection, not prevention, and far from continuous.\nC. MAC filtering controls which clients join corporate APs; it cannot see or stop a rogue transmitter.\nD. Lower transmit power shrinks legitimate coverage and does nothing against a rogue's own radio.\n\n💡 Security+ Exam Tip: Detection alone = wireless IDS/monitoring; \"detect AND actively prevent/contain, continuously\" = WIPS. Manual surveys are point-in-time and never satisfy \"automatic.\"\n\n(Course ref: Wireless Intrusion Prevention | Exam objective 4.5)"
+    },
+    {
+      "pregunta": "[PBQ Set 7 - Wireless Intrusion Investigation | Task 5 of 5] Scenario As a final hardening step, the firm redesigns its guest wireless network. Requirements: guests must reach the internet only, must never see corporate systems, and must be unable to communicate with each other's devices. Task Which design meets all three requirements?",
+      "opciones": [
+        "Give guests the corporate pre-shared key but ask them to sign an acceptable use policy",
+        "Bridge the guest SSID into the corporate VLAN and rely on host firewalls",
+        "Place the guest SSID on a dedicated VLAN with an internet-only ACL and enable client isolation",
+        "Hide the guest SSID from broadcast so only invited guests can find it"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Dedicated VLAN + internet-only ACL + client isolation\n\nEach requirement maps to one control: the dedicated VLAN separates guests from corporate systems at Layer 2; the ACL permitting only internet-bound traffic enforces \"internet only\"; and client (AP) isolation blocks guest-to-guest traffic within the wireless segment. All three are standard guest-network design.\n\nIncorrect Answers:\nA. Sharing the corporate PSK hands guests the corporate network; a signed policy is an administrative control that stops no packets.\nB. Bridging guests into the corporate VLAN violates requirement two by design and outsources safety to endpoints you do not manage.\nD. Hiding an SSID is obscurity - trivially discovered and irrelevant to segmentation or isolation.\n\n💡 Security+ Exam Tip: Guest Wi-Fi checklist: own VLAN (segmentation) + internet-only ACL (scoped access) + client isolation (peer blocking). Hidden SSIDs and signed policies are the planted non-technical traps.\n\n(Course ref: Guest Network Segmentation and Isolation | Exam objective 3.2)"
+    },
+    {
+      "pregunta": "[PBQ Set 8 - Exposed Services Triage | Task 2 of 5] Scenario The administrator's first remediation is the interactive management service. Operations staff still need command-line access to the server for daily administration.  Task Which change BEST remediates the finding while preserving the workflow?",
+      "opciones": [
+        "Block TCP 23 at the perimeter but leave the Telnet service running internally",
+        "Move the Telnet service to a non-standard port to hide it from scanners",
+        "Wrap Telnet sessions in a manually established VPN for each connection",
+        "Disable Telnet entirely and replace it with SSH using key-based authentication"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Replace Telnet with SSH and key-based authentication\n\nSSH delivers the same interactive command-line workflow with session encryption, server authentication, and - with key pairs - strong, password-less login. Disabling Telnet removes the cleartext service rather than merely masking it, which is the definition of remediation.\n\nIncorrect Answers:\nA. Perimeter blocking leaves credentials visible to any internal on-path attacker - the threat model that matters most for management traffic.\nB. Port changes are security through obscurity; scanners fingerprint services by banner, not port number.\nC. Per-session manual VPNs bolt friction onto a broken protocol instead of adopting the purpose-built secure one.\n\n💡 Security+ Exam Tip: Protocol remediation = replace, not relocate: Telnet->SSH, FTP->SFTP, HTTP->HTTPS, SNMPv2c->SNMPv3. Any answer that hides, re-ports, or partially blocks a cleartext service is a trap.\n\n(Course ref: Secure Protocol Replacement | Exam objective 4.5)"
+    },
+    {
+      "pregunta": "[PBQ Set 8 - Exposed Services Triage | Task 3 of 5] Scenario The scan also confirmed that TCP 3389 is reachable from the internet. Vendor engineers genuinely require remote desktop access to the server for monthly maintenance.  Task Which control BEST reduces the exposure while preserving vendor access?",
+      "opciones": [
+        "Change the remote desktop listening port from TCP 3389 to TCP 33890",
+        "Require vendors to connect through a VPN or remote-access gateway with MFA before reaching the desktop service",
+        "Publish the vendor's static IP range in the server's local hosts file",
+        "Increase the local account lockout threshold so vendor engineers are not locked out mid-session"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Gate remote desktop behind a VPN/remote-access gateway with MFA\n\nInternet-exposed remote desktop is a top initial-access vector for ransomware. Placing it behind an authenticated gateway removes the listener from the public attack surface, adds multifactor authentication in front of the session, restricts who can even attempt a connection - and the vendor workflow survives with one extra login step.\n\nIncorrect Answers:\nA. A non-standard port defeats no scanner and is discovered in seconds.\nC. A hosts-file entry affects name resolution on the server; it performs no access control whatsoever.\nD. Raising the lockout threshold helps brute-force attackers - it loosens a protective control to solve a convenience problem.\n\n💡 Security+ Exam Tip: \"Remote access service exposed to the internet\" -> put it behind VPN/gateway + MFA + source restrictions. Port changes and hosts-file edits are the recurring decoys.\n\n(Course ref: Securing Remote Access Services | Exam objective 4.5)"
+    },
+    {
+      "pregunta": "[PBQ Set 8 - Exposed Services Triage | Task 4 of 5] Scenario Next, the administrator addresses the network monitoring service. The operations team polls the server for health metrics and receives traps from it.  Task Which configuration change BEST secures this function?",
+      "opciones": [
+        "Migrate to SNMPv3 using the authPriv security level for authentication and encryption",
+        "Keep SNMPv2c but change the community string from \"public\" to a complex value",
+        "Disable SNMP and have staff check server health manually each morning",
+        "Move SNMP polling to TCP so sessions are connection-oriented"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. SNMPv3 with authPriv\n\nSNMPv3 replaces community strings with user-based security: authPriv provides both authentication (proving the poller's identity and message integrity) and privacy (encrypting the management data). Monitoring and traps continue unchanged - the operations requirement - over a protected channel.\n\nIncorrect Answers:\nB. A complex community string still crosses the network in cleartext; complexity does not fix transport exposure.\nC. Abandoning monitoring trades a security gap for an availability gap - and manual checks miss everything between mornings.\nD. Transport protocol does not add authentication or encryption; TCP SNMP is merely reliable cleartext.\n\n💡 Security+ Exam Tip: SNMP hardening has one right answer: v3 with authPriv (auth + encryption). \"Stronger community string\" is the perennial distractor - stronger cleartext is still cleartext.\n\n(Course ref: Hardening Network Management Protocols | Exam objective 4.5)"
+    },
+    {
+      "pregunta": "[PBQ Set 8 - Exposed Services Triage | Task 5 of 5] ScenarioThree months later, a routine scan shows two new unexpected open ports on the same server, introduced during undocumented troubleshooting. The administrator wants unauthorized service changes detected and flagged automatically in the future.  Task Which approach BEST meets the requirement?",
+      "opciones": [
+        "Schedule a full credentialed vulnerability scan of the server once per year",
+        "Ask administrators to email the security team before opening any new ports",
+        "Enforce a secure configuration baseline with automated compliance monitoring that alerts on drift",
+        "Restore the server from the original installation image every quarter as a precaution"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Baseline enforcement with automated drift monitoring\n\nThe root problem is configuration drift: changes made outside change control. Establishing a secure baseline (approved services, ports, and settings) and continuously comparing the live host against it - via configuration management or compliance scanning tooling - detects any unauthorized deviation and alerts within hours, not months.\n\nIncorrect Answers:\nA. Annual scans institutionalize an eleven-month blind spot.\nB. Email requests are an administrative courtesy with no detection value when someone forgets - which is how this incident happened.\nD. Quarterly re-imaging destroys legitimate changes and data while still leaving months of undetected drift between wipes.\n\n💡 Security+ Exam Tip: \"Detect unauthorized configuration changes automatically\" = secure baseline + continuous compliance monitoring (drift alerting). Periodic scans and human process answers fail the word \"automatically.\"\n\n(Course ref: Secure Baselines and Configuration Drift | Exam objective 4.1)"
+    },
+    {
+      "pregunta": "[PBQ Set 9 - Backup and Resilience Engineering | Task 1 of 5] Scenario An online brokerage's transaction database supports a recovery point objective (RPO) of 15 minutes: the firm can afford to lose no more than 15 minutes of committed trades. Task Which data protection approach is REQUIRED to meet this objective?",
+      "opciones": [
+        "Nightly full backups to tape stored off site",
+        "Weekly full backups with daily incrementals",
+        "Continuous replication with transaction journaling to a secondary site",
+        "Manual database exports at the close of each business day"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Continuous replication with journaling\n\nRPO defines maximum tolerable data loss. A 15-minute RPO can only be met by a mechanism that captures changes continuously (or near-continuously): replication ships transactions to a secondary copy as they commit, and journaling preserves an ordered log for point-in-time recovery. Worst-case loss becomes seconds to minutes.\n\nIncorrect Answers:\nA, D. Nightly or end-of-day copies expose up to 24 hours of trades - roughly a hundred times the tolerance.\nB. Daily incrementals shrink backup size, not the loss window; the newest recovery point is still up to a day old.\n\n💡 Security+ Exam Tip: RPO = how much data you can lose; RTO = how long you can be down. Match the number: minutes-level RPO demands replication/journaling; hours-level tolerates snapshots; a day tolerates nightly backups.\n\n(Course ref: Meeting Recovery Point Objectives | Exam objective 3.4)"
+    },
+    {
+      "pregunta": "[PBQ Set 9 - Backup and Resilience Engineering | Task 2 of 5] ScenarioA file server is protected by a full backup every Sunday night and incremental backups every other night. The server's disk fails on Thursday morning, before any Thursday backup runs.  Task Which media must be restored, in order, to recover to the most recent backup point?",
+      "opciones": [
+        "Sunday's full backup only, since incremental backups are optional for recovery",
+        "Sunday's full backup, then Wednesday's incremental only, since incrementals are cumulative",
+        "Sunday's full backup, then Monday's, Tuesday's, and Wednesday's incrementals in sequence",
+        "Wednesday's incremental only, since the most recent backup contains the latest data"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. The full plus every incremental since, in order\n\nAn incremental backup captures only changes since the previous backup of any type. Recovery therefore rebuilds the chain: Sunday's full establishes the base, then Monday, Tuesday, and Wednesday incrementals replay each day's changes in sequence. Skipping or reordering any link loses that day's data.\n\nIncorrect Answers:\nA. The full alone discards three days of changes.\nB. Wednesday's incremental contains only Tuesday-night-to-Wednesday-night changes - it is not cumulative; this option describes how a differential scheme would restore.\nD. An incremental is meaningless without its base full backup.\n\n💡 Security+ Exam Tip: Incremental = changes since the last backup (restore full + every incremental, longest restore chain). Differential = changes since the last full (restore full + newest differential only). The restore-count question is a fixture - count the media.\n\n(Course ref: Backup Types and Restore Chains | Exam objective 3.4)"
+    },
+    {
+      "pregunta": "[PBQ Set 9 - Backup and Resilience Engineering | Task 3 of 5] Scenario The brokerage's payment settlement platform has a recovery time objective (RTO) of five minutes and can tolerate essentially no downtime during trading hours.  Task Which recovery site strategy is the ONLY one that meets this objective?",
+      "opciones": [
+        "A cold site with racks, power, and network drops but no installed equipment",
+        "A warm site with servers installed and data restored weekly",
+        "A contract guaranteeing priority hardware shipment within 48 hours",
+        "A hot site running in active-active configuration with real-time data synchronization"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. An active-active hot site\n\nA five-minute RTO leaves no time to install, configure, or restore anything. Only a hot site - fully equipped, continuously synchronized, and in active-active mode already carrying live traffic - allows near-instant continuation: failover is a routing change, not a rebuild.\n\nIncorrect Answers:\nA. Cold sites take days to weeks to become operational - equipment must arrive and be built.\nB. A warm site needs hours to bring systems current, and week-old data would also demolish the RPO.\nC. Hardware in 48 hours is a procurement remedy, missing the objective by three orders of magnitude.\n\n💡 Security+ Exam Tip: Map RTO to site: minutes = hot (active-active/failover); hours-to-a-day = warm; days-plus = cold. Cost ranks the same direction - the exam trades money against minutes.\n\n(Course ref: Recovery Site Strategies and RTO | Exam objective 3.4)"
+    },
+    {
+      "pregunta": "[PBQ Set 9 - Backup and Resilience Engineering | Task 4 of 5] Scenario After a ransomware incident at a competitor encrypted both production data and its online backups, the brokerage's board mandates that backups survive an attacker who has full administrative control of the production network.  Task Which backup design requirement BEST satisfies the mandate?",
+      "opciones": [
+        "Store all backups on a network share protected by the domain administrator account",
+        "Compress and rename backup files so ransomware cannot identify them",
+        "Increase backup frequency so encrypted files are overwritten sooner",
+        "Maintain offline, immutable backup copies that cannot be altered or deleted from the production environment"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Maintain offline, immutable backup copies that cannot be altered or deleted from the production environment\n\nIf an attacker owns production credentials, any backup reachable and writable from production is forfeit. The defense is separation of the backup plane: offline (air-gapped or logically disconnected) copies and immutability (write-once storage or enforced retention locks) mean even a domain administrator cannot encrypt, alter, or delete the recovery data - the 3-2-1 rule's off-site/offline copy, hardened.\n\nIncorrect Answers:\nA. Domain-admin-protected shares are precisely what the compromised credentials unlock - the competitor's failure restated.\nC. Backing up more often would overwrite good restore points with encrypted data faster.\nB. Renaming and compressing is obscurity; ransomware encrypts volumes wholesale without caring what files are called.\n\n💡 Security+ Exam Tip: Ransomware-resilient backups = offline + immutable + separately authenticated. If production admin credentials can touch the backup, it is not a backup - it is a second victim.\n\n(Course ref: Ransomware-Resilient Backup Design | Exam objective 3.4)"
+    },
+    {
+      "pregunta": "[PBQ Set 9 - Backup and Resilience Engineering | Task 5 of 5] Scenario Auditors require proof that the disaster recovery capability actually works. The operations director insists that customer-facing production services must not be interrupted or put at risk during the test.  Task Which testing method provides the STRONGEST evidence within that constraint?",
+      "opciones": [
+        "A tabletop exercise walking the team through the recovery plan verbally",
+        "A parallel processing test that brings recovery systems fully online alongside untouched production",
+        "A full failover test that cuts production over to the recovery site during trading hours",
+        "An email survey confirming each team has read the disaster recovery document"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. A parallel processing test\n\nParallel processing spins up the recovery environment completely - systems, data restoration, application function - and runs it alongside production without redirecting live traffic. It proves the capability end to end (the auditors' demand) while production continues untouched (the director's constraint).\n\nIncorrect Answers:\nA. Tabletops validate understanding and decision-making, not technical recoverability - weak evidence for auditors.\nC. A full failover is the strongest possible proof but violates the no-interruption constraint by design.\nD. A read-receipt survey proves distribution, nothing more.\n\n💡 Security+ Exam Tip: Testing ladder by evidence strength: tabletop < simulation < parallel processing < full failover. \"Prove it works but do not touch production\" lands exactly on parallel processing.\n\n(Course ref: Disaster Recovery Testing Methods | Exam objective 3.4)"
+    },
+    {
+      "pregunta": "[PBQ Set 10 - Quantitative Risk Analysis | Task 1 of 5] Scenario A risk analyst is quantifying the ransomware risk to a regional hospital's imaging archive. which shows the assessment worksheet.  Review the exhibit.  Task What is the single loss expectancy (SLE) for this scenario?",
+      "opciones": [
+        "$800,000",
+        "$200,000",
+        "$400,000",
+        "$100,000"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. $200,000\n\nSingle loss expectancy = asset value (AV) x exposure factor (EF). From the exhibit: $800,000 x 0.25 = $200,000 - the expected loss from one occurrence of the event.\n\nIncorrect Answers:\nA. $800,000 is the full asset value - the loss only if the exposure factor were 100%.\nC. $400,000 results from using 50% instead of the stated 25% exposure factor.\nD. $100,000 comes from multiplying by the annualized rate of occurrence (0.5) instead of the exposure factor - the units confusion this question is testing.\n\n💡 Security+ Exam Tip: SLE = AV x EF (one incident). ALE = SLE x ARO (per year). The exhibit always includes one extra number to tempt the wrong formula - label each figure before calculating.\n\n(Course ref: Quantitative Risk: SLE | Exam objective 5.2)"
+    },
+    {
+      "pregunta": "[PBQ Set 10 - Quantitative Risk Analysis | Task 2 of 5] Scenario Using the same assessment worksheet in the exhibit, what is the annualized loss expectancy (ALE) for the ransomware scenario?  Task Complete the requested task.",
+      "opciones": [
+        "$400,000",
+        "$200,000",
+        "$100,000",
+        "$50,000"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. $100,000\n\nAnnualized loss expectancy = SLE x annualized rate of occurrence (ARO). From Task 1, SLE = $200,000; the exhibit states the event is expected once every two years, so ARO = 0.5. $200,000 x 0.5 = $100,000 per year - the figure used to budget against this risk.\n\nIncorrect Answers:\nA. $400,000 treats \"once every two years\" as ARO = 2 - inverting the rate is the classic error.\nB. $200,000 is the SLE, unconverted to an annual figure.\nD. $50,000 applies the 25% exposure factor a second time.\n\n💡 Security+ Exam Tip: Convert frequency words carefully: \"once every two years\" = ARO 0.5; \"twice a year\" = ARO 2. ALE = SLE x ARO - if your answer exceeds the SLE when incidents are rarer than annual, the rate is inverted.\n\n(Course ref: Quantitative Risk: ALE | Exam objective 5.2)"
+    },
+    {
+      "pregunta": "[PBQ Set 10 - Quantitative Risk Analysis | Task 3 of 5] ScenarioA vendor offers the hospital an immutable backup and rapid-restore platform. Per the exhibit, the control costs $35,000 per year and is projected to reduce the annualized rate of occurrence from 0.5 to 0.1. Based on the quantitative analysis, what should the analyst recommend?  Task Complete the requested task.",
+      "opciones": [
+        "Reject the control: its cost exceeds the risk reduction it delivers",
+        "Implement the control: it reduces annual expected loss by $80,000 for a net benefit of $45,000 per year",
+        "Reject the control: the ALE is unchanged because the exposure factor stays 25%",
+        "Implement the control only if it eliminates the risk entirely"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Implement - $45,000 annual net benefit\n\nPre-control ALE = $100,000 (Task 2). Post-control ALE = $200,000 x 0.1 = $20,000. The control removes $80,000 of expected annual loss at a cost of $35,000, for a net benefit of $45,000 per year. Quantitatively, the control pays for itself more than twice over.\n\nIncorrect Answers:\nA. Reverses the comparison: $35,000 cost < $80,000 reduction.\nC. ALE depends on ARO as well as EF - reducing incident frequency directly reduces annualized loss even when per-incident impact is unchanged.\nD. Cost-benefit analysis never requires elimination; controls are justified when reduction exceeds cost - residual risk is then managed or accepted.\n\n💡 Security+ Exam Tip: Control decision = (ALE before - ALE after) vs annual control cost. Positive net benefit -> implement. \"Only if risk is eliminated\" is always a distractor - security buys reduction, not elimination.\n\n(Course ref: Cost-Benefit Analysis of Controls | Exam objective 5.2)"
+    },
+    {
+      "pregunta": "[PBQ Set 10 - Quantitative Risk Analysis | Task 5 of 5]  Scenario Presenting the completed analysis, the analyst quotes the board's guidance: \"In pursuit of clinical innovation, the organization is willing to take on a moderate level of cyber risk, provided patient safety is never compromised.\"  Task Which risk concept does this board statement define?",
+      "opciones": [
+        "The organization's risk appetite",
+        "The organization's key risk indicators",
+        "The organization's risk register",
+        "The organization's risk threshold for a single system"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Risk appetite\n\nRisk appetite is the broad, board-level statement of how much risk the organization is willing to assume in pursuit of its objectives - here, \"moderate cyber risk in pursuit of innovation, bounded by patient safety.\" It sets direction for every downstream tolerance and threshold decision.\n\nIncorrect Answers:\nB. Key risk indicators are measurable early-warning metrics (for example, unpatched critical findings older than 30 days) - numbers, not philosophy.\nC. The risk register is the working inventory of identified risks, owners, and treatments.\nD. Thresholds are specific numeric trigger points for individual risks or systems; the statement is organization-wide and qualitative.\n\n💡 Security+ Exam Tip: Appetite = board's willingness statement (qualitative, strategic). Tolerance = acceptable deviation around it. Threshold = the numeric trip line. Register = the inventory. Match the altitude of the language to the term.\n\n(Course ref: Risk Appetite and Governance Vocabulary | Exam objective 5.2)"
+    },
+    {
+      "pregunta": "[PBQ Set 11 - SIEM Alert Triage | Task 1 of 5] Scenario A SOC analyst starts a shift at a logistics company. which shows the current SIEM alert queue. Applying triage principles that weigh potential impact and evidence of active harm, which alert should the analyst investigate FIRST?  Review the exhibit.  Task Complete the requested task.",
+      "opciones": [
+        "Alert 3: antivirus signature update failed on WS-042",
+        "Alert 4: 40 GB outbound transfer from FS-01 to an unregistered external IP at 02:14",
+        "Alert 1: impossible travel sign-in for user m.chen",
+        "Alert 5: approved software installed by a standard user"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Alert 4 - the 40 GB overnight outbound transfer\n\nTriage ranks by impact and confidence of active harm. A file server pushing 40 GB to an unregistered external address at 02:14 is high-confidence, high-impact evidence of data exfiltration in progress - ongoing loss that response can still limit. It outranks alerts that are ambiguous or merely posture-related.\n\nIncorrect Answers:\nA. A failed AV update weakens posture but harms nothing yet - an operations ticket.\nC. Impossible travel is a real signal but a notorious false-positive generator (VPN egress, mobile carriers); it is investigated after confirmed exfiltration.\nD. Approved software by an authorized user is informational noise.\n\n💡 Security+ Exam Tip: Triage FIRST = active harm x impact x confidence, not the loudest severity label. Confirmed exfiltration or destruction in progress beats anomalous-but-ambiguous sign-in alerts.\n\n(Course ref: Alert Triage and Prioritization | Exam objective 4.4)"
+    },
+    {
+      "pregunta": "[PBQ Set 11 - SIEM Alert Triage | Task 2 of 5] Scenario Investigation shows the impossible travel alert for m.chen fires almost daily across many employees because the company's VPN concentrators egress from another country. The alerts are consistently benign, and analysts have begun skimming past them.  Task What is the BEST corrective action?",
+      "opciones": [
+        "Disable the impossible travel detection rule entirely",
+        "Instruct analysts to close impossible travel alerts without review",
+        "Tune the rule to recognize corporate VPN egress addresses as expected locations",
+        "Lower the rule's severity so the alerts sort to the bottom of the queue"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Tune the rule to recognize corporate VPN egress addresses as expected locations\n\nThe rule's logic is sound; its context is incomplete. Adding the known VPN egress ranges as expected sign-in origins eliminates the systematic false positives while preserving detection of genuinely impossible journeys - the definition of alert tuning, and the direct cure for the alert fatigue the stem describes.\n\nIncorrect Answers:\nA. Disabling the rule discards a valuable credential-theft detection to silence a fixable noise source.\nB. Close-without-review institutionalizes the exact skimming behavior that lets a real intrusion slide by.\nD. Deprioritizing keeps the noise and buries the signal - a true positive would now sort to the bottom too.\n\n💡 Security+ Exam Tip: Repeating benign alerts with a known cause = tune the rule (exclude the explained condition), never disable, auto-close, or bury. Alert fatigue is fixed at the rule, not at the analyst.\n\n(Course ref: Alert Tuning and Fatigue Reduction | Exam objective 4.4)"
+    },
+    {
+      "pregunta": "[PBQ Set 11 - SIEM Alert Triage | Task 3 of 5] Scenario The analyst turns to the alert showing 500 failed logins against the svc-backup service account originating from workstation WS-311 - a host in the shipping department with no backup role. The activity is ongoing.  Task Which response action is MOST appropriate NEXT?",
+      "opciones": [
+        "Quarantine WS-311 from the network pending investigation",
+        "Delete the svc-backup account to stop the login attempts",
+        "Email the shipping department asking whether anyone needs backup access",
+        "Add WS-311 to the SIEM's exclusion list to clear the alert"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Quarantine WS-311\n\nA non-privileged workstation hammering a service account is a strong indicator of compromise - malware or an intruder attempting credential brute force and lateral movement. Quarantining the source host (EDR isolation or switch-port/VLAN containment) halts the attack while preserving the machine's state for investigation. This is the alert-response action the monitoring workflow exists to trigger.\n\nIncorrect Answers:\nB. Deleting a production service account breaks backups enterprise-wide and destroys useful attacker-interaction telemetry; the account is the target, not the problem.\nC. An email inquiry leaves an active attack running on office-mail time.\nD. Excluding the source suppresses the evidence while the compromise continues - the worst possible \"resolution.\"\n\n💡 Security+ Exam Tip: Ongoing attack from an internal host -> quarantine the source, keep the target account monitored. Options that delete accounts, send emails, or suppress alerts during active harm are distractors.\n\n(Course ref: Alert Response and Quarantine | Exam objective 4.4)"
+    },
+    {
+      "pregunta": "[PBQ Set 11 - SIEM Alert Triage | Task 5 of 5] Scenario WS-311 is reimaged and returned to service after the credential attack is eradicated. Before closing the SIEM case, the analyst must confirm that the response was effective.  Task Which activity completes the alert-handling workflow?",
+      "opciones": [
+        "Archive the case immediately so team metrics show a fast resolution time for the incident",
+        "Validate remediation by monitoring the host and account for recurrence, then document the findings in the case record",
+        "Uninstall the EDR agent from WS-311 to restore full workstation performance for the user",
+        "Reset every user password in the enterprise as a precaution against further attacks"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Validate, monitor for recurrence, and document\n\nAlert handling ends with validation: watching the rebuilt host and targeted account through a defined period to confirm the behavior does not return, then recording the root cause, response actions, and detection-tuning lessons in the case. That documentation feeds the correlation rules and playbooks that make the next detection faster.\n\nIncorrect Answers:\nA. Closing for metrics without validation is how re-infections go unnoticed for weeks.\nC. Removing endpoint protection from a recently compromised host inverts every lesson of the incident.\nD. An enterprise-wide reset is a major-breach response, disproportionate to a contained single-host event; scoped resets (svc-backup and any exposed credentials) were part of eradication.\n\n💡 Security+ Exam Tip: The alert workflow closes with validate -> document -> improve detection. Any option that skips verification, weakens controls, or overreacts enterprise-wide fails the \"complete the workflow\" ask.\n\n(Course ref: Validation and Case Documentation | Exam objective 4.4)"
+    },
+    {
+      "pregunta": "[PBQ Set 12 - Access Control Audit | Task 1 of 5] Scenario An identity governance analyst at an accounting firm audits file share permissions. which shows the current permissions matrix.  Review the exhibit.  Task Which entry represents the MOST severe least-privilege violation?",
+      "opciones": [
+        "j.doe holding read access to the HR share",
+        "a.kim holding read-write access to the Engineering share",
+        "t.silva holding read-write access to the Finance share",
+        "svc-print, a printing service account, holding Domain Admins membership"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. A service account with Domain Admins membership\n\nA print-spooler service account needs rights to its print queues - nothing more. Domain Admins grants unrestricted control of every system and identity in the domain, and service accounts are prime targets because their credentials are stored on hosts, rarely rotated, and often excluded from MFA. One compromised print server becomes full domain compromise: the largest gap between required and granted privilege on the matrix.\n\nIncorrect Answers:\nA. An analyst reading HR data is a real violation (investigated in the next task) but is bounded to one share, read-only.\nB. The intern's read-write on Engineering matches an engineering intern's job function.\nC. An HR manager with Finance write access is significant - but still scoped to one share, not the entire domain.\n\n💡 Security+ Exam Tip: Rank violations by blast radius: over-privileged service accounts (especially domain-level) outrank any single user's excess share access. \"Service account + admin group\" is the automatic worst finding.\n\n(Course ref: Least Privilege and Service Accounts | Exam objective 4.6)"
+    },
+    {
+      "pregunta": "[PBQ Set 12 - Access Control Audit | Task 2 of 5] Scenario Records show j.doe transferred from the HR department to the finance analysis team eight months ago, but the exhibit shows the account still holds read access to the HR share.  Task Which control failure does this finding represent, and what practice prevents it?",
+      "opciones": [
+        "Password reuse, prevented by password history enforcement",
+        "Privilege escalation, prevented by patching the file server",
+        "Privilege creep after a role change, prevented by periodic access reviews and recertification",
+        "Shoulder surfing, prevented by privacy screens in the finance area"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Privilege creep, prevented by periodic access reviews\n\nPrivilege creep (authorization creep) is the accumulation of access rights as users change roles without old entitlements being revoked - exactly j.doe's residual HR access eight months after transfer. The preventive practice is scheduled access reviews and recertification: managers and data owners periodically re-attest that every entitlement still matches the holder's current role, with unattested access removed.\n\nIncorrect Answers:\nA. Nothing here concerns passwords.\nB. Privilege escalation is an attacker exploiting a flaw to gain rights they were never granted - j.doe's access was legitimately granted and never removed.\nD. Shoulder surfing is observational credential theft, unrelated to entitlement hygiene.\n\n💡 Security+ Exam Tip: Granted-then-never-revoked = privilege creep -> access reviews/recertification. Exploited-to-gain = privilege escalation -> patching and hardening. The verb tells you which.\n\n(Course ref: Privilege Creep and Access Reviews | Exam objective 4.6)"
+    },
+    {
+      "pregunta": "[PBQ Set 12 - Access Control Audit | Task 3 of 5] Scenario To prevent future permission sprawl, the firm decides that share access should be granted through defined job functions - \"Finance Analyst,\" \"HR Manager,\" \"Engineering Intern\" - with users inheriting exactly the permissions attached to their assigned function.  Task Which access control model is the firm adopting?",
+      "opciones": [
+        "Discretionary access control, with owners granting access individually",
+        "Mandatory access control, with security labels and clearances",
+        "Attribute-based access control, evaluating environmental conditions per request",
+        "Role-based access control, with permissions bound to job functions"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Role-based access control (RBAC)\n\nBinding permissions to named job functions and assigning users to those functions is the definition of RBAC. Joiners get their role's exact permission set; movers change roles and automatically shed the old set - structurally preventing the privilege creep found in Task 2 - and auditors review a handful of roles instead of thousands of individual grants.\n\nIncorrect Answers:\nA. Discretionary access control - individual owners granting access ad hoc - is the sprawl-generating status quo being replaced.\nB. Mandatory access control uses classification labels and clearances enforced by the system - military-style, not job-function-based.\nC. Attribute-based access control evaluates combinations of user, resource, and environmental attributes (time, location, device) per request - more granular machinery than the firm described.\n\n💡 Security+ Exam Tip: \"Permissions follow the job function/role\" = RBAC. \"Owner decides\" = DAC. \"Labels and clearances\" = MAC. \"Conditions like time, device, location\" = ABAC. The stem's grant mechanism names the model.\n\n(Course ref: Access Control Models | Exam objective 4.6)"
+    },
+    {
+      "pregunta": "[PBQ Set 12 - Access Control Audit | Task 4 of 5] Scenario The audit also covers third-party database contractors who currently hold standing administrative accounts they use only during monthly maintenance windows. The firm wants administrative privileges to exist only while maintenance is actually being performed, with every session recorded.  Task Which solution BEST meets the requirement?",
+      "opciones": [
+        "Issue the contractors permanent admin accounts with 90-day password rotation",
+        "Deploy privileged access management with just-in-time elevation and ephemeral credentials",
+        "Share a single admin account among contractors to simplify auditing",
+        "Grant the contractors' accounts local administrator rights on their own laptops"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Privileged access management (PAM) with just-in-time elevation\n\nPAM answers each element of the requirement: just-in-time access creates or elevates the privileged identity only for the approved maintenance window; ephemeral credentials expire automatically when it closes, eliminating standing admin exposure between windows; and the PAM vault brokers connections through session recording for the audit trail.\n\nIncorrect Answers:\nA. Rotation shortens credential lifetime but the standing privilege remains attackable every day between maintenance windows.\nC. Shared accounts destroy accountability - the opposite of auditable - and violate identity best practice outright.\nD. Local laptop rights are unrelated to database administrative access.\n\n💡 Security+ Exam Tip: \"Privileges only when needed + expiring automatically + sessions recorded\" = PAM with just-in-time and ephemeral credentials. Standing admin accounts with rotated passwords are the perennially tempting wrong answer.\n\n(Course ref: Privileged Access Management and JIT | Exam objective 4.6)"
+    },
+    {
+      "pregunta": "[PBQ Set 13 - ACL Ordering and Segmentation | Task 1 of 5] ScenarioA network security engineer at a utility company reviews an access control list on the core router that processes rules top-down with first-match-wins logic. which shows the ACL. Users on the workstation VLAN report they can still reach the SCADA VLAN over TCP 502, which policy forbids.  Review the exhibit.  Task Why is the deny rule not taking effect?",
+      "opciones": [
+        "Rule 40 is shadowed by the broader permit in Rule 20, which matches the traffic first",
+        "Rule 40 uses the wrong protocol, since SCADA traffic is UDP only",
+        "The ACL is processed bottom-up, so Rule 10 overrides all others",
+        "The implicit deny at the end of the ACL cancels explicit deny rules"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Rule 40 is shadowed by the earlier, broader permit\n\nWith first-match-wins processing, packet evaluation stops at the first rule whose conditions match. Rule 20 permits the workstation subnet to reach all internal networks - which includes the SCADA VLAN - so Modbus traffic on TCP 502 matches and is permitted before evaluation ever reaches the deny in Rule 40. Rule 40 is a shadowed rule: syntactically present, functionally dead.\n\nIncorrect Answers:\nB. Modbus/TCP - shown in the exhibit - runs on TCP 502; the protocol is correct.\nC. ACLs on routers and firewalls process top-down; bottom-up processing is not how first-match logic works.\nD. The implicit deny only catches traffic matching no rule; it never overrides explicit rules above it.\n\n💡 Security+ Exam Tip: In first-match ACLs, specific rules must sit above general ones. \"A deny rule exists but traffic still flows\" = shadowed rule - look for a broader permit earlier in the list.\n\n(Course ref: ACL Processing Order and Shadowed Rules | Exam objective 4.5)"
+    },
+    {
+      "pregunta": "[PBQ Set 13 - ACL Ordering and Segmentation | Task 2 of 5] Scenario The engineer must fix the ACL so workstation-to-SCADA traffic is blocked while all other currently working traffic continues to flow.  Task Which change accomplishes this?",
+      "opciones": [
+        "Delete Rule 20 so no workstation traffic is permitted anywhere",
+        "Move the specific SCADA deny rule above the broader workstation permit rule",
+        "Add a second identical deny rule at the bottom of the ACL",
+        "Replace the implicit deny with an explicit permit-all for troubleshooting"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Move the specific deny above the broad permit\n\nReordering places the narrow rule - deny workstation VLAN to SCADA VLAN TCP 502 - where first-match logic evaluates it before the general permit. SCADA-bound traffic now matches the deny and stops; everything else falls through to Rule 20 and flows exactly as before. Most specific first, most general last is the ordering discipline this fixes.\n\nIncorrect Answers:\nA. Deleting the permit breaks every legitimate workstation flow - the stem requires existing traffic to keep working.\nC. A duplicate deny at the bottom is equally shadowed; position, not repetition, is the problem.\nD. Permit-all removes the ACL's protection entirely and is never a troubleshooting step on a production control network.\n\n💡 Security+ Exam Tip: ACL remediation = reorder, not duplicate: specific deny above general permit. Any option that deletes broad permits or weakens the implicit deny trades the stated requirement for collateral damage.\n\n(Course ref: ACL Rule Placement | Exam objective 4.5)"
+    },
+    {
+      "pregunta": "[PBQ Set 13 - ACL Ordering and Segmentation | Task 3 of 5] Scenario The company is adding 200 IP cameras and building-automation sensors. The security architect wants these devices isolated so a compromised camera cannot reach corporate file servers or the SCADA environment.  Task Which design BEST achieves this?",
+      "opciones": [
+        "Rely on each camera's built-in password to prevent lateral movement",
+        "Add the devices to the workstation VLAN, since they are managed like computers",
+        "Assign the devices public IP addresses so their traffic bypasses internal networks",
+        "Place the devices on a dedicated IoT VLAN with ACLs restricting traffic to their management server only"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Place the devices on a dedicated IoT VLAN with ACLs restricting traffic to their management server only\n\nEmbedded devices are notoriously difficult to patch and frequently ship with weak firmware - the design assumption must be that one will eventually be compromised. A dedicated segment whose ACL permits only the flows the devices genuinely need (their management/recording server) contains that compromise: the camera can be owned without the file servers or SCADA VLAN ever being reachable from it.\n\nIncorrect Answers:\nB. Mixing unpatchable embedded devices into the workstation VLAN hands an intruder 200 potential pivot points beside your users.\nC. Public addressing increases exposure - the devices become internet-reachable attack surface.\nA. Device passwords protect the login page, not the network; they do nothing against lateral movement from a compromised device.\n\n💡 Security+ Exam Tip: IoT/OT/embedded = own VLAN + least-privilege ACLs, every time. The design assumes device compromise and limits blast radius - never co-locate unpatchable devices with users or servers.\n\n(Course ref: IoT Segmentation Design | Exam objective 3.2)"
+    },
+    {
+      "pregunta": "[PBQ Set 13 - ACL Ordering and Segmentation | Task 4 of 5]  Scenario A penetration test report notes that while the perimeter firewall inspects traffic entering and leaving the company, a compromised host inside one server VLAN can freely attack servers in other internal VLANs.  Task Which control directly addresses this finding?",
+      "opciones": [
+        "Applying stricter inbound rules on the perimeter firewall's internet-facing interfaces",
+        "Deploying a honeypot in the perimeter network to attract and study attackers",
+        "Enforcing ACLs on east-west traffic between internal VLANs at the internal routing layer",
+        "Increasing the logging verbosity level on the perimeter firewall's existing rules"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. East-west enforcement between internal VLANs\n\nThe finding describes unrestricted east-west (lateral) traffic - flows between internal segments that never cross the perimeter. The fix is enforcement where that traffic actually moves: ACLs or an internal segmentation firewall at the inter-VLAN routing layer, permitting only required server-to-server flows and denying the rest.\n\nIncorrect Answers:\nA, D. The perimeter firewall - however strict or verbose its logging - never sees VLAN-to-VLAN traffic; north-south controls cannot fix an east-west gap.\nB. A honeypot may detect lateral movement but permits it by design - detection, not the restriction the finding demands.\n\n💡 Security+ Exam Tip: North-south = perimeter; east-west = internal segmentation. When the finding says \"internal hosts can attack each other,\" the answer lives at the inter-VLAN boundary, never at the perimeter.\n\n(Course ref: East-West Traffic Control | Exam objective 3.2)"
+    },
+    {
+      "pregunta": "[PBQ Set 14 - Email Authentication Troubleshooting | Task 1 of 5] Scenario The finance team at a manufacturing firm receives a convincing invoice email appearing to come from the company's own domain. which shows the authentication results from the message header. Based on the exhibit, why did this spoofed message reach the inbox?  Review the exhibit. Complete the requested task.",
+      "opciones": [
+        "The message passed SPF authentication, proving the sending server was legitimate",
+        "SPF and DKIM both failed, but no DMARC policy exists to tell receivers to reject such messages",
+        "The DKIM encryption algorithm was too weak to protect the message body from tampering",
+        "The receiving mail server does not support modern email authentication checks"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Authentication failed but no DMARC policy enforced rejection\n\nThe header shows spf=fail and dkim=fail - the receiving server correctly detected that the message came from an unauthorized source and carried no valid signature. But dmarc=none means the domain publishes no enforcement policy, so the receiver had no instruction to quarantine or reject; it delivered the failing message anyway. Detection without enforcement is the gap.\n\nIncorrect Answers:\nA. The exhibit shows spf=fail, not pass.\nC. DKIM is a signing mechanism, not message encryption - and its failure was detected, not bypassed.\nD. The receiver clearly ran all three checks; the results are in the header.\n\n💡 Security+ Exam Tip: SPF and DKIM only evaluate; DMARC enforces. Failing checks + p=none = delivered anyway. Direct-domain spoofing that lands in inboxes almost always means a missing or monitor-only DMARC policy.\n\n(Course ref: Reading Email Authentication Results | Exam objective 4.5)"
+    },
+    {
+      "pregunta": "[PBQ Set 14 - Email Authentication Troubleshooting | Task 2 of 5] Scenario The email administrator wants receiving mail servers to refuse any message that fails authentication checks for the company's domain, and to send aggregate reports about such attempts.  Task Which DNS record accomplishes this?",
+      "opciones": [
+        "A DMARC record with policy p=reject and a reporting address",
+        "An additional MX record pointing to a backup mail server",
+        "An SPF record ending in +all to accept all senders",
+        "A DNSSEC signature on the mail server's A record"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. A DMARC record with p=reject and reporting\n\nDMARC is the policy layer built on SPF and DKIM: the domain owner publishes a DNS TXT record declaring what receivers should do with failing mail. p=reject instructs outright refusal, and the rua reporting tag delivers aggregate reports showing who is sending as the domain - both halves of the stated requirement.\n\nIncorrect Answers:\nB. MX records route inbound mail delivery; they express no authentication policy.\nC. +all tells receivers that every host on the internet is an authorized sender - it authorizes spoofing rather than stopping it.\nD. DNSSEC protects DNS answers from tampering; it says nothing about email authentication outcomes.\n\n💡 Security+ Exam Tip: \"Tell receivers what to do with failures + get reports\" = DMARC (p=none monitor, p=quarantine, p=reject). SPF lists senders, DKIM signs, DMARC decides - match the verb in the stem to the record.\n\n(Course ref: DMARC Policy and Reporting | Exam objective 4.5)"
+    },
+    {
+      "pregunta": "[PBQ Set 14 - Email Authentication Troubleshooting | Task 3 of 5] Scenario While reviewing the domain's DNS, the administrator examines the record: v=spf1 ip4:203.0.113.0/24 include:mailrelay.example -all.  Task What does this record define?",
+      "opciones": [
+        "The mail servers and IP ranges authorized to send email on behalf of the domain",
+        "The cryptographic key used to sign outbound message headers",
+        "The policy receivers must apply when authentication fails",
+        "The encryption cipher required for mail transport between servers"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. The domain's authorized sending sources\n\nSender Policy Framework (SPF) is a DNS TXT record listing which IP addresses and services may send mail claiming to be from the domain - here the 203.0.113.0/24 range plus the included relay provider - with -all declaring that anything else should hard-fail. Receivers check the connecting server's IP against this list.\n\nIncorrect Answers:\nB. Signing keys are published in DKIM selector records, not SPF.\nC. Failure-handling policy is DMARC's job.\nD. Transport encryption is negotiated via TLS between servers; no SPF mechanism specifies ciphers.\n\n💡 Security+ Exam Tip: Parse the record prefix: v=spf1 = authorized senders; v=DKIM1 = public signing key; v=DMARC1 = failure policy + reporting. The -all vs ~all suffix distinguishes hard fail from soft fail - a favorite exam detail.\n\n(Course ref: SPF Records | Exam objective 4.5)"
+    },
+    {
+      "pregunta": "[PBQ Set 14 - Email Authentication Troubleshooting | Task 4 of 5] Scenario A partner company reports that emails from the firm arrive with a header notation showing a valid signature aligned to the sending domain.  Task Which mechanism produced this result, and what does it prove?",
+      "opciones": [
+        "SPF, proving the message body was not read in transit",
+        "DMARC, proving the recipient's server is trustworthy",
+        "DKIM, proving the message was signed by the domain and not altered in transit",
+        "S/MIME, proving the individual sender's identity to the recipient"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. DKIM - domain-level signature and integrity\n\nDomainKeys Identified Mail signs selected headers and the body hash with the domain's private key; receivers fetch the public key from DNS and verify. A passing, aligned DKIM result proves two things: the message was authorized by the domain's mail infrastructure, and the signed content was not modified between signing and delivery.\n\nIncorrect Answers:\nA. SPF validates the connecting server's IP; it involves no signature and proves nothing about content integrity or confidentiality.\nB. DMARC consumes SPF/DKIM results to apply policy; it generates no signature itself.\nD. S/MIME provides per-user signing and encryption with personal certificates - individual identity, not domain infrastructure.\n\n💡 Security+ Exam Tip: \"Signature + not altered in transit\" = DKIM (domain-level). \"This specific person signed/encrypted it\" = S/MIME (user-level). Domain vs individual is the discriminator the exam tests.\n\n(Course ref: DKIM Signatures and Integrity | Exam objective 4.5)"
+    },
+    {
+      "pregunta": "[PBQ Set 14 - Email Authentication Troubleshooting | Task 5 of 5] Scenario Two weeks after publishing p=reject, the marketing team reports that campaign emails sent through a third-party bulk email service are being rejected by recipients. The service is legitimate and under contract.  Task What is the correct fix?",
+      "opciones": [
+        "Roll the DMARC policy back to p=none permanently so no legitimate mail is rejected",
+        "Register a lookalike domain for marketing campaigns so the DMARC policy does not apply",
+        "Ask every external recipient to add the marketing messages to their personal allow lists",
+        "Authorize the service by adding it to the SPF record and configuring DKIM signing with the company's domain"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Authorize the service by adding it to the SPF record and configuring DKIM signing with the company's domain\n\nThe rejections are DMARC working as designed: the bulk service was never declared an authorized sender. The fix is authorization, not weakening - include the service's sending ranges in SPF and configure it to DKIM-sign with a delegated selector for the company's domain, so its mail passes aligned authentication and survives p=reject.\n\nIncorrect Answers:\nA. Rolling back to monitor-only reopens the direct-spoofing hole from Task 1 to solve a configuration gap.\nC. Recipient-side allow lists cannot scale to thousands of external recipients and do not address the authentication failure.\nB. Lookalike domains train customers to trust near-miss domains - the exact behavior phishing exploits.\n\n💡 Security+ Exam Tip: Legitimate third-party senders breaking under DMARC = authorize them (SPF include + delegated DKIM), never downgrade the policy. \"Weaken enforcement\" and \"lookalike domain\" options are always wrong.\n\n(Course ref: Third-Party Senders Under DMARC | Exam objective 4.5)"
+    },
+    {
+      "pregunta": "[PBQ Set 15 - Cloud IAM Misconfiguration Audit | Task 1 of 5] Scenario A cloud security engineer at a retail company reviews the findings of an automated configuration audit of the company's cloud tenant. which lists the four open findings.  Review the exhibit.  Task Which finding requires remediation FIRST?",
+      "opciones": [
+        "Finding 1: the tenant's global administrator account has no multifactor authentication",
+        "Finding 3: two service accounts have access keys unused for over 180 days",
+        "Finding 4: the developer role grants wildcard permissions on all compute resources",
+        "Finding 2: the object storage bucket containing customer order exports is publicly readable"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Finding 2: the object storage bucket containing customer order exports is publicly readable\n\nPrioritize active exposure over potential compromise: a world-readable bucket of customer order exports is data currently accessible to anyone on the internet - an in-progress breach the moment anyone finds the URL, with regulatory notification consequences. Every other finding is a serious weakness an attacker must still exploit; this one requires no attacker at all.\n\nIncorrect Answers:\nA. The unprotected global administrator is the most severe latent risk and is remediated immediately afterward - but credential attacks take time; public data is exposed now.\nB. Stale keys expand attack surface but require discovery and use.\nC. Wildcard permissions amplify a compromise that has not yet occurred.\n\n💡 Security+ Exam Tip: Cloud triage order: active data exposure (public buckets) first, then identity chokepoints (admin MFA), then privilege reduction and credential hygiene. \"Public + sensitive data\" outranks everything latent.\n\n(Course ref: Cloud Misconfiguration Triage | Exam objective 4.1)"
+    },
+    {
+      "pregunta": "[PBQ Set 15 - Cloud IAM Misconfiguration Audit | Task 2 of 5] Scenario Addressing the identity finding, the engineer must harden the tenant's global administrator account in line with cloud identity best practices.  Task Which combination is BEST?",
+      "opciones": [
+        "Enforce phishing-resistant MFA on the account and reserve it for emergency use, performing daily administration through scoped role accounts",
+        "Disable the global administrator account entirely so it can never be attacked or misused",
+        "Share the account credentials among the three senior engineers with a strong common password",
+        "Rename the administrator account so attackers cannot guess its username during attacks"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Phishing-resistant MFA + break-glass reservation + scoped daily roles\n\nThe pattern for cloud root/global admin accounts: protect with the strongest available MFA, remove it from daily workflows, and grant administrators individually scoped roles for routine work. The privileged identity survives for emergencies, protected and rarely touched - shrinking both its exposure and the blast radius of any one admin's compromise.\n\nIncorrect Answers:\nB. Tenants require a recoverable root identity; disabling it creates a lockout time bomb during incidents.\nC. Shared credentials erase accountability and multiply phishing exposure by three.\nD. Username obscurity is trivial reconnaissance; it substitutes for none of the missing controls.\n\n💡 Security+ Exam Tip: Cloud root/global admin = strongest MFA + break-glass only + scoped roles for daily work. \"Share it,\" \"rename it,\" or \"disable it\" are the recurring distractor trio.\n\n(Course ref: Privileged Cloud Account Hardening | Exam objective 4.6)"
+    },
+    {
+      "pregunta": "[PBQ Set 15 - Cloud IAM Misconfiguration Audit | Task 3 of 5] Scenario During the audit debrief, a manager asks why the cloud provider did not prevent these findings. For the company's infrastructure-as-a-service workloads, which statement correctly describes the shared responsibility model?  Task Complete the requested task.",
+      "opciones": [
+        "The provider secures the underlying infrastructure, while the customer is responsible for configuring identity, access, and data protection",
+        "The provider is responsible for all security because the servers run in its data centers under its physical control",
+        "The customer is responsible for physical data center security through its contract terms with the provider",
+        "Responsibility transfers entirely to whichever party first detected the misconfiguration during an audit"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Provider secures the infrastructure; customer configures identity, access, and data\n\nIn IaaS, the provider is responsible for security of the cloud - physical facilities, hosts, hypervisor, and core network - while the customer is responsible for security in the cloud: guest operating systems, identity and access management, network rules, and data protection. Every finding in this audit (bucket permissions, MFA, roles, keys) sits squarely on the customer side.\n\nIncorrect Answers:\nB. \"The provider handles everything\" is the misconception that produces public buckets - configuration is contractually and technically the customer's domain.\nC. Physical security is precisely what the provider owns.\nD. Responsibility is defined by the service model in the agreement, not by who noticed a problem.\n\n💡 Security+ Exam Tip: Shared responsibility: provider = of the cloud (facilities, hardware, hypervisor); customer = in the cloud (identity, data, configuration, guest OS). IAM misconfigurations are always the customer's finding.\n\n(Course ref: Cloud Shared Responsibility | Exam objective 3.1)"
+    },
+    {
+      "pregunta": "[PBQ Set 15 - Cloud IAM Misconfiguration Audit | Task 4 of 5] Scenario The audit flagged two service accounts with access keys unused for more than 180 days; one belonged to a decommissioned reporting application.  Task What should the engineer do with these credentials?",
+      "opciones": [
+        "Deactivate and remove the unused keys, deleting the orphaned account after confirming no dependencies",
+        "Leave the keys active in case the old application is ever restored",
+        "Extend the keys' expiration dates to prevent future audit findings",
+        "Embed the keys in the team's shared scripts so they see regular use"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Deactivate, remove, and clean up the orphaned account\n\nLong-lived unused credentials are silent attack surface: nobody monitors them, nobody misses them, and leaked copies (old repositories, backups, laptops) remain valid indefinitely. The hygiene sequence is deactivate first (a reversible test for hidden dependencies), then delete the keys, then remove the orphaned account once dependency checks confirm nothing legitimate breaks.\n\nIncorrect Answers:\nB. \"Just in case\" preserves risk for a hypothetical; a restored application should be issued fresh, scoped credentials.\nC. Extending expiration hides the finding from the auditor while enlarging the exposure it measured.\nD. Hard-coding keys into shared scripts converts an unused credential into a widely copied one - strictly worse.\n\n💡 Security+ Exam Tip: Unused/stale credentials = deactivate, then remove (with dependency checks); orphaned accounts from decommissioned systems are deprovisioning debt. Any option that preserves or spreads dormant keys is wrong.\n\n(Course ref: Credential Hygiene and Deprovisioning | Exam objective 4.6)"
+    },
+    {
+      "pregunta": "[PBQ Set 16 - Mobile and BYOD Security | Task 1 of 5] Scenario A consulting firm allows employees to use personal smartphones for company email and documents. Legal requires that the firm be able to remove company data from any device, while HR requires that employees' personal photos, messages, and apps remain untouched and private.  Task Which approach satisfies BOTH requirements?",
+      "opciones": [
+        "Install monitoring software that records all activity performed on the personal device",
+        "Require full-device encryption and perform a complete factory reset whenever an employee leaves the firm",
+        "Prohibit personal devices entirely and issue corporate-owned phones to every employee instead",
+        "Enroll devices in mobile device management with containerization, separating corporate data into a managed workspace that supports selective wipe"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Enroll devices in mobile device management with containerization, separating corporate data into a managed workspace that supports selective wipe\n\nContainerization creates a managed, encrypted corporate workspace on the personal device: company email, documents, and apps live inside it, policy applies to it, and a selective wipe removes the container alone. Legal gets guaranteed corporate data removal; HR gets a hard boundary the company never crosses - the standard architecture for bring your own device (BYOD).\n\nIncorrect Answers:\nB. A factory reset destroys the employee's personal data - the exact outcome HR's requirement forbids.\nC. Corporate-issued phones solve the problem by abandoning the BYOD model the stem establishes.\nA. Recording all personal activity is a privacy violation far beyond either requirement.\n\n💡 Security+ Exam Tip: BYOD + \"remove company data but protect personal privacy\" = containerization + selective wipe, every time. Full wipe and full monitoring are the paired over-reach distractors.\n\n(Course ref: BYOD Containerization and Selective Wipe | Exam objective 4.1)"
+    },
+    {
+      "pregunta": "[PBQ Set 16 - Mobile and BYOD Security | Task 2 of 5] Scenario A partner reports her enrolled phone stolen from a taxi; it holds the corporate container with active client documents. Access to those documents must be cut off as quickly as possible, and the firm hopes to recover the device.  Task Which MDM action sequence is BEST?",
+      "opciones": [
+        "Wait 24 hours before acting in case the taxi company locates and returns the phone",
+        "Remotely lock the device and activate location tracking, then issue a selective wipe of the corporate container if recovery fails",
+        "Immediately factory-reset the entire device, erasing all corporate and personal data at once",
+        "Disable the user's email account on the server and take no device-level action at all"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Lock and locate first, selective wipe if recovery fails\n\nRemote lock removes access within seconds - satisfying the urgency - while location tracking preserves the recovery chance the stem values. If the device stays missing, the selective wipe of the corporate container eliminates the data exposure without touching the partner's personal content. The sequence is graduated: least destructive action that fully cuts access first.\n\nIncorrect Answers:\nA. A 24-hour wait is 24 hours of exposure for cached client documents.\nC. An immediate full reset destroys the location capability, ends any recovery hope, and needlessly erases personal data.\nD. Disabling email leaves locally cached container documents readable on the device.\n\n💡 Security+ Exam Tip: Lost/stolen device playbook: remote lock + locate -> selective (or full, if corporate-owned) wipe when recovery fails. Watch the stem's dual goals - \"cut access AND hope to recover\" rules out the immediate wipe.\n\n(Course ref: Lost Device Response | Exam objective 4.1)"
+    },
+    {
+      "pregunta": "[PBQ Set 16 - Mobile and BYOD Security | Task 3 of 5] Scenario The MDM compliance dashboard flags a salesperson's phone as jailbroken. Company policy states such devices pose elevated risk.  Task Why are jailbroken or rooted devices a security concern, and what should the MDM be configured to do?",
+      "opciones": [
+        "They void the manufacturer warranty; the MDM should email the user a reminder about potential repair costs",
+        "They drain the battery much faster than normal; the MDM should enable power-saving mode remotely",
+        "They bypass the operating system's security model, defeating sandboxing; the MDM should block corporate access until the device is compliant",
+        "They can no longer install applications from the official store; the MDM should push the corporate apps again"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Broken OS security model - block access pending compliance\n\nJailbreaking and rooting remove the operating system's core protections: application sandboxing, code-signing enforcement, and privilege separation. Malware on such a device can escalate to full control, read other apps' data - including the corporate container - and defeat MDM policy itself. Compliance-based conditional access is the control: the flagged device loses corporate connectivity until it returns to a trusted state.\n\nIncorrect Answers:\nA, B. Warranty and battery are consumer concerns, not the security rationale - and neither response protects data.\nD. Jailbroken devices install more software than permitted, not less; re-pushing apps onto a compromised OS deepens exposure.\n\n💡 Security+ Exam Tip: Jailbroken/rooted = broken sandbox and code-signing = untrusted platform. The response is always compliance enforcement (block/quarantine corporate access), never a reminder email.\n\n(Course ref: Jailbreak Detection and Compliance Enforcement | Exam objective 4.1)"
+    },
+    {
+      "pregunta": "[PBQ Set 16 - Mobile and BYOD Security | Task 4 of 5]  Scenario Consultants work extensively from hotels and airports, connecting their managed devices to whatever wireless networks are available. The security team is concerned about on-path attacks and rogue hotspots intercepting client data.  Task Which control BEST protects corporate traffic in this situation?",
+      "opciones": [
+        "Instruct consultants to prefer wireless networks that display a padlock icon when connecting",
+        "Have consultants change all of their passwords immediately after every business trip",
+        "Disable wireless connectivity entirely and require wired connections in hotel rooms",
+        "Enforce an always-on VPN so all corporate traffic is encrypted through the company gateway regardless of the network joined"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Enforce an always-on VPN so all corporate traffic is encrypted through the company gateway regardless of the network joined\n\nThe untrusted-network problem is solved by refusing to trust the network: an always-on VPN encrypts and tunnels all corporate traffic before it touches the hotel or airport infrastructure, so a rogue access point or on-path attacker sees only ciphertext to the gateway. \"Always-on\" matters - enforcement by policy, not user memory.\n\nIncorrect Answers:\nA. A padlock (network encryption) protects the radio link at most; the hotspot operator - the suspected attacker - still sees the traffic, and evil twins display padlocks too.\nC. Wired hotel ports are equally untrusted, and the option is operationally unrealistic for airports.\nB. Post-trip password changes respond after credentials are already stolen - and protect no client data in transit.\n\n💡 Security+ Exam Tip: Untrusted/public networks -> always-on VPN (tunnel everything, trust nothing local). User-dependent habits and network-side indicators are distractors - policy-enforced encryption wins.\n\n(Course ref: Securing Mobile Connectivity | Exam objective 4.1)"
+    },
+    {
+      "pregunta": "[PBQ Set 16 - Mobile and BYOD Security | Task 5 of 5] Scenario The firm is revising its mobile program and compares deployment models. A director asks: \"Which model lets the company purchase and fully manage the device, while permitting the employee reasonable personal use of it?\"  Task Which model matches the description?",
+      "opciones": [
+        "Bring your own device (BYOD)",
+        "Corporate-owned, personally enabled (COPE)",
+        "Virtual desktop infrastructure (VDI)",
+        "Choose your own device (CYOD) with personal use prohibited"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Corporate-owned, personally enabled (COPE)\n\nCOPE is exactly the description: the company purchases, owns, and fully manages the device, and the employee is permitted personal use on it. The organization gets maximum control (full wipe rights, complete policy enforcement) while employees carry one phone.\n\nIncorrect Answers:\nA. BYOD inverts ownership - the employee owns the device and the company manages only a corporate footprint on it.\nC. VDI is an access architecture (apps and desktops execute centrally, the device is a viewer), not a device ownership model.\nD. CYOD lets employees select from an approved corporate device list - and this option's \"personal use prohibited\" rider contradicts the director's requirement.\n\n💡 Security+ Exam Tip: Ownership + personal use decode the model: employee-owned = BYOD; company-owned with personal use = COPE; company-owned, picked from a list = CYOD. Match both attributes - each distractor breaks one.\n\n(Course ref: Mobile Deployment Models | Exam objective 4.1)"
+    },
+    {
+      "pregunta": "[PBQ Set 17 - Data Loss Prevention Rollout | Task 1 of 5] Scenario A healthcare billing company deploys DLP to stop patient account numbers from leaving via email. In the first week, the system generates hundreds of blocks - most triggered by the marketing team emailing brochures whose template footer contains the word \"CONFIDENTIAL.\" Clinical emails containing real account numbers are correctly caught.  Task What should the DLP administrator do?",
+      "opciones": [
+        "Disable the DLP policy temporarily until the marketing campaign finishes at month end",
+        "Refine the detection rule to match the structured account number pattern with validation, instead of triggering on the keyword alone",
+        "Instruct the marketing team to remove the word from all campaign materials permanently",
+        "Route all blocked messages automatically to a quarantine folder that nobody reviews"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Refine detection to the validated data pattern\n\nThe rule is firing on a generic keyword rather than the data it exists to protect. Tuning the policy to match the account number's structured format - pattern plus check-digit or format validation, optionally in proximity to corroborating terms - keeps every true detection (the clinical emails) while eliminating the brochure false positives at the source.\n\nIncorrect Answers:\nA. Disabling the policy stops the false positives by stopping all protection - real account numbers flow uninspected.\nC. Reworking marketing's materials treats the business as the defect; the detection logic is what is imprecise.\nD. An unreviewed quarantine converts blocking into silent message loss.\n\n💡 Security+ Exam Tip: DLP false-positive floods = tune the rule toward validated data patterns (structure + validation + context), never disable the policy or reshape the business around a crude keyword match.\n\n(Course ref: DLP Rule Tuning and False Positives | Exam objective 4.5)"
+    },
+    {
+      "pregunta": "[PBQ Set 17 - Data Loss Prevention Rollout | Task 2 of 5] Scenario An internal investigation finds that a departing employee copied a customer database export to a personal USB drive - a channel the email-focused DLP deployment never saw.  Task Which capability closes this gap?",
+      "opciones": [
+        "A stronger email DLP policy with additional patterns",
+        "Quarterly reminders about the acceptable use policy",
+        "A firewall rule blocking outbound traffic on unused ports",
+        "Endpoint DLP agents that monitor and control data transfers to removable media"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Endpoint DLP agents that monitor and control data transfers to removable media\n\nUSB exfiltration happens entirely on the device - no email, no network gateway is involved - so only an endpoint-resident agent can see it. Endpoint DLP inspects data moving to removable media and enforces policy at the moment of copy: block, allow with encryption, or allow with logging, per data classification.\n\nIncorrect Answers:\nA. Email DLP, however strong, inspects only the email channel; the export never entered it.\nC. Firewalls govern network traffic; a local USB copy generates none.\nB. Policy reminders are administrative controls that a deliberately departing insider has already decided to ignore.\n\n💡 Security+ Exam Tip: Match the DLP layer to the channel: email/gateway DLP for mail, network DLP for traffic in transit, endpoint DLP for USB/clipboard/print/local actions. USB always means endpoint.\n\n(Course ref: DLP Coverage: Endpoint and Removable Media | Exam objective 4.5)"
+    },
+    {
+      "pregunta": "[PBQ Set 17 - Data Loss Prevention Rollout | Task 3 of 5] Scenario The DLP team next discovers employees uploading spreadsheets containing patient data to personal cloud storage accounts over HTTPS, invisible to the current inspection points.  Task Which addition BEST extends DLP coverage to this channel?",
+      "opciones": [
+        "Integrate DLP with a secure web gateway or cloud access security broker that can inspect cloud uploads",
+        "Block TCP port 443 outbound for all employees at the perimeter firewall",
+        "Trust the cloud providers' own platform security to protect any uploaded files",
+        "Ask employees to voluntarily report their personal cloud storage accounts to IT"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. DLP integrated with a secure web gateway / CASB\n\nCloud uploads over HTTPS require an inspection point that can see into that traffic: a secure web gateway or cloud access security broker terminates and inspects TLS sessions (per policy), distinguishes sanctioned from unsanctioned services, and applies the DLP engine's content rules to uploads - blocking patient data from leaving for personal accounts while permitting approved business use.\n\nIncorrect Answers:\nB. Blocking 443 outbound blocks the modern web; it is an outage, not a control.\nC. The provider secures its platform for whoever holds the account - including the personal account receiving exfiltrated data.\nD. Self-reporting relies on the cooperation of exactly the users the control must catch.\n\n💡 Security+ Exam Tip: Cloud/web exfiltration over HTTPS = SWG/CASB-integrated DLP with TLS inspection. \"Block the port\" and \"trust the provider\" are the paired extremes that both fail.\n\n(Course ref: DLP for Web and Cloud Channels | Exam objective 4.5)"
+    },
+    {
+      "pregunta": "[PBQ Set 17 - Data Loss Prevention Rollout | Task 4 of 5] Scenario The company now plans to extend DLP blocking to file shares and internal collaboration tools. Business leaders are worried that misfiring rules could halt legitimate work. How should the expansion be rolled out?  Task Complete the requested task.",
+      "opciones": [
+        "Enable full blocking mode on day one across all channels for maximum protection",
+        "Apply blocking mode only to the executive team as a small pilot group first",
+        "Run the new policies in monitor-only mode first, tune the rules, and phase in blocking once false positives are low",
+        "Skip the collaboration tools entirely since they are internal-facing systems"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Run the new policies in monitor-only mode first, analyze the alerts, tune the rules, and phase in blocking once false positives are acceptably low\n\nMonitor-only (audit) mode generates the full alert stream with zero business disruption - producing the real-world data needed to measure false-positive rates, tune patterns, and identify legitimate workflows requiring exceptions. Blocking is then enabled per policy once accuracy is demonstrated, converting a feared big-bang outage into a controlled rollout.\n\nIncorrect Answers:\nA. Day-one blocking with untuned rules is how DLP programs get rolled back by executive order after the first stopped deal.\nB. Executives are the least representative traffic sample and the worst population to disrupt with misfires.\nD. Internal shares are where the sensitive data actually lives - exempting them defeats the expansion's purpose.\n\n💡 Security+ Exam Tip: DLP rollout sequence: monitor/audit mode -> tune -> phased blocking. Any deployment answer that jumps straight to enterprise-wide enforcement on untuned rules is wrong.\n\n(Course ref: DLP Deployment Strategy | Exam objective 4.5)"
+    },
+    {
+      "pregunta": "[PBQ Set 18 - Forensic Evidence Handling | Task 1 of 5] Scenario Outside counsel notifies a logistics company that litigation is anticipated over a contract dispute, and specific executives' communications must be preserved. Several relevant mailboxes are subject to a 90-day automatic deletion policy.  Task What must the organization do FIRST?",
+      "opciones": [
+        "Implement a legal hold that suspends automatic deletion and preserves the identified data",
+        "Continue normal retention, since the deletion policy predates the dispute",
+        "Export the mailboxes to the executives' personal accounts for safekeeping",
+        "Delete the mailboxes immediately to simplify the eventual discovery process"
+      ],
+      "respuesta": 0,
+      "explicacion": "Correct Answer: A. Implement a legal hold\n\nA legal hold (litigation hold) is the formal preservation obligation triggered the moment litigation is reasonably anticipated - before any lawsuit is filed. It overrides routine retention and disposal: automatic deletion is suspended for the identified custodians and data, and the preservation is documented. Allowing scheduled deletion to continue after notice constitutes spoliation, with court sanctions to match.\n\nIncorrect Answers:\nB. A pre-existing policy does not excuse destruction once the duty to preserve attaches - that is precisely what a hold interrupts.\nC. Personal accounts remove the data from organizational control and defensible handling.\nD. Deliberate deletion after notice is textbook spoliation, not simplification.\n\n💡 Security+ Exam Tip: \"Litigation anticipated + auto-deletion running\" = legal hold FIRST: suspend disposal, preserve, document. Retention policies always yield to preservation obligations.\n\n(Course ref: Legal Hold and Preservation | Exam objective 4.8)"
+    },
+    {
+      "pregunta": "[PBQ Set 18 - Forensic Evidence Handling | Task 2 of 5] Scenario A forensic examiner takes possession of a suspect laptop from the HR office and later hands it to an external analysis firm. The company's chain of custody form must make the evidence defensible in court.  Task What information must the form record at every transfer?",
+      "opciones": [
+        "Only the final storage location where the laptop currently resides at the analysis firm",
+        "The laptop's original purchase price, asset tag number, and current warranty status",
+        "Who collected or received the item, when and where each transfer occurred, and the purpose of each transfer",
+        "The examiner's professional opinion about the suspect's likely guilt or innocence"
+      ],
+      "respuesta": 2,
+      "explicacion": "Correct Answer: C. Who, when, where, and why for every transfer\n\nChain of custody is the continuous, documented record of evidence handling: each entry captures the individuals releasing and receiving the item, date and time, location, and the reason for the transfer, with signatures. An unbroken chain lets the court trust that the artifact analyzed is the artifact collected, unaltered and always accounted for - one undocumented gap and admissibility is challenged.\n\nIncorrect Answers:\nA. Final location without the intermediate history is exactly the gap opposing counsel attacks.\nB. Asset-management details have no evidentiary role.\nD. Opinions belong nowhere near custody documentation; the form records handling facts only.\n\n💡 Security+ Exam Tip: Chain of custody = who/when/where/why at every hand-off, signed, no gaps. Its purpose is integrity and accountability of handling - any option about opinions or asset data is noise.\n\n(Course ref: Chain of Custody Documentation | Exam objective 4.8)"
+    },
+    {
+      "pregunta": "[PBQ Set 18 - Forensic Evidence Handling | Task 3 of 5] Scenario The examiner prepares to acquire the laptop's storage drive for analysis.  Task Which procedure correctly preserves the integrity of the evidence?",
+      "opciones": [
+        "Boot the laptop normally into the operating system and copy the interesting files to a USB drive",
+        "Open each document directly on the original drive to determine which ones matter to the case",
+        "Defragment the drive first so that scattered files are easier to carve and recover",
+        "Connect the drive through a write blocker, image it bit for bit, and verify the image's cryptographic hash matches the original"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. Connect the drive through a write blocker, create a bit-for-bit forensic image, and verify that the image's cryptographic hash matches the original\n\nDefensible acquisition has three parts: the write blocker guarantees the original media cannot be modified during access; the bit-for-bit image captures every sector - files, slack space, deleted content; and matching cryptographic hashes of original and image prove the copy is exact. All analysis then proceeds on the image while the original is preserved.\n\nIncorrect Answers:\nA. A normal boot writes to the drive within seconds - timestamps, logs, caches - altering the evidence before acquisition begins.\nC. Defragmentation is mass modification, overwriting the unallocated space where deleted evidence lives.\nB. Opening documents updates access metadata on the original - the examiner reviews content on the image, never the source.\n\n💡 Security+ Exam Tip: Acquisition mantra: write-block -> image -> hash-verify -> analyze the copy. Any option that boots, opens, or \"tidies\" the original media destroys integrity and is instantly wrong.\n\n(Course ref: Forensic Acquisition and Integrity | Exam objective 4.8)"
+    },
+    {
+      "pregunta": "[PBQ Set 18 - Forensic Evidence Handling | Task 4 of 5] Scenario Midway through the engagement, a well-meaning IT administrator finds the original laptop in the evidence locker, boots it, and browses several folders \"to check if it still works,\" without documenting anything.  Task What is the consequence of this action?",
+      "opciones": [
+        "There is no consequence, since the administrator did not intend any harm to the case",
+        "The integrity and chain of custody are broken, jeopardizing admissibility; the incident must be documented and disclosed",
+        "The action improves the case by confirming the laptop still functions correctly",
+        "Only the browsed folders are affected, so all of the remaining data is fully defensible"
+      ],
+      "respuesta": 1,
+      "explicacion": "Correct Answer: B. Integrity compromised, custody broken - document and disclose\n\nThe boot and browsing modified the original media (system writes, access timestamps) outside any documented, authorized process - so the drive no longer hashes to its acquisition-time value, and the custody record now contains an unaccounted access. Intent is irrelevant to admissibility. The response is transparency: document the incident, disclose it to counsel, and rely on the verified forensic image made in Task 3, whose hash still proves the pre-incident state.\n\nIncorrect Answers:\nA, C. Good intentions and \"it still works\" have no bearing on evidentiary integrity - undocumented handling is the harm.\nD. OS writes at boot are not confined to browsed folders, and the custody break taints the handling of the item as a whole.\n\n💡 Security+ Exam Tip: Any undocumented access to original evidence = broken chain + integrity challenge, regardless of intent. The prior hashed image becomes the defensible artifact - which is why imaging always precedes analysis.\n\n(Course ref: Custody Breaks and Their Consequences | Exam objective 4.8)"
+    },
+    {
+      "pregunta": "[PBQ Set 18 - Forensic Evidence Handling | Task 5 of 5] Scenario The engagement concludes with a forensic report for legal proceedings. Beyond the findings themselves, what quality makes the examination defensible under courtroom scrutiny? Complete the requested task.",
+      "opciones": [
+        "The report is written persuasively to favor the company's legal position in the dispute",
+        "The examiner used proprietary analysis methods that cannot be explained or reviewed by others",
+        "The report deliberately omits the custody incident from Task 4 to avoid awkward questions",
+        "The examination followed documented, repeatable procedures with validated tools, so another qualified examiner could reproduce the results"
+      ],
+      "respuesta": 3,
+      "explicacion": "Correct Answer: D. The examination followed documented, repeatable procedures with verified tools, such that another qualified examiner could reproduce the results from the preserved evidence\n\nCourtroom defensibility rests on process: every step recorded, performed with validated tools on hash-verified images, following accepted procedures - so an independent examiner given the same preserved evidence would reach the same results. Reproducibility, alongside the intact custody and integrity records, is what survives cross-examination.\n\nIncorrect Answers:\nA. Forensic reporting is factual and neutral; advocacy is counsel's role, and a slanted report impeaches its author.\nC. Concealing the known custody incident converts a survivable disclosure into discovered dishonesty - fatal to the examiner's credibility and the evidence.\nB. Unexplainable methods cannot be validated, challenged, or reproduced - opposing counsel's easiest exclusion argument.\n\n💡 Security+ Exam Tip: Defensible forensics = documented + repeatable + reproducible + disclosed, with validated tools. Any option involving persuasion, omission, or black-box methods fails the courtroom test.\n\n(Course ref: Forensic Reporting and Defensibility | Exam objective 4.8)"
+    }
+  ]
+}

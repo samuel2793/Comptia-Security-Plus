@@ -1,0 +1,302 @@
+{
+  "titulo": "CompTIA Security+ Practice Test — 6 Days from Zero to Hero — Test 1",
+  "procedencia": "Udemy — CompTIA Security+ Practice Test: 6 Days from Zero to Hero",
+  "descripcion": "Batería de práctica 1 para la preparación del examen CompTIA Security+.",
+  "preguntas": [
+    {
+      "pregunta": "What is the PRIMARY purpose of \"supply chain risk management\" (SCRM) in a security program?",
+      "opciones": [
+        "To optimize the cost of procuring IT hardware and software from vendors",
+        "To identify, assess, and mitigate cybersecurity risks introduced through the organization's supply chain — including software components, hardware, cloud services, and third-party service providers — preventing supply chain compromise from becoming an organizational compromise",
+        "To manage the physical logistics of hardware delivery and installation",
+        "To ensure vendors deliver software updates on schedule"
+      ],
+      "respuesta": 1,
+      "explicacion": "SCRM controls (NIST SP 800-161r1 — C-SCRM): Software supply chain: SBOM requirement (Software Bill of Materials — know all components in software you procure), code signing verification (verify integrity of software updates), vendor software security assessment. Hardware supply chain: Trusted supplier programs, anti-counterfeit controls (especially for military/critical infrastructure — Cisco chips falsified in government systems), hardware integrity verification, supply chain diversity (avoid single-source dependencies for critical components). Third-party services: Vendor risk assessments, ongoing monitoring, contractual security requirements, SOC 2/ISO 27001 requirements. Regulatory: EO 14028 (improving the Nation's Cybersecurity) mandates SBOM for federal government software procurement."
+    },
+    {
+      "pregunta": "What is the PRIMARY function of a Web Application Firewall (WAF)?",
+      "opciones": [
+        "To block network-layer (Layer 3/4) DDoS attacks by rate-limiting IP traffic",
+        "To inspect HTTP/HTTPS traffic destined for web applications and block common application-layer attacks such as SQLi, XSS, CSRF, and OWASP Top 10 threats",
+        "To manage SSL/TLS certificates for all web services in the organization",
+        "To provide network access control based on user identity and group membership"
+      ],
+      "respuesta": 1,
+      "explicacion": "WAF (Web Application Firewall) operates at Layer 7 of the OSI model, inspecting HTTP/HTTPS request/response content. Protection mechanisms: Signature-based detection (OWASP Core Rule Set — CRS), Positive security model (whitelist of allowed requests — very low false positives), Rate limiting, Bot mitigation, Virtual patching (block exploitation of unpatched vulnerabilities). Deployment modes: Reverse proxy (most common), Transparent bridge, Network-based hardware appliance. Cloud WAFs: AWS WAF, Azure WAF (App Gateway), Cloudflare WAF, Imperva."
+    },
+    {
+      "pregunta": "A company deploys a new endpoint detection and response (EDR) tool. Within the first week, the SOC receives 10,000 alerts. After analysis, 9,800 are false positives (legitimate activity flagged as malicious). What is the MOST APPROPRIATE action to address this?",
+      "opciones": [
+        "Disable the EDR tool because it is generating too many false positives and causing alert fatigue",
+        "Tune the EDR detection rules and exclusions by analyzing the false positive patterns, creating approved application exclusions and whitelist rules, and establishing a baseline of normal activity for the environment",
+        "Immediately escalate all 10,000 alerts to the CISO as potential security incidents",
+        "Accept the 10,000 alerts per week as normal and assign more analysts to manually review each one"
+      ],
+      "respuesta": 1,
+      "explicacion": "EDR tuning process: Phase 1 — Collect and categorize: Group 9,800 false positives by rule/category (what triggered them?); Phase 2 — Identify safe exclusions: Known-good software (antivirus updates, backup agents, corporate tools) triggering alerts → add application exclusions with hash/path/publisher; Phase 3 — Tune detection thresholds: Adjust sensitivity for specific rules that generate noise without security value; Phase 4 — Measure improvement: Track false positive rate weekly — target < 5% FP rate. Key principle: never create blanket exclusions that could hide real threats. Document all exclusions with business justification and review quarterly."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a DMZ (Demilitarized Zone) in network architecture?",
+      "opciones": [
+        "To store the organization's most sensitive internal data in a highly protected segment",
+        "To host publicly accessible services (web servers, email servers, DNS) in a semi-trusted network segment between the internet and the internal trusted network",
+        "To provide a dedicated segment for all virtual machines in the data center",
+        "To serve as a backup network segment during primary network failures"
+      ],
+      "respuesta": 1,
+      "explicacion": "The DMZ network architecture places public-facing services (web servers, email relays, DNS, VPN concentrators, reverse proxies) in a perimeter segment protected on both sides — outer firewall from the internet, inner firewall from the internal network. Attack path: Internet → Outer Firewall → DMZ → Inner Firewall → Internal Network. If the web server in the DMZ is compromised, the inner firewall blocks pivot to internal systems. Modern cloud equivalent: separate VPC, AWS Security Groups with layered access, or Azure Application Gateway in a perimeter subnet."
+    },
+    {
+      "pregunta": "What is the PRIMARY security benefit of using a \"jump server\" (bastion host) for administrative access to production systems?",
+      "opciones": [
+        "A jump server eliminates the need for user authentication on target systems",
+        "A jump server provides a single, hardened, monitored entry point for administrative access to production systems, reducing the attack surface by limiting direct access paths to production",
+        "A jump server automatically patches all systems in the production environment",
+        "A jump server provides end-to-end encryption for all network traffic in the environment"
+      ],
+      "respuesta": 1,
+      "explicacion": "Jump server (bastion host) architecture: Public Internet → [Jump Server in DMZ or PAM solution] → [Production Systems on private network]. Production systems have no public-facing SSH (22) or RDP (3389) — accessible only from the jump server. Benefits: Centralized access control (force all admin access through one chokepoint), comprehensive session logging (every command recorded), enforced MFA before reaching production, anomaly detection (alert if jump server is accessed from unusual IP/time). Modern alternative: PAM solutions (CyberArk, BeyondTrust) with session recording replace or augment basic jump servers."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of \"patch management\" in security operations?",
+      "opciones": [
+        "To update software to add new features and functionality requested by users",
+        "To systematically apply software updates (security patches, bug fixes) to systems to eliminate known vulnerabilities and reduce the organization's attack surface",
+        "To manage software licensing compliance across the enterprise",
+        "To monitor system performance and identify resources that need hardware upgrades"
+      ],
+      "respuesta": 1,
+      "explicacion": "Patch management lifecycle: (1) Identification — subscribe to vendor advisories (Microsoft Patch Tuesday, CISA KEV), CVE/NVD alerts; (2) Assessment — CVSS scoring + environmental context (is this system internet-facing? is there known exploitation in the wild?); (3) Prioritization — Critical (CISA KEV, CVSS 9-10, internet-facing) → patch within 15 days; High (CVSS 7-8.9) → 30 days; Medium → 90 days; Low → 180 days; (4) Testing — test in non-production before production deployment (WSUS staging groups); (5) Deployment — phased rollout with rollback plan; (6) Verification — re-scan after patching to confirm."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a \"vendor security assessment\" in a third-party risk management program?",
+      "opciones": [
+        "To negotiate lower pricing for security tools and services from vendors",
+        "To evaluate whether a vendor's security controls are adequate to protect organizational data or maintain service availability — commensurate with the risk level of the vendor relationship",
+        "To assess the vendor's customer satisfaction scores and product roadmap",
+        "To certify that vendors have passed all applicable cybersecurity certifications"
+      ],
+      "respuesta": 1,
+      "explicacion": "Vendor security assessment methods (risk-tiered): Tier 1 (High risk — access to sensitive data, critical system integration): Security questionnaire (SIG, CAIQ), SOC 2 Type II report review, penetration test results review, on-site assessment, reference checks with similar customers. Tier 2 (Medium risk — limited data access, non-critical integration): Security questionnaire, SOC 2 Type II review, external attack surface scan (BitSight/SecurityScorecard rating). Tier 3 (Low risk — no data access, commoditized service): Brief questionnaire, public compliance certifications. Assessment content: Data protection controls, access management, incident response capability, business continuity, regulatory compliance (GDPR, PCI DSS if applicable), encryption practices, vulnerability management program."
+    },
+    {
+      "pregunta": "The Chief Risk Officer (CRO) is evaluating a new Data Loss Prevention (DLP) solution. Currently, the company experiences a major data breach on average once every 10 years, and each breach costs $5,000,000 in fines and lost revenue. The vendor proposes a DLP system that costs $150,000 per year to license and maintain. The vendor guarantees the system will reduce the frequency of breaches to once every 50 years. What is the Return on Security Investment (ROSI) for the first year, and based strictly on quantitative financial analysis, should the CRO approve the purchase?",
+      "opciones": [
+        "ROSI = $250,000. Yes, approve the purchase.",
+        "ROSI = -$50,000. No, reject the purchase.",
+        "ROSI = $350,000. Yes, approve the purchase.",
+        "ROSI = $4,850,000. Yes, approve the purchase.",
+        "ROSI = $100,000. Yes, approve the purchase."
+      ],
+      "respuesta": 0,
+      "explicacion": "This requires calculating Annualized Loss Expectancy (ALE) before and after the control. Current ALE: Single Loss Expectancy (SLE) is $5M. Annualized Rate of Occurrence (ARO) is 1/10 (0.1). ALE = SLE x ARO = $5,000,000 x 0.1 = $500,000. New ALE (with DLP): The SLE remains $5M, but the ARO drops to 1/50 (0.02). New ALE = $5,000,000 x 0.02 = $100,000. Risk Reduction: The DLP saves the company"
+    },
+    {
+      "pregunta": "A global energy conglomerate detects anomalous outbound network beacons originating from an engineering workstation. The local Antivirus reports no malicious files on disk. Upon reviewing Sysmon logs, the SOC analyst observes wmic.exe spawning an obfuscated powershell.exe process precisely every time the system boots, despite no malicious entries in the standard Windows Registry Run keys or Startup folders. To permanently eradicate this specific fileless persistence mechanism, which objects must the incident responder identify and delete?",
+      "opciones": [
+        "The scheduled task hidden within the C:\\Windows\\System32\\Tasks directory that triggers the PowerShell payload on boot.",
+        "The Master Boot Record (MBR) and the EFI System Partition (ESP), as the bootkit is manipulating the OS load sequence.",
+        "The specific __EventFilter, __EventConsumer, and __FilterToConsumerBinding classes within the WMI repository.",
+        "The malicious Volume Shadow Copy (VSS) snapshot that the adversary is using to mount and execute the payload dynamically.",
+        "The Alternate Data Stream (ADS) attached to wmic.exe that contains the hidden PowerShell payload."
+      ],
+      "respuesta": 2,
+      "explicacion": "Advanced Persistent Threats (APTs) often use Windows Management Instrumentation (WMI) for stealthy, fileless persistence. This technique works by creating an __EventFilter (the trigger, such as system boot), an __EventConsumer (the action, such as executing obfuscated PowerShell), and a __FilterToConsumerBinding (which links the trigger to the action). To eradicate this persistence, the responder must use tools like Autoruns or PowerShell (e.g., Get-WmiObject) to locate and delete these specific WMI classes; otherwise, the malware will simply respawn on the next boot."
+    },
+    {
+      "pregunta": "A high-security military research facility is redesigning its physical vehicle entrance. The objective is twofold: 1) Prevent an adversary from using a heavy vehicle to ram through the perimeter, and 2) Ensure that a hostile vehicle cannot closely follow an authorized employee's vehicle through an open gate (tailgating/piggybacking). The facility requires a physical architectural solution that enforces security for exactly one vehicle at a time. Which combination of physical security controls is the MOST effective to meet these specific requirements?",
+      "opciones": [
+        "Deploy a vehicle sally port configured with interlocking ballistic doors and automated, crash-rated hydraulic bollards.",
+        "Install K-rated anti-ram fencing alongside the perimeter and deploy high-definition CCTV cameras equipped with Automatic License Plate Recognition (ALPR).",
+        "Utilize an RFID-activated boom barrier gate augmented by a roving armed security patrol.",
+        "Implement a mantrap configured with dual-factor biometric scanners and dynamic weight sensors.",
+        "Construct a zigzag chicane driveway approach ending in a standard motorized sliding gate."
+      ],
+      "respuesta": 0,
+      "explicacion": "To stop a high-speed vehicle ramming attack, the facility must use heavy-duty, crash-rated barriers, such as hydraulic bollards (thick steel cylinders that rise from the ground). To solve the tailgating (piggybacking) problem for vehicles, the facility must implement a vehicle sally port (the vehicular equivalent of a pedestrian mantrap). A sally port consists of two sets of gates or bollards. The outer barrier opens to let the vehicle into a holding zone, then closes securely behind it. Only after the outer barrier is fully secured and the vehicle/driver is inspected will the inner barrier open, mathematically guaranteeing that only one vehicle passes at a time and completely neutralizing tailgating attempts."
+    },
+    {
+      "pregunta": "A developer implements a function that validates all input fields in a web form to reject special characters like <, >, ', and \". Which security technique is being applied?",
+      "opciones": [
+        "Output encoding",
+        "Input validation",
+        "Parameterized queries",
+        "Cross-site request forgery (CSRF) protection"
+      ],
+      "respuesta": 1,
+      "explicacion": "Input validation is the first line of defense against injection attacks. By rejecting or sanitizing malicious characters, the application prevents them from being interpreted as commands by backend systems. Best practice combines: (1) Input validation (whitelist acceptable input), (2) Output encoding (prevent browser from rendering injected scripts), (3) Parameterized queries (prevent SQL injection at the database layer). Defense in depth at the application layer is critical for OWASP Top 10 prevention."
+    },
+    {
+      "pregunta": "A global enterprise utilizes SAML 2.0 for Single Sign-On (SSO). The Identity Provider (IdP) is hosted in a data center in New York, and a critical Service Provider (SP) application is hosted in Tokyo. Users in Tokyo complain that their SAML logins fail randomly, often receiving generic \"Assertion Expired\" or \"NotBefore condition failed\" errors, despite entering correct credentials. Network latency is measured at a stable 150ms. What is the most likely root cause of this intermittent SAML failure, and what is the standard infrastructure mitigation?",
+      "opciones": [
+        "The SAML token size exceeds the maximum HTTP header size allowed by the Tokyo web server. Mitigate by increasing the LimitRequestFieldSize directive in Apache/Nginx.",
+        "Clock Drift (Time Synchronization Issue) between the New York IdP servers and the Tokyo SP servers. Mitigate by implementing the Network Time Protocol (NTP) universally.",
+        "The Tokyo SP does not trust the digital certificate used by the New York IdP to sign the assertion. Mitigate by importing the IdP's root CA into the SP's trust store.",
+        "The SAML replay cache on the Tokyo server is full, causing it to reject new, valid assertions. Mitigate by increasing the cache memory allocation.",
+        "The IdP's private signing key has expired. Mitigate by rotating the key pair and updating the SAML metadata XML on both servers."
+      ],
+      "respuesta": 1,
+      "explicacion": "SAML Assertions are heavily reliant on time. To prevent replay attacks (where an attacker captures a token and reuses it later), the IdP stamps the assertion with strict validity windows: NotBefore and NotOnOrAfter. If the hardware clock on the Service Provider (SP) in Tokyo is even slightly faster or slower than the clock on the IdP in New York (a phenomenon known as Clock Drift), the SP might receive the token and think, \"This token says it's valid starting at 10:05, but my clock says it's only 10:03. This is invalid (NotBefore failure).\" To fix this, all servers participating in federation must be aggressively synchronized to identical atomic clocks using the Network Time Protocol (NTP). Furthermore, developers usually configure a small \"clock skew\" tolerance (e.g., +/- 60 seconds) in the SAML library to absorb minor variations."
+    },
+    {
+      "pregunta": "A security analyst is reviewing a packet capture and notices that HTTP traffic between a client and web server contains Base64-encoded data in unusual HTTP headers and the POST body contains what appears to be commands. Which C2 communication technique does this MOST LIKELY represent?",
+      "opciones": [
+        "HTTPS traffic encryption",
+        "HTTP-based C2 using custom encoding to blend malicious traffic with legitimate web traffic",
+        "A legitimate software update mechanism",
+        "An SSL inspection bypass technique"
+      ],
+      "respuesta": 1,
+      "explicacion": "HTTP-based C2 communication techniques: (1) Encoded commands in HTTP headers (custom headers: X-Forwarded-For: [base64_command]); (2) Steganographic data in HTTP POST bodies (commands embedded in image uploads, form data); (3) Cookie-based C2 (encoded instructions in HTTP cookies); (4) Domain fronting (using CDN domains as C2 — traffic appears to go to legitimate CDN). Detection: Behavioral analysis of HTTP traffic (unusual headers, high-frequency polling to same domain, non-browser User-Agent strings, high base64 ratio in POST bodies), JA3/JA3S TLS fingerprinting (even over HTTPS, TLS handshake characteristics identify C2 frameworks)."
+    },
+    {
+      "pregunta": "An organization relies on AES-256-GCM for all bulk data encryption. A junior cryptographer questions why the organization doesn't use AES-256-CBC, arguing that Cipher Block Chaining (CBC) is a proven standard. The senior cryptographer explains that GCM (Galois/Counter Mode) is vastly superior because it provides Authenticated Encryption with Associated Data (AEAD). If an attacker intercepts a ciphertext encrypted with AES-256-GCM and flips a single bit, what is the exact cryptographic outcome during the decryption process, and why?",
+      "opciones": [
+        "The decryption process completes successfully, but exactly one block (16 bytes) of the resulting plaintext will be completely corrupted (the avalanche effect).",
+        "The decryption process completes successfully, but the entire remaining plaintext stream from the point of the flipped bit onward is permanently corrupted.",
+        "The decryption process fails entirely and throws a cryptographic error, refusing to output any plaintext, because the mathematical validation of the appended Authentication Tag (MAC) failed.",
+        "The decryption process halts, but the system automatically engages an Error Correcting Code (ECC) algorithm to repair the flipped bit and seamlessly restore the original plaintext.",
+        "The decryption process completes, but the system generates an alert because the decrypted plaintext no longer matches the digital signature provided by the sender's private RSA key."
+      ],
+      "respuesta": 2,
+      "explicacion": "AES-GCM (Galois/Counter Mode) is an AEAD cipher, meaning it provides both Confidentiality (encryption) and Integrity (authentication) simultaneously. When GCM encrypts data, it also mathematically calculates an Authentication Tag (a Message Authentication Code, or MAC) based on the ciphertext and attaches it to the message. During decryption, the receiver's algorithm recalculates this tag. If an attacker modifies even a single bit of the ciphertext in transit, the tags will no longer match. Because GCM guarantees integrity, the decryption algorithm will instantly recognize the tampering, throw a fatal error, and refuse to release any plaintext. In older modes like CBC, the system would unknowingly decrypt the tampered data, potentially leading to devastating vulnerabilities like Padding Oracle attacks."
+    },
+    {
+      "pregunta": "What is the PRIMARY advantage of \"transport layer encryption\" (TLS) combined with \"mutual authentication\" (mTLS) over standard one-way TLS in a microservices environment? (continued)",
+      "opciones": [
+        "mTLS provides faster connection speeds than standard TLS",
+        "mTLS ensures that BOTH the client (calling microservice) and the server (called microservice) authenticate each other with certificates, preventing unauthorized services from communicating even within the internal network",
+        "mTLS eliminates the need for application-level authorization checks",
+        "mTLS is only applicable to internet-facing APIs and cannot be used for internal service mesh communications"
+      ],
+      "respuesta": 1,
+      "explicacion": "mTLS in microservices: Standard TLS (one-way): Client verifies server cert → server identity confirmed, but server doesn't know who the client is → any process on the network can call the API. mTLS (mutual): Both client and server present certificates → server validates client cert → only authenticated microservices (with valid certs issued by the internal CA) can communicate. Service mesh implementation: Istio/Linkerd automatically manages mTLS cert issuance, rotation, and validation for all service-to-service communication via Envoy sidecar proxies — developers don't need to implement mTLS manually. This is a Zero Trust architecture control for internal network communications."
+    },
+    {
+      "pregunta": "What is the MAIN security purpose of \"log rotation\" and \"log retention\" policies in security operations?",
+      "opciones": [
+        "To automatically delete all logs after 24 hours to prevent unauthorized access to sensitive log data",
+        "To ensure logs are archived and retained for a sufficient period to support incident investigation, compliance requirements, and forensic analysis, while managing storage capacity through rotation",
+        "To improve system performance by compressing active log files",
+        "To prevent employees from viewing their own audit trails"
+      ],
+      "respuesta": 1,
+      "explicacion": "Log retention requirements by regulation: PCI DSS — 1 year minimum (3 months immediately available, 12 months online/accessible); HIPAA — 6 years; SOX — 7 years; NIST SP 800-92 — recommends 13 months for network-level logs. Security best practice: Centralize logs in a SIEM with immutable storage (logs must be tamper-evident — WORM storage or cloud logging with object locking); Protect log integrity (attackers routinely clear logs to erase evidence — Event 1102 in Windows = logs cleared); Alert on log clearing events. The longer the retention, the further back an investigation can trace attacker activity."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of \"log centralization\" in a security operations context?",
+      "opciones": [
+        "To reduce network bandwidth by compressing logs before transmission to storage",
+        "To aggregate logs from all systems into a single, protected repository (SIEM) enabling cross-source correlation, comprehensive forensic investigation, and tamper-resistant audit trails",
+        "To automatically archive and delete logs after 30 days to manage storage costs",
+        "To allow all employees to search and review organizational security logs"
+      ],
+      "respuesta": 1,
+      "explicacion": "Log centralization security benefits: Attack detection benefit: An attacker who deletes Event Logs on a compromised Windows endpoint (Event 1102 — Security Log Cleared) cannot delete the already-forwarded copies in the central SIEM — creating an indelible record. Correlation benefit: Failed SSH login (Linux server) + successful login 5 minutes later from same IP (firewall allow) + PowerShell execution (Windows endpoint) = correlated attack chain only visible with centralized logs. Forensic benefit: Single search interface across all log sources dramatically accelerates investigation speed (vs. SSH-ing to 200 servers to manually search logs). Compliance benefit: PCI DSS, HIPAA, SOX — all require centralized, protected audit logs."
+    },
+    {
+      "pregunta": "An enterprise Security Operations Center (SOC) detects a phishing email containing a malicious Word document. The Endpoint Detection and Response (EDR) system successfully blocked the document's macro from spawning powershell.exe. However, 48 hours later, the firewall detects persistent, encrypted beaconing traffic to a known Command and Control (C2) IP address originating from that exact workstation. Forensic analysis of the workstation shows no malicious startup folder items, no rogue Registry Run keys, and no unauthorized scheduled tasks. Which advanced \"living off the land\" persistence mechanism did the attacker most likely employ that evaded the EDR's initial macro block?",
+      "opciones": [
+        "DLL Search Order Hijacking, placing a malicious payload in the System32 directory.",
+        "Modifying the Master Boot Record (MBR) to install a bootkit.",
+        "Abusing the Windows Background Intelligent Transfer Service (BITS) to create a malicious transfer job.",
+        "Injecting malicious JavaScript into the user's Chrome browser extensions.",
+        "Altering the hosts file to redirect legitimate Windows update traffic to the C2 server."
+      ],
+      "respuesta": 2,
+      "explicacion": "Background Intelligent Transfer Service (BITS) is a legitimate Windows component used by the OS (and applications) to download updates in the background. Advanced attackers abuse BITS (via bitsadmin.exe or PowerShell) to create persistent transfer jobs. An attacker can configure a BITS job to download a payload from a C2 server or execute a malicious command, and crucially, they can configure it to retry automatically if it fails or if the system reboots. Because BITS runs as a trusted svchost.exe process under the NT AUTHORITY\\SYSTEM context, the network traffic looks like legitimate Windows background activity, often completely bypassing EDR behavioral rules and traditional persistence hunts."
+    },
+    {
+      "pregunta": "A security team deploys deception technology including fake databases labeled \"Customer PII - CONFIDENTIAL,\" fake admin credentials stored in a password manager, and fake network shares. Any access to these resources triggers immediate alerts. This COMPREHENSIVE deception strategy is BEST described as:",
+      "opciones": [
+        "A honeypot deployment",
+        "A honeynet",
+        "A full deception grid / deception fabric combining honeyfiles, honeytokens, honeycredentials, and honeypots",
+        "An intrusion prevention system with custom threat intel rules"
+      ],
+      "respuesta": 2,
+      "explicacion": "Modern deception technology goes far beyond single honeypots: Honeyfiles — fake documents (e.g., \"Passwords.xlsx\") that alert when opened; Honeytokens — fake credentials, API keys, or database records that trigger alerts when used; Honeycredentials — fake Active Directory accounts with attractive names (e.g., \"svc_backup_admin\"); Honeypots/Honeynets — decoy systems/networks. Any interaction with deceptive assets indicates an attacker is actively inside the environment, providing near-zero false positive, very high-confidence alerts. Vendors: Attivo Networks (now SentinelOne Ranger), Illusive Networks, Acalvio."
+    },
+    {
+      "pregunta": "A red team conducts a simulated attack exercise and successfully exfiltrates 50GB of customer data by hiding it within HTTPS traffic to a legitimate cloud storage provider (OneDrive). The blue team's network monitoring did not detect the exfiltration. Which control would MOST EFFECTIVELY have detected or prevented this exfiltration?",
+      "opciones": [
+        "Deploying a perimeter firewall blocking all outbound traffic",
+        "Implementing a Data Loss Prevention (DLP) solution integrated with SSL/TLS inspection capability",
+        "Enabling network IPS signatures for known malware C2 domains",
+        "Requiring multi-factor authentication for all user accounts"
+      ],
+      "respuesta": 1,
+      "explicacion": "Exfiltration via cloud storage services (OneDrive, Google Drive, Dropbox) is an increasingly common technique (MITRE ATT&CK T1567 — Exfiltration Over Web Service) precisely because these services are trusted and allowed by firewalls, and traffic is encrypted. Detection/prevention requires: (1) SSL/TLS inspection (decrypt HTTPS to inspect content); (2) DLP rules (detect sensitive data patterns — SSN, PAN, proprietary data in uploads); (3) CASB (Cloud Access Security Broker — control which cloud services are allowed and what data can be uploaded); (4) UEBA (detect anomalous large upload behavior)."
+    },
+    {
+      "pregunta": "Your managed security service provider (MSSP) acts as a Data Processor under the EU General Data Protection Regulation (GDPR). You provide log aggregation services for a large European retail client (the Data Controller). During a routine audit, your team discovers that a misconfigured AWS S3 bucket in your environment accidentally exposed the retail client's customer PII to the public internet for three weeks. Under the strict requirements of GDPR Article 33, what is your exact, immediate legal obligation regarding incident notification?",
+      "opciones": [
+        "You must notify the relevant EU Data Protection Authority (DPA) within 72 hours of becoming aware of the breach, and subsequently notify the retail client.",
+        "You must notify the retail client (the Data Controller) without undue delay after becoming aware of the personal data breach.",
+        "You must immediately execute a public relations response and individually email all affected European citizens within 72 hours.",
+        "You are exempt from notification requirements because your company is based in the United States and only acts as a service provider, not the data owner.",
+        "You must wait to complete a full forensic investigation and calculate the exact number of compromised records before notifying any party to avoid false alarms."
+      ],
+      "respuesta": 1,
+      "explicacion": "Understanding the legal distinction between a Data Controller (the entity that dictates why and how data is processed) and a Data Processor (the entity acting on behalf of the Controller) is critical. In this scenario, the retail client is the Controller; the MSSP is the Processor. Under GDPR Article 33(2), if a Data Processor discovers a breach, their sole and immediate legal obligation is to notify the Data Controller \"without undue delay.\" It is then the Data Controller's legal responsibility to evaluate the risk and notify the supervisory authority (DPA) within 72 hours and, if necessary, the affected data subjects."
+    },
+    {
+      "pregunta": "You are securing an Internet of Things (IoT) deployment consisting of headless smart factory sensors. These sensors lack screens, keyboards, or any user interface, yet they must securely request an OAuth 2.0 access token to publish telemetry data to a corporate API gateway on behalf of a specific factory technician's account. Which OAuth 2.0 flow is explicitly designed to handle this hardware constraint, and how does it securely bridge the authentication gap?",
+      "opciones": [
+        "Implicit Grant; The device requests a token directly in the URL fragment without needing a client secret.",
+        "Client Credentials Grant; The device uses a hardcoded client ID and secret to authenticate machine-to-machine.",
+        "Authorization Code Flow with PKCE; The device generates a cryptographic challenge to prove it initiated the request.",
+        "Resource Owner Password Credentials (ROPC); The device prompts the user for their username and password and sends them directly to the API.",
+        "Device Authorization Grant; The device displays a short user code and URL, prompting the technician to use their smartphone to authorize the sensor."
+      ],
+      "respuesta": 4,
+      "explicacion": "The Device Authorization Grant (RFC 8628) is specifically engineered for input-constrained, browserless devices (like IoT sensors, smart TVs, or CLI tools). Because the device cannot show a login screen, it contacts the authorization server and receives a \"device code,\" a short \"user code,\" and a verification URL. The device displays the user code (e.g., on a small LCD or via a printout). The technician opens the URL on a separate, secure device (like their smartphone), authenticates to the Identity Provider, and enters the user code. The IoT device continuously polls the authorization server in the background and receives the access token only after the technician completes the out-of-band smartphone authorization."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of the \"identification\" phase in the NIST SP 800-61 Incident Response lifecycle?",
+      "opciones": [
+        "To fully eradicate malware from all infected systems across the enterprise",
+        "To determine whether a security event constitutes an actual incident, establish its scope, gather initial evidence, and activate the incident response team",
+        "To restore systems to normal operations following successful containment and eradication",
+        "To conduct a post-incident review to identify lessons learned and improve future response"
+      ],
+      "respuesta": 1,
+      "explicacion": "NIST SP 800-61 Incident Response Lifecycle: (1) Preparation — build IR capability before incidents (policies, tools, team, playbooks); (2) Detection & Analysis — confirm incident, assess scope, classify severity, gather evidence; (3) Containment — stop the bleeding (isolate, block); (4) Eradication — remove root cause (malware removal, patch vulnerability); (5) Recovery — restore and verify normal operations; (6) Post-Incident Activity — lessons learned, update playbooks, report to stakeholders. The Detection & Analysis phase is the gateway — misclassifying events (false positives) wastes resources; missing incidents (false negatives) allows attacker dwell time to increase."
+    },
+    {
+      "pregunta": "What does \"data residency\" mean, and why is it important in cloud architecture?",
+      "opciones": [
+        "The physical server rack where data is stored in a data center",
+        "The legal and regulatory requirement that specifies the geographic location where data must be stored and processed, which may be mandated by country-specific laws or organizational policy",
+        "The amount of disk storage allocated to a database application",
+        "The encryption algorithm used to protect data stored in a cloud database"
+      ],
+      "respuesta": 1,
+      "explicacion": "Data residency is critical for multi-national cloud architecture: GDPR (EU) — personal data of EU residents must be stored in EU or adequacy-approved countries (SCCs/BCRs for cross-border transfer); China Data Security Law / PIPL — Chinese citizen data requires localization; Russian Federal Law No. 242-FZ — Russian personal data must be stored in Russia. Cloud implementation: Use region-specific cloud deployments (AWS eu-west-1 for EU, cn-north-1 for China), implement data residency controls in cloud governance (AWS Config, Azure Policy to deny cross-region replication)."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of \"segregation of duties\" (SoD) as a governance control?",
+      "opciones": [
+        "To ensure that no single individual can complete a high-risk task without the involvement of at least one other person — preventing fraud, errors, and abuse of privilege through mandatory dual authorization",
+        "To ensure employees have diverse job responsibilities to prevent boredom and improve engagement",
+        "To ensure all employees have access to all systems necessary for any potential job function",
+        "To distribute security tool management across multiple departments"
+      ],
+      "respuesta": 0,
+      "explicacion": "SoD examples: Financial: Same person cannot initiate AND approve a wire transfer (one initiates, different person approves); IT change management: Developer writes code → different person reviews and approves → separate person deploys to production (no developer self-deploys to production); Access management: Access requestor ≠ access approver ≠ access provisioner (three separate roles); System administration: Same admin cannot create an account AND assign administrator privileges without a second approval. SoD controls in cloud: AWS requires MFA delete for S3 bucket deletion (second factor = second authorization). IAM roles enforcing separation (developers cannot access production IAM with same credentials). SoD violations create: Fraud risk, error risk, and regulatory compliance findings (SOX specifically requires SoD controls for financial systems)."
+    },
+    {
+      "pregunta": "Your incident response team suspects a sophisticated kernel-level rootkit has compromised a critical Linux database server hosted in AWS. The rootkit is actively hiding its processes, network connections, and files from standard user-space tools like ps, netstat, and ls. To definitively analyze the malware's capabilities, you must acquire a forensically sound image of the system's volatile memory (RAM) while the system is still running. Which methodology provides the most reliable memory acquisition in a modern, hardened Linux environment?",
+      "opciones": [
+        "Execute dd if=/dev/mem of=/mnt/usb/memory_dump.bin using a statically compiled binary from a trusted forensic toolkit.",
+        "Trigger a non-maskable interrupt (NMI) from the AWS hypervisor to force a kernel panic and generate a crash dump.",
+        "Compile and load a loadable kernel module (LKM), such as LiME (Linux Memory Extractor), to safely dump the volatile memory space over the network or to attached storage.",
+        "Take an immediate AWS Elastic Block Store (EBS) snapshot of the root volume and mount it to an isolated analysis workstation.",
+        "Execute standard anti-rootkit scripts like chkrootkit and rkhunter to automatically dump the hidden process memory spaces."
+      ],
+      "respuesta": 2,
+      "explicacion": "Acquiring RAM from modern Linux systems is highly restricted. Historically, investigators could simply copy the /dev/mem or /dev/kmem pseudo-files. However, to prevent attackers from reading sensitive kernel memory, modern Linux distributions enforce CONFIG_STRICT_DEVMEM, which physically blocks access to these interfaces even for the root user. To bypass this restriction for legitimate forensics without crashing the system, responders must use a trusted Loadable Kernel Module (LKM). Tools like LiME (Linux Memory Extractor) load directly into the kernel ring, granting them the necessary privileges to read the entire physical memory space and stream it securely to an external forensic workstation."
+    }
+  ]
+}

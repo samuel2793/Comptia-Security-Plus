@@ -1,0 +1,997 @@
+{
+  "titulo": "Anthropic Claude API Developer Practice Exams 2026 Edition — Test 1",
+  "procedencia": "Udemy — Anthropic Claude API Developer Practice Exams 2026 Edition",
+  "descripcion": "Batería de práctica 1 para la preparación de Anthropic Claude API Developer.",
+  "preguntas": [
+    {
+      "pregunta": "Developers notice prompt caching is not triggering despite sending identical large text blocks. What could be the cause?",
+      "opciones": [
+        "The text is too short.",
+        "The model version is old.",
+        "The cache breakpoint is missing.",
+        "The API key is invalid."
+      ],
+      "respuesta": 2,
+      "explicacion": "A cache_control breakpoint must be explicitly set for caching to activate."
+    },
+    {
+      "pregunta": "Max tokens limit is reached before Claude finishes a complex text generation task. How do you detect this?",
+      "opciones": [
+        "Check stop_reason value.",
+        "Check HTTP status code.",
+        "Check response length.",
+        "Check request headers."
+      ],
+      "respuesta": 0,
+      "explicacion": "The stop_reason field indicates max_tokens when the limit is hit."
+    },
+    {
+      "pregunta": "When building a multi-turn conversation tracker, how should older messages be formatted for the API?",
+      "opciones": [
+        "Random role assignment.",
+        "All messages as assistant role.",
+        "All messages as user role.",
+        "Alternating user and assistant roles."
+      ],
+      "respuesta": 3,
+      "explicacion": "The Messages API requires alternating user and assistant roles for valid multi-turn history."
+    },
+    {
+      "pregunta": "For direct interface manipulation, which advanced API framework handles desktop actions?",
+      "opciones": [
+        "Computer use capability.",
+        "Interface control module.",
+        "Direct manipulation API.",
+        "Desktop automation toolkit."
+      ],
+      "respuesta": 0,
+      "explicacion": "The computer use capability is the correct answer because it allows Claude to interact with virtual displays by viewing screenshots and issuing cursor movements."
+    },
+    {
+      "pregunta": "How does the API charge for prompt caching hits?",
+      "opciones": [
+        "At the standard input rate",
+        "At a reduced per-token rate",
+        "Free of charge",
+        "At the output rate"
+      ],
+      "respuesta": 1,
+      "explicacion": "Cached tokens cost significantly less than standard input tokens, dramatically lowering expenses for large static payloads."
+    },
+    {
+      "pregunta": "Where should image data be placed within the standard API payload?",
+      "opciones": [
+        "Inside the content array.",
+        "As a separate header.",
+        "In the system prompt.",
+        "In the metadata field."
+      ],
+      "respuesta": 0,
+      "explicacion": "Images must be placed inside the content array of a message object, formatted as base64 encoded data with media type details."
+    },
+    {
+      "pregunta": "Choose the library parameter used to inject custom metadata for billing tracking.",
+      "opciones": [
+        "The user_id parameter.",
+        "The headers parameter.",
+        "The system parameter.",
+        "The metadata dictionary option."
+      ],
+      "respuesta": 3,
+      "explicacion": "The metadata dictionary parameter holds arbitrary key-value pairs like customer identifiers for internal bookkeeping and usage audits."
+    },
+    {
+      "pregunta": "Which HTTP status code indicates server overload in an API request?",
+      "opciones": [
+        "HTTP 529 error code.",
+        "HTTP 429 error code.",
+        "HTTP 503 error code.",
+        "HTTP 500 error code."
+      ],
+      "respuesta": 0,
+      "explicacion": "HTTP 529 indicates temporary service strain, requiring retry mechanisms with backoff logic for recovery."
+    },
+    {
+      "pregunta": "Identify the top-level parameter used to define Claude's persona.",
+      "opciones": [
+        "The max_tokens parameter",
+        "The temperature parameter",
+        "The messages parameter",
+        "The system parameter"
+      ],
+      "respuesta": 3,
+      "explicacion": "Passing systemic rules inside the system parameter keeps behavioral definitions separated from the main conversational user text history."
+    },
+    {
+      "pregunta": "Large context documents cause prompt cache misses when slight variations occur at the very beginning. How do you fix this?",
+      "opciones": [
+        "Place static content first.",
+        "Place dynamic content first.",
+        "Disable prompt caching.",
+        "Increase the cache size."
+      ],
+      "respuesta": 0,
+      "explicacion": "Placing static content first ensures consistent prefix matching for caching to work effectively."
+    },
+    {
+      "pregunta": "Claude fails to select the correct tool despite proper setup configuration. How can you improve selection accuracy?",
+      "opciones": [
+        "Use a larger model variant",
+        "Provide tool usage examples",
+        "Increase the temperature setting",
+        "Disable unused tools"
+      ],
+      "respuesta": 1,
+      "explicacion": "Adding few-shot examples in your prompt guides the model to clarify exactly when to activate specific tools."
+    },
+    {
+      "pregunta": "When dealing with heavy client-side traffic, why is exponential backoff recommended?",
+      "opciones": [
+        "Increases retry speed.",
+        "Eliminates all errors.",
+        "Staggers retries to prevent overloading.",
+        "Guarantees immediate success."
+      ],
+      "respuesta": 2,
+      "explicacion": "Staggers retries to prevent overloading is correct because spacing out subsequent connection attempts allows API rate limits to reset without creating dense systemic logjams."
+    },
+    {
+      "pregunta": "Name the specific JSON schema format required for tool definitions.",
+      "opciones": [
+        "RAML specification.",
+        "GraphQL schema.",
+        "OpenAPI tool definitions structure.",
+        "JSON Schema Draft 4."
+      ],
+      "respuesta": 2,
+      "explicacion": "The OpenAPI tool definitions structure is correct because it provides a standard schema layout for Claude to interpret input variables correctly."
+    },
+    {
+      "pregunta": "When sending an image to Claude, what is the maximum file size supported by the API?",
+      "opciones": [
+        "One megabyte.",
+        "Five megabytes.",
+        "Ten megabytes.",
+        "Fifty megabytes."
+      ],
+      "respuesta": 1,
+      "explicacion": "Individual image payloads must not exceed five megabytes in size to avoid errors."
+    },
+    {
+      "pregunta": "Your API request fails because the system prompt block was placed inside the messages array. How do you fix it?",
+      "opciones": [
+        "Remove the system prompt entirely.",
+        "Add it as a user message.",
+        "Move it to top-level parameter.",
+        "Keep it inside the messages array."
+      ],
+      "respuesta": 2,
+      "explicacion": "System instructions must be placed in their own dedicated top-level parameter, not inside the messages array."
+    },
+    {
+      "pregunta": "Your system needs to extract data from an invoice image using Claude 3.5 Sonnet. How do you send it?",
+      "opciones": [
+        "Send as a file path.",
+        "Send as plain text.",
+        "Base64 encode the image.",
+        "Send as a URL."
+      ],
+      "respuesta": 2,
+      "explicacion": "Images must be base64 encoded and included in the content array with media type."
+    },
+    {
+      "pregunta": "Identify the default reason code when Claude finishes a complete thought.",
+      "opciones": [
+        "The end_turn string value.",
+        "The tool_use value.",
+        "The max_tokens value.",
+        "The stop_sequence value."
+      ],
+      "respuesta": 0,
+      "explicacion": "The end_turn reason code indicates the model naturally concluded its answer without interruption."
+    },
+    {
+      "pregunta": "Which SDK function initializes the Anthropic client wrapper in Python?",
+      "opciones": [
+        "initialize_anthropic() call",
+        "Client() function",
+        "AnthropicClient() method",
+        "Anthropic() class constructor"
+      ],
+      "respuesta": 3,
+      "explicacion": "The Anthropic() class constructor sets up connection management and reads the API key from local environment variables."
+    },
+    {
+      "pregunta": "An AI agent needs to interact with an operating system desktop directly using Claude. What capability allows this?",
+      "opciones": [
+        "File upload API.",
+        "Image analysis API.",
+        "Computer use API.",
+        "Text generation API."
+      ],
+      "respuesta": 2,
+      "explicacion": "The Computer use API enables Claude to take actions on virtual screens via specialized tool calls for mouse and keyboard emulation."
+    },
+    {
+      "pregunta": "When a tool is executed, how does your app return the output?",
+      "opciones": [
+        "As a tool_result message block.",
+        "As a text response.",
+        "As an error code.",
+        "As a system message."
+      ],
+      "respuesta": 0,
+      "explicacion": "The application sends a new message containing the specific tool execution output back to continue the loop."
+    },
+    {
+      "pregunta": "If a request times out repeatedly on large documents, what client-side adjustment should be checked?",
+      "opciones": [
+        "Reduce the document size",
+        "Switch to a faster model",
+        "Increase client timeout settings",
+        "Disable streaming"
+      ],
+      "respuesta": 2,
+      "explicacion": "Processing large context blocks takes time, so ensuring your HTTP client timeout accommodates longer generation cycles safely."
+    },
+    {
+      "pregunta": "What happens to data in a message batch if the system crashes midway?",
+      "opciones": [
+        "The batch restarts automatically",
+        "All data is lost",
+        "Only partial data is saved",
+        "The batch preserves results"
+      ],
+      "respuesta": 3,
+      "explicacion": "Batch architectures process queries independently, so successful items can be retrieved even if partial failures occur."
+    },
+    {
+      "pregunta": "Building a legal document reviewer requires Claude to analyze multiple images simultaneously. How are they structured in JSON?",
+      "opciones": [
+        "Separate API calls.",
+        "Single image in system prompt.",
+        "Multiple blocks in content array.",
+        "Base64 string in user field."
+      ],
+      "respuesta": 2,
+      "explicacion": "The content array accepts multiple image objects sequentially, enabling multimodal processing within a single prompt request."
+    },
+    {
+      "pregunta": "A lightweight chat assistant requires fast, low-cost responses for basic text translation. Which model fits best?",
+      "opciones": [
+        "Claude 3 Opus.",
+        "Claude 3 Sonnet.",
+        "Claude 2.1.",
+        "Claude 3.5 Haiku."
+      ],
+      "respuesta": 3,
+      "explicacion": "Claude 3.5 Haiku is designed for speed and low cost, making it ideal for straightforward tasks like basic translation."
+    },
+    {
+      "pregunta": "Where are token usage metrics found inside the API response JSON?",
+      "opciones": [
+        "In the content array.",
+        "In the model field.",
+        "In the usage object.",
+        "In the id field."
+      ],
+      "respuesta": 2,
+      "explicacion": "The usage object contains integer fields tracking exact numbers for input tokens, output tokens, and cached token metrics."
+    },
+    {
+      "pregunta": "To ensure an application can automatically handle model deprecations, how should the model parameter be specified?",
+      "opciones": [
+        "Use the latest model alias.",
+        "Use a custom model name.",
+        "Use a specific version number.",
+        "Omit the model parameter."
+      ],
+      "respuesta": 0,
+      "explicacion": "Using the latest model alias ensures automatic updates to active models when old versions are deprecated."
+    },
+    {
+      "pregunta": "High latency affects your interactive chat UI during long responses. How can you improve perceived speed?",
+      "opciones": [
+        "Send requests in parallel.",
+        "Increase max tokens.",
+        "Enable message streaming.",
+        "Use a smaller model."
+      ],
+      "respuesta": 2,
+      "explicacion": "Message streaming returns tokens incrementally, reducing perceived wait time."
+    },
+    {
+      "pregunta": "Your pipeline needs to process massive books. What is the maximum context length for Claude 3.5 Sonnet?",
+      "opciones": [
+        "Two hundred thousand tokens.",
+        "One hundred thousand tokens.",
+        "Fifty thousand tokens.",
+        "Five hundred thousand tokens."
+      ],
+      "respuesta": 0,
+      "explicacion": "Claude 3.5 Sonnet supports up to two hundred thousand tokens per request."
+    },
+    {
+      "pregunta": "Claude repeatedly hallucinates data format errors when generating large python codebases. Which parameter adjustments help?",
+      "opciones": [
+        "Raise the max tokens.",
+        "Increase the temperature value.",
+        "Disable tool use.",
+        "Lower the temperature value."
+      ],
+      "respuesta": 3,
+      "explicacion": "Lowering temperature reduces creativity, forcing stricter adherence to syntax and logic."
+    },
+    {
+      "pregunta": "Which HTTP status code indicates your application hit a rate limit?",
+      "opciones": [
+        "HTTP 400 Bad Request",
+        "HTTP 500 Internal Server Error",
+        "HTTP 429 Too Many Requests",
+        "HTTP 401 Unauthorized"
+      ],
+      "respuesta": 2,
+      "explicacion": "HTTP 429 triggers when a client exceeds requests per minute or tokens per minute limits defined by their tier."
+    },
+    {
+      "pregunta": "Text summaries generated by Claude are cut off midway without explanation. Which API parameter likely requires an increase?",
+      "opciones": [
+        "Temperature setting.",
+        "System instructions.",
+        "Stop sequences array.",
+        "The max_tokens parameter."
+      ],
+      "respuesta": 3,
+      "explicacion": "The max_tokens parameter caps response length, and increasing it gives the model room to finish the text."
+    },
+    {
+      "pregunta": "Your system prompt contains highly sensitive proprietary business logic. How can you protect it from user leak attempts?",
+      "opciones": [
+        "Increase max_tokens.",
+        "Add defensive prompt instructions.",
+        "Use a shorter prompt.",
+        "Disable stop sequences."
+      ],
+      "respuesta": 1,
+      "explicacion": "Adding defensive prompt instructions that tell the model never to reveal its inner setup rules prevents prompt injection exploits."
+    },
+    {
+      "pregunta": "What is the role of the system message parameter during tool use?",
+      "opciones": [
+        "Defines output format",
+        "Sets model temperature",
+        "Provides guidance on tools",
+        "Stores user credentials"
+      ],
+      "respuesta": 2,
+      "explicacion": "The system message provides operational constraints that prevent the model from attempting invalid or hallucinated tool actions."
+    },
+    {
+      "pregunta": "How does prompt caching handle a minor change made at the text start?",
+      "opciones": [
+        "It ignores the change.",
+        "It caches both versions.",
+        "It updates only the changed portion.",
+        "It invalidates the whole cache."
+      ],
+      "respuesta": 3,
+      "explicacion": "It invalidates the whole cache because cache validation relies on a direct front-to-back sequence match, so modifying early characters causes complete cache misses."
+    },
+    {
+      "pregunta": "Batch API processing completes earlier than expected. How do you retrieve the results programmatically?",
+      "opciones": [
+        "Poll the original request URL",
+        "Check the API logs",
+        "Re-send the batch request",
+        "Call batch retrieval endpoint"
+      ],
+      "respuesta": 3,
+      "explicacion": "You query the batch status endpoint using the batch ID, then download the output files once complete."
+    },
+    {
+      "pregunta": "Under Anthropic data privacy policies, how is API customer data used?",
+      "opciones": [
+        "Used to improve model performance.",
+        "Never utilized for model training.",
+        "Shared with third-party partners.",
+        "Stored indefinitely for analysis."
+      ],
+      "respuesta": 1,
+      "explicacion": "Anthropic guarantees that inputs and outputs through commercial API channels are never used for model training."
+    },
+    {
+      "pregunta": "State the media types supported for image processing via API.",
+      "opciones": [
+        "JPEG, PNG, WebP, GIF.",
+        "JPEG, PNG, BMP, TIFF.",
+        "PNG, GIF, SVG, WebP.",
+        "JPEG, GIF, BMP, PNG."
+      ],
+      "respuesta": 0,
+      "explicacion": "JPEG, PNG, WebP, GIF is correct because the multimodal capabilities process these four distinct image formats, which must match the specified media type parameter."
+    },
+    {
+      "pregunta": "Identify the Claude model offering the highest processing speeds for basic automation?",
+      "opciones": [
+        "Claude 3.5 Haiku.",
+        "Claude 3 Opus.",
+        "Claude 3 Sonnet.",
+        "Claude 2.1."
+      ],
+      "respuesta": 0,
+      "explicacion": "Claude 3.5 Haiku prioritizes low latency and cost optimization, making it ideal for quick automation tasks."
+    },
+    {
+      "pregunta": "A regulatory client demands that data sent to the API must not be used for model training. What is Anthropic's default policy?",
+      "opciones": [
+        "Data is stored for 30 days.",
+        "Data is anonymized and used.",
+        "Data may be used with consent.",
+        "Customer data is never trained."
+      ],
+      "respuesta": 3,
+      "explicacion": "Anthropic's default policy ensures customer API data is never used for training."
+    },
+    {
+      "pregunta": "Implementing automated content filtering requires catching harmful queries before processing. What parameter supports safety guardrails?",
+      "opciones": [
+        "Stop sequences array.",
+        "Temperature setting.",
+        "Custom system instructions.",
+        "Max tokens parameter."
+      ],
+      "respuesta": 2,
+      "explicacion": "Custom system instructions define clear rules that instruct the model to reject toxic content, acting as a safety guardrail."
+    },
+    {
+      "pregunta": "Monitoring your cloud budget requires tracking input and output token consumption precisely. Where is this data located?",
+      "opciones": [
+        "Inside the usage object.",
+        "In the model name.",
+        "In the stop_sequences.",
+        "In the system prompt."
+      ],
+      "respuesta": 0,
+      "explicacion": "The API response contains a usage field showing precise token metrics for calculating costs per call."
+    },
+    {
+      "pregunta": "Your team wants to prevent Claude from answering questions outside of customer support topics. Where do you define this rule?",
+      "opciones": [
+        "In the user message.",
+        "In the system prompt.",
+        "In the assistant response.",
+        "In the API headers."
+      ],
+      "respuesta": 1,
+      "explicacion": "System prompts set behavioral boundaries and role constraints for the model."
+    },
+    {
+      "pregunta": "Which tool configuration property specifies if a parameter is mandatory?",
+      "opciones": [
+        "The optional property array.",
+        "The default property.",
+        "The required property array.",
+        "The enum property."
+      ],
+      "respuesta": 2,
+      "explicacion": "The required property array in JSON schemas defines which arguments the model must provide before executing a tool call."
+    },
+    {
+      "pregunta": "An app needs to reuse a 100K token document across multiple sequential requests. How do you minimize cost?",
+      "opciones": [
+        "Implement prompt caching.",
+        "Use a shorter document.",
+        "Increase max tokens.",
+        "Send the document in every request."
+      ],
+      "respuesta": 0,
+      "explicacion": "Prompt caching reduces input token costs by storing static content for reuse across requests."
+    },
+    {
+      "pregunta": "While using tool calling, Claude returns a request to execute a function. What is your next architectural step?",
+      "opciones": [
+        "Send the function name only.",
+        "Ignore the function request.",
+        "Execute code and send result.",
+        "Ask Claude to execute it."
+      ],
+      "respuesta": 2,
+      "explicacion": "The developer must execute the function locally and send the result back to the model."
+    },
+    {
+      "pregunta": "Your Python SDK script fails to authenticate with Anthropic services. Which environment variable should you verify?",
+      "opciones": [
+        "ANTHROPIC_SECRET",
+        "ANTHROPIC_API_KEY",
+        "API_KEY",
+        "CLAUDE_API_KEY"
+      ],
+      "respuesta": 1,
+      "explicacion": "The official library automatically looks for ANTHROPIC_API_KEY, so verifying this variable ensures your valid secret token is set."
+    },
+    {
+      "pregunta": "Processing 50,000 independent product descriptions does not require real-time answers. How do you cut expenses in half?",
+      "opciones": [
+        "Cache all prompts.",
+        "Use a smaller model.",
+        "Use the Message Batches API.",
+        "Reduce max tokens."
+      ],
+      "respuesta": 2,
+      "explicacion": "The Message Batches API offers a 50% discount for asynchronous processing."
+    },
+    {
+      "pregunta": "Name the component parameter handling explicit prompt text inside a message object?",
+      "opciones": [
+        "The metadata parameter.",
+        "The system parameter.",
+        "The role parameter.",
+        "The content string parameter."
+      ],
+      "respuesta": 3,
+      "explicacion": "The content string parameter is correct because it houses the literal text message string or structured block arrays submitted by users or assistant personas."
+    },
+    {
+      "pregunta": "Where can developers monitor live account expenditures and token balances?",
+      "opciones": [
+        "The SDK debug logs",
+        "The Anthropic Console dashboard",
+        "The API response headers",
+        "The billing email reports"
+      ],
+      "respuesta": 1,
+      "explicacion": "The Anthropic Console dashboard provides usage graphs, credit balances, limits, and administrative configurations."
+    },
+    {
+      "pregunta": "Claude needs to query an external live database to answer a user's pricing question. What feature do you implement?",
+      "opciones": [
+        "Batch processing.",
+        "Tool use feature.",
+        "Prompt engineering.",
+        "Message streaming."
+      ],
+      "respuesta": 1,
+      "explicacion": "Tool use allows Claude to request external function execution for live data."
+    },
+    {
+      "pregunta": "Select the header parameter used to declare the API version targeted.",
+      "opciones": [
+        "api-version header.",
+        "anthropic-version header.",
+        "anthropic-api-version header.",
+        "version header."
+      ],
+      "respuesta": 1,
+      "explicacion": "The anthropic-version header is correct because sending this explicit date string header guarantees your application interacts with the specific API version release behavior."
+    },
+    {
+      "pregunta": "To handle a sudden spike in concurrent requests that returns a 429 status code, what strategy works best?",
+      "opciones": [
+        "Ignore the error.",
+        "Increase concurrency.",
+        "Exponential backoff with jitter.",
+        "Retry immediately."
+      ],
+      "respuesta": 2,
+      "explicacion": "Exponential backoff with jitter prevents overwhelming the API and resolves rate limits."
+    },
+    {
+      "pregunta": "When text input contains structural data, which notation type does Claude parse most effectively?",
+      "opciones": [
+        "YAML syntax",
+        "JSON formatting",
+        "CSV delimiters",
+        "Standard XML tags"
+      ],
+      "respuesta": 3,
+      "explicacion": "Claude's training heavily utilized XML structural markers, making standard XML tags the most effectively parsed notation for structural data."
+    },
+    {
+      "pregunta": "Identify what stop_reason displays when a tool must be run.",
+      "opciones": [
+        "The tool_use string.",
+        "The max_tokens string.",
+        "The error string.",
+        "The end_turn string."
+      ],
+      "respuesta": 0,
+      "explicacion": "The tool_use string is correct because it indicates generation paused for the model to receive execution results of an external function."
+    },
+    {
+      "pregunta": "Predict what occurs if max_tokens is configured lower than the complete response length?",
+      "opciones": [
+        "Output cuts off abruptly.",
+        "Output is truncated gracefully.",
+        "An error is thrown.",
+        "Output continues normally."
+      ],
+      "respuesta": 0,
+      "explicacion": "Output cuts off abruptly because the system halts generation instantly when hitting the ceiling value, changing stop_reason to max_tokens status."
+    },
+    {
+      "pregunta": "Token counts for a piece of text must be calculated exactly before making an API call. What tool helps?",
+      "opciones": [
+        "Ignore token counts before calling.",
+        "Estimate token count manually.",
+        "Use Anthropic token counting API.",
+        "Use a third-party tokenizer."
+      ],
+      "respuesta": 2,
+      "explicacion": "The Anthropic token counting API provides exact token counts for payloads, aiding in context limit management."
+    },
+    {
+      "pregunta": "Identify the parameter that restricts token selection randomness by discarding low-probability options.",
+      "opciones": [
+        "The top_p parameter.",
+        "The top_k parameter.",
+        "The frequency penalty parameter.",
+        "The temperature parameter."
+      ],
+      "respuesta": 1,
+      "explicacion": "The top_k parameter limits the pool of potential next tokens to the k highest probability choices, reducing randomness by excluding unlikely options."
+    },
+    {
+      "pregunta": "An enterprise system requires deterministic outputs for a classification task. Which parameter should you minimize?",
+      "opciones": [
+        "Increase the max tokens.",
+        "Set temperature to zero.",
+        "Adjust the top_p parameter.",
+        "Use a higher frequency penalty."
+      ],
+      "respuesta": 1,
+      "explicacion": "Setting temperature to zero reduces randomness, ensuring consistent and repeatable outputs."
+    },
+    {
+      "pregunta": "If you need to stop generation when Claude encounters a specific marker like a closing XML tag, which parameter do you set?",
+      "opciones": [
+        "Modify system instructions.",
+        "Set max_tokens to 1.",
+        "Adjust temperature.",
+        "Use stop_sequences array."
+      ],
+      "respuesta": 3,
+      "explicacion": "The stop_sequences array tells the model to halt text generation immediately upon matching a specified marker."
+    },
+    {
+      "pregunta": "To enforce a specific writing voice throughout a long conversational session, where should style guidelines live?",
+      "opciones": [
+        "In the user message",
+        "In the system prompt parameter",
+        "In the API headers",
+        "In the assistant message"
+      ],
+      "respuesta": 1,
+      "explicacion": "Placing style directives at the system level ensures long-term adherence and shapes the persona across all turns."
+    },
+    {
+      "pregunta": "To optimize cash flow, you want to cache three distinct document blocks in a single long prompt. How many breakpoints are allowed?",
+      "opciones": [
+        "Up to two breakpoints.",
+        "Up to four breakpoints.",
+        "Only one breakpoint.",
+        "Up to six breakpoints."
+      ],
+      "respuesta": 1,
+      "explicacion": "The API supports setting multiple cache control points, allowing up to four breakpoints to save separate parts of the context payload."
+    },
+    {
+      "pregunta": "Describe the function of the stop_sequences parameter.",
+      "opciones": [
+        "Filters out unwanted tokens.",
+        "Modifies output formatting.",
+        "Pauses generation temporarily.",
+        "Halts generation at specified strings."
+      ],
+      "respuesta": 3,
+      "explicacion": "The stop_sequences parameter halts text generation immediately when any specified string is encountered, saving computational resources."
+    },
+    {
+      "pregunta": "Your tool definition has syntax errors, causing the API to reject the payload. Where should definitions be checked?",
+      "opciones": [
+        "The system prompt.",
+        "The stop_sequences array.",
+        "The max_tokens parameter.",
+        "The tools input schema."
+      ],
+      "respuesta": 3,
+      "explicacion": "The tools input schema requires a valid JSON Schema structure, and syntax errors there cause API rejection."
+    },
+    {
+      "pregunta": "When configuring prompt caching, what is the minimum token threshold required for caching to activate?",
+      "opciones": [
+        "No minimum threshold.",
+        "Five hundred tokens.",
+        "One thousand tokens.",
+        "Two thousand tokens."
+      ],
+      "respuesta": 2,
+      "explicacion": "Caching requires a minimum token count, such as one thousand tokens for Sonnet, to activate."
+    },
+    {
+      "pregunta": "For low-budget projects requiring high intelligence, which model offers the best trade-off?",
+      "opciones": [
+        "Claude 3 Haiku",
+        "Claude 3.5 Sonnet",
+        "Claude 2.1",
+        "Claude 3 Opus"
+      ],
+      "respuesta": 1,
+      "explicacion": "Claude 3.5 Sonnet provides top-tier intelligence at an accessible price, ideal for cost-sensitive applications."
+    },
+    {
+      "pregunta": "Name the parameter determining the cumulative probability threshold for token selection?",
+      "opciones": [
+        "The temperature parameter.",
+        "The top_p parameter.",
+        "The max_tokens parameter.",
+        "The top_k parameter."
+      ],
+      "respuesta": 1,
+      "explicacion": "Top_p samples from the smallest set of tokens whose combined probabilities meet the specified decimal cutoff value."
+    },
+    {
+      "pregunta": "Security protocols require tracking the exact user ID responsible for an API cost anomaly. Which parameter handles this?",
+      "opciones": [
+        "Use the model parameter.",
+        "Use the metadata parameter.",
+        "Use the system prompt.",
+        "Use the user parameter."
+      ],
+      "respuesta": 1,
+      "explicacion": "The metadata parameter allows passing custom identifiers like user IDs for billing tracking."
+    },
+    {
+      "pregunta": "Select the correct environment variable name for official Anthropic SDKs.",
+      "opciones": [
+        "CLAUDE_API_KEY string.",
+        "ANTHROPIC_API_KEY string.",
+        "API_KEY string.",
+        "ANTHROPIC_SECRET_KEY string."
+      ],
+      "respuesta": 1,
+      "explicacion": "Software toolkits automatically check the ANTHROPIC_API_KEY environment variable to authenticate application backend requests."
+    },
+    {
+      "pregunta": "If temperature is set to zero, how does the model behave?",
+      "opciones": [
+        "It repeats the same phrase.",
+        "It stops generating output.",
+        "It becomes highly deterministic.",
+        "It becomes highly random."
+      ],
+      "respuesta": 2,
+      "explicacion": "Zero temperature eliminates randomness, causing the model to pick the single highest probability token every time consistently."
+    },
+    {
+      "pregunta": "An application layer needs to parse the exact reason a tool call occurred. What string value should you inspect?",
+      "opciones": [
+        "error stop reason",
+        "end_turn stop reason",
+        "tool_use stop reason",
+        "max_tokens stop reason"
+      ],
+      "respuesta": 2,
+      "explicacion": "When Claude wants to call a tool, the stop reason becomes tool_use, signaling your app to parse arguments."
+    },
+    {
+      "pregunta": "State the maximum single image file size allowed by the endpoint.",
+      "opciones": [
+        "One megabyte maximum.",
+        "Twenty megabytes maximum.",
+        "Five megabytes maximum.",
+        "Ten megabytes maximum."
+      ],
+      "respuesta": 2,
+      "explicacion": "Uploaded images must stay beneath the five megabyte technical cap, requiring resizing or compression for larger files."
+    },
+    {
+      "pregunta": "If a user uploads a mix of PDF text and images, which modern Claude model balances speed and high multimodal intelligence?",
+      "opciones": [
+        "Claude 3.5 Sonnet.",
+        "Claude 3 Opus.",
+        "Claude 2.1.",
+        "Claude 3 Haiku."
+      ],
+      "respuesta": 0,
+      "explicacion": "Claude 3.5 Sonnet offers strong multimodal reasoning with fast performance."
+    },
+    {
+      "pregunta": "What feature must be active to receive response pieces sequentially during production?",
+      "opciones": [
+        "WebSocket connection.",
+        "Long polling.",
+        "Server-Sent Events streaming.",
+        "Batch processing."
+      ],
+      "respuesta": 2,
+      "explicacion": "Server-Sent Events streaming delivers output chunks as they generate, reducing waiting time."
+    },
+    {
+      "pregunta": "Token caching costs are calculated differently than standard inputs. What type of token fee applies to cached hits?",
+      "opciones": [
+        "No fee",
+        "Output token fee",
+        "Cached prompt tokens fee",
+        "Standard input token fee"
+      ],
+      "respuesta": 2,
+      "explicacion": "Cached tokens have a significantly cheaper per token rate, saving money on repetitive context processing."
+    },
+    {
+      "pregunta": "Choose the correct top-level endpoint URI for the modern Messages API.",
+      "opciones": [
+        "/v1/chat endpoint.",
+        "/v1/generate endpoint.",
+        "/v1/complete endpoint.",
+        "/v1/messages endpoint."
+      ],
+      "respuesta": 3,
+      "explicacion": "The /v1/messages endpoint is correct because all standard text and multimodal generations route directly through this core path using modern integration structures."
+    },
+    {
+      "pregunta": "To avoid service failures when old models retire, what naming approach works?",
+      "opciones": [
+        "Hardcode specific model IDs.",
+        "Use model version aliases.",
+        "Avoid naming models.",
+        "Use random model names."
+      ],
+      "respuesta": 1,
+      "explicacion": "Using model version aliases is correct because it routes traffic automatically to the latest active model updates without breaking code."
+    },
+    {
+      "pregunta": "Can a developer mix user and assistant messages out of order?",
+      "opciones": [
+        "No, roles must alternate strictly.",
+        "Only if using system messages.",
+        "Yes, any order is allowed.",
+        "Only in streaming mode."
+      ],
+      "respuesta": 0,
+      "explicacion": "The endpoint enforces strict alternating roles; out-of-order messages cause validation rejection."
+    },
+    {
+      "pregunta": "Anthropic returns an error code 529 during a global service disruption. How should your client app respond?",
+      "opciones": [
+        "Retry after a delay.",
+        "Immediately retry without delay.",
+        "Switch to a different API.",
+        "Display an error to the user."
+      ],
+      "respuesta": 0,
+      "explicacion": "Error 529 indicates server overload, so the client should retry after a delay."
+    },
+    {
+      "pregunta": "A client application needs to display a streaming response, but network issues drop packets. What protocol mitigates this?",
+      "opciones": [
+        "WebSockets.",
+        "Server Sent Events.",
+        "UDP packets.",
+        "HTTP polling."
+      ],
+      "respuesta": 1,
+      "explicacion": "Server Sent Events maintain a persistent connection for reliable text delivery during streaming."
+    },
+    {
+      "pregunta": "Describe the maximum number of prompt cache breakpoints permitted per request.",
+      "opciones": [
+        "Unlimited breakpoints.",
+        "Four explicit breakpoints.",
+        "Two explicit breakpoints.",
+        "Eight explicit breakpoints."
+      ],
+      "respuesta": 1,
+      "explicacion": "Developers can define up to four designated points to anchor static data fragments across long prompt architectures."
+    },
+    {
+      "pregunta": "Managing multiple concurrent users triggers rate limit exceptions on a standard tier. How can you scale capacity?",
+      "opciones": [
+        "Use a different model.",
+        "Reduce max_tokens.",
+        "Cache all responses.",
+        "Request a rate limit increase."
+      ],
+      "respuesta": 3,
+      "explicacion": "Requesting a rate limit increase through support or upgrading tiers raises tokens-per-minute and requests-per-minute thresholds."
+    },
+    {
+      "pregunta": "What is the maximum context window size for Claude 3.5 Sonnet?",
+      "opciones": [
+        "One hundred thousand tokens.",
+        "Fifty thousand tokens.",
+        "Two hundred thousand tokens.",
+        "One million tokens."
+      ],
+      "respuesta": 2,
+      "explicacion": "Claude 3.5 Sonnet supports a context window of 200,000 tokens, enabling processing of large documents in a single request."
+    },
+    {
+      "pregunta": "Which endpoint is used for asynchronous processing of non-urgent tasks?",
+      "opciones": [
+        "Message Batches API.",
+        "Real-time API.",
+        "Streaming API.",
+        "Webhook API."
+      ],
+      "respuesta": 0,
+      "explicacion": "The Message Batches API queues large data volumes for completion within 24 hours, reducing costs."
+    },
+    {
+      "pregunta": "Your prompt engineering workflow requires testing variations of structured formatting. Why are XML tags highly recommended?",
+      "opciones": [
+        "Claude is trained on XML",
+        "XML is required by the API",
+        "XML reduces token usage",
+        "XML is faster to process"
+      ],
+      "respuesta": 0,
+      "explicacion": "Claude models respond exceptionally well to XML structures, improving instructions parsing accuracy."
+    },
+    {
+      "pregunta": "For prompt caching, where should highly dynamic text be placed?",
+      "opciones": [
+        "At the very end.",
+        "In the middle.",
+        "At the very beginning.",
+        "In a separate cache."
+      ],
+      "respuesta": 0,
+      "explicacion": "Highly dynamic text should be placed at the very end to avoid invalidating cached prefix matches from the beginning."
+    },
+    {
+      "pregunta": "Identify the primary format for sending images to the API.",
+      "opciones": [
+        "Base64 encoded data.",
+        "URL reference.",
+        "JSON object with path.",
+        "Binary file upload."
+      ],
+      "respuesta": 0,
+      "explicacion": "Images must be converted to base64 encoded data with media type details for API transmission."
+    },
+    {
+      "pregunta": "How can you verify exact token counts before sending requests?",
+      "opciones": [
+        "Estimate based on character count.",
+        "Send a test request and check the response.",
+        "Use the Token Counting API.",
+        "Use the metadata parameter."
+      ],
+      "respuesta": 2,
+      "explicacion": "The Token Counting API provides precise token counts for raw text inputs before any API request is made."
+    },
+    {
+      "pregunta": "A high-frequency customer portal must guarantee immediate response times. Which Claude model configuration minimizes infrastructure lag?",
+      "opciones": [
+        "Use Claude 3.5 Sonnet",
+        "Use Claude 3.5 Haiku",
+        "Use a custom fine-tuned model",
+        "Use Claude 3 Opus"
+      ],
+      "respuesta": 1,
+      "explicacion": "Haiku provides the shortest time to first token among modern models, ensuring ultra-fast text processing workflows."
+    },
+    {
+      "pregunta": "Where should few-shot examples be placed to guide tool selection logic?",
+      "opciones": [
+        "In a separate configuration file.",
+        "In the system prompt.",
+        "Within the user history.",
+        "At the end of the response."
+      ],
+      "respuesta": 2,
+      "explicacion": "Within the user history is correct because incorporating concrete demonstration interactions inside historical turns clarifies situational tool execution rules for the model."
+    },
+    {
+      "pregunta": "Which HTTP method is used for all Messages API calls?",
+      "opciones": [
+        "GET method.",
+        "POST method.",
+        "PUT method.",
+        "DELETE method."
+      ],
+      "respuesta": 1,
+      "explicacion": "The Messages API exclusively uses POST requests to securely transmit structured JSON payloads."
+    }
+  ]
+}

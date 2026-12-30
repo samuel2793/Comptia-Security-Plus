@@ -1,0 +1,379 @@
+{
+  "titulo": "CompTIA Security+ Practice Test — 6 Days from Zero to Hero — Test 4",
+  "procedencia": "Udemy — CompTIA Security+ Practice Test: 6 Days from Zero to Hero",
+  "descripcion": "Batería de práctica 4 para la preparación del examen CompTIA Security+.",
+  "preguntas": [
+    {
+      "pregunta": "A SOC analyst submits a suspected Linux malware sample (an ELF binary) to an automated Cuckoo sandbox. The sandbox report indicates the file executed but exhibited zero network activity, dropped no files, and exited gracefully after 2 seconds. However, manual reverse engineering in a disassembler reveals the binary contains encrypted shellcode and actively imports the ptrace system call. What is the most likely reason the automated sandbox failed to capture the malicious behavior, and what is the best next step?",
+      "opciones": [
+        "The malware is designed for a Windows environment and cannot execute on the Linux sandbox; the analyst should resubmit it to a Windows 10 sandbox.",
+        "The sandbox network configuration is misconfigured, preventing the malware from reaching its Command and Control (C2) server to download the secondary payload.",
+        "The malware requires root privileges to execute the shellcode, and the sandbox ran it as a standard, unprivileged user.",
+        "The malware employs anti-analysis/sandbox evasion techniques, using ptrace to detect if it is being debugged, and intentionally stalled or exited; it should be analyzed on a bare-metal machine.",
+        "The malware is a logic bomb designed to trigger only on a specific future date, so the sandbox timed out before the payload executed."
+      ],
+      "respuesta": 3,
+      "explicacion": "Advanced malware frequently employs environmental awareness (sandbox evasion) to hide its true intent from automated analysis platforms. The ptrace system call in Linux is used by debuggers (like GDB) to observe and control the execution of another process. Malware authors often use ptrace(PTRACE_TRACEME, ...) as an anti-debugging trick; if the malware is already being debugged or monitored by the sandbox, the call fails, and the malware realizes it is being analyzed. It then gracefully exits to avoid generating IoCs. The analyst must move to a hardened, bare-metal analysis system to bypass these virtualized evasion checks."
+    },
+    {
+      "pregunta": "A multinational bank is overhauling its disaster recovery (DR) architecture for a tier-zero mainframe application. The application must guarantee absolute zero data loss (RPO = 0) and instantaneous failover (RTO < 1 minute) across geographically disparate regions (New York and London) to survive a regional catastrophe. Which highly advanced disaster recovery site configuration and data replication methodology MUST the enterprise architect implement?",
+      "opciones": [
+        "Active-Passive Hot Site configuration utilizing asynchronous storage-array replication.",
+        "Active-Active Multi-Region configuration utilizing synchronous, block-level storage replication.",
+        "Warm Site configuration utilizing cloud-based database log shipping occurring every 5 minutes.",
+        "Cold Site configuration relying on daily incremental immutable backups stored in a highly durable cloud storage bucket.",
+        "Active-Passive Hot Site configuration utilizing asynchronous application-level replication via message queues (e.g., Kafka)."
+      ],
+      "respuesta": 1,
+      "explicacion": "Achieving an RPO of 0 (zero data loss) and an RTO of < 1 minute (instant failover) is the most expensive and complex DR scenario. It mandates an Active-Active architecture where both geographic sites are processing traffic simultaneously and are capable of taking the full load instantly. Crucially, to guarantee zero data loss, the data replication must be Synchronous. In synchronous block-level replication, when the application writes data to the disk in New York, the storage array pauses the transaction, sends the block over the transatlantic fiber to London, waits for London to confirm it wrote the block, and only then tells the application the write was successful. This ensures both sites are mathematically identical at all times, though it introduces significant latency that the application must tolerate."
+    },
+    {
+      "pregunta": "A penetration tester discovers a vulnerability in a proprietary web application. The application generates secure session tokens using a Cryptographically Secure Pseudo-Random Number Generator (CSPRNG). However, the developer seeded the CSPRNG using solely the current system time in milliseconds (Epoch time). By registering an account and observing the exact millisecond their own token was generated, the tester successfully calculates the session token of the System Administrator who logged in a fraction of a second later. What is this specific vulnerability, and what is the required mitigation?",
+      "opciones": [
+        "Time-of-Check to Time-of-Use (TOCTOU); Mitigate by implementing atomic file locking operations.",
+        "Insecure Direct Object Reference (IDOR); Mitigate by utilizing unpredictable GUIDs for user profiles instead of sequential integers.",
+        "Insufficient Entropy (PRNG State Compromise); Mitigate by deriving the seed from high-entropy, unpredictable operating system sources (e.g., /dev/urandom).",
+        "Padding Oracle Attack; Mitigate by utilizing an Authenticated Encryption with Associated Data (AEAD) cipher like AES-GCM.",
+        "Cross-Site Request Forgery (CSRF); Mitigate by implementing the SameSite=Strict attribute on the session cookie."
+      ],
+      "respuesta": 2,
+      "explicacion": "Cryptography relies entirely on randomness. Computers cannot generate true randomness; they use Pseudo-Random Number Generators (PRNGs) driven by a starting value called a seed. If the seed is predictable, the resulting \"random\" numbers are entirely predictable. Using the system time (even in milliseconds) as a seed results in Insufficient Entropy. An attacker simply finds the approximate time the server booted or a user logged in, and iterates through the few thousand possible millisecond values in an offline script. The CSPRNG will output the exact same sequence of tokens the server generated. The mitigation is to use the operating system's native cryptographic entropy pool (like /dev/urandom in Linux), which gathers true randomness from unpredictable physical events (CPU temperature fluctuations, hardware interrupts, keystrokes)."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a Public Key Infrastructure (PKI)?",
+      "opciones": [
+        "To provide a centralized username and password database",
+        "To provide a framework for issuing, managing, distributing, and revoking digital certificates and cryptographic key pairs",
+        "To encrypt data using symmetric keys shared between users",
+        "To manage network firewall rules across distributed environments"
+      ],
+      "respuesta": 1,
+      "explicacion": "PKI (Public Key Infrastructure) is the system of hardware, software, policies, and procedures required to create, manage, distribute, use, store, and revoke digital certificates. It enables: TLS/HTTPS (encrypted web traffic), email signing (S/MIME), code signing, VPN authentication, and device identity. Core components: Certificate Authority (CA), Registration Authority (RA), Certificate Revocation List (CRL), and OCSP (Online Certificate Status Protocol)."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a \"SOC 2 Type II\" report for cloud service providers?",
+      "opciones": [
+        "To certify that a cloud provider's products are free of all security vulnerabilities",
+        "To provide an independent auditor's attestation that the service provider has maintained effective security controls (Trust Services Criteria: Security, Availability, Processing Integrity, Confidentiality, Privacy) over a defined period (typically 12 months)",
+        "To certify a cloud provider's compliance with PCI DSS payment card security requirements",
+        "To provide a publicly available list of all security incidents experienced by the cloud provider"
+      ],
+      "respuesta": 1,
+      "explicacion": "SOC 2 Type I vs. Type II: SOC 2 Type I: Auditor assesses whether controls are DESIGNED appropriately at a POINT IN TIME. Less assurance — \"the lock exists.\" SOC 2 Type II: Auditor tests whether controls OPERATED EFFECTIVELY over a 6-12 month period. Much stronger assurance — \"the lock is actually used every day and works.\" SOC 2 Trust Services Criteria (TSC): Security (CC6 — Common Criteria 6: Logical and physical access controls — REQUIRED); Availability, Processing Integrity, Confidentiality, Privacy (optional, selected by vendor). Vendor due diligence: Request SOC 2 Type II report (Security + Availability TSC minimum) from all cloud providers processing sensitive data. Review the \"exceptions\" section — any noted control failures require follow-up."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of \"network segmentation\" in limiting the blast radius of a ransomware attack?",
+      "opciones": [
+        "Network segmentation prevents the initial ransomware infection from reaching the first endpoint",
+        "Network segmentation limits how far ransomware can spread by restricting which systems can communicate with each other — if the infected host cannot reach other systems via SMB or RPC, ransomware cannot propagate beyond its initial footprint",
+        "Network segmentation permanently destroys ransomware once it is detected",
+        "Network segmentation prevents users from accessing the internet, eliminating the phishing vector"
+      ],
+      "respuesta": 1,
+      "explicacion": "Ransomware lateral movement vectors blocked by segmentation: SMB (TCP 445) — file share propagation (WannaCry, NotPetya); RDP (TCP 3389) — remote desktop propagation; WMI (TCP 135 + dynamic ports) — remote execution propagation. Segmentation controls: Block workstation-to-workstation SMB (allow only to file servers); Block workstation-to-server RDP (admin access only from PAW/jump server); Isolate backup servers in dedicated, restricted segment (critical — ransomware specifically targets backups). NotPetya spread globally via flat networks in minutes. Properly segmented networks limit ransomware damage to the initially infected segment — containing a potential organization-wide disaster to a single network zone."
+    },
+    {
+      "pregunta": "A corporate environment is suffering from a wave of sophisticated ransomware attacks. The attackers are bypassing traditional antivirus by using \"living off the land\" techniques (e.g., using PowerShell to encrypt files) and leveraging unknown zero-day exploits. The CISO mandates the implementation of a preventative control native to Windows 10/11 Enterprise that explicitly stops unauthorized processes—even legitimate system processes that have been hijacked—from modifying files within users' Documents, Pictures, and Desktop folders. Which specific feature must the endpoint engineering team enable?",
+      "opciones": [
+        "Windows Defender Credential Guard.",
+        "Windows Defender Application Control (WDAC).",
+        "User Account Control (UAC).",
+        "Controlled Folder Access.",
+        "Encrypting File System (EFS)."
+      ],
+      "respuesta": 3,
+      "explicacion": "Controlled Folder Access is a feature within Microsoft Defender Exploit Guard specifically designed to thwart ransomware. When enabled, it locks down specified directories (like Documents, Desktop, etc.). It operates on a strict allow-list model: only applications explicitly deemed safe by Microsoft (or manually added by the administrator) are permitted to modify or write files in those protected folders. If an unknown executable, a script, or even a hijacked legitimate process like powershell.exe attempts to alter a file in a controlled folder, the OS kernel intercepts and blocks the write request, rendering the ransomware's encryption payload completely ineffective, even if the malware bypassed initial heuristic detection."
+    },
+    {
+      "pregunta": "A remote employee successfully authenticates to the corporate VPN using a smart card and PIN (MFA) from their home in Chicago at 08:00 AM. Their device posture is verified as compliant. At 10:15 AM, the identity provider (IdP) receives an access request for the highly sensitive ERP system originating from the same user's session token, but the source IP address now resolves to a hosting provider in Eastern Europe. According to Zero Trust Architecture (ZTA) principles, what is the automated, architecturally correct response the IdP must execute?",
+      "opciones": [
+        "Allow the connection because the user already satisfied the MFA requirement at the start of the session and possesses a valid SSO token.",
+        "Terminate the user's VPN connection and lock their Active Directory account immediately to prevent further lateral movement.",
+        "Dynamically assess the sudden change in context (Impossible Travel / Anomalous IP) to recalculate the User and Entity Behavior Analytics (UEBA) risk score, and subsequently trigger a step-up authentication challenge or outright block the request.",
+        "Route the suspicious traffic through a cloud-based Data Loss Prevention (DLP) proxy to ensure no sensitive financial data is exfiltrated.",
+        "Require the user to re-establish the IPsec VPN tunnel to ensure the encryption keys have not been compromised in transit."
+      ],
+      "respuesta": 2,
+      "explicacion": "Zero Trust Architecture operates on the principle of \"Never Trust, Always Verify.\" Unlike traditional perimeter security, which grants broad access once a user is inside, ZTA requires continuous evaluation of trust for every single access request. When the environmental context abruptly changes—such as an \"impossible travel\" scenario where an IP jumps across the globe in two hours—a modern ZTA engine (often utilizing UEBA) will immediately spike the risk score. The IdP will then dynamically apply a conditional access policy, either instantly blocking the request or forcing a step-up challenge (e.g., demanding a biometric scan or hardware token tap) to re-verify the user's identity before granting access to the ERP system."
+    },
+    {
+      "pregunta": "What is the PRIMARY security concern with \"bring your own device\" (BYOD) policies in enterprises?",
+      "opciones": [
+        "BYOD increases hardware procurement costs",
+        "Personal devices may not meet organizational security standards (unpatched OS, no disk encryption, personal/corporate data mixing), creating unmanaged attack surfaces and complicating data governance",
+        "BYOD requires all employees to use the same device model for compatibility",
+        "BYOD makes VPN connections slower due to device diversity"
+      ],
+      "respuesta": 1,
+      "explicacion": "BYOD security challenges: (1) Unmanaged devices — no control over OS version, patch status, installed apps; (2) Data leakage — corporate email/files on personal device accessible by personal apps (corporate email in Gmail, files synced to personal Dropbox); (3) Lost/stolen device — corporate data at risk without MDM remote wipe; (4) Malware on personal device — home devices more likely compromised; (5) Forensic access — in a legal/IR context, employees may refuse forensic access to personal devices. Mitigations: MAM (Mobile Application Management) vs. MDM (Mobile Device Management — full device control), containerization (separate secure \"work space\" on personal device — Samsung Knox, Intune app protection policies), conditional access (require device compliance before corporate resource access)."
+    },
+    {
+      "pregunta": "What is the PRIMARY function of a \"privacy impact assessment\" (PIA) in a security and privacy program?",
+      "opciones": [
+        "To audit the organization's physical security controls for protecting personal data",
+        "To evaluate the privacy risks of a new project, system, or business process that involves personal data before implementation — identifying privacy risks and specifying mitigations to ensure privacy compliance from the outset",
+        "To document all existing privacy violations for regulatory reporting purposes",
+        "To establish the organization's data breach notification procedures"
+      ],
+      "respuesta": 1,
+      "explicacion": "PIA/DPIA process: Trigger: New data processing activity, new technology, significant change to existing processing. Assessment steps: (1) Describe the processing (what data, why, how, who accesses); (2) Assess necessity and proportionality (is all data collected necessary? can purpose be achieved with less data?); (3) Identify and assess risks (what could go wrong? unauthorized access, inaccurate data, loss of data); (4) Identify mitigation measures (encryption, pseudonymization, access controls, data minimization); (5) Document and approve (DPO review, management approval). Output: Documented risk assessment with residual risk acceptance or rejection of the project if risks cannot be adequately mitigated. GDPR Art. 35: DPIA is mandatory for high-risk processing — PIA is the broader concept (often voluntary)."
+    },
+    {
+      "pregunta": "What is the MAIN difference between authentication and authorization?",
+      "opciones": [
+        "Authentication verifies what a user can do; authorization verifies who they are",
+        "Authentication verifies who a user is; authorization determines what they are permitted to do",
+        "Authentication and authorization are the same concept",
+        "Authentication is only applicable to human users; authorization applies to systems"
+      ],
+      "respuesta": 1,
+      "explicacion": "Authentication (AuthN) is the process of verifying identity — typically via credentials like passwords, certificates, or biometrics. Authorization (AuthZ) is the process of determining what actions or resources an authenticated entity is permitted to access. The distinction is critical in IAM (Identity and Access Management) architecture."
+    },
+    {
+      "pregunta": "What is the MAIN purpose of a \"security incident response plan\" (IRP)?",
+      "opciones": [
+        "To document the organization's historical record of all past security incidents",
+        "To provide a documented, pre-approved plan of action for detecting, responding to, containing, eradicating, recovering from, and communicating about security incidents — reducing response time and ensuring consistent, effective incident handling",
+        "To define the organization's annual security training curriculum",
+        "To establish the organization's risk tolerance for cybersecurity incidents"
+      ],
+      "respuesta": 1,
+      "explicacion": "IRP components (NIST SP 800-61 aligned): Policy and Scope: Management commitment, legal authority, applicable systems; Roles and Responsibilities: IR Commander, team leads, CISO, legal, communications, law enforcement liaison; Incident Classification: Severity 1-4 definitions with escalation criteria; Communication Plan: Internal (executive notification tree), external (PR, regulatory, customer notification); Playbooks: Specific scenarios (ransomware, data breach, insider threat, BEC, DDoS); Tools and Resources: IR retainer contact, forensic tools, communication backup channels; Testing Schedule: Tabletop exercises (annual minimum), functional tests, full-scale simulation. IRP review triggers: After every significant incident (lessons learned update), annually, after major organizational changes (M&A, new regulatory requirements)."
+    },
+    {
+      "pregunta": "Following an intellectual property theft incident, a malicious insider attempts to destroy evidence on their Windows 11 workstation by executing a multi-pass DoD 5220.22-M secure wipe utility directly against the C:\\Projects directory, successfully overwriting the sectors on the SSD. Despite this, a forensic investigator successfully recovers large, contiguous plaintext fragments of the stolen proprietary source code from the workstation's local storage. Where did the investigator most likely recover this volatile data remnant?",
+      "opciones": [
+        "The Master File Table (MFT) slack space.",
+        "The hiberfil.sys or pagefile.sys files located in the root directory of the system drive.",
+        "The Volume Shadow Copy Service (VSS) snapshots.",
+        "The $Recycle.Bin hidden system folder.",
+        "The Windows Registry Hive (NTUSER.DAT)."
+      ],
+      "respuesta": 1,
+      "explicacion": "When a user opens a file (like source code), the operating system loads the file's contents into volatile Random Access Memory (RAM). Operating systems aggressively manage memory by swapping inactive RAM contents to the hard drive (pagefile.sys) or by dumping all RAM to the drive during hibernation (hiberfil.sys). Because these system files are locked by the OS and actively managed at the kernel level, a user-mode secure wipe utility targeting the C:\\Projects directory will not touch them. Therefore, a forensic investigator can carve pagefile.sys or hiberfil.sys to recover data that was active in memory, completely bypassing the file-level destruction."
+    },
+    {
+      "pregunta": "What is the PRIMARY security purpose of \"network flow\" (NetFlow/IPFIX) data analysis in security operations?",
+      "opciones": [
+        "To capture complete packet contents for detailed forensic analysis",
+        "To analyze communication patterns between hosts (who talked to whom, when, how much data, what protocol) at the metadata level, enabling anomaly detection, lateral movement identification, and exfiltration detection at network scale",
+        "To provide user authentication for network access control purposes",
+        "To manage IP address allocation and DNS resolution across the network"
+      ],
+      "respuesta": 1,
+      "explicacion": "NetFlow security use cases: Anomaly detection: Baseline normal traffic patterns → alert on deviations (server suddenly sending 100GB to external IP — data exfiltration); Lateral movement: Internal host communicating to hundreds of other internal hosts (scanner/spreader behavior); Beaconing: Host making regular-interval connections to external IP (C2 beacon pattern visible in flow data even without full packet capture); Network baselining: Understand what \"normal\" looks like before alert thresholds can be set. NetFlow vs. PCAP trade-off: NetFlow: Long-term, high-volume storage feasible (metadata only — 1% of PCAP volume), scalable across entire network. PCAP: Complete forensic detail — practical only for targeted capture (specific segment, specific time window)."
+    },
+    {
+      "pregunta": "An employee receives a call claiming to be from the IRS, stating that they owe back taxes and will be arrested unless they immediately purchase $5,000 in gift cards and read the card numbers over the phone. Which social engineering technique is PRIMARILY being used?",
+      "opciones": [
+        "Spear phishing",
+        "Vishing combined with urgency/fear psychological manipulation",
+        "Tailgating",
+        "Baiting"
+      ],
+      "respuesta": 1,
+      "explicacion": "This is a classic IRS impersonation vishing scam. Social engineering psychological principles at work: Authority (impersonating IRS — a feared government agency), Fear (threat of arrest), Urgency (act immediately — prevents victim from consulting others or verifying), Scarcity (the only way to avoid arrest). Gift cards are preferred by scammers because they are irreversible, untraceable, and don't require banking access. The IRS NEVER demands immediate payment by phone, email, or gift card. Annual losses to IRS/tech support vishing scams exceed $10 million (FBI IC3)."
+    },
+    {
+      "pregunta": "A company is subject to both GDPR and HIPAA regulations. A new data processing system is being designed to handle EU patient health records. Which regulatory requirement takes PRECEDENCE when the two frameworks conflict?",
+      "opciones": [
+        "HIPAA always overrides GDPR for health data globally",
+        "Organizations must comply with BOTH regulations simultaneously — where they conflict, apply the MORE RESTRICTIVE requirement to ensure compliance with both",
+        "GDPR only applies to European-headquartered organizations — a US company is only subject to HIPAA",
+        "Organizations can choose which regulation to comply with based on business preference"
+      ],
+      "respuesta": 1,
+      "explicacion": "GDPR vs. HIPAA for EU patient health records: Both apply: GDPR (EU regulation — EU patient personal data) + HIPAA (if processed by US covered entity or BA). Where they overlap and potentially conflict: Data retention: HIPAA requires 6 years; GDPR requires minimum necessary with deletion upon request — apply more restrictive (allow deletion requests per GDPR but maintain minimum HIPAA retention for covered records). Data breach notification: HIPAA — 60 days; GDPR — 72 hours → apply GDPR's more restrictive timeline. Data subject rights: GDPR grants right to access and erasure — HIPAA doesn't explicitly grant erasure but has similar access provisions. Legal rule: Apply the stricter requirement where they conflict; document the legal basis for processing (GDPR requirement — lawful basis for health data = Art. 9(2)(h) healthcare provision)."
+    },
+    {
+      "pregunta": "What is the PRIMARY mechanism through which \"fileless malware\" evades traditional antivirus detection?",
+      "opciones": [
+        "It uses strong encryption to hide malicious code in files on disk",
+        "It operates entirely in memory (RAM) and uses legitimate system tools, never writing malicious code to disk",
+        "It infects firmware chips that antivirus software cannot scan",
+        "It disguises malicious payloads as legitimate signed software"
+      ],
+      "respuesta": 1,
+      "explicacion": "Fileless malware is the evolution beyond traditional malware to defeat signature-based detection. Infection vectors: malicious macros → inject shellcode into powershell.exe or notepad.exe memory → code runs in memory → downloads additional stages via LOLBins → executes C2 commands. No files are written to disk. Detection requires: memory forensics (Volatility), behavioral analysis (process injection alerts), PowerShell ScriptBlock logging, and AMSI (Windows Antimalware Scan Interface) — which inspects scripts at runtime in memory."
+    },
+    {
+      "pregunta": "What is the PRIMARY security purpose of enabling \"PowerShell ScriptBlock Logging\" (Event ID 4104) on Windows endpoints?",
+      "opciones": [
+        "To improve PowerShell script execution performance",
+        "To capture the full content of PowerShell scripts executed on the system — including deobfuscated content — providing forensic visibility into PowerShell-based attacks even when scripts use obfuscation",
+        "To prevent PowerShell from executing malicious scripts automatically",
+        "To manage PowerShell module installations and version updates"
+      ],
+      "respuesta": 1,
+      "explicacion": "PowerShell logging types: Module logging (Event 4103) — logs pipeline execution output; ScriptBlock logging (Event 4104) — logs complete script content AS IT EXECUTES (post-deobfuscation); Transcription logging — records all input and output to a text file. ScriptBlock Logging power: AMSI (Antimalware Scan Interface) integration means Windows passes the deobfuscated script content to AMSI before execution — ScriptBlock Logging captures this deobfuscated version. Even highly obfuscated scripts (Invoke-Obfuscation, chameleon, PowerShell AMSI bypasses that fail) are captured in plaintext. SIEM integration: Forward Event 4104 to SIEM → detect malicious keywords (IEX, DownloadString, Invoke-Mimikatz, Invoke-ReflectivePEInjection)."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a \"recovery point objective\" (RPO) in security and business continuity planning?",
+      "opciones": [
+        "The maximum tolerable downtime before a system must be restored",
+        "The maximum acceptable amount of data loss measured in time — defining how far back in time the organization can tolerate losing data if a system fails",
+        "The minimum number of backup copies required to restore a system",
+        "The maximum number of concurrent users a system can handle before performance degrades"
+      ],
+      "respuesta": 1,
+      "explicacion": "RPO vs. RTO: RPO = Data loss tolerance (hours of data you can lose). Determines backup/replication frequency. Example: RPO = 1 hour → database must replicate every hour (or continuously). RTO = Downtime tolerance (hours a system can be offline). Determines recovery architecture. Example: RTO = 4 hours → must be able to restore and validate systems within 4 hours. Relationship to architecture: RPO of 0 (zero data loss) requires synchronous replication (active-active or synchronous standby). RPO of 24 hours can be met with daily backups. Lower RPO = higher cost (more replication, more storage). Business impact analysis (BIA) determines RPO and RTO requirements based on financial and operational impact of data loss and downtime."
+    },
+    {
+      "pregunta": "An enterprise authentication broker utilizing a highly optimized, custom-built web application recently suffered a devastating database breach. The attacker obtained millions of user credentials. The passwords were mathematically hashed using SHA-256 and uniquely salted for every single user. Despite these controls, threat intelligence reveals the attacker cracked 45% of the database within 48 hours using an offline GPU cracking rig. To defeat massive parallel offline cracking while preserving system performance, what cryptographic upgrade must the Lead Engineer implement?",
+      "opciones": [
+        "Upgrade the hashing algorithm from SHA-256 to SHA-512 to increase the cryptographic block size and collision resistance.",
+        "Append a globally unique, secret 64-character \"pepper\" to the passwords before hashing them with the existing SHA-256 algorithm.",
+        "Replace the hashing algorithm with a Key Derivation Function (KDF) like Argon2id, configuring tunable memory-hardness and iteration parameters to exhaust GPU resources.",
+        "Implement strict multi-factor authentication (MFA) across all user accounts using hardware security keys (FIDO2).",
+        "Transition from unsalted SHA-256 to a continuous block cipher like AES-256-GCM, storing the decryption keys in a Hardware Security Module (HSM)."
+      ],
+      "respuesta": 2,
+      "explicacion": "Standard cryptographic hash functions (like MD5, SHA-1, SHA-256) are designed for speed and efficiency, making them highly vulnerable to offline brute-force and dictionary attacks using modern GPUs or ASICs, even when salted. To secure passwords, you must use a Key Derivation Function (KDF) specifically designed for \"key stretching.\" Algorithms like Argon2id, bcrypt, or PBKDF2 introduce a deliberate \"work factor.\" Specifically, Argon2id allows you to configure memory-hardness, which forces the hashing process to consume significant RAM. Since GPUs have limited high-speed memory compared to their sheer processing cores, memory-hard algorithms cripple an attacker's ability to perform massively parallel cracking operations."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of the \"principle of least privilege\" in access management, and how should it be OPERATIONALIZED?",
+      "opciones": [
+        "Least privilege means all users have read-only access to all company systems",
+        "Least privilege means granting each user, process, and system component only the minimum permissions required to perform their specific job function — operationalized through role-based access control, regular access reviews, and just-in-time privilege elevation",
+        "Least privilege means all accounts should have administrator privileges to prevent productivity bottlenecks when users need elevated access",
+        "Least privilege only applies to human user accounts and does not apply to service accounts or applications"
+      ],
+      "respuesta": 1,
+      "explicacion": "Least privilege operationalization: Role-based access control: Define job roles → map minimum required permissions to each role → assign users to roles (not direct permission grants); Access reviews (certification): Quarterly or semi-annual manager review of user permissions — \"Does this person still need this access for their job?\" Segregation of Duties enforcement: No single role can perform high-risk combinations (initiate + approve transactions); Service account governance: Service accounts with least privilege IAM policies — not domain admin service accounts running backup agents; JIT privilege elevation: Temporary privilege elevation for specific tasks via PAM (PIM/CyberArk/BeyondTrust) — removes standing privilege. Access review tools: SailPoint, Saviynt, Omada Identity — automate role assignments and access certification campaigns."
+    },
+    {
+      "pregunta": "What is \"pharming\" in the context of cybersecurity attacks?",
+      "opciones": [
+        "Sending fraudulent emails to harvest credentials",
+        "Redirecting users from legitimate websites to fraudulent ones by corrupting DNS settings or hosts file, without requiring user interaction with a malicious link",
+        "Impersonating a user on social media to gather personal information",
+        "Creating fake e-commerce sites to accept payments without delivering goods"
+      ],
+      "respuesta": 1,
+      "explicacion": "Pharming corrupts the DNS resolution process to redirect users to fraudulent websites. Methods: DNS cache poisoning (injecting false records into DNS resolvers — Kaminsky attack), hosts file modification on the endpoint (malware modifies C:\\Windows\\System32\\drivers\\etc\\hosts), and rogue DHCP servers (distribute attacker's DNS server IP). The victim types www.bank.com but resolves to the attacker's IP. Defense: DNSSEC (cryptographic DNS record authentication), hosts file integrity monitoring, network-level DNS security (Cisco Umbrella), and HTTPS with certificate validation (even with poisoned DNS, the certificate won't match)."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a \"security risk treatment plan\" in a risk management program?",
+      "opciones": [
+        "To document all accepted risks without any planned mitigation actions",
+        "To document the specific actions, timelines, owners, and resources required to address identified risks — through mitigation (reducing probability/impact), transfer (insurance), avoidance (eliminating the risk activity), or formal acceptance (with documented management sign-off)",
+        "To assign responsibility for security incidents to specific employees",
+        "To document the organization's compliance with all applicable security regulations"
+      ],
+      "respuesta": 1,
+      "explicacion": "Risk treatment options (ISO 31000, NIST SP 800-30): Mitigate (risk modification): Implement controls to reduce likelihood and/or impact — most common treatment for high and medium risks. Example: \"Deploy MFA to reduce credential compromise risk (probability reduction from 0.7 to 0.1).\" Transfer: Shift financial consequence to third party — cyber insurance, contract indemnification. Example: \"Purchase cyber insurance covering $10M per incident for residual ransomware risk.\" Avoid: Eliminate the risk by discontinuing the risky activity. Example: \"Cease storing cardholder data — use payment tokenization to avoid PCI DSS scope.\" Accept: Formally acknowledge risk with documented management sign-off — only appropriate for low risks within risk appetite. Treatment plan elements: Risk ID → Treatment option → Specific actions → Risk owner → Target completion date → Residual risk estimate → Approval authority."
+    },
+    {
+      "pregunta": "Which of the following is an example of a TECHNICAL security control?",
+      "opciones": [
+        "Security awareness training program",
+        "A locked server room door",
+        "An intrusion detection system (IDS)",
+        "Acceptable Use Policy (AUP)"
+      ],
+      "respuesta": 2,
+      "explicacion": "Security controls are categorized as Administrative (policies, training), Technical/Logical (software, hardware-enforced controls like IDS, firewalls, encryption), and Physical (locks, barriers, surveillance). An IDS monitors network or host activity and alerts on suspicious behavior, making it a technical control."
+    },
+    {
+      "pregunta": "Which of the following is the BEST example of a DETERRENT security control?",
+      "opciones": [
+        "Deploying antivirus software that quarantines malware automatically",
+        "Installing a biometric scanner on a server room door",
+        "Posting \"Unauthorized access is prohibited and will be prosecuted\" warning signs at facility entry points",
+        "Encrypting all sensitive data stored on portable devices"
+      ],
+      "respuesta": 2,
+      "explicacion": "Deterrent controls do not physically prevent an action but discourage it through psychological pressure (threat of consequences, visible surveillance, legal warnings). Examples: CCTV cameras (also detective), \"No Trespassing\" signs, login banners warning of monitoring, and visible security guards. They complement preventive controls by reducing attacker motivation before an attempt is made."
+    },
+    {
+      "pregunta": "What type of malware is specifically designed to remain hidden on a compromised system, giving an attacker persistent, privileged access while concealing its presence from the operating system?",
+      "opciones": [
+        "Worm",
+        "Ransomware",
+        "Rootkit",
+        "Spyware"
+      ],
+      "respuesta": 2,
+      "explicacion": "A rootkit is one of the most insidious malware categories. It operates at the OS kernel level (or even BIOS/UEFI level in bootkits) to intercept system calls and hide its presence. Defenses include secure boot, integrity monitoring, and offline scanning from trusted boot media. Detecting kernel-level rootkits is extremely challenging — often requiring a full system reimaging."
+    },
+    {
+      "pregunta": "Which of the following BEST describes \"vishing\"?",
+      "opciones": [
+        "Sending fraudulent emails to harvest credentials",
+        "Using social engineering over the telephone or voice communication to trick victims into revealing sensitive information",
+        "Sending fraudulent text messages to mobile devices",
+        "Sending physical mail containing malicious USB drives"
+      ],
+      "respuesta": 1,
+      "explicacion": "Vishing attacks are increasingly sophisticated: attackers use spoofed caller ID (displaying a bank's legitimate number), pre-researched personal information (from OSINT), and voice deepfake technology (AI-generated voices impersonating executives or family members). Common scenarios: IRS tax fraud threats demanding gift cards, tech support scams claiming computer infection, bank fraud alerts requesting OTP codes. Mitigations: User education, verbal verification procedures (call-back to known numbers), OTP code usage policy (never share OTP verbally)."
+    },
+    {
+      "pregunta": "During a proactive threat hunt, a Tier 3 SOC analyst suspects that an Advanced Persistent Threat (APT) has stolen the krbtgt account hash and is actively using a \"Golden Ticket\" to maintain covert, high-privileged persistence across the Active Directory environment. Because a Golden Ticket is perfectly forged offline and presented directly to target services, it completely bypasses the Key Distribution Center (KDC) authentication phase. Which specific anomaly in the Windows Event Logs provides the most definitive evidence of Golden Ticket usage?",
+      "opciones": [
+        "A massive spike in Event ID 4625 (Failed Logon) across multiple Domain Controllers.",
+        "Event ID 4769 (A Kerberos service ticket was requested) where the Ticket Granting Ticket (TGT) presented belongs to the krbtgt account but the encryption type is downgraded to RC4 (0x17).",
+        "Event ID 4624 (Successful Logon) showing Logon Type 3 (Network) where the Account Domain field displays the Fully Qualified Domain Name (FQDN) instead of the standard NetBIOS short name.",
+        "Event ID 4768 (A Kerberos authentication ticket was requested) where the source IP address resolves to an external, non-corporate IP address.",
+        "Event ID 4672 (Special privileges assigned to new logon) triggered by a standard, unprivileged user account."
+      ],
+      "respuesta": 2,
+      "explicacion": "A Golden Ticket is a forged Ticket Granting Ticket (TGT). Because the attacker possesses the Domain's master key (the krbtgt password hash), they can mathematically forge a TGT offline, granting themselves arbitrary privileges (e.g., Domain Admin) and arbitrary lifetimes (e.g., 10 years). When they present this forged ticket to a target server to access a resource (like a file share), the server logs an Event ID 4624 (Successful Logon) with a Network Logon Type (3). However, because the ticket was generated by hacker tools (like Mimikatz) instead of the legitimate Windows Domain Controller, the formatting is often slightly flawed. One of the most reliable forensic artifacts of a forged ticket is that the \"Account Domain\" field in the 4624 log will display the Fully Qualified Domain Name (e.g., corp.enterprise.com) instead of the legitimate Windows NetBIOS format (e.g., CORP)."
+    },
+    {
+      "pregunta": "Which of the following BEST describes \"security through obscurity\" and why it is considered an INSUFFICIENT standalone security strategy?",
+      "opciones": [
+        "It is a highly effective strategy because attackers cannot compromise what they cannot find",
+        "It relies on keeping system design or implementation details secret, but fails because determined attackers can reverse-engineer or discover the hidden information, and once exposed, the system has no other defenses",
+        "It is equivalent to encryption and provides mathematical proof of security",
+        "It is only applicable to physical security and does not apply to information security"
+      ],
+      "respuesta": 1,
+      "explicacion": "Security through obscurity (hiding system details, using non-standard ports, renaming admin accounts) can be a minor supplemental control that increases attacker effort. However, it MUST NOT be the primary defense because: (1) it provides no protection when discovered; (2) good security must assume the attacker knows the architecture (Kerckhoffs's principle); (3) it creates false confidence. Best practice: combine with real controls (encryption, MFA, network segmentation)."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of an \"intrusion detection system\" (IDS) signature?",
+      "opciones": [
+        "To automatically patch vulnerable systems when an attack signature is detected",
+        "To define a pattern of network traffic or system behavior that, when matched, indicates a potential attack or malicious activity and triggers an alert",
+        "To encrypt network traffic between the IDS sensor and the management console",
+        "To block malicious traffic in real time before it reaches the target system"
+      ],
+      "respuesta": 1,
+      "explicacion": "IDS signature types: Network-based (NIDS): Signature matches network packet patterns (specific byte sequences, protocol anomalies). Example: Snort rule detecting SMB EternalBlue exploit (MS17-010) — matches specific SMB negotiation byte pattern. Host-based (HIDS): Signature matches system activity (file modification, registry changes, process execution patterns). Example: OSSEC rule detecting unauthorized /etc/passwd modification. Signature limitations: Only detect KNOWN attacks — zero-days bypass signature-based detection → requires behavioral/anomaly detection complement. Signature management: Daily signature updates (threat landscape evolves daily), signature tuning (reduce false positives for environment-specific traffic), custom signatures (for organization-specific threats or proprietary applications)."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of an \"acceptable use policy\" (AUP) in a security program?",
+      "opciones": [
+        "To define the minimum technical security configurations required for all company systems",
+        "To define the acceptable and prohibited uses of the organization's information systems, networks, and data by employees and other authorized users — establishing behavioral expectations and creating legal enforceability for security rules",
+        "To document the organization's incident response procedures",
+        "To provide guidance on how employees should configure their personal devices for remote work"
+      ],
+      "respuesta": 1,
+      "explicacion": "AUP key provisions: Authorized uses: Company systems may only be used for legitimate business purposes; Personal use: Limited personal use may be acceptable (employer defines the boundary); Prohibited activities: Illegal activities, accessing unauthorized systems, installing unauthorized software, sharing credentials, circumventing security controls; Privacy notice: \"Company systems may be monitored\" (critical for legal monitoring rights — employees must acknowledge this); Consequences: Policy violations may result in disciplinary action up to and including termination; Acknowledgment: Annual signed acknowledgment (creates legal record of notice). AUP enforceability: Without an AUP signed by the employee, the organization may face legal challenges to disciplinary action or termination for policy violations."
+    },
+    {
+      "pregunta": "What is a \"Trojan Horse\" in the context of malware?",
+      "opciones": [
+        "A self-replicating worm that exploits network vulnerabilities to spread",
+        "Malicious software disguised as legitimate or useful software that secretly performs harmful activities when executed",
+        "A type of ransomware that encrypts files after a 72-hour delay",
+        "A hardware implant used by nation-states to compromise supply chain hardware"
+      ],
+      "respuesta": 1,
+      "explicacion": "Trojans (named after the Greek myth) require user execution — they do not self-replicate. They are the most common malware delivery mechanism for initial access. Types of Trojan payloads: Remote Access Trojan (RAT) — full remote control; Backdoor Trojan — persistent remote shell; Dropper Trojan — installs additional malware; Banking Trojan — steals financial credentials (Emotet, Trickbot). Distribution: pirated software, fake updates, phishing attachments, malicious downloads. Defense: Application whitelisting, patch management, secure download practices."
+    },
+    {
+      "pregunta": "During an incident response engagement involving a compromised Windows Server, you suspect an advanced threat actor utilized fileless malware. Specifically, you believe they executed an obfuscated, malicious PowerShell payload entirely in memory to establish a reverse shell. The system was rebooted, destroying volatile RAM evidence. If the system was configured with advanced logging best practices, which specific Windows event log and corresponding event ID would provide the most definitive, de-obfuscated proof of the entire content of this fileless execution?",
+      "opciones": [
+        "Event ID 4688 (A new process has been created) within the central Windows Security Log.",
+        "Event ID 4104 (Script Block Logging) within the Microsoft-Windows-PowerShell/Operational log.",
+        "Event ID 7045 (A service was installed in the system) within the central Windows System Log.",
+        "Event ID 4103 (Module Logging) within the Microsoft-Windows-PowerShell/Operational log.",
+        "Event ID 5140 (A network share object was accessed) within the central Windows Security Log."
+      ],
+      "respuesta": 1,
+      "explicacion": "Fileless malware relies on \"living off the land\" binaries like PowerShell. Because the payload never touches the hard drive as a .ps1 file, traditional antivirus fails. To detect and investigate this, defenders must enable PowerShell Script Block Logging (Event ID 4104). When enabled, Windows AMSI (Antimalware Scan Interface) inspects the PowerShell engine. Even if the attacker runs heavily obfuscated code, PowerShell must de-obfuscate it in memory right before execution. Event ID 4104 captures this final, de-obfuscated block of code in its entirety and writes it to the operational log, providing a perfect forensic record of the attack."
+    }
+  ]
+}

@@ -1,0 +1,898 @@
+{
+  "titulo": "CompTIA Security+ Practice Tests G — Test 6",
+  "procedencia": "Udemy — CompTIA Security+ Practice Tests G",
+  "descripcion": "Batería de práctica 6 para la preparación del examen CompTIA Security+.",
+  "preguntas": [
+    {
+      "pregunta": "At Marlow Shipping, the CAB approved a firewall rule change that was applied in the Saturday maintenance window but broke the EDI link to three customers. Engineers then spent three hours working out how to restore the previous rule set because no restore steps had been written down. Which change-management element, had it been prepared, would MOST have shortened this outage?",
+      "opciones": [
+        "An impact analysis predicting which partner connections the rule touches",
+        "A wider maintenance window negotiated with the affected business owners",
+        "A documented backout plan with tested steps for restoring the prior rules",
+        "A second approval signature from the CAB chair before implementation"
+      ],
+      "respuesta": 2,
+      "explicacion": "The delay came from improvising a reversal, which a documented and tested backout plan prevents. Impact analysis and extra approvals act before the change, and a wider window adds time without adding a method for undoing it. Reference: CompTIA Security+ SY0-701 objective 1.3."
+    },
+    {
+      "pregunta": "Which change-management document provides the standard step-by-step method for performing a routine task?",
+      "opciones": [
+        "A risk register",
+        "A standard operating procedure (SOP)",
+        "A backout plan",
+        "A change impact analysis report"
+      ],
+      "respuesta": 1,
+      "explicacion": "The step-by-step method for a task is an SOP; the others reverse changes, assess impact and track risk. Reference: CompTIA Security+ SY0-701 objective 1.3."
+    },
+    {
+      "pregunta": "To shrink its PCI DSS scope, Freshbox, a subscription meal-kit retailer, wants to remove primary account numbers from its order database. The billing team must still trigger each customer's monthly charge through the payment processor. Which approach BEST meets both requirements?",
+      "opciones": [
+        "Encrypt the card column with database-level encryption and rotate keys yearly",
+        "Hash each card number with SHA-256 and store the resulting digest instead",
+        "Mask each card number so the table keeps the last four digits on file",
+        "Replace each card number with a processor-issued token mapped in its vault"
+      ],
+      "respuesta": 3,
+      "explicacion": "Only processor tokenization both removes card numbers from the retailer's systems and keeps recurring billing working. Encryption keeps the data in scope, while hashing and masking destroy the value billing needs. Reference: CompTIA Security+ SY0-701 objective 1.4."
+    },
+    {
+      "pregunta": "In Zero Trust, which legacy assumption is removed when every request must be verified regardless of network location?",
+      "opciones": [
+        "Mandatory encryption everywhere",
+        "Continuous authentication",
+        "Least-privilege access",
+        "Implicit trust inside the perimeter"
+      ],
+      "respuesta": 3,
+      "explicacion": "Zero Trust removes implicit perimeter trust; the others are security practices it embraces, not assumptions it discards. Reference: CompTIA Security+ SY0-701 objective 1.2."
+    },
+    {
+      "pregunta": "Brightlake, a software startup, serves customers at app.brightlake.io and docs.brightlake.io, and product teams regularly launch new first-level subdomains such as status.brightlake.io. The company wants one certificate that public browsers trust and that covers new subdomains without being reissued. Which certificate BEST meets this?",
+      "opciones": [
+        "A self-signed certificate for the domain created on the web server",
+        "A wildcard certificate for *.brightlake.io issued by a public CA",
+        "A SAN certificate from a public CA listing the current two hostnames",
+        "A code-signing certificate from a public CA tied to the company name"
+      ],
+      "respuesta": 1,
+      "explicacion": "The wildcard certificate meets both the public-trust and future-subdomain requirements. A SAN certificate needs reissue for every new name, a self-signed certificate is not trusted by customers, and code-signing certificates serve a different purpose. Reference: CompTIA Security+ SY0-701 objective 1.4."
+    },
+    {
+      "pregunta": "Patient-portal TLS traffic at Northfield Hospital may have been recorded by an attacker for months, and the portal's RSA private key has now been stolen. The portal used static RSA key exchange for every session. Which configuration would have stopped the stolen key from decrypting the recorded sessions?",
+      "opciones": [
+        "Preferring ECDHE cipher suites so each session uses its own ephemeral key",
+        "Moving to a 4096-bit RSA key pair so the key exchange is harder to break",
+        "Publishing the certificate's revocation status through OCSP stapling",
+        "Enabling certificate pinning in the portal's companion mobile application"
+      ],
+      "respuesta": 0,
+      "explicacion": "Only forward secrecy from ephemeral key exchange breaks the link between the long-term key and past session keys. A bigger key, revocation and pinning all leave sessions keyed by static RSA open to anyone holding that key. Reference: CompTIA Security+ SY0-701 objective 1.4."
+    },
+    {
+      "pregunta": "Halden Telecom's core routers authenticate administrators through TACACS+ with per-user accounts and MFA. After an unexplained routing change, investigators find the TACACS+ server logged each successful login but no record of the commands entered. Which change would let them attribute the next such change to a specific administrator?",
+      "opciones": [
+        "Add a second MFA factor to the TACACS+ login flow for each administrator",
+        "Enable TACACS+ command accounting to log each command per user",
+        "Limit each administrator's role to the router commands their job requires",
+        "Move the router logins from TACACS+ to RADIUS with per-user certificates"
+      ],
+      "respuesta": 1,
+      "explicacion": "The missing AAA element is accounting: logins were authenticated, but commands were never recorded, so command accounting closes the gap. Extra MFA, tighter authorization and a protocol change address other parts of AAA. Reference: CompTIA Security+ SY0-701 objective 1.2."
+    },
+    {
+      "pregunta": "TLS is implemented so web sessions cannot be read while in transit. Which CIA goal is primarily protected?",
+      "opciones": [
+        "Availability",
+        "Non-repudiation",
+        "Redundancy",
+        "Confidentiality"
+      ],
+      "respuesta": 3,
+      "explicacion": "Preventing reading in transit primarily protects confidentiality; the others address uptime, denial and duplication. Reference: CompTIA Security+ SY0-701 objective 1.2."
+    },
+    {
+      "pregunta": "Ana Ruiz, a supplier's finance director, approves purchase orders on a procurement platform. The platform needs proof that she approved the exact contents of each order, so that in a later dispute she could not credibly claim someone else did. Which mechanism BEST provides this?",
+      "opciones": [
+        "An HMAC over each order computed with a key shared by platform and supplier",
+        "An application log line that records Ana's username and the approval time",
+        "A digital signature over each order created with Ana's own private key",
+        "A TLS 1.3 session protecting each approval request from browser to server"
+      ],
+      "respuesta": 2,
+      "explicacion": "A digital signature made with a private key only the signer controls ties the person to the exact data, giving non-repudiation. A shared-key HMAC, an editable log entry and transport encryption each fall short of proving who approved the contents. Reference: CompTIA Security+ SY0-701 objective 1.2."
+    },
+    {
+      "pregunta": "Which phishing variant is specifically crafted to target a single high-profile executive?",
+      "opciones": [
+        "Pharming",
+        "Whaling",
+        "Smishing",
+        "Vishing"
+      ],
+      "respuesta": 1,
+      "explicacion": "Targeting a senior executive is whaling; pharming redirects users through DNS, smishing uses SMS and vishing uses voice calls. Reference: CompTIA Security+ SY0-701 objective 2.2."
+    },
+    {
+      "pregunta": "Five project accountants at Ridgeway Civil received an email naming the firm's real Lakeside Bridge tender, sent from ridgeway-civil.co (the company uses ridgewaycivil.com) and linking to a fake login page. No one has reported entering credentials yet. Which action should the security team take FIRST?",
+      "opciones": [
+        "Set the company's own DMARC policy to reject so spoofed copies fail checks",
+        "Block the lookalike domain at the mail gateway and purge delivered copies",
+        "Force a password reset for every employee account in the organization",
+        "Schedule targeted phishing awareness training for the project team next month"
+      ],
+      "respuesta": 1,
+      "explicacion": "The targeted messages are still in inboxes, so removing them and blocking the lookalike sender is the immediate containment step. DMARC covers only the firm's own domain, a global reset is premature, and training is a later improvement. Reference: CompTIA Security+ SY0-701 objective 2.2."
+    },
+    {
+      "pregunta": "A SOC analyst at a credit union sees Windows logon event 4624 (logon type 3, NTLM) for the svc-backup account on twelve servers within four minutes, all from workstation FIN-WS22, where that account never normally logs on. No failed logons appear and the password has not been changed. Which explanation BEST fits the evidence?",
+      "opciones": [
+        "Password spraying against the service account from the workstation",
+        "A scheduled backup job running under its normal service identity",
+        "An online brute-force attack that guessed the service account password",
+        "Lateral movement using the account's stolen NTLM hash from FIN-WS22"
+      ],
+      "respuesta": 3,
+      "explicacion": "Clean NTLM successes from an unexpected source with no failures fit hash replay. Spraying and brute force would leave failures, and a legitimate backup job would not originate from FIN-WS22. Reference: CompTIA Security+ SY0-701 objective 2.4."
+    },
+    {
+      "pregunta": "On a hospital imaging VLAN, a technician runs arp -a on a workstation and sees 10.20.0.1 (the default gateway) at 00-1a-2b-3c-4d-5e and 10.20.0.57 also at 00-1a-2b-3c-4d-5e. That MAC belongs to a visitor's laptop at 10.20.0.57; the gateway's own NIC is 00-0c-29-aa-10-01. Which attack does this output indicate?",
+      "opciones": [
+        "ARP poisoning that places the laptop between workstations and the gateway",
+        "MAC flooding that forces the switch to broadcast every frame to all ports",
+        "DNS poisoning that redirects the gateway's hostname to the visitor laptop",
+        "MAC cloning in which the laptop copies the gateway's hardware address"
+      ],
+      "respuesta": 0,
+      "explicacion": "A gateway IP resolving to another host's MAC is the signature of ARP poisoning, an on-path attack. MAC flooding targets the switch table, DNS poisoning changes name lookups, and MAC cloning would show the gateway's real address on the laptop. Reference: CompTIA Security+ SY0-701 objective 2.4."
+    },
+    {
+      "pregunta": "Data is stolen from a smartphone over an open, unauthenticated Bluetooth link. Which attack is occurring?",
+      "opciones": [
+        "A downgrade attack",
+        "Bluesnarfing",
+        "A SYN flood",
+        "SQL injection"
+      ],
+      "respuesta": 1,
+      "explicacion": "Stealing data over open Bluetooth is bluesnarfing; the others flood, inject queries and weaken crypto. Reference: CompTIA Security+ SY0-701 objective 2.4."
+    },
+    {
+      "pregunta": "Which type of malware hijacks a victim's processing power to mine cryptocurrency for the attacker?",
+      "opciones": [
+        "A botnet agent",
+        "Adware",
+        "A cryptominer",
+        "A keylogger"
+      ],
+      "respuesta": 2,
+      "explicacion": "Stealing compute to mine coins is a cryptominer; a botnet agent takes remote commands, adware shows ads and a keylogger records keystrokes. Reference: CompTIA Security+ SY0-701 objective 2.4."
+    },
+    {
+      "pregunta": "Two weeks after a contractor's engagement ended at Pinecrest Realty, a scan shows the public web server listening for SSH on TCP 2222 as well as 22. The service on 2222 accepts a key found in no change record and skips the PAM module that enforces MFA. Which explanation BEST fits?",
+      "opciones": [
+        "A monitoring service the hosting provider added for its own health checks",
+        "A rootkit that conceals its own files and processes from the operating system",
+        "A backdoor left for persistent access that bypasses normal authentication",
+        "A logic bomb that waits for a set date before deleting the website's files"
+      ],
+      "respuesta": 2,
+      "explicacion": "An undocumented listener with an unknown key and an MFA bypass is a planted backdoor for persistent access. Provider monitoring would be recorded, a rootkit would be hidden, and a logic bomb is a triggered payload rather than an entry point. Reference: CompTIA Security+ SY0-701 objective 2.4."
+    },
+    {
+      "pregunta": "Product photos for an online store are normally fetched from a public CDN by its image-resizer service. Its proxy log now shows: GET /resize?src=http://169.254.169.254/latest/meta-data/iam/security-credentials/ 200. Which mitigation BEST addresses the flaw being exploited?",
+      "opciones": [
+        "Add anti-CSRF tokens to every form that submits a resize request",
+        "Encode the src parameter in HTML output before it is shown to users",
+        "Restrict server-side fetches to an allow list of approved CDN hostnames",
+        "Switch the resizer's database calls to parameterized prepared statements"
+      ],
+      "respuesta": 2,
+      "explicacion": "The log shows server-side request forgery reaching cloud metadata credentials, so validating and allow-listing fetch destinations is the fix. CSRF tokens, output encoding and parameterized queries address different injection paths. Reference: CompTIA Security+ SY0-701 objective 2.3."
+    },
+    {
+      "pregunta": "Which root weakness underlies injection and overflow attacks when supplied data is not properly checked?",
+      "opciones": [
+        "Multifactor authentication",
+        "Improper input validation",
+        "Strong key management",
+        "Network segmentation"
+      ],
+      "respuesta": 1,
+      "explicacion": "Unchecked input enables injection and overflow, so improper input validation is the root weakness; the others are protective measures. Reference: CompTIA Security+ SY0-701 objective 2.3."
+    },
+    {
+      "pregunta": "Auditors at a law firm find that the Matters share on its file server grants Everyone: Full Control. Each of fourteen practice groups should reach only its own client folders, and the firm wants access to stay correct as lawyers join, move and leave. Which remediation BEST fits?",
+      "opciones": [
+        "Enable object-access auditing on the share and review the logs weekly",
+        "Replace Everyone with per-folder rights for each practice group's security group",
+        "Add each lawyer's individual account to the ACL of the folders needed",
+        "Change Everyone from Full Control to Read on the share for all folders"
+      ],
+      "respuesta": 1,
+      "explicacion": "Granting rights through practice-group security groups is both least privilege and easy to maintain. Auditing only detects, per-user ACLs do not scale, and Read for Everyone still overexposes client data. Reference: CompTIA Security+ SY0-701 objective 2.5."
+    },
+    {
+      "pregunta": "Which threat-actor motivation is acting out of personal grievance against an employer?",
+      "opciones": [
+        "Financial gain",
+        "Espionage",
+        "Service restoration",
+        "Revenge"
+      ],
+      "respuesta": 3,
+      "explicacion": "Acting from personal grievance is revenge; the others seek money, secrets or are legitimate goals. Reference: CompTIA Security+ SY0-701 objective 2.1."
+    },
+    {
+      "pregunta": "A website is defaced with political slogans by online protesters. Which threat-actor motivation is this?",
+      "opciones": [
+        "Political or philosophical activism",
+        "Financial gain and extortion",
+        "Espionage",
+        "Quality assurance"
+      ],
+      "respuesta": 0,
+      "explicacion": "Defacing a site to push a cause is political/philosophical activism; the others seek money, secrets or are business goals. Reference: CompTIA Security+ SY0-701 objective 2.1."
+    },
+    {
+      "pregunta": "During a concert presale, a ticketing server stops accepting new HTTPS sessions. netstat shows more than 9,000 connections to port 443 stuck in SYN_RECEIVED from thousands of different source addresses, almost none reach ESTABLISHED, and CPU and bandwidth are only moderate. Which countermeasure BEST addresses this condition?",
+      "opciones": [
+        "Block each listed source address with a deny rule on the edge firewall",
+        "Rate-limit HTTP requests per user session with a web application firewall",
+        "Add two more web servers to the pool behind the existing load balancer",
+        "Enable SYN cookies so half-open handshakes stop consuming table entries"
+      ],
+      "respuesta": 3,
+      "explicacion": "Many half-open connections with low CPU and bandwidth indicate a SYN flood, which SYN cookies counter at the TCP layer. Blocking spoofed sources, HTTP-layer limits and more servers do not stop the table exhaustion. Reference: CompTIA Security+ SY0-701 objective 2.4."
+    },
+    {
+      "pregunta": "Twenty self-service kiosks at a regional airport run one check-in program and a browser locked to the airline portal. Malware keeps arriving as new, unsigned executables with random names that signature-based antivirus misses on day one. Which control BEST prevents these files from running on the kiosks?",
+      "opciones": [
+        "Application allow listing that permits the approved kiosk programs alone",
+        "A block list of hashes for every malicious executable found so far",
+        "Antivirus signature updates pushed hourly instead of once each day",
+        "A host firewall rule set that denies outbound traffic to unknown hosts"
+      ],
+      "respuesta": 0,
+      "explicacion": "Fixed-function check-in kiosks suit application allow listing, which blocks unknown code by default. Hash block lists and signature updates react to known samples, and outbound filtering acts after execution. Reference: CompTIA Security+ SY0-701 objective 2.5."
+    },
+    {
+      "pregunta": "Field auditors at an accounting practice carry laptops holding client ledgers, and two were stolen from parked cars last year. Management wants the data unreadable if a powered-off laptop is taken, without relying on staff to decide which files to protect. Which control BEST meets this?",
+      "opciones": [
+        "Remote wipe through MDM triggered when a laptop is reported stolen",
+        "A firmware (BIOS) password required before the laptop will boot",
+        "File-level encryption that staff apply to client folders as needed",
+        "Full-disk encryption using the TPM with a pre-boot PIN on each laptop"
+      ],
+      "respuesta": 3,
+      "explicacion": "Full-disk encryption with TPM-backed pre-boot authentication covers all data at rest on a powered-off laptop without user choices. Remote wipe needs connectivity, a firmware password leaves the disk readable elsewhere, and file-level encryption relies on users. Reference: CompTIA Security+ SY0-701 objective 2.5."
+    },
+    {
+      "pregunta": "Which social-engineering technique leaves infected USB drives where targets will find them, hoping one is plugged in?",
+      "opciones": [
+        "Baiting",
+        "Shoulder surfing",
+        "Pretexting",
+        "Tailgating"
+      ],
+      "respuesta": 0,
+      "explicacion": "Tempting a victim with planted media is baiting; shoulder surfing observes a screen, pretexting invents a scenario and tailgating follows someone through a secured door. Reference: CompTIA Security+ SY0-701 objective 2.2."
+    },
+    {
+      "pregunta": "A municipal transit authority bought 40 network switches from an online reseller at 45% below list price. On arrival, the firmware hashes do not match the manufacturer's published values and several serial numbers are unknown to the manufacturer's support portal. Which action BEST addresses the risk?",
+      "opciones": [
+        "Quarantine the switches and rebuy them through an authorized channel",
+        "Reflash the switches with the manufacturer's firmware and then deploy them",
+        "Deploy the switches behind the core firewall so their exposure is reduced",
+        "Register the serials with the reseller's own warranty and support service"
+      ],
+      "respuesta": 0,
+      "explicacion": "Evidence of counterfeit or tampered devices calls for keeping them off the network and buying through an authorized channel. Reflashing leaves hardware implants, internal placement still exposes traffic, and a reseller warranty adds no assurance. Reference: CompTIA Security+ SY0-701 objective 2.2."
+    },
+    {
+      "pregunta": "EDR on a claims handler's laptop at an insurer records parent WINWORD.EXE spawning powershell.exe -nop -w hidden -enc SQBFAFgA..., followed by an HTTPS connection to a domain registered two days earlier. The user had just opened an emailed invoice. Which explanation BEST fits?",
+      "opciones": [
+        "A macro in the opened document launching hidden, encoded PowerShell",
+        "An Office add-in update that the vendor delivers through PowerShell",
+        "An IT inventory script run by the management agent under Word",
+        "A user who opened PowerShell by hand to troubleshoot an Office crash"
+      ],
+      "respuesta": 0,
+      "explicacion": "The process chain, hidden and encoded flags, new domain and timing all point to a malicious document using built-in PowerShell. Updates, management scripts and manual use would have different parents and visibility. Reference: CompTIA Security+ SY0-701 objective 2.4."
+    },
+    {
+      "pregunta": "The application is built as many small, independently deployable services. Which design is in use?",
+      "opciones": [
+        "A single monolithic application",
+        "A client-server architecture",
+        "A three-tier architecture",
+        "A microservices architecture"
+      ],
+      "respuesta": 3,
+      "explicacion": "Many small deployable services form a microservices architecture; a monolith is one deployable unit, a three-tier architecture separates presentation, logic and data, and a client-server architecture splits work between clients and a host. Reference: CompTIA Security+ SY0-701 objective 3.1."
+    },
+    {
+      "pregunta": "Which cloud model runs application functions on demand with no servers for the customer to manage?",
+      "opciones": [
+        "Serverless computing",
+        "A dedicated mainframe",
+        "A colocation site",
+        "A virtual machine fleet"
+      ],
+      "respuesta": 0,
+      "explicacion": "On-demand functions without managed servers is serverless; a dedicated mainframe is centralized compute, a colocation site houses customer-managed servers and a virtual machine fleet needs servers the customer provisions. Reference: CompTIA Security+ SY0-701 objective 3.1."
+    },
+    {
+      "pregunta": "SCADA HMIs at a water utility run an operating system the vendor no longer patches, and the vendor certifies its control software only on that version. Engineers on the corporate network need to see plant data. Which design BEST reduces risk while keeping that visibility?",
+      "opciones": [
+        "Upgrade the HMIs to a supported OS despite the vendor's certification",
+        "Put the ICS on its own segment and share data via a historian in a DMZ",
+        "Join the HMIs to the corporate domain so Group Policy can harden them",
+        "Install the corporate EDR agent on each HMI and allow remote desktop"
+      ],
+      "respuesta": 1,
+      "explicacion": "Isolating the ICS and exposing only data through a DMZ historian is the compensating design for unpatchable controllers. Upgrading breaks certification, while domain joining and remote desktop widen the attack path. Reference: CompTIA Security+ SY0-701 objective 3.1."
+    },
+    {
+      "pregunta": "Which endpoint has minimal local resources and relies on a central host to perform the processing?",
+      "opciones": [
+        "A standalone server",
+        "A rugged laptop",
+        "A thin client",
+        "A standalone workstation"
+      ],
+      "respuesta": 2,
+      "explicacion": "A device that offloads processing to a central host is a thin client; the others process locally. Reference: CompTIA Security+ SY0-701 objective 3.1."
+    },
+    {
+      "pregunta": "Customers of a ferry operator will book trips on a new public website whose web server must query a fare database that also stores customer records. The network has an external firewall, a screened subnet and an internal network. Where should the two servers be placed?",
+      "opciones": [
+        "Both servers together in the screened subnet to keep query latency low",
+        "Web server on the internal LAN, published through a NAT port forward",
+        "Web server in the screened subnet and the database on the internal network",
+        "Database in the screened subnet and web server on the internal network"
+      ],
+      "respuesta": 2,
+      "explicacion": "Public services belong in the screened subnet and sensitive data behind the internal firewall, with only the needed port allowed between them. The other placements either expose the database or let internet traffic into the internal network. Reference: CompTIA Security+ SY0-701 objective 3.2."
+    },
+    {
+      "pregunta": "Since closing its office, a 300-person marketing agency has staff working from home or client sites and every application is SaaS. All traffic currently hairpins through a VPN concentrator in a colocation rack, adding latency. The CISO wants consistent web filtering, CASB and zero-trust access applied near users without backhauling. Which architecture BEST fits?",
+      "opciones": [
+        "Split-tunnel VPN so SaaS traffic leaves directly from each home connection",
+        "A larger VPN concentrator with more bandwidth in the colocation rack",
+        "SD-WAN appliances linking the former office sites over broadband links",
+        "SASE delivering filtering, CASB and ZTNA from cloud points of presence"
+      ],
+      "respuesta": 3,
+      "explicacion": "SASE delivers security policy from the cloud edge to distributed users, meeting both the consistency and no-backhaul requirements. Split tunneling drops inspection, a bigger concentrator keeps the hairpin, and SD-WAN targets branch sites. Reference: CompTIA Security+ SY0-701 objective 3.2."
+    },
+    {
+      "pregunta": "A classified network is fully isolated, with no physical or logical connection to any other network. Which control is in use?",
+      "opciones": [
+        "A network firewall",
+        "An air gap",
+        "A screened subnet",
+        "A virtual LAN"
+      ],
+      "respuesta": 1,
+      "explicacion": "Total isolation with no connection is an air gap; a network firewall filters traffic between connected networks, a screened subnet hosts public services and a virtual LAN separates traffic logically. Reference: CompTIA Security+ SY0-701 objective 3.1."
+    },
+    {
+      "pregunta": "Which data classification covers information that needs protection but is less restricted than confidential?",
+      "opciones": [
+        "Critical",
+        "Proprietary",
+        "Sensitive",
+        "Public"
+      ],
+      "respuesta": 2,
+      "explicacion": "Information needing protection below confidential is classified sensitive; critical data is vital to operations, proprietary data is business-owned information valued for its secrecy and public data is meant for open release. Reference: CompTIA Security+ SY0-701 objective 3.3."
+    },
+    {
+      "pregunta": "Developers at a health insurer need a copy of the claims database to test a new member portal. The data must contain realistic-looking names and policy numbers, and no one on the test team should be able to recover the real member values. Which method BEST fits?",
+      "opciones": [
+        "Statically mask the fields with realistic, irreversible substitute values",
+        "Tokenize the fields and keep the token vault on the production network",
+        "Encrypt the fields and give the decryption key to the lead DBA alone",
+        "Pseudonymize members with codes and keep the lookup table in the test area"
+      ],
+      "respuesta": 0,
+      "explicacion": "Irreversible static masking gives realistic but unrecoverable test data. Tokenization, encryption and pseudonymization with a nearby lookup table are all designed to be reversible. Reference: CompTIA Security+ SY0-701 objective 3.3."
+    },
+    {
+      "pregunta": "Quillon, a payroll SaaS provider, runs in three regions of one cloud provider. Its largest customer's contract now requires that payroll runs continue even if that provider suffers a platform-wide outage of its identity and control services across every region. Which design change meets this requirement?",
+      "opciones": [
+        "Spread each region's servers across three availability zones of that provider",
+        "Add a fourth region within the same provider and replicate data to it",
+        "Take nightly backups into the same provider's object storage service",
+        "Run a standby copy on a second cloud provider with replicated data"
+      ],
+      "respuesta": 3,
+      "explicacion": "A platform-wide provider failure can only be survived by a multi-cloud design. Extra zones, regions or backups with the same provider all share the failed control plane. Reference: CompTIA Security+ SY0-701 objective 3.4."
+    },
+    {
+      "pregunta": "Which capacity-planning dimension ensures enough trained staff are available to respond during a crisis?",
+      "opciones": [
+        "Infrastructure",
+        "People",
+        "Redundancy",
+        "Technology"
+      ],
+      "respuesta": 1,
+      "explicacion": "Ensuring trained staff is the people dimension of capacity planning; technology covers systems and tools, infrastructure covers facilities and network capacity and redundancy duplicates components. Reference: CompTIA Security+ SY0-701 objective 3.4."
+    },
+    {
+      "pregunta": "A colocation site in a coastal city has UPS units with 15 minutes of runtime and a diesel generator that starts within 60 seconds and carries 12 hours of fuel. During a storm, utility power was lost for 30 hours and the site went dark at hour 12. Which improvement BEST addresses the cause of this outage?",
+      "opciones": [
+        "Add UPS battery strings so runtime grows from 15 minutes to 60 minutes",
+        "Arrange priority fuel resupply contracts and add on-site fuel storage capacity",
+        "Install a second generator that draws from the existing on-site fuel tank",
+        "Order a second utility feed into the site from the same local substation"
+      ],
+      "respuesta": 1,
+      "explicacion": "The generator start and UPS bridge worked; the site failed when fuel ran out, so fuel capacity and resupply are the fix. More battery time, a generator on the same tank and a feed from the same substation miss that cause. Reference: CompTIA Security+ SY0-701 objective 3.4."
+    },
+    {
+      "pregunta": "In an online pharmacy's checkout stack there is an active/passive load-balancer pair, three web servers, and a two-node database cluster whose nodes both keep their data on one SAN array with a single controller. Power comes from dual PDUs fed by separate UPS units. Which change removes the MOST significant single point of failure?",
+      "opciones": [
+        "Add a fourth web server to the pool behind the load-balancer pair",
+        "Replace the SAN with a dual-controller array or replicated storage",
+        "Convert the load-balancer pair from active/passive to active/active",
+        "Add a third UPS unit to feed the two existing PDUs in the rack"
+      ],
+      "respuesta": 1,
+      "explicacion": "The single-controller SAN sits under both database nodes, making it the one component whose failure stops the service. The web tier, load balancers and power path already have redundancy. Reference: CompTIA Security+ SY0-701 objective 3.4."
+    },
+    {
+      "pregunta": "The file server VM for a design studio sits on a hypervisor cluster backed by one storage array. The studio requires losing no more than one hour of work after accidental deletions and surviving the loss of the storage array itself. The administrator proposes hourly VM snapshots kept for a week. Which assessment is MOST accurate?",
+      "opciones": [
+        "Snapshots meet both goals since each one is a full, independent copy",
+        "Snapshots meet both goals once retention is extended to thirty days",
+        "Snapshots cover the one-hour goal but need copies held off the array",
+        "Snapshots meet the array-loss goal but miss the one-hour deletion goal"
+      ],
+      "respuesta": 2,
+      "explicacion": "Snapshots satisfy the one-hour recovery point but share the storage array's fate, so an off-array backup is needed. Treating snapshots as independent copies or extending retention does not address the array failure. Reference: CompTIA Security+ SY0-701 objective 3.4."
+    },
+    {
+      "pregunta": "Two internet circuits from different ISPs served a logistics firm's distribution center, yet both went down when an excavator cut the single conduit carrying both cables into the building. Which change BEST addresses the root cause?",
+      "opciones": [
+        "Order a third circuit from another ISP using the existing building conduit",
+        "Upgrade both circuits to higher bandwidth so one can carry all traffic",
+        "Configure BGP failover on the edge router between the two circuits",
+        "Require diverse building entry points and separate routes for each circuit"
+      ],
+      "respuesta": 3,
+      "explicacion": "Carrier diversity failed because the physical path was shared, so diverse routes and entry points fix the root cause. Another circuit in the same conduit, extra bandwidth and routing failover all assume one path stays up. Reference: CompTIA Security+ SY0-701 objective 3.4."
+    },
+    {
+      "pregunta": "A baseline is applied, local admin rights removed and disk encryption enabled on all laptops. Which activity is being performed?",
+      "opciones": [
+        "Patch management",
+        "Vulnerability scanning",
+        "Hardening the workstations",
+        "Penetration testing"
+      ],
+      "respuesta": 2,
+      "explicacion": "Locking down laptops to a secure baseline is hardening; patch management applies fixes, vulnerability scanning finds weaknesses and penetration testing is authorized exploitation. Reference: CompTIA Security+ SY0-701 objective 4.1."
+    },
+    {
+      "pregunta": "Which mobile deployment model fully controls a corporate-owned handset with no personal use allowed?",
+      "opciones": [
+        "Bring your own device (BYOD)",
+        "Choose your own device (CYOD)",
+        "Corporate-owned, personally enabled (COPE)",
+        "Corporate-owned, business-only (COBO)"
+      ],
+      "respuesta": 3,
+      "explicacion": "Strict company-owned, business-only use is COBO; BYOD, CYOD and COPE permit personal use. Reference: CompTIA Security+ SY0-701 objective 4.1."
+    },
+    {
+      "pregunta": "Policy at a defense subcontractor requires all web browsing from company laptops to pass through its secure web gateway and DLP, even on hotel Wi-Fi. An audit finds the VPN client profile is configured as a split tunnel. Which consequence of this setting BEST describes the policy violation?",
+      "opciones": [
+        "Traffic to internal servers crosses the hotel network without encryption",
+        "Internal file shares become unreachable whenever the laptop browses the web",
+        "Internet browsing leaves the laptop directly, bypassing the gateway and DLP",
+        "Video calls are carried twice, once through the concentrator and the gateway"
+      ],
+      "respuesta": 2,
+      "explicacion": "A split tunnel sends internet traffic outside the VPN, so browsing escapes the web gateway and DLP the policy mandates; a full tunnel is required. Internal traffic stays encrypted and reachable, and hairpinning is a full-tunnel trait. Reference: CompTIA Security+ SY0-701 objective 3.2."
+    },
+    {
+      "pregunta": "Which application-security practice checks supplied input against allowed formats before it is used?",
+      "opciones": [
+        "Sharing credentials",
+        "Input validation",
+        "Hardcoding secrets",
+        "Disabling logging"
+      ],
+      "respuesta": 1,
+      "explicacion": "Checking input against allowed formats is input validation; the others are insecure practices. Reference: CompTIA Security+ SY0-701 objective 4.1."
+    },
+    {
+      "pregunta": "Forty servers are being retired at a credit bureau; their drives are a mix of SATA SSDs and magnetic hard disks holding consumer credit files, and they will go to a recycler for resale. The written procedure is to degauss every drive before release. Which assessment of this procedure is MOST accurate?",
+      "opciones": [
+        "Degaussing leaves SSD data intact, so SSDs need secure erase or shredding",
+        "Degaussing sanitizes both drive types, so a destruction certificate is all that is missing",
+        "Degaussing fails on magnetic disks, so those need a multi-pass overwrite",
+        "SSDs are safe after a quick format because flash cells lose data when degaussed"
+      ],
+      "respuesta": 0,
+      "explicacion": "Degaussing works on magnetic disks but not on flash, so the SSDs need secure erase or destruction before resale. Treating degaussing as universal, rejecting it for hard disks, or relying on a quick format all leave credit data recoverable. Reference: CompTIA Security+ SY0-701 objective 4.2."
+    },
+    {
+      "pregunta": "A paid feed of vetted indicators of compromise from a security firm is subscribed to. Which threat-intelligence source is in use?",
+      "opciones": [
+        "Open-source intelligence",
+        "Dark-web scraping",
+        "Casual rumor",
+        "A proprietary (closed) feed"
+      ],
+      "respuesta": 3,
+      "explicacion": "A paid vetted feed is a proprietary source; OSINT is public, and the others are unverified. Reference: CompTIA Security+ SY0-701 objective 4.3."
+    },
+    {
+      "pregunta": "The vulnerability team at a 200-store retailer has a change window to remediate one finding tonight, and the rest wait until next week. Which finding should it remediate FIRST?",
+      "opciones": [
+        "CVSS 9.8 remote code execution on an internal print server isolated on its own VLAN",
+        "CVSS 8.1 remote code execution on the internet-facing payment API, actively exploited",
+        "CVSS 6.5 information disclosure on the public marketing site's contact form",
+        "CVSS 9.1 privilege escalation on a lab VM scheduled for decommission tomorrow"
+      ],
+      "respuesta": 1,
+      "explicacion": "Prioritization weighs exposure, exploitation and asset value alongside the CVSS base score, which puts the exploited, internet-facing payment API first. The higher-scored findings are on an isolated host or a system about to be retired. Reference: CompTIA Security+ SY0-701 objective 4.3."
+    },
+    {
+      "pregunta": "Software on a furniture plant's CNC controller has a critical SMB flaw that cannot be patched; the vendor's supported fix arrives in 18 months, and the machine must keep producing. Which response BEST fits?",
+      "opciones": [
+        "Formally accept the risk until the vendor fix and leave the network as is",
+        "Apply an unofficial community patch for the SMB flaw to the controller",
+        "Shut the controller down until the vendor's supported version is ready",
+        "Segment the controller, allow just the traffic it needs, and log an exception"
+      ],
+      "respuesta": 3,
+      "explicacion": "When a system cannot be patched and must keep running, segmentation as a compensating control plus a documented exception fits best. Bare acceptance leaves exposure, unofficial patches risk stability and support, and shutdown halts production. Reference: CompTIA Security+ SY0-701 objective 4.3."
+    },
+    {
+      "pregunta": "On a university campus, a SIEM rule raises 'Possible brute force' whenever an account has five failed logons in ten minutes. It fires about 1,200 times a day, almost all from students mistyping passwords on the Wi-Fi portal, and analysts have started ignoring it. Which change BEST improves the rule's value?",
+      "opciones": [
+        "Disable the rule and rely on account lockout to stop password guessing",
+        "Raise the rule's severity so analysts treat each alert as high priority",
+        "Tune it to fire on failures then a success, or many accounts per source",
+        "Route the alerts to the help desk mailbox instead of the SOC console"
+      ],
+      "respuesta": 2,
+      "explicacion": "Alert tuning adds context so the rule flags attack patterns rather than routine typos. Disabling the rule loses visibility, raising severity amplifies noise, and rerouting just moves it. Reference: CompTIA Security+ SY0-701 objective 4.4."
+    },
+    {
+      "pregunta": "At an architecture firm, EDR on designer laptop ARC-LT14 detected a ransomware dropper and quarantined the executable. Ten minutes later, files on the project share are still being renamed with a .lkd extension, and the share's audit log shows the writes come from ARC-LT14 under a different process name. Which action should the analyst take FIRST?",
+      "opciones": [
+        "Network-isolate ARC-LT14 in the EDR console to cut its share access",
+        "Run a full antivirus scan of ARC-LT14 and wait for the results to arrive",
+        "Restore the project share from last night's backup to recover the files",
+        "Reset the designer's domain password and sign them out of active sessions"
+      ],
+      "respuesta": 0,
+      "explicacion": "With encryption still coming from ARC-LT14, isolating the host is the first containment step. Scanning delays action, restoring before containment invites re-encryption, and a password reset does not stop a running process. Reference: CompTIA Security+ SY0-701 objective 4.8."
+    },
+    {
+      "pregunta": "Which tool automatically probes systems for known weaknesses and reports them for remediation?",
+      "opciones": [
+        "A vulnerability scanner",
+        "A host-based firewall",
+        "A network tap",
+        "A SIEM platform"
+      ],
+      "respuesta": 0,
+      "explicacion": "Automated probing for known weaknesses is a vulnerability scanner; a host-based firewall filters traffic on one machine, a network tap copies traffic for monitoring and a SIEM platform correlates log events. Reference: CompTIA Security+ SY0-701 objective 4.3."
+    },
+    {
+      "pregunta": "DNS resolver logs at Corbel Regional Bank show 37 internal hosts querying hundreds of random-looking domains such as qx7f9kd2.top every hour, a pattern of malware using a domain generation algorithm. The SOC wants to break command and control and also learn exactly which hosts are infected. Which control BEST meets both goals?",
+      "opciones": [
+        "Hosts-file entries on every workstation that map the domains to 0.0.0.0",
+        "DNSSEC signing for the bank's internal zones on the primary resolvers",
+        "A DNS sinkhole that answers those queries with an internal logging server",
+        "An egress rule dropping all outbound UDP 53 except from internal resolvers"
+      ],
+      "respuesta": 2,
+      "explicacion": "A sinkhole both disrupts DGA-based command and control and logs the infected hosts that query it. Hosts files cannot keep up and give no visibility, DNSSEC protects the bank's own zones, and egress filtering still lets the resolvers resolve the domains. Reference: CompTIA Security+ SY0-701 objective 4.5."
+    },
+    {
+      "pregunta": "Mail from billing@corvane.com sent through the company's new marketing platform is failing SPF at recipients. DNS for corvane.com holds: v=spf1 ip4:203.0.113.10 include:spf.mailhost.example -all. The marketing platform sends from 198.51.100.25. Which change makes these messages pass SPF?",
+      "opciones": [
+        "Add an MX record pointing corvane.com mail to the marketing platform",
+        "Authorize the platform's sending IP, directly or by include, in that record",
+        "Change the record's ending from -all to ~all so unlisted senders softfail",
+        "Publish a DMARC record with p=none so failed SPF checks are just reported"
+      ],
+      "respuesta": 1,
+      "explicacion": "The platform's IP is missing from the SPF record, so authorizing it is the fix. MX governs inbound mail, ~all yields softfail rather than pass, and DMARC reporting leaves SPF failing. Reference: CompTIA Security+ SY0-701 objective 4.5."
+    },
+    {
+      "pregunta": "One uniform security configuration is pushed to all domain workstations from a central console. Which mechanism is in use?",
+      "opciones": [
+        "A firewall",
+        "A network access control server",
+        "A vulnerability scanner",
+        "Group Policy"
+      ],
+      "respuesta": 3,
+      "explicacion": "Central enforcement of domain settings is Group Policy; a firewall filters traffic, a network access control server admits devices by posture and a vulnerability scanner reports weaknesses. Reference: CompTIA Security+ SY0-701 objective 4.5."
+    },
+    {
+      "pregunta": "Visiting contractors at a biotech lab plug their own laptops into conference-room ports. Policy says only devices with current EDR and OS patches may reach the research VLAN; anything else gets internet-only access. Which control BEST enforces this policy?",
+      "opciones": [
+        "NAC with posture checks that place failing devices on an internet-only VLAN",
+        "Port security that limits each conference-room port to one learned MAC",
+        "A captive portal requiring contractors to accept the acceptable use policy",
+        "802.1X with EAP-TLS using machine certificates issued to company laptops"
+      ],
+      "respuesta": 0,
+      "explicacion": "Only NAC with posture assessment checks device health and enforces different access outcomes. Port security, captive portals and certificate-based 802.1X control who connects, not whether the device is compliant. Reference: CompTIA Security+ SY0-701 objective 4.5."
+    },
+    {
+      "pregunta": "Support agents at a cryptocurrency exchange were phished through proxy pages that relayed their passwords and six-digit authenticator codes to the real site within seconds. The CISO requires a second factor that a real-time relay of this kind cannot reuse. Which option BEST meets the requirement?",
+      "opciones": [
+        "SMS one-time codes sent to each agent's registered mobile phone number",
+        "Push notifications that agents approve with one tap on a company phone",
+        "Authenticator codes that refresh every 15 seconds rather than every 30",
+        "FIDO2 security keys whose responses are bound to the genuine domain"
+      ],
+      "respuesta": 3,
+      "explicacion": "Origin-bound FIDO2 keys are phishing-resistant because their response only works for the legitimate site. SMS codes, push approvals and shorter-lived codes can all be passed through a real-time proxy. Reference: CompTIA Security+ SY0-701 objective 4.6."
+    },
+    {
+      "pregunta": "A fitness app wants to read users' step history from a third-party wearable platform's API. Users must not hand the fitness app their wearable password, and must be able to revoke that app's access later without changing the password. Which approach BEST fits?",
+      "opciones": [
+        "A SAML assertion that signs the user in to the wearable platform's portal",
+        "An LDAP bind against the wearable directory using the user's credentials",
+        "The user's wearable password stored in the app under AES-256 encryption",
+        "OAuth authorization that grants the app a scoped, revocable access token"
+      ],
+      "respuesta": 3,
+      "explicacion": "OAuth is the framework for delegated, scoped and revocable API access without sharing passwords. SAML handles web single sign-on, while LDAP binds and stored passwords both hand over the credential. Reference: CompTIA Security+ SY0-701 objective 4.6."
+    },
+    {
+      "pregunta": "Around 600 contractors a year are placed by a staffing agency. An audit found 85 contractor accounts still active up to six months after contracts ended, because managers must remember to raise a ticket. HR's system records each contract end date, and policy requires disabling within one business day. Which control BEST closes the gap?",
+      "opciones": [
+        "Quarterly access recertification where managers confirm each contractor",
+        "Automated disablement driven by the end date held in the HR system",
+        "A 90-day password expiry policy applied to every contractor account",
+        "Mandatory MFA on contractor accounts so leftover accounts are harder to use"
+      ],
+      "respuesta": 1,
+      "explicacion": "Automated deprovisioning from the HR source of truth meets the one-day requirement. Quarterly reviews are detective and slow, while password expiry and MFA leave orphaned accounts enabled. Reference: CompTIA Security+ SY0-701 objective 4.6."
+    },
+    {
+      "pregunta": "Which access principle grants each user only the minimum rights needed to do their job?",
+      "opciones": [
+        "Least privilege",
+        "Implicit trust",
+        "Open access",
+        "Shared administration"
+      ],
+      "respuesta": 0,
+      "explicacion": "Granting only the minimum needed rights is least privilege; the others over-grant or concentrate access. Reference: CompTIA Security+ SY0-701 objective 4.6."
+    },
+    {
+      "pregunta": "Ransomware encrypted three file servers at a county government. The team has isolated the affected VLAN, traced initial access to an exposed RDP host, removed the malware and closed RDP to the internet. What should the team do NEXT?",
+      "opciones": [
+        "Hold the lessons-learned review and update the incident response plan",
+        "Disconnect the affected VLAN from the core switch to stop further spread",
+        "Restore the servers from verified clean backups and monitor them closely",
+        "Begin analyzing firewall logs to find how the attackers first got in"
+      ],
+      "respuesta": 2,
+      "explicacion": "Containment and eradication are done, so recovery is the next phase. Lessons learned comes afterward, and isolation and root-cause analysis have already happened. Reference: CompTIA Security+ SY0-701 objective 4.8."
+    },
+    {
+      "pregunta": "The environment is proactively searched for signs of attackers that evaded existing alerts. Which activity is in use?",
+      "opciones": [
+        "Log archiving",
+        "Alert tuning",
+        "Threat hunting",
+        "Penetration testing"
+      ],
+      "respuesta": 2,
+      "explicacion": "Proactively seeking undetected attackers is threat hunting; log archiving moves old logs to long-term storage, alert tuning adjusts thresholds to reduce noise and penetration testing is an authorized simulated attack. Reference: CompTIA Security+ SY0-701 objective 4.8."
+    },
+    {
+      "pregunta": "At 02:14, EDR on a manufacturer's domain controller alerts: procdump64.exe, run under admin account adm-jlee, read the memory of lsass.exe. Jamie Lee, who owns that account, is on annual leave. Which action should the analyst take FIRST?",
+      "opciones": [
+        "Disable adm-jlee and contain the activity under the incident playbook",
+        "Rebuild the domain controller from install media before business hours",
+        "Email Jamie Lee to ask whether she ran the tool before taking any action",
+        "Reset the krbtgt password twice to invalidate all Kerberos tickets"
+      ],
+      "respuesta": 0,
+      "explicacion": "LSASS memory dumping from an account whose owner is away indicates credential theft in progress, so containment comes first. Rebuilding and krbtgt resets are later eradication steps, and waiting for the owner gives the attacker time. Reference: CompTIA Security+ SY0-701 objective 4.8."
+    },
+    {
+      "pregunta": "Which policy governs how information is classified and handled according to its sensitivity?",
+      "opciones": [
+        "An information classification policy",
+        "An acceptable use security policy",
+        "A disaster recovery plan",
+        "A data retention policy"
+      ],
+      "respuesta": 0,
+      "explicacion": "Governing classification and handling by sensitivity is an information classification policy; an AUP governs system use, a disaster recovery plan covers restoring IT and a data retention policy sets how long records are kept. Reference: CompTIA Security+ SY0-701 objective 5.1."
+    },
+    {
+      "pregunta": "A documented step-by-step procedure is followed to rotate the affected credentials after a suspected key leak. Which artifact is being used?",
+      "opciones": [
+        "A network diagram",
+        "A playbook (runbook)",
+        "A risk register",
+        "A backout plan"
+      ],
+      "respuesta": 1,
+      "explicacion": "Step-by-step response steps form a playbook; a network diagram maps devices and links, a risk register tracks risks and a backout plan reverses a change. Reference: CompTIA Security+ SY0-701 objective 5.1."
+    },
+    {
+      "pregunta": "Which external consideration requires aligning controls with a specific industry's rules, such as PCI DSS for card payments?",
+      "opciones": [
+        "An internal hunch",
+        "Internal departmental objectives",
+        "Industry-specific regulations",
+        "A personal preference"
+      ],
+      "respuesta": 2,
+      "explicacion": "Aligning with an industry's rules is an industry regulation consideration; the others are not external requirements. Reference: CompTIA Security+ SY0-701 objective 5.1."
+    },
+    {
+      "pregunta": "An unplanned risk review is run immediately after a major breach hits a competitor. Which assessment cadence is in use?",
+      "opciones": [
+        "A recurring assessment",
+        "A continuous assessment",
+        "An annual assessment",
+        "An ad hoc assessment"
+      ],
+      "respuesta": 3,
+      "explicacion": "An event-triggered unplanned review is an ad hoc assessment; the others follow a schedule or run continuously. Reference: CompTIA Security+ SY0-701 objective 5.2."
+    },
+    {
+      "pregunta": "Handheld scanners in a courier firm's warehouse are valued at $80,000. A flood would damage 25% of that value, and floods are expected once every four years. A flood barrier costing $4,000 per year would prevent that loss. Which statement is correct?",
+      "opciones": [
+        "ALE is $20,000, so the barrier saves $16,000 a year compared with no control",
+        "ALE is $80,000, so the barrier is justified by a very wide annual margin",
+        "ALE is $1,250, so the barrier costs more each year than the loss it prevents",
+        "ALE is $5,000, so the $4,000 barrier costs less than the loss it prevents"
+      ],
+      "respuesta": 3,
+      "explicacion": "SLE = AV x EF = $80,000 x 0.25 = $20,000; ALE = SLE x ARO = $20,000 x 0.25 = $5,000, so a $4,000 control is cost-justified. The distractors stop at SLE, use the asset value, or double-apply the factor. Reference: CompTIA Security+ SY0-701 objective 5.2."
+    },
+    {
+      "pregunta": "A wildlife charity's online donation page carries a risk with an ALE of $3,000. The cheapest mitigating control costs $15,000 a year, cyber insurance for it would cost $9,000 a year, and the residual risk sits within the board's stated risk appetite. The page brings in most of the charity's income. Which response is MOST appropriate?",
+      "opciones": [
+        "Buy the $15,000 control, since lowering the risk justifies the extra cost",
+        "Transfer the risk with an insurance policy costing $9,000 a year",
+        "Accept the risk, record the decision and its owner, and review it each year",
+        "Avoid the risk by shutting down the online donation page altogether"
+      ],
+      "respuesta": 2,
+      "explicacion": "When a risk is within appetite and controls or insurance cost more than its ALE, documented acceptance is appropriate. Mitigation and transference here cost several times the expected loss, and avoidance gives up most income. Reference: CompTIA Security+ SY0-701 objective 5.2."
+    },
+    {
+      "pregunta": "Analysts at a dental clinic value its patient-record database at $400,000. They estimate a ransomware event would destroy 30% of that value and expect one such event every five years. Which pair of figures is correct?",
+      "opciones": [
+        "SLE of $120,000 and an ALE of $600,000 for the database",
+        "SLE of $120,000 and an ALE of $24,000 for the database",
+        "SLE of $80,000 and an ALE of $24,000 for the database",
+        "SLE of $400,000 and an ALE of $80,000 for the database"
+      ],
+      "respuesta": 1,
+      "explicacion": "SLE = AV x EF = $400,000 x 0.30 = $120,000; ARO = 0.2, so ALE = $24,000. The distractors invert the ARO, apply the rate to the wrong figure, or skip the exposure factor. Reference: CompTIA Security+ SY0-701 objective 5.2."
+    },
+    {
+      "pregunta": "Before signing, a company sends a prospective vendor a detailed security questionnaire to evaluate them. Which activity is being performed?",
+      "opciones": [
+        "Data tokenization",
+        "Network segmentation",
+        "Security awareness training",
+        "A vendor security assessment"
+      ],
+      "respuesta": 3,
+      "explicacion": "Evaluating a vendor with a questionnaire is a vendor security assessment; the others mask data, segment and train staff. Reference: CompTIA Security+ SY0-701 objective 5.3."
+    },
+    {
+      "pregunta": "Under its SLA, a county school district's email provider promises 99.9% monthly uptime, with service credits when the target is missed. In a 30-day month (43,200 minutes) the service was down for 90 minutes. Which conclusion is correct?",
+      "opciones": [
+        "Uptime was about 99.79%, below target, so SLA service credits apply",
+        "Uptime was about 99.98%, above target, so no service credits are owed",
+        "Uptime was about 99.79%, but credits fall under the MOU instead",
+        "Uptime was about 99.90%, exactly on target, so the SLA has been met"
+      ],
+      "respuesta": 0,
+      "explicacion": "90 of 43,200 minutes down gives about 99.79% uptime, under the 99.9% target, so the SLA's service credits apply. The other options miscalculate the percentage or look to a non-binding MOU for remedies. Reference: CompTIA Security+ SY0-701 objective 5.3."
+    },
+    {
+      "pregunta": "Affected customers must be publicly notified of a qualifying data breach within the legally required window. Which compliance obligation applies?",
+      "opciones": [
+        "Security awareness training",
+        "Breach notification reporting",
+        "Formal risk acceptance",
+        "Chain of custody"
+      ],
+      "respuesta": 1,
+      "explicacion": "A legal duty to notify of a breach is breach notification reporting; security awareness training educates staff, risk acceptance tolerates documented residual risk and chain of custody documents evidence handling. Reference: CompTIA Security+ SY0-701 objective 5.4."
+    },
+    {
+      "pregunta": "An online pet-supply store's privacy notice says customer addresses and purchase histories are collected to fulfill and deliver orders. The marketing team now wants to use that data for a targeted mail campaign promoting a new insurance partner. Which action should the privacy officer require before the campaign proceeds?",
+      "opciones": [
+        "Encrypt the purchase-history table before sharing it with the marketers",
+        "Update the notice and obtain customers' consent for the new marketing use",
+        "Proceed, since the store already holds the data under a valid collection",
+        "Anonymize the records first and then run the targeted mailing from them"
+      ],
+      "respuesta": 1,
+      "explicacion": "Using delivery data for unrelated marketing exceeds the stated purpose, so notice and consent are needed first. Encryption does not change the purpose, prior lawful collection does not cover new uses, and anonymized data cannot drive a targeted mailing. Reference: CompTIA Security+ SY0-701 objective 5.4."
+    },
+    {
+      "pregunta": "An insurer's records system deletes customer files automatically seven years after account closure under its retention policy. Legal counsel tells IT that a lawsuit has been filed over accounts closed almost seven years ago, and some relevant files are due for deletion next week. What should IT do?",
+      "opciones": [
+        "Let the scheduled deletion run, since the retention policy requires it",
+        "Extend the retention period to ten years for every customer file held",
+        "Email copies of the files to counsel, then let the deletion proceed",
+        "Apply a legal hold that suspends deletion of the files tied to the lawsuit"
+      ],
+      "respuesta": 3,
+      "explicacion": "Litigation triggers a legal hold that suspends normal deletion for the relevant records. Running the deletion risks spoliation, a blanket extension over-retains data, and emailed copies are no substitute for preserved originals. Reference: CompTIA Security+ SY0-701 objective 5.1."
+    },
+    {
+      "pregunta": "An internal auditor at a regional newspaper compares laptop counts: the CMDB lists 412, the MDM console 455 and the EDR console 431. Every laptop is meant to be enrolled in all three. Which conclusion do these figures BEST support?",
+      "opciones": [
+        "At least 24 managed laptops lack EDR, and the CMDB omits at least 43 of them",
+        "EDR coverage is complete, because its count falls between the other two",
+        "The CMDB is authoritative, so 43 laptops should be removed from the MDM",
+        "19 laptops lack EDR, which is the gap between the EDR and CMDB counts"
+      ],
+      "respuesta": 0,
+      "explicacion": "Comparing the largest source with the others shows at least 24 laptops without EDR and a CMDB missing at least 43, so the inventory needs reconciling. Reading the middle count as complete, trusting the smallest list, or subtracting the wrong pair all misread the data. Reference: CompTIA Security+ SY0-701 objective 4.2."
+    },
+    {
+      "pregunta": "Which audit type is performed by an entity's own internal staff to check controls before any external review?",
+      "opciones": [
+        "A vendor sales demo",
+        "An internal audit (self-assessment)",
+        "An independent third-party audit",
+        "A regulatory examination"
+      ],
+      "respuesta": 1,
+      "explicacion": "A review by internal staff is an internal audit/self-assessment; the others are external or non-audit activities. Reference: CompTIA Security+ SY0-701 objective 5.5."
+    },
+    {
+      "pregunta": "A payments fintech wants to measure how well its SOC detects and responds to a realistic intrusion lasting several weeks. Only the CISO will know the test is under way, and the testers will start with no internal knowledge. Which engagement BEST fits?",
+      "opciones": [
+        "A credentialed vulnerability scan of production hosts announced to the SOC",
+        "A tabletop exercise walking the SOC through a written intrusion scenario",
+        "An unannounced red-team engagement that starts from an unknown environment",
+        "A known-environment penetration test with network diagrams supplied"
+      ],
+      "respuesta": 2,
+      "explicacion": "Testing live detection and response calls for an unannounced red-team exercise starting in an unknown environment. Announced scans, tabletops and known-environment tests each remove the realism or the live response. Reference: CompTIA Security+ SY0-701 objective 5.5."
+    },
+    {
+      "pregunta": "During a third-party review, an auditor at a pharmacy chain finds that a marketing analytics vendor has received weekly customer purchase files for five months without the signed data processing agreement that policy requires. Which action should the auditor recommend FIRST?",
+      "opciones": [
+        "Record the gap for next year's audit cycle and let transfers continue",
+        "Suspend the file transfers and escalate to the vendor's business owner",
+        "Send the vendor a security questionnaire and keep the weekly transfers going",
+        "Terminate the vendor contract today and pursue damages for past transfers"
+      ],
+      "respuesta": 1,
+      "explicacion": "The first step is to stop data flowing without the required agreement and escalate for remediation. Deferring or questionnaires let the exposure continue, and termination is a later management decision. Reference: CompTIA Security+ SY0-701 objective 5.3."
+    },
+    {
+      "pregunta": "Phishing simulations at a building-supplies wholesaler over the past year show the click rate falling from 18% to 6%, while the share of staff who report the simulated emails has stayed at 4%. Which next step BEST improves the awareness program?",
+      "opciones": [
+        "Stop the simulations, since a 6% click rate shows training has worked",
+        "Discipline every employee who clicked a simulated link during the year",
+        "Make simulations harder so the click rate rises back toward earlier levels",
+        "Add a one-click report button and train staff on reporting suspicious mail"
+      ],
+      "respuesta": 3,
+      "explicacion": "Clicks have improved but reporting has not, so the next investment is in easy, well-understood reporting. Stopping simulations, punishment and harder lures do not address the reporting gap. Reference: CompTIA Security+ SY0-701 objective 5.6."
+    }
+  ]
+}

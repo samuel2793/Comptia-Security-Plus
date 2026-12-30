@@ -1,0 +1,502 @@
+{
+  "titulo": "CompTIA Security+ SY0-701 Exam Focused Prep — Test 2",
+  "procedencia": "Udemy — CompTIA Security+ SY0-701 Exam Focused Prep",
+  "descripcion": "Batería de práctica 2 para la preparación del examen CompTIA Security+ SY0-701.",
+  "preguntas": [
+    {
+      "pregunta": "A security architect is implementing a zero trust architecture per NIST SP 800-207. After the policy engine evaluates an access request against the trust algorithm and organizational policy, which component is responsible for establishing or terminating the communication path by sending the session-specific token to the policy enforcement point?",
+      "opciones": [
+        "Policy Enforcement Point",
+        "Policy Administrator",
+        "Trust Algorithm",
+        "Policy Engine"
+      ],
+      "respuesta": 1,
+      "explicacion": "In the NIST zero trust model, the Policy Engine makes the trust decision, but the Policy Administrator is the component that executes that decision by generating the session credential/token and instructing the Policy Enforcement Point to open or close the connection."
+    },
+    {
+      "pregunta": "A hospital cannot patch a legacy imaging device due to FDA certification restrictions. The security team places the device on an isolated VLAN behind a jump host that requires MFA and logs all administrative sessions. What type of control does this isolation and access-logging measure represent?",
+      "opciones": [
+        "Detective control",
+        "Preventive control",
+        "Compensating control",
+        "Corrective control"
+      ],
+      "respuesta": 2,
+      "explicacion": "A compensating control substitutes for a required control that cannot be implemented directly (patching), providing equivalent risk reduction through alternate means such as network segmentation and restricted, monitored access."
+    },
+    {
+      "pregunta": "A developer is designing a password storage scheme and must defend against precomputed rainbow table attacks while also increasing the computational cost required for an attacker to brute-force any single stolen hash. Which approach BEST satisfies both requirements?",
+      "opciones": [
+        "Hash each password twice using MD5 with no salt",
+        "Apply a unique per-user salt only, using SHA-1",
+        "Encrypt the password hash with AES-256 in ECB mode",
+        "Apply a unique per-user salt combined with a key stretching algorithm such as bcrypt or PBKDF2"
+      ],
+      "respuesta": 3,
+      "explicacion": "Salting defeats rainbow tables by making precomputed hash tables useless (each user's hash is unique), while key stretching algorithms like bcrypt/PBKDF2 deliberately add computational cost per guess, slowing brute-force attempts."
+    },
+    {
+      "pregunta": "Which security concept guarantees that a sender cannot credibly deny having sent a specific message, and is primarily achieved through digital signatures rather than symmetric encryption?",
+      "opciones": [
+        "Non-repudiation",
+        "Confidentiality",
+        "Availability",
+        "Authentication"
+      ],
+      "respuesta": 0,
+      "explicacion": "Non-repudiation binds an action to an identity in a way the sender cannot deny, typically implemented via a private key digital signature that only the sender could have produced, verifiable by anyone holding the public key."
+    },
+    {
+      "pregunta": "A financial firm must be able to decrypt a compliance officer's archived encrypted emails for legal discovery after the officer leaves the company, while ensuring the officer's private signing key never leaves a centrally managed, tamper-resistant device during normal use. Which combination of solutions BEST satisfies both requirements?",
+      "opciones": [
+        "Store the private key only in a TPM on the officer's personal laptop",
+        "Hide a backup of the private key inside email attachments using steganography",
+        "Use key escrow for the private key, combined with an HSM for day-to-day signing operations",
+        "Issue the officer a self-signed certificate valid for 100 years"
+      ],
+      "respuesta": 2,
+      "explicacion": "Key escrow allows a trusted third party or the organization to securely hold a recoverable copy of the private key for legitimate recovery needs (like legal discovery), while an HSM ensures the operational private key is generated, stored, and used only within a tamper-resistant hardware boundary, never being exposed in plaintext."
+    },
+    {
+      "pregunta": "A developer writes code that checks whether a file exists and is owned by the requesting user, then opens that file for writing in a separate subsequent operation. A local attacker replaces the file with a symbolic link to /etc/shadow between the check and the open call, causing the privileged process to overwrite the system password file. Which vulnerability class does this describe?",
+      "opciones": [
+        "Buffer overflow",
+        "SQL injection",
+        "Time-of-check to time-of-use (TOCTOU) race condition",
+        "Memory injection via DLL sideloading"
+      ],
+      "respuesta": 2,
+      "explicacion": "TOCTOU race conditions occur when a security check and the corresponding action are separated in time, allowing an attacker to swap the resource between the check and use — exactly the symlink-swap scenario described."
+    },
+    {
+      "pregunta": "A security team attributes an intrusion to a group that used custom zero-day exploits, maintained persistence for over a year without detection, and exfiltrated intellectual property related to a competing country's defense contracts, with no ransom demand or financial motive evident. Which threat actor is MOST consistent with this profile?",
+      "opciones": [
+        "Unskilled attacker (script kiddie)",
+        "Hacktivist",
+        "Nation-state actor",
+        "Organized crime group"
+      ],
+      "respuesta": 2,
+      "explicacion": "Nation-state actors are characterized by high sophistication (zero-days), long dwell time/persistence, and espionage motives such as stealing defense-related IP rather than financial gain."
+    },
+    {
+      "pregunta": "A cloud storage bucket was found publicly accessible after an audit revealed the default access policy was never changed from 'allow all authenticated AWS users' during initial setup, exposing sensitive customer records for months. Which category of vulnerability does this incident represent?",
+      "opciones": [
+        "Zero-day vulnerability",
+        "Firmware vulnerability",
+        "Race condition",
+        "Cloud misconfiguration"
+      ],
+      "respuesta": 3,
+      "explicacion": "Leaving default overly permissive access policies unchanged on cloud storage is a textbook cloud misconfiguration — a known, preventable issue caused by improper configuration rather than a flaw in the platform itself."
+    },
+    {
+      "pregunta": "An attacker intercepts a TLS handshake and forces the client and server to negotiate SSLv3 instead of TLS 1.3, then exploits known weaknesses in the older protocol to decrypt session traffic. Which type of cryptographic attack is being performed?",
+      "opciones": [
+        "Birthday attack",
+        "Collision attack",
+        "Known-plaintext attack",
+        "Downgrade attack"
+      ],
+      "respuesta": 3,
+      "explicacion": "A downgrade attack forces two parties to fall back to a weaker, less secure protocol or cipher version so the attacker can exploit known weaknesses in that older standard — precisely what happened by forcing SSLv3 negotiation."
+    },
+    {
+      "pregunta": "A software vendor's build server is compromised, and attackers insert malicious code into a legitimate, digitally-signed update that is then distributed to thousands of customers through the vendor's normal automatic update mechanism. Which threat vector BEST describes this attack?",
+      "opciones": [
+        "Supply chain attack",
+        "Watering hole attack",
+        "Business email compromise (BEC)",
+        "Pretexting"
+      ],
+      "respuesta": 0,
+      "explicacion": "Compromising a trusted vendor's build/update process to distribute malicious code to downstream customers is the defining characteristic of a supply chain attack, since it abuses the trust relationship in the software distribution pipeline."
+    },
+    {
+      "pregunta": "A security engineer notices thousands of login attempts across many user accounts, each account tried with only one or two common passwords like 'Summer2026!' to avoid triggering per-account lockout thresholds. Which mitigation is MOST effective specifically against this attack pattern?",
+      "opciones": [
+        "Implementing rate-based detection and blocking based on login velocity across the whole account population, combined with MFA",
+        "Increasing per-account lockout threshold to 10 failed attempts",
+        "Enforcing a longer minimum password length policy only",
+        "Disabling password expiration policies"
+      ],
+      "respuesta": 0,
+      "explicacion": "This describes a password spraying attack, which deliberately uses few passwords across many accounts to stay under per-account lockout thresholds; detecting abnormal authentication velocity across the account population and requiring MFA directly counters this technique regardless of per-account thresholds."
+    },
+    {
+      "pregunta": "A financial application checks a file's permissions to confirm the requesting user is authorized to read it, then opens the file a few milliseconds later to return its contents. A penetration tester discovers that by rapidly replacing the file with a symbolic link to a sensitive system file between the permission check and the file open, they can read data they should not have access to. Which vulnerability class does this describe?",
+      "opciones": [
+        "Race condition (time-of-check to time-of-use, TOCTOU)",
+        "Buffer overflow",
+        "SQL injection",
+        "DLL injection"
+      ],
+      "respuesta": 0,
+      "explicacion": "This is a textbook TOCTOU race condition: there is a gap between when a security check is performed (time-of-check) and when the resource is actually used (time-of-use), and an attacker exploits that gap by swapping the resource in between."
+    },
+    {
+      "pregunta": "A manufacturing company later determines that malicious code was inserted into a trusted vendor's software update package before it was digitally signed and distributed to all customers, resulting in widespread compromise once the update was installed. Which mitigation would have BEST helped detect this compromise before deployment?",
+      "opciones": [
+        "Enforcing least privilege on end-user accounts",
+        "Code signing verification combined with a software bill of materials (SBOM) review process",
+        "Deploying updated anti-malware signatures",
+        "Segmenting the production network from the corporate network"
+      ],
+      "respuesta": 1,
+      "explicacion": "This describes a supply-chain attack in which malicious code is inserted upstream before signing. A rigorous code signing and integrity verification process combined with SBOM analysis to track and validate components would help detect unauthorized changes before the update is trusted and deployed."
+    },
+    {
+      "pregunta": "A security architect is reviewing an internal application that still uses MD5 to generate checksums for verifying file integrity. Concerned about the feasibility of an attacker crafting two different files that produce the same hash value (a birthday attack against the hash function), which change should the architect recommend?",
+      "opciones": [
+        "Apply a salt to the MD5 output before storage",
+        "Replace MD5 with SHA-256",
+        "Encode the file contents in Base64 before hashing",
+        "Use CRC32 instead of MD5 for faster performance"
+      ],
+      "respuesta": 1,
+      "explicacion": "MD5 has a small 128-bit output and known collision weaknesses that make birthday-attack-based collisions computationally feasible. SHA-256 has a 256-bit output space and no practical collision attacks, making it far more resistant to birthday attacks for integrity verification."
+    },
+    {
+      "pregunta": "Which attack technique allows an attacker to authenticate to a remote Windows server by presenting a captured NTLM hash directly to the authentication protocol, without ever needing to know or crack the corresponding plaintext password?",
+      "opciones": [
+        "Credential stuffing",
+        "Rainbow table attack",
+        "Pass-the-hash",
+        "Dictionary attack"
+      ],
+      "respuesta": 2,
+      "explicacion": "Pass-the-hash exploits authentication protocols (like NTLM) that accept the hashed representation of a password as proof of identity, allowing an attacker who has extracted a hash from memory or a compromised system to authenticate without ever recovering the plaintext password."
+    },
+    {
+      "pregunta": "A hospital's perimeter firewall protects life-support monitoring systems and receives real-time vitals feeds from bedside devices. The firewall appliance suffers a hardware fault. Patient safety policy mandates that monitoring data must never be blocked, even if it means temporarily bypassing security inspection. Which failure mode should this firewall be configured to use?",
+      "opciones": [
+        "Active-passive HA pair",
+        "Fail-open",
+        "Load balancer failover",
+        "Fail-closed"
+      ],
+      "respuesta": 1,
+      "explicacion": "Fail-open allows traffic to continue passing when the device fails, prioritizing availability — appropriate when uninterrupted data flow (e.g., life-support telemetry) is more critical than blocking potentially malicious traffic during the outage window."
+    },
+    {
+      "pregunta": "A payment processor wants analytics teams to work with substitute values for stored primary account numbers (PANs). The substitute values must be reversible ONLY by the payment processor's settlement system, which maps each substitute back to the original PAN via a securely stored value vault. Which data protection technique is being described?",
+      "opciones": [
+        "Tokenization",
+        "Encryption at rest",
+        "Data masking",
+        "Obfuscation"
+      ],
+      "respuesta": 0,
+      "explicacion": "Tokenization replaces sensitive data with a non-sensitive token that has no mathematical relationship to the original value; only the token vault (held by the authorized system) can map the token back to the real PAN — matching the reversible, vault-based description in the scenario."
+    },
+    {
+      "pregunta": "A fully remote workforce needs identity-aware access to both SaaS applications and internal apps, with security policy (SWG, CASB, ZTNA) enforced at points of presence close to each user rather than backhauling traffic through a central data center. Which architecture BEST meets this requirement?",
+      "opciones": [
+        "SASE",
+        "SD-WAN only",
+        "Site-to-site IPSec VPN",
+        "Traditional hub network with centralized firewall"
+      ],
+      "respuesta": 0,
+      "explicacion": "SASE (Secure Access Service Edge) combines SD-WAN networking with a cloud-delivered security stack (SWG, CASB, ZTNA, FWaaS) enforced at distributed edge nodes near the user, providing identity-aware policy without backhauling traffic."
+    },
+    {
+      "pregunta": "During a cloud security audit, an engineer finds that running EC2/VM configurations no longer match the versioned Terraform templates stored in the repository — extra open ports and manually added rules exist that were never committed to source control. What is this phenomenon called, and what should be done first?",
+      "opciones": [
+        "VM sprawl; decommission excess instances",
+        "Zero-day exploit; patch immediately",
+        "Privilege escalation; rotate IAM credentials",
+        "Configuration drift; run a plan/state comparison against the IaC templates and remediate discrepancies"
+      ],
+      "respuesta": 3,
+      "explicacion": "Configuration drift occurs when live infrastructure deviates from its Infrastructure-as-Code (IaC) definition, typically from manual out-of-band changes. The correct first step is comparing actual state against the IaC template (e.g., 'terraform plan') to identify and reconcile the drift."
+    },
+    {
+      "pregunta": "Which statement BEST describes the primary architectural difference between load balancing and clustering when both are used to achieve high availability?",
+      "opciones": [
+        "Clustering requires cloud infrastructure only; load balancing works only on-premises",
+        "Load balancing and clustering are functionally identical techniques with different marketing names",
+        "Load balancing operates only at Layer 2; clustering operates only at Layer 3",
+        "Load balancing distributes traffic across multiple active nodes to improve performance and availability; clustering groups nodes to operate as a single logical system that can fail over shared state"
+      ],
+      "respuesta": 3,
+      "explicacion": "Load balancing spreads incoming requests across multiple independent active nodes to improve throughput and availability, while clustering ties nodes together (often sharing state/storage) so that if one node fails, another can seamlessly take over — a distinct HA mechanism from simple traffic distribution."
+    },
+    {
+      "pregunta": "A power utility's SCADA network must periodically transmit telemetry readings to a corporate reporting network, but the SCADA network must NEVER receive any inbound traffic from the corporate side, even in the event of a misconfiguration, to prevent malware ingress into the control system. Which control BEST enforces this requirement?",
+      "opciones": [
+        "VLAN segmentation with ACLs",
+        "Air-gapped network",
+        "Next-gen firewall with default-deny inbound rules",
+        "Data diode"
+      ],
+      "respuesta": 3,
+      "explicacion": "A data diode is a hardware device that physically permits data flow in only one direction, making reverse traffic physically impossible regardless of software misconfiguration — the strongest guarantee of unidirectional flow for SCADA-to-corporate telemetry."
+    },
+    {
+      "pregunta": "A hospital deploys an inline network IPS in front of its electronic health records system and its picture archiving system (PACS) used for real-time surgical imaging. The security team must decide how the IPS should behave if it fails. Which configuration BEST balances patient safety and security posture?",
+      "opciones": [
+        "Configure automatic failover to a hot standby IPS with matching fail-closed behavior, eliminating the single point of failure",
+        "Fail-open, so that traffic continues to flow uninspected if the IPS fails, ensuring critical imaging systems remain available",
+        "Fail-closed, so that any IPS failure blocks all traffic to prevent unauthorized access during the outage",
+        "Deploy the IPS in passive (out-of-band) mode using a network tap so it can alert on threats without ever being able to block traffic"
+      ],
+      "respuesta": 1,
+      "explicacion": "For life-safety systems like real-time surgical imaging, availability outweighs the risk of temporarily uninspected traffic. Fail-open ensures clinical operations continue during a device failure, which is the standard exam answer when patient safety/critical infrastructure availability is emphasized in the scenario."
+    },
+    {
+      "pregunta": "A US-based healthcare company uses a third-party cloud analytics vendor headquartered in another country to run predictive billing models. Regulations require that PHI never leave the country of origin, but the vendor needs realistic data patterns to train its models effectively. Which approach BEST satisfies both requirements?",
+      "opciones": [
+        "Tokenize the PHI fields using a locally hosted tokenization server, sending only the tokenized dataset to the vendor",
+        "Encrypt the data at rest using AES-256 before uploading, and provide the vendor with the decryption key under an NDA",
+        "Segment the network so the vendor's environment resides in an isolated VLAN accessible only via VPN back to the origin datacenter",
+        "Mask the data by replacing PHI fields with static placeholder values before export"
+      ],
+      "respuesta": 0,
+      "explicacion": "Tokenization replaces sensitive PHI values with non-sensitive tokens that preserve format and statistical patterns needed for modeling, while the token-to-value mapping stays on a server inside the origin country. Actual PHI never leaves the country, satisfying data sovereignty while still giving the vendor usable data."
+    },
+    {
+      "pregunta": "A company uses a third-party marketing platform to send emails on behalf of its domain, corp-example.com. SPF passes because the platform's sending IP is included in the SPF record, and DKIM passes because the platform signs with its own valid key. However, DMARC still fails and legitimate marketing emails are being rejected. The company's DMARC record includes 'adkim=s; aspf=s' (strict alignment for both). Which change would resolve the alignment failure while keeping DMARC enforcement effective?",
+      "opciones": [
+        "Change the DMARC policy tag to p=none so failing messages are no longer rejected",
+        "Remove the SPF record entirely since DKIM alone is sufficient for DMARC to pass",
+        "Change adkim and aspf to relaxed alignment (r) so subdomains of the organizational domain can align, or have the platform sign DKIM using a subdomain of corp-example.com",
+        "Add the marketing platform's sending domain to the DMARC record's 'rua' reporting tag"
+      ],
+      "respuesta": 2,
+      "explicacion": "Strict alignment (s) requires the DKIM d= domain (or SPF envelope-from) to exactly match the visible From: header domain. Relaxed alignment (r) permits any subdomain of the same organizational domain to align. Since the marketing platform signs with its own domain, either switching to relaxed alignment or having them sign using a corp-example.com subdomain fixes the mismatch without disabling DMARC enforcement."
+    },
+    {
+      "pregunta": "A vulnerability management team identifies two critical findings, both with a CVSS v3.1 base score of 9.8. Vulnerability A has a vector string containing 'S:C' (Scope Changed) and Vulnerability B has 'S:U' (Scope Unchanged). Patching resources are limited to one system this week. Which factor justifies prioritizing Vulnerability A first?",
+      "opciones": [
+        "Vulnerability A requires no privileges to exploit, while Vulnerability B requires low privileges",
+        "Vulnerability A has a lower attack complexity rating than Vulnerability B",
+        "Vulnerability A has an assigned CVE identifier while Vulnerability B is only documented in a vendor advisory",
+        "Vulnerability A allows the exploited component to impact resources beyond its own security scope, such as escaping a container or hypervisor boundary"
+      ],
+      "respuesta": 3,
+      "explicacion": "The Scope metric in CVSS indicates whether a vulnerability in one security authority (e.g., a VM, container, or sandboxed process) can affect resources managed by a different security authority. S:C means successful exploitation has a blast radius beyond the vulnerable component itself, which increases real-world impact and justifies prioritization even at an identical base score."
+    },
+    {
+      "pregunta": "During an active incident, a threat hunter suspects data was exfiltrated over HTTPS to an external IP address. NetFlow records confirm a large outbound data transfer occurred to that IP, but the hunter needs to determine exactly what data was sent in order to assess the scope of the breach. Which data source should the hunter request next?",
+      "opciones": [
+        "Full packet capture (PCAP) covering the session, if available, along with TLS session keys or a decrypting proxy log",
+        "Additional NetFlow records covering a wider time range",
+        "SNMP polling data from the affected host's network interface",
+        "SIEM correlation rule alerts triggered during the transfer window"
+      ],
+      "respuesta": 0,
+      "explicacion": "NetFlow provides metadata (source/destination, ports, byte counts, timing) but not payload content. To determine the actual data exfiltrated, the hunter needs full packet capture and, since the traffic is encrypted via HTTPS, either captured session keys, a TLS-inspecting proxy log, or endpoint DLP logs to reconstruct the actual content sent."
+    },
+    {
+      "pregunta": "A single-page web application (SPA) needs to call a separate backend REST API on behalf of a logged-in user, without the SPA ever handling or storing the user's actual password. The API must be able to independently verify that the request is authorized and issued for a specific, limited scope of access. Which mechanism BEST satisfies this requirement?",
+      "opciones": [
+        "OAuth 2.0 Authorization Code flow with PKCE, issuing a scoped access token to the SPA for API calls",
+        "LDAP simple bind performed directly from the SPA using the user's credentials",
+        "SAML 2.0 with an IdP-initiated SSO flow authenticating directly to the API endpoint",
+        "Storing the user's hashed password in browser local storage and sending it with each API request"
+      ],
+      "respuesta": 0,
+      "explicacion": "OAuth 2.0's Authorization Code flow with PKCE is designed specifically for public clients like SPAs. It allows the SPA to obtain a short-lived, scope-limited access token after user authentication, without ever exposing or storing the user's password, and the API can validate the token and its scopes independently."
+    },
+    {
+      "pregunta": "During incident response on a compromised production server, the responder must collect evidence following the order of volatility. Which of the following should be collected FIRST, before any other listed source?",
+      "opciones": [
+        "A full disk image of the server's storage volume",
+        "Log files forwarded to a remote syslog server the previous day",
+        "Archived backup tapes from the last scheduled backup job",
+        "Contents of system RAM"
+      ],
+      "respuesta": 3,
+      "explicacion": "The order of volatility dictates collecting the most transient evidence first. RAM contents (running processes, network connections, encryption keys, injected malware) are lost immediately on reboot or power-off, making them the highest priority to capture before any other listed source."
+    },
+    {
+      "pregunta": "An organization's MFA provider experiences a multi-hour outage, locking all administrators out of the privileged access management (PAM) vault during a critical outage requiring emergency configuration changes. Which control should have been in place to allow secure access during this event?",
+      "opciones": [
+        "A break-glass emergency account with credentials sealed in a physically secured location, exempt from the outage-affected MFA method, with mandatory post-use log review and password rotation",
+        "A shared local administrator password documented in an internal wiki page for emergencies",
+        "Disabling MFA enforcement organization-wide until the provider outage is resolved",
+        "Granting all administrators standing local admin rights on production systems to avoid future dependency on the PAM vault"
+      ],
+      "respuesta": 0,
+      "explicacion": "A break-glass account is a documented emergency-access control: credentials are sealed (e.g., in a safe or secure escrow), used only when normal privileged access paths fail, and every use triggers mandatory logging, review, and credential rotation afterward. This maintains security oversight while ensuring availability during outages."
+    },
+    {
+      "pregunta": "A security analyst reviews a company's DMARC record: 'v=DMARC1; p=quarantine; rua=mailto:dmarc@company.com; pct=50'. What does this configuration actually do to inbound-spoofed mail claiming to be from this domain?",
+      "opciones": [
+        "It rejects all email that fails DMARC alignment checks",
+        "It quarantines only 50% of the messages that fail DMARC alignment and sends aggregate reports to the specified address, leaving the other 50% unaffected",
+        "It only monitors and logs failures without taking any enforcement action, since pct applies to reporting frequency",
+        "It requires both SPF and DKIM to pass simultaneously for every message regardless of the pct value"
+      ],
+      "respuesta": 1,
+      "explicacion": "The pct tag in DMARC specifies the percentage of messages that FAIL alignment to which the policy action (quarantine) is applied — a gradual rollout mechanism. At pct=50, only half of failing messages are quarantined."
+    },
+    {
+      "pregunta": "During an active incident, a forensic analyst must prioritize evidence collection according to order of volatility per RFC 3227 before the system is powered down. Which sequence correctly lists items from MOST volatile to LEAST volatile?",
+      "opciones": [
+        "Disk data, RAM contents, CPU registers/cache, archival backups, remote log servers",
+        "RAM contents, CPU registers/cache, local disk data, swap file, archival media, remote logs",
+        "CPU registers/cache, RAM contents, swap/paging file, local disk data, remote logs, archival media",
+        "Archival media, remote logs, local disk data, swap file, RAM contents, CPU registers/cache"
+      ],
+      "respuesta": 2,
+      "explicacion": "Order of volatility runs from most to least persistent: CPU registers and cache decay in nanoseconds, followed by RAM (lost on power-off), then swap/page files, then local disk storage, then data sent to remote logging systems, and finally archival/backup media which is the most stable."
+    },
+    {
+      "pregunta": "A vulnerability scanner reports a finding with CVSS v3.1 base score 9.8 and vector string: AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H. Based on this vector, which statement correctly describes the exploit conditions and impact?",
+      "opciones": [
+        "The attacker needs physical or local access, high attack complexity, and elevated privileges, with only partial impact",
+        "Exploitation requires the scope to change to an affected component beyond the vulnerable one, with only confidentiality impacted",
+        "The vulnerability is exploitable remotely over the network, requires low complexity, needs no privileges or user interaction, and results in complete loss of confidentiality, integrity, and availability",
+        "The attack requires user interaction and high privileges, but only has a low impact across all three security properties"
+      ],
+      "respuesta": 2,
+      "explicacion": "AV:N (network vector), AC:L (low complexity), PR:N (no privileges required), UI:N (no user interaction), S:U (scope unchanged), and C:H/I:H/A:H (high impact on all three) together describe a trivially exploitable remote vulnerability with total impact — matching the critical 9.8 score."
+    },
+    {
+      "pregunta": "A network engineer upgrades a wireless network from WPA2-PSK to WPA3-Personal to address known weaknesses. Which security improvement does WPA3-Personal specifically provide over WPA2-PSK in this migration?",
+      "opciones": [
+        "WPA3-Personal removes the requirement for a shared passphrase, replacing it with certificate-based authentication for all clients",
+        "WPA3 uses Simultaneous Authentication of Equals (SAE), which resists offline dictionary attacks against a captured handshake, unlike WPA2's 4-way handshake using a static PSK",
+        "WPA3-Personal mandates a RADIUS authentication server be present for every client connection, even in home/small-office deployments",
+        "WPA3 uses the identical 4-way handshake as WPA2 but simply increases the encryption key length to AES-256"
+      ],
+      "respuesta": 1,
+      "explicacion": "WPA3-Personal replaces the WPA2 4-way handshake (vulnerable to offline dictionary/brute-force attacks against captured handshakes) with SAE (Dragonfly handshake), which provides forward secrecy and resists offline password-guessing attacks even if traffic is captured."
+    },
+    {
+      "pregunta": "A company implements 802.1X port-based NAC on wired switch ports. An employee's laptop authenticates successfully with valid credentials, but the switch places the port into a restricted-access VLAN with limited connectivity. RADIUS logs show an Access-Accept response containing a Tunnel-Private-Group-ID attribute. What is the MOST likely explanation for this behavior?",
+      "opciones": [
+        "The RADIUS server rejected the authentication attempt due to a credential mismatch",
+        "The switch hardware does not support 802.1X or dynamic VLAN assignment features",
+        "The RADIUS server successfully authenticated the device and returned a VLAN assignment attribute placing it into a restricted VLAN based on posture or group policy — this is expected dynamic NAC behavior",
+        "The employee's client certificate expired, triggering a fallback authentication method"
+      ],
+      "respuesta": 2,
+      "explicacion": "An Access-Accept response with a Tunnel-Private-Group-ID attribute is how RADIUS dynamically assigns a VLAN to an authenticated endpoint. This is standard NAC behavior used for posture-based or role-based network segmentation — successful auth does not guarantee full network access."
+    },
+    {
+      "pregunta": "An organization is decommissioning a batch of SSDs that stored PCI-regulated cardholder data. Per NIST SP 800-88 guidance, which sanitization method should be used when the drives will be reused rather than physically destroyed?",
+      "opciones": [
+        "Standard operating system file deletion followed by a disk defragmentation pass",
+        "A quick format of the drive followed by reformatting with a new file system",
+        "Overwriting the drive three times with random data using a traditional magnetic degaussing tool",
+        "Cryptographic erase using the drive's built-in ATA Secure Erase command or destruction of the encryption key, since traditional overwriting is unreliable on SSDs due to wear-leveling"
+      ],
+      "respuesta": 3,
+      "explicacion": "SSDs use wear-leveling and over-provisioning, so traditional block-level overwriting cannot reliably reach all physical storage locations. NIST SP 800-88 recommends cryptographic erase (destroying the encryption key) or the drive's native Secure Erase command as the effective 'Purge' method for SSDs."
+    },
+    {
+      "pregunta": "A SOC analyst reviews headers from a phishing email that reached executive inboxes despite email security controls being enabled. The headers show: SPF result = pass (envelope-from: bounce.marketingvendor.net), DKIM result = pass (d=marketingvendor.net), and From header = ceo@corp-example.com. The receiving server reports DMARC = fail. Which explanation BEST accounts for the DMARC failure despite both SPF and DKIM passing?",
+      "opciones": [
+        "The DKIM signature was cryptographically valid but expired before the message was evaluated",
+        "Neither the SPF envelope-from domain nor the DKIM d= domain matches or is a subdomain of the visible From header domain, so alignment fails",
+        "The corp-example.com DMARC record is missing entirely, causing a default fail result",
+        "The sending mail server's IP address was not listed in the corp-example.com SPF record"
+      ],
+      "respuesta": 1,
+      "explicacion": "DMARC requires that either SPF or DKIM pass AND be in 'alignment' with the domain shown in the visible From header. Here both authentication checks pass for marketingvendor.net, but the From header shows corp-example.com. Since neither mechanism is aligned to the From domain, DMARC evaluates as fail even though SPF and DKIM individually passed — this is the classic spoofing technique DMARC alignment is designed to catch."
+    },
+    {
+      "pregunta": "A risk register entry for a legacy web server lists an asset value of $500,000. A recent risk assessment determined the exposure factor for a successful compromise is 20%, and historical incident data shows this type of event occurs on average once every two years (ARO = 0.5). Based on quantitative risk analysis, what is the annualized loss expectancy (ALE) for this asset?",
+      "opciones": [
+        "$100,000",
+        "$250,000",
+        "$200,000",
+        "$50,000"
+      ],
+      "respuesta": 3,
+      "explicacion": "SLE = Asset Value x Exposure Factor = $500,000 x 0.20 = $100,000. ALE = SLE x ARO = $100,000 x 0.5 = $50,000. The 0.5 ARO reflects that the event happens less than once per year, which the exam frequently tests."
+    },
+    {
+      "pregunta": "Two companies want to document their shared intent to jointly explore a future product partnership. Neither party is committing to specific deliverables, pricing, or legally binding obligations at this stage — they simply want a formal record of mutual understanding. Which agreement type is BEST suited for this purpose?",
+      "opciones": [
+        "Memorandum of Understanding (MOU)",
+        "Statement of Work (SOW)",
+        "Master Service Agreement (MSA)",
+        "Business Partnership Agreement (BPA)"
+      ],
+      "respuesta": 0,
+      "explicacion": "An MOU documents a general, good-faith understanding between parties without creating enforceable legal obligations or specifying deliverables — exactly matching the scenario's non-binding, exploratory intent."
+    },
+    {
+      "pregunta": "During a business impact analysis following a simulated ransomware outbreak, the incident response team concludes that the organization can tolerate losing, at most, 4 hours of transaction data, while the application itself must be restored within 8 hours to satisfy a customer SLA. Which metric represents the 4-hour data loss tolerance?",
+      "opciones": [
+        "Recovery Time Objective (RTO)",
+        "Mean Time to Repair (MTTR)",
+        "Recovery Point Objective (RPO)",
+        "Mean Time Between Failures (MTBF)"
+      ],
+      "respuesta": 2,
+      "explicacion": "RPO defines the maximum acceptable amount of data loss, measured as a point in time (e.g., last 4 hours of transactions) that determines backup frequency requirements."
+    },
+    {
+      "pregunta": "A financial institution's board of directors has approved a formal statement describing, in general terms, the overall amount and types of risk the organization is willing to pursue in order to achieve its strategic objectives. The statement does not specify numeric thresholds or acceptable deviation ranges. Which governance element does this BEST describe?",
+      "opciones": [
+        "Risk tolerance",
+        "Risk appetite",
+        "Risk register",
+        "Risk matrix"
+      ],
+      "respuesta": 1,
+      "explicacion": "Risk appetite is the broad, qualitative statement of how much risk an organization is willing to accept overall in pursuit of its objectives — set at the governance/board level as strategic philosophy."
+    },
+    {
+      "pregunta": "An organization contracts a cloud provider to store and process customer records strictly according to the organization's written instructions. The cloud provider has no authority to determine why or how the data is ultimately used and only acts on the organization's directives. Under data privacy regulatory frameworks, which role does the cloud provider hold?",
+      "opciones": [
+        "Data custodian",
+        "Data processor",
+        "Data owner",
+        "Data controller"
+      ],
+      "respuesta": 1,
+      "explicacion": "A data processor handles data strictly on behalf of and under the instructions of another party, without determining the purposes or means of processing — precisely matching the described relationship."
+    },
+    {
+      "pregunta": "A security firm hired to evaluate a data center's overall security posture sends a team on-site. The team uses lock-picking tools to bypass a locked door and tailgates behind an employee to enter the server room without triggering any alarms. Which type of penetration test is being performed?",
+      "opciones": [
+        "Offensive penetration test",
+        "Physical penetration test",
+        "Reconnaissance",
+        "Defensive penetration test"
+      ],
+      "respuesta": 1,
+      "explicacion": "A physical penetration test evaluates real-world physical security controls — locks, badge access, tailgating resistance — by attempting to physically breach a facility, exactly as described."
+    },
+    {
+      "pregunta": "A risk analyst calculates that a critical database server is valued at $500,000. A successful ransomware attack against this server would destroy or corrupt approximately 20% of its value. Historical incident data suggests this type of attack occurs once every two years across the organization's server fleet. What is the Annualized Loss Expectancy (ALE) for this risk?",
+      "opciones": [
+        "$100,000",
+        "$25,000",
+        "$50,000",
+        "$250,000"
+      ],
+      "respuesta": 2,
+      "explicacion": "SLE = Asset Value × Exposure Factor = $500,000 × 0.20 = $100,000. ARO = 1 occurrence per 2 years = 0.5. ALE = SLE × ARO = $100,000 × 0.5 = $50,000."
+    },
+    {
+      "pregunta": "An organization is entering a long-term relationship with a managed security services provider. The relationship will involve multiple distinct projects over several years, each with its own scope, deliverables, and pricing, but the organization wants a single overarching document establishing general legal terms, payment terms, liability, and confidentiality that will apply to all future project-specific agreements. Which agreement type should be executed first to establish this relationship?",
+      "opciones": [
+        "Master Service Agreement (MSA)",
+        "Service Level Agreement (SLA)",
+        "Business Partnership Agreement (BPA)",
+        "Memorandum of Understanding (MOU)"
+      ],
+      "respuesta": 0,
+      "explicacion": "An MSA establishes the overarching legal and business terms governing an ongoing vendor relationship, under which individual Statements of Work (SOWs) can be executed for specific projects without renegotiating the base terms each time."
+    },
+    {
+      "pregunta": "A healthcare SaaS company processes patient records on behalf of hospitals that use its platform, strictly according to each hospital's configuration and instructions. A patient submits a right-to-be-forgotten request directly to their hospital under applicable privacy regulation. Which role does the SaaS company hold in this relationship, and what is its obligation regarding the request?",
+      "opciones": [
+        "Data owner; it must independently evaluate whether deleting the data poses a business risk",
+        "Data controller; it has full authority to decide whether the request is valid",
+        "Data custodian; it should encrypt the record instead of deleting it to preserve backups",
+        "Data processor; it must execute the deletion per the hospital's instructions and ensure any subprocessors also delete the data"
+      ],
+      "respuesta": 3,
+      "explicacion": "The hospital, which collects and determines the purpose of processing patient data, is the data controller. The SaaS company only processes data per the hospital's instructions, making it the data processor — obligated to carry out the controller's deletion instructions and ensure downstream subprocessors comply."
+    }
+  ]
+}

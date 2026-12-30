@@ -1,0 +1,671 @@
+{
+  "titulo": "CompTIA Security+ Practice Test — 6 Days from Zero to Hero — Test 5",
+  "procedencia": "Udemy — CompTIA Security+ Practice Test: 6 Days from Zero to Hero",
+  "descripcion": "Batería de práctica 5 para la preparación del examen CompTIA Security+.",
+  "preguntas": [
+    {
+      "pregunta": "What is \"business email compromise\" (BEC), and what is the MOST EFFECTIVE technical control to prevent it?",
+      "opciones": [
+        "BEC is spam email with malware attachments — the most effective control is antivirus on email gateways",
+        "BEC is a sophisticated fraud scheme where attackers impersonate executives or trusted partners via email to manipulate employees into transferring funds or sensitive data — the most effective technical control is DMARC with p=reject enforcement combined with AI-based impersonation detection",
+        "BEC is a distributed denial of service attack targeting email servers — the most effective control is rate limiting incoming email connections",
+        "BEC is phishing targeting banking credentials — the most effective control is multi-factor authentication"
+      ],
+      "respuesta": 1,
+      "explicacion": "BEC technical controls: DMARC (Domain-based Message Authentication, Reporting & Conformance): p=reject policy blocks emails that fail SPF/DKIM alignment — prevents direct spoofing of your exact domain. Limitation: Doesn't block lookalike domains (companyy.com, company-security.com). AI/ML impersonation detection: Email security (Proofpoint TAP, Abnormal Security, Microsoft Defender for Office 365) uses NLP to detect display name spoofing (\"CEO Name\" random@gmail.com), lookalike domain detection, and anomalous communication pattern detection (CFO receiving wire transfer request from unexpected contact). Process controls: Out-of-band verification procedure for wire transfers > $X (call back to a known phone number, never the number in the email); dual approval for large transfers."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a \"risk register\" in a security program?",
+      "opciones": [
+        "To record all the organization's firewall rules and their last modification dates",
+        "To provide a centralized document tracking identified risks, their likelihood, potential impact, assigned owner, current mitigation status, and residual risk — enabling ongoing risk management and executive visibility",
+        "To log all security incidents and their resolution status",
+        "To document all employee security policy acknowledgments"
+      ],
+      "respuesta": 1,
+      "explicacion": "Risk register content: Risk ID and description; Risk category (technical, operational, legal, strategic); Likelihood rating (1-5 or probability percentage); Impact rating (1-5 or financial impact); Risk score = Likelihood × Impact; Current controls in place; Mitigation plan and actions; Risk owner (accountable manager); Target completion date; Residual risk (risk remaining after controls); Acceptance status (accepted/mitigated/transferred/avoided). Risk register governance: Reviewed monthly by the security team, quarterly by senior management, annually by the board. Any risk scored above the organization's risk appetite threshold must have an active remediation plan and escalation to leadership. NIST SP 800-30 and ISO 27005 guide risk assessment and risk register development."
+    },
+    {
+      "pregunta": "During a red team engagement, you need to simulate an attack against a corporate web application that utilizes OAuth 2.0 for single sign-on (SSO). You successfully intercept the authorization code sent from the authorization server back to the client application via the user's browser. However, when you attempt to exchange this code for an access token, the authorization server rejects the request. Based on modern OAuth 2.0 security best practices, what control most likely blocked your attack?",
+      "opciones": [
+        "The authorization server validated the Origin header and blocked the cross-site request forgery (CSRF) attempt.",
+        "The application uses Proof Key for Code Exchange (PKCE), and you failed to provide the correct code_verifier that matches the code_challenge sent in the initial request.",
+        "The authorization server detected that the authorization code was passed over HTTP instead of HTTPS, invalidating the token.",
+        "The access token expired before you could complete the exchange process.",
+        "The system uses OpenID Connect (OIDC) which requires a signed JWT to request an access token."
+      ],
+      "respuesta": 1,
+      "explicacion": "Proof Key for Code Exchange (PKCE) is an extension to the authorization code flow specifically designed to prevent authorization code interception attacks. In PKCE, the client generates a secret (code_verifier) and sends its hash (code_challenge) during the initial request. When exchanging the intercepted code for a token, the attacker cannot provide the original code_verifier, causing the authorization server to reject the request."
+    },
+    {
+      "pregunta": "What is the MAIN architectural principle behind \"network segmentation\" in a security context?",
+      "opciones": [
+        "To maximize network performance by routing traffic through the shortest path between any two endpoints",
+        "To divide a network into smaller, isolated zones with controlled communication paths between zones, limiting the blast radius of a breach and preventing unrestricted lateral movement",
+        "To eliminate the need for endpoint security controls by providing complete protection at the network level",
+        "To simplify network management by consolidating all systems into fewer, larger subnets"
+      ],
+      "respuesta": 1,
+      "explicacion": "Network segmentation principles: Zone-based design: Internet-facing DMZ → Application servers → Database servers (each requires explicit firewall rules to communicate); Default deny between zones (micro-segmentation extends this to workload level); Chokepoints at zone boundaries (firewalls, IPS, WAF) enable inspection and control of cross-zone traffic; Blast radius limitation: compromise of a web server doesn't automatically mean database compromise if proper segmentation exists. Business drivers: Compliance (PCI DSS, HIPAA mandate segmentation), breach containment, lateral movement prevention, and simplified audit scope."
+    },
+    {
+      "pregunta": "A security analyst discovers that an attacker has been intercepting and altering communication between a web server and a client without either party's knowledge. Which type of attack is this?",
+      "opciones": [
+        "Replay attack",
+        "Man-in-the-Middle (MitM) attack",
+        "Cross-Site Scripting (XSS) attack",
+        "Distributed Denial of Service (DDoS) attack"
+      ],
+      "respuesta": 1,
+      "explicacion": "Man-in-the-Middle (MitM) attacks intercept communication between two parties. Common vectors: ARP poisoning (LAN), DNS spoofing, rogue Wi-Fi access points, and SSL stripping. Defenses: TLS with certificate validation (HSTS, certificate pinning), mutual TLS (mTLS), network monitoring for ARP anomalies, and strong authentication. MitM is the basis of many advanced attacks including session hijacking and credential theft."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of \"deception technology\" (honeynet, honeypot, honeytokens) in a mature security program?",
+      "opciones": [
+        "To replace perimeter security controls with internal deception systems",
+        "To create high-fidelity detection capabilities that identify active attackers inside the network with near-zero false positives, while gathering intelligence on attacker TTPs",
+        "To train new security analysts in a simulated attack environment",
+        "To provide additional data storage capacity in the organization's backup infrastructure"
+      ],
+      "respuesta": 1,
+      "explicacion": "Deception technology value proposition: Near-zero false positive rate: Only attackers interact with honeypots (no legitimate users should), unlike SIEM rules where false positives are common; Attacker intelligence: Honeypot interactions reveal exact TTPs — what tools, what exploits, what commands; Early warning: Interaction with honeypots indicates an attacker is already inside the network and actively exploring; Slows attackers: Time spent probing decoys is time not spent on real assets. Deception technology evolution: 1st generation (basic honeypots) → 2nd generation (honeynet — network of honeypots) → 3rd generation (deception fabric — breadcrumbs, honeytokens, honeycredentials throughout the network, guiding attackers to reveal themselves)."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of \"network access control\" (NAC) in security operations?",
+      "opciones": [
+        "To control the flow of internet traffic through the organization's perimeter firewall",
+        "To evaluate the security posture of devices attempting to connect to the network and enforce policy compliance (patching, AV, disk encryption) before granting network access — quarantining non-compliant devices",
+        "To encrypt all data transmitted over the corporate wireless network",
+        "To monitor and record all employee internet browsing activity for compliance"
+      ],
+      "respuesta": 1,
+      "explicacion": "NAC use cases: Pre-admission NAC (802.1X): Device must authenticate (EAP-TLS certificate, PEAP + AD credentials) BEFORE getting network access. Post-admission NAC: Device connects, NAC agent checks posture (AV up-to-date? OS patched? disk encrypted?). If non-compliant → quarantine VLAN (limited access for remediation only). Guest NAC: Unmanaged guest devices get internet-only VLAN (no access to corporate resources). IoT NAC: IoT devices without 802.1X support profiled by NAC (device fingerprinting — MAC OUI, DHCP patterns, HTTP User-Agent) and placed in appropriate IoT VLAN. NAC solutions: Cisco ISE, Forescout, Aruba ClearPass, Portnox."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of \"security exception management\" in a security program?",
+      "opciones": [
+        "To allow the security team to bypass audit requirements for urgent projects",
+        "To provide a formal, documented process for approving temporary deviations from security policy when operational needs require it — with documented risk acceptance, compensating controls, defined expiration dates, and management sign-off",
+        "To identify employees who frequently violate security policies for HR action",
+        "To eliminate all security policies that are difficult to comply with"
+      ],
+      "respuesta": 1,
+      "explicacion": "Security exception process: Request: System owner submits exception request (system/process affected, policy being deviated from, business justification, proposed compensating controls, risk acceptance). Review: Security team assesses risk of the exception (impact if the policy deviation leads to a security incident); recommends additional compensating controls if needed. Approval: Risk owner (appropriate management level based on risk severity — CISO for high risk, manager for low risk) formally approves and accepts residual risk. Documentation: Exception log with: approval date, approver, expiration date (maximum 90 days → must renew), compensating controls, remediation plan. Tracking: Security team tracks all open exceptions and alerts on approaching expiration; expired exceptions must be remediated or renewed."
+    },
+    {
+      "pregunta": "What is a \"data flow diagram\" (DFD), and how is it used in security architecture threat modeling?",
+      "opciones": [
+        "A diagram showing the organizational hierarchy and reporting structure for the security team",
+        "A visual representation of how data moves through a system (processes, data stores, external entities, data flows), used in threat modeling to identify where sensitive data is processed, stored, and transmitted — enabling systematic threat identification at each boundary",
+        "A flowchart showing the step-by-step execution of a business process",
+        "A network diagram showing physical connections between servers and network devices"
+      ],
+      "respuesta": 1,
+      "explicacion": "Data Flow Diagrams (DFDs) are a core component of threat modeling (STRIDE, PASTA, LINDDUN). DFD elements: Processes (circles), Data Stores (parallel lines), External Entities (rectangles), Data Flows (arrows). Trust boundaries (dashed lines) separate different trust zones — attackers must cross trust boundaries to escalate privilege. Threat modeling process: Draw DFD → Identify trust boundaries → Apply STRIDE to each data flow and component → Generate threats → Assess risk → Define mitigations. OWASP Threat Dragon and Microsoft Threat Modeling Tool help create DFDs."
+    },
+    {
+      "pregunta": "What is the PRIMARY advantage of \"transport layer encryption\" (TLS) combined with \"mutual authentication\" (mTLS) over standard one-way TLS in a microservices environment?",
+      "opciones": [
+        "mTLS provides faster connection speeds than standard TLS",
+        "mTLS ensures that BOTH the client (calling microservice) and the server (called microservice) authenticate each other with certificates, preventing unauthorized services from communicating even within the internal network",
+        "mTLS eliminates the need for application-level authorization checks",
+        "mTLS is only applicable for internet-facing APIs and cannot be used for internal service communications"
+      ],
+      "respuesta": 1,
+      "explicacion": "mTLS in microservices (Service Mesh — Istio, Linkerd, Consul Connect): Standard"
+    },
+    {
+      "pregunta": "What BEST describes the difference between a \"vulnerability scan\" and a \"penetration test\"?",
+      "opciones": [
+        "A vulnerability scan actively exploits weaknesses; a penetration test only identifies them",
+        "A vulnerability scan is an automated process that identifies known vulnerabilities; a penetration test simulates a real attack by actively exploiting vulnerabilities to demonstrate impact",
+        "A vulnerability scan is performed by external consultants; a penetration test is performed internally",
+        "A vulnerability scan is only performed on web applications; penetration tests cover entire networks"
+      ],
+      "respuesta": 1,
+      "explicacion": "Key differences: Vulnerability Scan — Automated, uses tools (Nessus, Qualys, OpenVAS), identifies CVEs and misconfigurations, low to no risk of system disruption, point-in-time output is a report of findings. Penetration Test — Manual + automated, skilled security professional exploits vulnerabilities, demonstrates real-world attack impact (e.g., achieves Domain Admin via chained exploits), higher risk of disruption, output is a detailed attack narrative with exploited evidence. Regulations (PCI DSS, HIPAA) require both: vulnerability scans quarterly + penetration tests annually."
+    },
+    {
+      "pregunta": "You are performing a penetration test against a Python Flask web application. You notice a user profile \"Bio\" field that reflects user input directly onto the page. You input the payload {{7*7}}, and the page renders the output 49. Recognizing the vulnerability, you subsequently input the payload {{config.__class__.__init__.__globals__['os'].popen('whoami').read()}}, achieving Remote Code Execution (RCE). What specific vulnerability did you exploit, and what is the primary developer mitigation?",
+      "opciones": [
+        "Cross-Site Scripting (XSS); Mitigate by implementing strict output encoding (e.g., HTML entity encoding) before reflecting the bio on the page.",
+        "Server-Side Request Forgery (SSRF); Mitigate by enforcing an allow-list of internal IP addresses the server is permitted to communicate with.",
+        "Command Injection; Mitigate by utilizing parameterized OS calls (e.g., subprocess.run()) instead of concatenating strings into os.system().",
+        "Server-Side Template Injection (SSTI); Mitigate by utilizing logicless template engines or running the template rendering engine within a strict, heavily restricted sandbox environment.",
+        "Insecure Deserialization; Mitigate by validating the cryptographic signature of the serialized object before loading it into memory."
+      ],
+      "respuesta": 3,
+      "explicacion": "This is Server-Side Template Injection (SSTI). Modern web frameworks use template engines (like Jinja2 for Python, or Twig for PHP) to dynamically generate HTML. If a developer unsafely passes raw, unfiltered user input directly into the template rendering function, the engine will evaluate it as native template code. The {{ }} syntax tells the engine to execute what's inside. By injecting {{7*7}} and seeing 49, the tester proves the server evaluated the math. The attacker then uses the template language's introspection capabilities (e.g., accessing Python's __globals__) to break out of the template context and execute arbitrary operating system commands (RCE). Mitigation requires treating templates like executable code: use sandboxes, or avoid passing user input into the template rendering string entirely."
+    },
+    {
+      "pregunta": "Which cryptographic concept ensures that a sender CANNOT deny having sent a message?",
+      "opciones": [
+        "Confidentiality",
+        "Integrity",
+        "Non-repudiation",
+        "Availability"
+      ],
+      "respuesta": 2,
+      "explicacion": "Non-repudiation is achieved through cryptographic techniques such as digital signatures (using the sender's private key), audit logs, and timestamping. It is critical in legal, financial, and contractual contexts where proof of action or consent must be irrefutable. PKI (Public Key Infrastructure) is the primary enabler of non-repudiation in modern systems."
+    },
+    {
+      "pregunta": "An enterprise utilizes SAML 2.0 for Single Sign-On (SSO) with a cloud-based HR application. During a penetration test, the tester intercepts a valid, signed SAML response generated by the Identity Provider (IdP) for a standard user. The tester modifies the XML document by moving the legitimately signed <Assertion> to a different location within the XML tree and injects a new, forged, unsigned <Assertion> asserting Administrative privileges in the original location. The Service Provider (SP) accepts the response, verifies the signature successfully, but grants the tester Administrative access based on the forged assertion. What specific vulnerability did the tester exploit, and how must the SP be patched?",
+      "opciones": [
+        "XML External Entity (XXE) Injection; Patch by disabling DTD processing.",
+        "Cross-Site Request Forgery (CSRF); Patch by enforcing anti-CSRF tokens in the HTTP POST binding.",
+        "XML Signature Wrapping (XSW); Patch by implementing strict structural and schema validation to ensure the element being cryptographically verified is the exact same element being processed for authorization.",
+        "Golden SAML; Patch by rotating the IdP's token-signing private key.",
+        "SAML Replay Attack; Patch by enforcing strict validation of the NotOnOrAfter timestamp and tracking the AssertionID."
+      ],
+      "respuesta": 2,
+      "explicacion": "This is a classic XML Signature Wrapping (XSW) attack. In SAML, the IdP digitally signs the  to prove its authenticity. However, vulnerable XML parsers on the Service Provider (SP) side often use separate logic for verifying the signature and processing the business logic. In XSW, the attacker leaves the validly signed assertion in the document (so the signature check passes) but wraps or moves it, injecting a forged assertion in the location where the business logic parser looks for the user's role. To mitigate this, the SP's SAML library must be patched to enforce strict XPath validation, ensuring the exact XML node that is cryptographically verified is the only one processed for access control."
+    },
+    {
+      "pregunta": "What does \"IaaS\" stand for in cloud computing, and what is the organization's PRIMARY security responsibility in an IaaS model?",
+      "opciones": [
+        "Infrastructure as a Service — the cloud provider is responsible for all security, including the operating system and applications",
+        "Infrastructure as a Service — the customer is responsible for securing the operating system, applications, data, and network configurations; the cloud provider secures the physical hardware and hypervisor",
+        "Infrastructure as a Service — the cloud provider manages the OS patching while the customer only manages application code",
+        "Infrastructure as a Service — the customer is only responsible for the data stored in the service; all other security is the provider's responsibility"
+      ],
+      "respuesta": 1,
+      "explicacion": "Cloud Shared Responsibility Model: IaaS (most customer responsibility): Customer manages OS → Middleware → Runtime → Applications → Data → Network configs. Provider manages: Physical datacenter → Hardware → Hypervisor. PaaS: Customer manages Applications → Data. Provider manages OS → Runtime → Middleware → Hardware. SaaS (least customer responsibility): Customer manages Data → User access → Configurations. Provider manages everything else. Understanding the shared responsibility model is critical for cloud security architecture — \"shared\" means both parties have obligations, but the split varies by service model."
+    },
+    {
+      "pregunta": "A global enterprise is designing a network segmentation architecture for its manufacturing OT (Operational Technology) environment. The OT network includes PLCs, SCADA systems, and HMIs that control physical production processes. Which architecture MOST effectively protects the OT network while allowing necessary IT-to-OT data flows for business intelligence?",
+      "opciones": [
+        "Connect the OT network directly to the corporate IT network and rely on host-based firewalls on OT devices",
+        "Implement a Purdue Model / ISA-62443 architecture with a dedicated OT DMZ (industrial DMZ/IDMZ) using unidirectional security gateways or application-aware firewalls for controlled IT-to-OT data flows",
+        "Enable a VPN tunnel between the IT network and each OT device individually",
+        "Air-gap the OT network completely with no connectivity to IT, relying entirely on physical media transfer (USB drives) for data exchange"
+      ],
+      "respuesta": 1,
+      "explicacion": "The Purdue Model (ISA-99/IEC 62443 reference architecture) defines security levels for ICS environments: Level 0 (Physical process), Level 1 (PLCs), Level 2 (SCADA/HMI), Level 3 (Operations network), IDMZ (Industrial DMZ), Level 4 (Enterprise), Level 5 (Internet). Key security controls: IDMZ with data historians (OSIsoft PI) — IT reads from historian, historian reads from OT (unidirectional flow or strictly controlled); Application-aware firewalls (Claroty, Dragos, Nozomi Networks provide OT-specific deep packet inspection); Data diodes (physically only allow one-way data flow — Waterfall Security, Owl Cyber Defense)."
+    },
+    {
+      "pregunta": "What is the purpose of OSINT (Open Source Intelligence) in cybersecurity?",
+      "opciones": [
+        "Developing proprietary security tools using open-source programming frameworks",
+        "Collecting and analyzing publicly available information to gather intelligence about targets, threats, or vulnerabilities",
+        "Accessing classified government threat intelligence databases",
+        "Monitoring dark web forums using specialized law enforcement access"
+      ],
+      "respuesta": 1,
+      "explicacion": "OSINT (Open Source Intelligence) is the collection and analysis of information from publicly available sources to produce actionable intelligence. Attackers use OSINT for reconnaissance (Shodan, LinkedIn, WHOIS, Maltego, Google dorks). Defenders use OSINT for threat intelligence (identifying attacker infrastructure, leaked credentials, CVE research). Key OSINT sources: Shodan (internet-connected device search engine), Have I Been Pwned (breach databases), Censys, DNS records, social media, and public financial filings."
+    },
+    {
+      "pregunta": "A data engineering team needs a custom data processing application running on Azure Kubernetes Service (AKS) to securely read data from an Amazon S3 bucket on a daily basis. To comply with a strict zero-trust enterprise mandate, the use of long-lived, hardcoded access keys (e.g., AWS Access Key ID) is strictly prohibited. Which architectural design provides the most secure, cloud-native cross-cloud authentication mechanism?",
+      "opciones": [
+        "Create a site-to-site IPsec VPN between the Azure Virtual Network and the AWS VPC, and configure the S3 bucket policy to only allow GetObject requests originating from the AKS cluster's NAT Gateway IP address.",
+        "Use Azure Key Vault to securely store a dedicated AWS IAM Access Key pair, utilizing an Azure Function to automatically rotate the key pair every 12 hours via the AWS API.",
+        "Configure SAML 2.0 federation between Azure Entra ID and AWS IAM Identity Center, allowing the AKS service account to log in interactively and generate a session token.",
+        "Establish an OpenID Connect (OIDC) identity provider in AWS IAM linked to the Azure Entra ID tenant, allowing the AKS pods to use Workload Identity to dynamically assume a short-lived AWS IAM role.",
+        "Deploy a cross-cloud transit gateway to privately route the API traffic and rely entirely on mutual TLS (mTLS) certificates for application-to-S3 authentication."
+      ],
+      "respuesta": 3,
+      "explicacion": "The modern, zero-trust approach for cross-cloud workload identity relies on OpenID Connect (OIDC). Instead of hardcoding AWS secrets into the Azure application, Azure Entra ID acts as the OIDC Identity Provider (IdP). The AKS pod requests a cryptographic JWT token from Azure. The pod presents this JWT to AWS IAM. Because AWS IAM is configured to trust the Azure IdP, it validates the token's signature and dynamically exchanges it for short-lived, temporary AWS STS credentials (assuming a specific IAM Role). The pod uses these temporary credentials to read the S3 bucket. No long-lived secrets are ever created, stored, or managed."
+    },
+    {
+      "pregunta": "A security analyst notices that a Windows endpoint is generating a high volume of outbound DNS queries, each containing an unusually long subdomain (e.g., 4f6d616c6963696f7573636f6e74656e74.attacker.com). The analyst decodes the subdomain and finds it contains base64-encoded text. What is MOST LIKELY occurring?",
+      "opciones": [
+        "The endpoint is performing legitimate cloud service discovery",
+        "The endpoint is beaconing to a C2 infrastructure via DNS tunneling, encoding stolen data or command traffic in DNS query fields",
+        "The DNS server is malfunctioning and generating garbage queries",
+        "The endpoint's browser is making AJAX calls that are being logged as DNS queries by mistake"
+      ],
+      "respuesta": 1,
+      "explicacion": "DNS tunneling indicators in this scenario: (1) Unusually long subdomain labels (normal subdomains are short hostnames, not 32+ character encoded strings); (2) High query volume to a single domain (regular beaconing); (3) Base64/hex-encoded data in subdomain (data encoding for transport). Decoding the subdomain reveals the exfiltrated content. Detection tools: Zeek (Bro) DNS analytics, Cisco Umbrella DNS intelligence, Palo Alto DNS Security. Mitigation: Block DNS directly from endpoints (force all DNS through corporate resolvers), DNS RPZ (block known C2 domains), DPI on DNS traffic for anomalous query patterns."
+    },
+    {
+      "pregunta": "A company's EDR (Endpoint Detection and Response) solution alerts on a process that executed cmd.exe /c \"powershell -ep bypass -w hidden -enc [LONG_BASE64_STRING]\". What is the MOST SIGNIFICANT security concern, and what should the analyst do first?",
+      "opciones": [
+        "This is a standard Windows administrative command; no action is required",
+        "This indicates a PowerShell obfuscation and defense evasion technique commonly used to execute malicious code while hiding its content; the analyst should decode the Base64 string to inspect the command, then contain the endpoint if malicious",
+        "This is a legitimate software installation script; no investigation is needed",
+        "The analyst should immediately reimage the endpoint without investigating"
+      ],
+      "respuesta": 1,
+      "explicacion": "PowerShell obfuscation flags: -ep bypass — bypasses PowerShell execution policy (disables security restriction); -w hidden — hides the console window (avoid user detection); -enc / -EncodedCommand — runs Base64-encoded command (hides the actual payload from casual inspection, evades some string-based detection). Analyst response: (1) Decode Base64 ([System.Text.Encoding]::Unicode.GetString([Convert]::FromBase64String('BASE64'))) to inspect the actual command; (2) Check parent process (what spawned cmd.exe?); (3) Check network connections made during execution (C2?); (4) If malicious — isolate endpoint and follow IR playbook; (5) Enable AMSI and PowerShell ScriptBlock logging (Event 4104) to catch future obfuscated scripts."
+    },
+    {
+      "pregunta": "What is the MOST significant risk introduced by an UNMANAGED third-party vendor with deep network access to an organization's internal systems?",
+      "opciones": [
+        "The vendor may use different email systems, causing communication delays",
+        "The vendor represents an uncontrolled attack surface — if the vendor is compromised, attackers can use the vendor's legitimate access to pivot directly into the organization's network",
+        "The vendor may charge higher rates over time",
+        "The vendor may become a business competitor over time"
+      ],
+      "respuesta": 1,
+      "explicacion": "Third-party/supply chain risk is a top enterprise security concern. Examples of third-party breach vectors: Target 2013 breach ($200M+ damages) — HVAC vendor's credentials used to access POS network; SolarWinds 2020 — software vendor compromised, affecting 100+ government agencies. Mitigations: Vendor risk assessments (SOC 2 Type II reports, security questionnaires), minimal necessary access (least privilege for vendors), network segmentation (isolate vendor access), vendor privileged access management (PAM), real-time monitoring of all vendor sessions."
+    },
+    {
+      "pregunta": "What is \"cryptographic agility\" and why is it IMPORTANT in long-term security architecture design?",
+      "opciones": [
+        "The ability to perform cryptographic operations at high speed without performance degradation",
+        "The architectural capability to rapidly swap or upgrade cryptographic algorithms without requiring major system redesign, enabling organizations to respond to newly discovered vulnerabilities or post-quantum requirements",
+        "The use of multiple concurrent encryption algorithms on the same data for redundancy",
+        "The practice of frequently rotating encryption keys according to a schedule"
+      ],
+      "respuesta": 1,
+      "explicacion": "Cryptographic agility is critical now because: (1) Quantum computing threatens RSA and ECC (Shor's algorithm can factor large primes — breaking RSA-2048 in polynomial time on a sufficiently powerful quantum computer); (2) Algorithm vulnerabilities discovered retrospectively (SHA-1 broken); (3) Regulatory changes (NIST PQC — 3 new post-quantum standards published 2024). Systems lacking cryptographic agility (e.g., hardcoded RSA-2048 in firmware) require expensive, time-consuming redesigns. Agile systems: Algorithm specified in configuration, negotiated in protocol (TLS cipher suite negotiation), or pluggable (cryptographic library abstraction)."
+    },
+    {
+      "pregunta": "Which security concept involves an organization accepting a risk because the cost of mitigation exceeds the potential impact?",
+      "opciones": [
+        "Risk Avoidance",
+        "Risk Transference",
+        "Risk Mitigation",
+        "Risk Acceptance"
+      ],
+      "respuesta": 3,
+      "explicacion": "Risk management strategies include: Avoidance (eliminate the risk source), Mitigation (reduce likelihood/impact), Transference (shift to third party — insurance, contracts), and Acceptance (document and accept residual risk). Risk acceptance should always be formally documented with management sign-off and reviewed periodically, especially if the risk environment changes."
+    },
+    {
+      "pregunta": "A company's security policy mandates that all systems must use TLS 1.2 or higher for data in transit. A developer deploys an API that still uses TLS 1.0. Which governance document has been violated?",
+      "opciones": [
+        "A risk register",
+        "A security baseline",
+        "A security policy",
+        "A business impact analysis (BIA)"
+      ],
+      "respuesta": 2,
+      "explicacion": "Security policies are formal, high-level documents that define organizational security requirements and mandates (e.g., \"All data in transit must use TLS 1.2 or higher\"). Standards and baselines implement these policies technically. Procedures describe how to implement them step by step. Violating a policy creates legal, regulatory, and security risk for the organization."
+    },
+    {
+      "pregunta": "An attacker successfully executes a \"Birthday Attack\" against an organization's digital signature infrastructure. The attacker generates a fraudulent, malicious software update and manages to create a cryptographic hash for it that is identical to the hash of a legitimate, safe software update. The organization's systems, relying solely on the hash to verify integrity, blindly accept and execute the malicious update. What specific cryptographic property did the attacker violate, and what is the primary mitigation?",
+      "opciones": [
+        "Non-repudiation; Mitigate by enforcing strict Key Escrow and ensuring private keys are never shared.",
+        "Collision Resistance; Mitigate by upgrading to a hashing algorithm with a significantly larger bit-length, such as moving from MD5 to SHA-256 or SHA-3.",
+        "Pre-image Resistance; Mitigate by salting the files before hashing them.",
+        "Perfect Forward Secrecy; Mitigate by implementing Elliptic Curve Diffie-Hellman (ECDHE) for all software updates.",
+        "Confusion and Diffusion; Mitigate by utilizing a block cipher like AES-GCM instead of a stream cipher."
+      ],
+      "respuesta": 1,
+      "explicacion": "A Birthday Attack exploits the mathematics of probability (the Birthday Paradox) to find a hash collision much faster than brute force. A collision occurs when two entirely different files (one benign, one malicious) produce the exact same cryptographic hash. If a system uses a weak hashing algorithm (like MD4, MD5, or SHA-1), an attacker can generate a malicious file that mathematically collides with a benign file. When the digital signature is applied to the hash, the signature becomes valid for both files. The only mitigation against birthday attacks is to use a modern hashing algorithm with a massive bit-length (like SHA-256 or SHA-3). The larger the output size, the exponentially harder it is to find a collision."
+    },
+    {
+      "pregunta": "What is the PRIMARY security benefit of implementing a \"zero-knowledge proof\" in authentication systems?",
+      "opciones": [
+        "Zero-knowledge proofs allow users to authenticate without remembering passwords",
+        "Zero-knowledge proofs allow a user to prove knowledge of a secret (e.g., a password) without actually transmitting the secret — the verifier confirms the user knows the secret without learning the secret itself",
+        "Zero-knowledge proofs guarantee that authentication servers cannot be breached",
+        "Zero-knowledge proofs are used exclusively for encrypting database records"
+      ],
+      "respuesta": 1,
+      "explicacion": "Zero-Knowledge Proof (ZKP) in authentication: Traditional password authentication: Client sends password → server hashes and compares → password traverses network (risk of interception). ZKP authentication: Client proves they know the password through a cryptographic challenge-response protocol — the actual password is NEVER transmitted. Practical implementations: SRP (Secure Remote Password) protocol — ZKP-based password authentication used in secure messaging (Signal) and VPNs; FIDO2/WebAuthn — uses asymmetric cryptography with ZKP properties; Zcash blockchain — ZKPs for private transactions. Benefits: Eliminates credential interception, eliminates server-side credential breach risk (no password hash to crack), phishing-resistant (no credential to steal)."
+    },
+    {
+      "pregunta": "What is the PRIMARY difference between a \"black hat\" and a \"white hat\" hacker?",
+      "opciones": [
+        "Black hat hackers use Linux; white hat hackers use Windows",
+        "Black hat hackers engage in unauthorized, malicious hacking for personal gain or harm; white hat hackers perform authorized security testing with permission to help organizations improve security",
+        "Black hat hackers are less technically skilled than white hat hackers",
+        "White hat hackers never use the same tools as black hat hackers"
+      ],
+      "respuesta": 1,
+      "explicacion": "The color-hat classification system: Black Hat — unauthorized, malicious, criminal. White Hat — authorized ethical hacker, penetration tester. Gray Hat — operates without authorization but without malicious intent (reports vulnerabilities without permission — ethically ambiguous, potentially illegal). Blue Hat — Microsoft's term for external security testers invited to find bugs in pre-release software. Red Hat — Linux security mascot OR vigilante hackers who actively attack black hat infrastructure. Purple Team — blue (defense) + red (offense) combined."
+    },
+    {
+      "pregunta": "A software vendor issues an urgent security advisory regarding a high-severity vulnerability (CVSS 9.8) in a widely used open-source cryptography library included in their flagship product. Your enterprise relies heavily on this product. However, your Security Architecture team reviews a recently published Vendor Exploitability eXchange (VEX) document issued by the same vendor. The VEX status for your specific product version is marked as \"Not Affected.\" What is the correct interpretation of this VEX status, and what action should you take?",
+      "opciones": [
+        "The cryptography library within the product contains the vulnerability, but the vendor has determined that the product's specific execution context or compiler configuration makes it mathematically impossible for an attacker to trigger the vulnerable code path. No immediate patching is required.",
+        "The VEX document proves the software vendor successfully deployed a Web Application Firewall (WAF) rule to their cloud infrastructure, protecting all SaaS clients. You must verify your on-premises WAF matches their ruleset.",
+        "The open-source cryptography library was removed entirely from the product's Software Bill of Materials (SBOM) in the previous patch cycle, rendering the vulnerability irrelevant.",
+        "The vendor acknowledges the vulnerability but refuses to issue a patch due to the product nearing End of Life (EoL). You must immediately implement network isolation.",
+        "The VEX document is a legal disclaimer shifting liability to the open-source maintainers. You must independently audit the source code to verify the risk."
+      ],
+      "respuesta": 0,
+      "explicacion": "A Software Bill of Materials (SBOM) tells you exactly what components (ingredients) are inside a piece of software. However, just because software contains a vulnerable component does not mean the software itself is vulnerable. For example, the software might include a vulnerable logging library, but the developers never actually call the specific function that contains the flaw. The Vulnerability Exploitability eXchange (VEX) standard solves this \"false positive\" problem. A VEX document allows the vendor to explicitly state: \"Yes, this vulnerable library is in our SBOM, but our product is 'Not Affected' because we don't use the vulnerable function.\" This saves enterprise security teams thousands of hours chasing unexploitable vulnerabilities."
+    },
+    {
+      "pregunta": "A company wants to implement a Privileged Access Workstation (PAW) program. Which of the following BEST describes the security architecture of a PAW?",
+      "opciones": [
+        "A standard corporate laptop with administrative privileges and antivirus software installed",
+        "A dedicated, hardened workstation used exclusively for performing administrative tasks, with no internet browsing, email access, or general productivity use — physically or logically separated from standard user activities",
+        "A laptop that uses VPN to connect to an administrative jump server for privileged tasks",
+        "A server rack dedicated to running all administrative tools and security platforms"
+      ],
+      "respuesta": 1,
+      "explicacion": "Privileged Access Workstations (PAWs) implement the tiered administrative model: Tier 0 PAW → Domain Controllers and Identity Systems (highest privilege — never used for anything else); Tier 1 PAW → Server administration; Tier 2 PAW → Workstation administration. PAW security controls: Application whitelisting (only admin tools allowed), no email/browser, separate network (admin VLAN), hardware-based authentication (smart card/FIDO2), enhanced monitoring. PAWs eliminate the primary attack surface for credential theft during admin sessions (no phishing email access, no web browsing while logged in with admin rights)."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a \"business associate agreement\" (BAA) under HIPAA?",
+      "opciones": [
+        "To establish service level agreements for the uptime and performance of healthcare IT systems",
+        "To establish contractual obligations requiring vendors and service providers who handle protected health information (PHI) on behalf of a HIPAA covered entity to implement appropriate safeguards and comply with applicable HIPAA provisions",
+        "To certify that a business associate has passed a HIPAA compliance audit",
+        "To transfer all HIPAA compliance liability from the covered entity to the business associate"
+      ],
+      "respuesta": 1,
+      "explicacion": "HIPAA BAA requirements (45 CFR 164.504(e)): BAA must specify: Permitted uses and disclosures of PHI; Business associate must implement appropriate safeguards; Reporting of impermissible disclosures to covered entity; Subcontractor agreements (BAs must pass HIPAA requirements to their own subcontractors who access PHI — sub-BAAs); Return or destruction of PHI at contract termination; Right of covered entity to terminate if BAA is violated. Who needs a BAA: Cloud service providers (AWS, Azure, Google Cloud — all offer BAAs for HIPAA-eligible services, must be signed before storing ePHI); Billing companies, coding vendors, IT managed services with PHI access, transcription services, consultants with PHI access. Risk: Using a cloud service for PHI without a signed BAA is a direct HIPAA violation regardless of technical security controls."
+    },
+    {
+      "pregunta": "During a post-breach forensic investigation on a Windows Server, you identify a suspicious executable named svchost.exe located in the C:\\Users\\Public directory. The attacker attempted to hide the file by altering its creation and modification timestamps (a technique known as \"timestomping\") to match the legitimate Windows OS installation date. However, utilizing advanced Master File Table (MFT) analysis, you mathematically prove the file was actually created two days ago. Which specific NTFS attribute did you analyze to uncover the attacker's true creation timestamp?",
+      "opciones": [
+        "The $DATA attribute, which stores the actual file content and maintains an immutable metadata header.",
+        "The $SECURITY_DESCRIPTOR attribute, which logs the exact time the file permissions were first established by the creator.",
+        "The $STANDARD_INFORMATION (SIA) attribute, which is heavily protected by the kernel and cannot be modified by user-space API calls.",
+        "The $FILE_NAME (FNA) attribute, which is only updated by the Windows kernel system processes and is extremely difficult for user-mode malware to forge.",
+        "The $LOGGED_UTILITY_STREAM attribute, which maintains an undeletable transactional history of all file modifications since volume creation."
+      ],
+      "respuesta": 3,
+      "explicacion": "In the NTFS file system, every file has an entry in the Master File Table (MFT). Timestamps (Creation, Modification, MFT Altered, Last Access - MACB) are stored in two distinct MFT attributes: $STANDARD_INFORMATION (SIA) and $FILE_NAME (FNA). When a user or application asks Windows for a file's date (e.g., viewing Properties in Explorer), Windows reads the SIA attribute. Attackers easily use Windows APIs (like SetFileTime) to alter the SIA timestamps. However, the FNA attribute is managed directly by the NTFS kernel driver. Standard user-space APIs cannot modify it. Therefore, an investigator parses the MFT, compares the SIA and FNA timestamps, and if the SIA time is significantly older than the FNA time, it is definitive proof of timestomping."
+    },
+    {
+      "pregunta": "A global software company utilizes a fully automated CI/CD pipeline. Developers commit code, which is then built, tested, and deployed as Docker containers. Following a recent deployment, you discover the application is exfiltrating environment variables. An investigation reveals that a developer imported a legitimate-looking third-party NPM package, but the package was actually a malicious typosquatting attack mimicking a popular library. To proactively prevent this specific software supply chain attack in the future without disrupting CI/CD automation, which control must be implemented?",
+      "opciones": [
+        "Implement Software Composition Analysis (SCA) to block builds containing packages with known, published CVEs.",
+        "Require all developers to cryptographically sign their Git commits using GPG before pushing to the repository.",
+        "Deploy a Dynamic Application Security Testing (DAST) scanner in the staging environment to catch anomalies before production.",
+        "Enforce dependency pinning in the package lockfile combined with strict Subresource Integrity (SRI) or cryptographic hash verification during the build phase.",
+        "Implement a Web Application Firewall (WAF) to inspect outbound egress traffic from the container in the production environment."
+      ],
+      "respuesta": 3,
+      "explicacion": "Typosquatting and dependency confusion attacks rely on tricking the package manager into downloading malicious code instead of the intended library. By strictly pinning dependency versions and enforcing hash verification (e.g., ensuring the hash of the downloaded package perfectly matches the known-good hash in the lockfile), the CI/CD pipeline will immediately fail the build if an attacker attempts to substitute a malicious package, neutralizing the supply chain threat proactively."
+    },
+    {
+      "pregunta": "Which of the following BEST describes the principle of \"Defense in Depth\"?",
+      "opciones": [
+        "A single, highly sophisticated firewall protecting the network perimeter",
+        "A strategy that relies on multiple, overlapping layers of security controls so that if one fails, others continue to provide protection",
+        "The practice of encrypting all data at rest and in transit",
+        "Isolating the most critical servers in a dedicated VLAN"
+      ],
+      "respuesta": 1,
+      "explicacion": "Defense in Depth originates from a military concept of using multiple lines of defense. In cybersecurity, it means deploying layered controls: perimeter defenses (firewalls), network segmentation (VLANs, DMZ), endpoint security (AV, EDR), application security (WAF), data security (encryption, DLP), and human controls (training, MFA). No single control is sufficient; the layers work together."
+    },
+    {
+      "pregunta": "A security analyst is reviewing access control logs and notices that an employee in the finance department accessed HR payroll records outside their normal job function. Which access control principle has MOST LIKELY been violated?",
+      "opciones": [
+        "Separation of Duties",
+        "Least Privilege",
+        "Need to Know",
+        "Mandatory Access Control"
+      ],
+      "respuesta": 1,
+      "explicacion": "The Principle of Least Privilege (PoLP) requires that users are granted only the minimum permissions necessary to perform their job duties. When a finance employee accesses HR payroll records without a business justification, it indicates excessive privileges — a violation of PoLP. This should trigger a privilege review and possibly an insider threat investigation."
+    },
+    {
+      "pregunta": "What type of attack involves an attacker who already has valid credentials making unauthorized requests on behalf of another authenticated user by exploiting the victim's active session?",
+      "opciones": [
+        "Cross-Site Request Forgery (CSRF)",
+        "SQL Injection",
+        "Cross-Site Scripting (XSS)",
+        "Session Fixation"
+      ],
+      "respuesta": 0,
+      "explicacion": "CSRF (Cross-Site Request Forgery) exploits the fact that web browsers automatically include cookies/credentials with requests to authenticated sites. Attack flow: Victim is logged into bank.com → Attacker lures victim to evil.com → evil.com contains hidden form that POSTs to bank.com/transfer → Victim's browser sends the request with valid session cookie → Transfer executes. Mitigations: CSRF tokens (unique, unpredictable token per form), SameSite cookie attribute (Strict/Lax), Origin/Referer header validation."
+    },
+    {
+      "pregunta": "A security scan reveals that a web server is running an outdated version of Apache HTTP Server with a known remote code execution vulnerability (CVE-2021-41773). The server is internet-facing. What is the CVSS-based risk rating consideration, and what should be the FIRST remediation action?",
+      "opciones": [
+        "Assess the risk as Low because the server is behind a firewall; schedule patch in 90 days",
+        "Rate the risk as Critical (CVSS 9.8) because it is an internet-facing RCE; immediately apply the vendor patch or upgrade Apache to a fixed version",
+        "Rate the risk as Medium; enable WAF and close the ticket",
+        "Perform a full penetration test of the server before any remediation to understand the full blast radius"
+      ],
+      "respuesta": 1,
+      "explicacion": "CVE-2021-41773 was a path traversal and RCE vulnerability in Apache HTTP Server 2.4.49 that was actively exploited in the wild within days of disclosure (CISA KEV listed). For internet-facing systems with critical RCE vulnerabilities: (1) CVSS Critical = patch within 15 days per CISA BOD 22-01; (2) Apply vendor patch immediately (upgrade to Apache 2.4.50 or later); (3) If patching is delayed by operational constraints, apply compensating controls (WAF rule, disable mod_cgi, restrict access); (4) Verify patching success with a vulnerability scan; (5) Review logs for signs of prior exploitation."
+    },
+    {
+      "pregunta": "A healthcare organization needs to securely destroy 500 decommissioned hard drives containing patient health records (PHI). What is the MOST SECURE and VERIFIABLE method?",
+      "opciones": [
+        "Overwrite each drive with zeros once using the standard delete function",
+        "Physical destruction using a NSA-approved degausser followed by industrial shredding, with a Certificate of Destruction (CoD) documenting each drive's serial number",
+        "Reformat the drives using a quick format and reassign them to other business units",
+        "Store the decommissioned drives in a locked storage room indefinitely"
+      ],
+      "respuesta": 1,
+      "explicacion": "NIST SP 800-88 \"Guidelines for Media Sanitization\" defines three methods: (1) Clear — overwrite with a recognized standard (DOD 5220.22-M — 3-pass overwrite); acceptable for lower sensitivity data reuse; (2) Purge — degaussing (magnetic fields randomize all magnetic data — renders drive unreadable AND the drive is destroyed) or cryptographic erase (crypto-erase — destroy the encryption key, rendering encrypted data irrecoverable); best for drives not being reused; (3) Destroy — physical shredding/incineration — highest assurance, irrecoverable. For PHI on decommissioned drives: HIPAA requires documented, verifiable destruction → physical destruction with CoD is the gold standard."
+    },
+    {
+      "pregunta": "A high-security bio-containment facility uses an advanced iris scanning biometric system for physical access control. Initially, the system was tuned for extreme convenience, resulting in unauthorized individuals occasionally gaining entry (a high False Acceptance Rate, or FAR). To correct this, the security administrator drastically tightened the mathematical matching threshold. Now, authorized scientists are frequently denied entry on their first attempt, causing severe operational delays (a high False Rejection Rate, or FRR). What is the term for the metric where the FAR and FRR are mathematically equal, and what does it indicate about the system's overall performance?",
+      "opciones": [
+        "True Positive Rate (TPR); It indicates the maximum theoretical throughput of the biometric scanner.",
+        "Crossover Error Rate (CER) / Equal Error Rate (EER); It is the baseline metric used to objectively compare the overall accuracy and effectiveness of different biometric systems.",
+        "Biometric Entropy Score (BES); It indicates the cryptographic strength of the hashed biometric template stored in the database.",
+        "Receiver Operating Characteristic (ROC); It represents the exact threshold at which the system is legally compliant with physical security standards.",
+        "Maximum Tolerable Downtime (MTD); It indicates the point at which the biometric system will fail open, unlocking all doors."
+      ],
+      "respuesta": 1,
+      "explicacion": "Biometric systems must balance security against convenience. False Acceptance Rate (FAR) (Type II error) is the percentage of unauthorized users falsely granted access. False Rejection Rate (FRR) (Type I error) is the percentage of authorized users falsely denied access. These metrics are inversely related: if you make the system stricter to lower the FAR, the FRR inevitably rises. If you plot FAR and FRR on a graph as you adjust the system's sensitivity, the point where the two lines intersect is the Crossover Error Rate (CER), also known as the Equal Error Rate (EER). The CER is the gold standard metric for comparing biometric hardware; a system with a lower CER is objectively more accurate overall than a system with a higher CER."
+    },
+    {
+      "pregunta": "An enterprise network engineer is configuring a Site-to-Site IPsec VPN between the corporate headquarters and a new branch office. The engineer configures the IPsec tunnel to use Encapsulating Security Payload (ESP) in Tunnel Mode for maximum security. However, the VPN fails to establish connectivity. Troubleshooting reveals that the Internet Service Provider (ISP) installed a router performing Network Address Translation (NAT) directly between the two VPN endpoints. Why does the NAT device cause ESP to fail, and what is the required configuration change to establish the tunnel?",
+      "opciones": [
+        "ESP in Tunnel Mode encrypts the original IP header. When the NAT device changes the source IP address, the destination gateway cannot decrypt the packet because the cryptographic key is tied to the original IP address. Fix: Change to Transport Mode.",
+        "ESP provides data integrity by cryptographically hashing both the payload and the entire outer IP header. When the NAT device translates (alters) the outer IP address, the mathematical hash is invalidated, causing the receiving gateway to drop the packet as tampered. Fix: Enable NAT Traversal (NAT-T) to encapsulate the ESP packet within a UDP port 4500 header.",
+        "The NAT device inherently blocks the Internet Key Exchange (IKE) protocol operating on UDP port 500. Fix: Configure the VPN to use SSL/TLS over TCP port 443 instead of IPsec.",
+        "ESP operates directly at the Network Layer (Layer 3) without utilizing TCP or UDP ports (it is IP Protocol 50). Standard NAT/PAT devices rely on port numbers to track and translate sessions. Because ESP has no ports, the NAT device drops the packet. Fix: Enable NAT Traversal (NAT-T) to encapsulate the ESP packet within a UDP port 4500 header.",
+        "ESP encrypts the TCP checksum within the payload. When NAT alters the IP address, it fails to recalculate the encrypted TCP checksum, leading to a Layer 4 drop. Fix: Implement a transparent proxy to terminate and regenerate the IPsec session."
+      ],
+      "respuesta": 3,
+      "explicacion": "Encapsulating Security Payload (ESP) is designated as IP Protocol 50. Unlike TCP (Protocol 6) or UDP (Protocol 17), ESP does not have \"ports.\" Most modern NAT devices are actually Port Address Translation (PAT) devices; they keep track of multiple internal devices sharing one public IP by mapping their connections to unique UDP/TCP port numbers. Because ESP has no ports, the PAT device doesn't know how to track or translate the session, so it simply drops the packets. To fix this, engineers enable NAT Traversal (NAT-T). NAT-T cleverly wraps the entire ESP packet inside a standard UDP header using port 4500. The NAT device sees a standard UDP packet, translates it successfully, and forwards it to the destination, which then unwraps the UDP to process the IPsec payload."
+    },
+    {
+      "pregunta": "An e-commerce company is migrating its monolithic web application to a hybrid cloud architecture. The application processes credit card transactions. Currently, the entire corporate network, including employee workstations, HR servers, and the web app, falls under the strict, costly audit scope of the Payment Card Industry Data Security Standard (PCI DSS). The CISO mandates that the new architecture must drastically reduce the PCI audit scope, limiting it ONLY to the specific systems that touch credit card data. Which network architecture principle MUST be applied to achieve this compliance objective?",
+      "opciones": [
+        "Implement an Intrusion Detection System (IDS) on the core switch to monitor all traffic traversing the corporate network.",
+        "Enforce full-disk encryption (AES-256) on all employee workstations and HR servers.",
+        "Implement strict Network Segmentation to create a mathematically isolated Cardholder Data Environment (CDE).",
+        "Deploy a cloud-based Web Application Firewall (WAF) to inspect all inbound HTTPS traffic before it hits the monolithic application.",
+        "Transition all employee authentication to a zero-trust model utilizing multi-factor authentication (MFA) and biometric hardware tokens."
+      ],
+      "respuesta": 2,
+      "explicacion": "Network Segmentation is the foundational principle for reducing compliance audit scope (like PCI DSS or HIPAA). If an e-commerce payment server sits on the same flat network as an HR server or a receptionist's PC, an auditor must assume an attacker could compromise the PC and pivot to the payment server. Therefore, the auditor must audit everything. By utilizing VLANs, strict firewall rules, and cloud Security Groups, the architect creates an isolated enclave known as the Cardholder Data Environment (CDE). If no network traffic is permitted to flow between the corporate network and the CDE, the corporate network is entirely removed from the PCI DSS audit scope, saving the company massive amounts of time and money."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a CASB (Cloud Access Security Broker)?",
+      "opciones": [
+        "To provide cloud-based firewall services for blocking inbound network attacks",
+        "To act as a security policy enforcement point between cloud service users and cloud service providers, providing visibility, compliance, data security, and threat protection for cloud application usage",
+        "To provide cloud-based endpoint detection and response (EDR) capabilities",
+        "To manage DNS resolution for cloud-hosted applications"
+      ],
+      "respuesta": 1,
+      "explicacion": "CASB (Cloud Access Security Broker) provides four core capabilities (Gartner): (1) Visibility — discover all cloud applications in use (including shadow IT); (2) Compliance — ensure cloud usage meets GDPR, HIPAA, PCI DSS; (3) Data Security — DLP policies in cloud apps (prevent PHI upload to personal Dropbox); (4) Threat Protection — detect account takeover, malware in cloud storage. Deployment modes: API integration (post-upload inspection), forward proxy (inline inspection), reverse proxy. Vendors: Netskope, Microsoft Defender for Cloud Apps (formerly MCAS), Zscaler CASB."
+    },
+    {
+      "pregunta": "A DevSecOps team is deploying a Python microservice to a Kubernetes (K8s) cluster. The microservice requires a highly sensitive API key to communicate with an external payment gateway. The developers initially stored the key as a base64-encoded K8s Secret, injected into the container as an environment variable. The Security Architect rejects this design, noting that environment variables are easily exposed in crash dumps and K8s Secrets are unencrypted in the etcd datastore by default. Which architectural design must the team implement to natively and securely inject the secret without writing it to disk or exposing it to the K8s control plane?",
+      "opciones": [
+        "Encrypt the etcd datastore using an AWS KMS key to protect the K8s Secrets at rest.",
+        "Utilize the Kubernetes Container Storage Interface (CSI) Secrets Store driver to mount the secret from an external enterprise vault (e.g., HashiCorp Vault, Azure Key Vault) directly into the pod's memory as a tmpfs volume.",
+        "Hardcode the API key directly into the Python source code, compile it using Cython, and deploy the obfuscated binary container.",
+        "Configure a Mutating Admission Webhook to dynamically inject the secret as a hidden command-line argument during the pod initialization phase.",
+        "Store the API key in a private GitHub repository and use a CI/CD pipeline to download the file directly into the running container over an SSH tunnel."
+      ],
+      "respuesta": 1,
+      "explicacion": "Native Kubernetes Secrets are fundamentally insecure by default; they are merely base64-encoded (not encrypted) strings stored in the etcd database. Furthermore, passing secrets as environment variables is a poor practice because they can leak through /proc//environ, debugging logs, and application crash dumps. The modern, enterprise-grade solution is to use the CSI Secrets Store driver. This allows Kubernetes to integrate directly with an external, hardened secret manager (like HashiCorp Vault). When the pod starts, the CSI driver fetches the secret from the external vault and mounts it directly into the container's RAM using a tmpfs (temporary file system) volume. The secret never touches the disk, is not stored in etcd, and is not exposed as an environment variable."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of \"static application security testing\" (SAST) in the software development lifecycle?",
+      "opciones": [
+        "To test a running application by simulating external attacks",
+        "To analyze application source code, bytecode, or binaries without executing the program, identifying vulnerabilities (SQL injection, XSS, buffer overflows, hardcoded secrets) in the code",
+        "To monitor application performance and identify slow database queries",
+        "To test whether third-party dependencies have known vulnerabilities"
+      ],
+      "respuesta": 1,
+      "explicacion": "SAST vs. DAST vs. IAST vs. SCA: SAST (Static): Analyzes source code without running — early vulnerability detection (developer IDE plugins, CI/CD pipeline); finds: SQL injection patterns, buffer overflows, hardcoded secrets, insecure cryptography. DAST (Dynamic): Tests running application from the outside (like a black-box pentest) — finds: runtime vulnerabilities, authentication issues, server-side logic flaws. IAST (Interactive): Agent inside running application provides runtime instrumentation — combines SAST depth with DAST runtime context. SCA (Composition): Analyzes third-party dependencies for known CVEs. All four are complementary — comprehensive application security requires all four in the SDLC pipeline. SAST tools: Semgrep, Checkmarx, Veracode, SonarQube, Fortify."
+    },
+    {
+      "pregunta": "Your incident response team is battling a sophisticated ransomware outbreak. The malware communicates with its Command and Control (C2) server using a Domain Generation Algorithm (DGA), generating and querying thousands of random-looking domain names daily (e.g., xkqprtm.info, zqxwvr.net). Currently, the firewall team is manually blocking the active IP addresses, but the attacker rotates them hourly. To effectively disrupt the C2 communication channel permanently, what advanced tactic must the threat intelligence team execute?",
+      "opciones": [
+        "Implement a DNS sinkhole to redirect all known DGA domains to an internal honeypot to capture the beaconing traffic.",
+        "Reverse engineer the malware binary to extract the DGA algorithm and its initial seed value, enabling the proactive prediction and pre-emptive blocking of all future domains.",
+        "Deploy a Web Application Firewall (WAF) to perform deep packet inspection on all outbound HTTPS traffic to identify the C2 beacon signatures.",
+        "Configure the enterprise perimeter routers to drop all traffic destined for the top-level domains (TLDs) observed in the attack (e.g., block all .info and .net traffic).",
+        "Blacklist the domains using an automated threat intelligence feed from a commercial vendor."
+      ],
+      "respuesta": 1,
+      "explicacion": "Domain Generation Algorithms (DGAs) are designed to evade static blacklists by mathematically generating thousands of potential C2 domains based on a specific algorithm and a \"seed\" (often the current date). The attacker registers just one of those thousands of domains. To defeat a DGA, incident responders must reverse-engineer the malware sample in a sandbox/disassembler to uncover the underlying mathematical formula and the seed. Once understood, defenders can generate the exact list of domains the malware will use in the future and proactively block them at the DNS layer before they are even queried."
+    },
+    {
+      "pregunta": "What is the role of a Certificate Revocation List (CRL) in PKI?",
+      "opciones": [
+        "It lists all certificates that have been successfully issued by the CA",
+        "It provides a list of digital certificates that have been revoked before their expiration date and should no longer be trusted",
+        "It is used to encrypt email communication between certificate holders",
+        "It manages the private keys of all certificate holders in the organization"
+      ],
+      "respuesta": 1,
+      "explicacion": "Certificate Revocation Lists (CRLs) are published by Certificate Authorities (CAs) and contain the serial numbers of revoked certificates. Clients should check the CRL (or use OCSP — Online Certificate Status Protocol — for real-time checking) before trusting any certificate. Failure to check revocation status means a compromised certificate could be used to impersonate a trusted entity. CRL vs OCSP: CRL is a full list (can be large/stale); OCSP is a real-time single-cert query."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of \"software composition analysis\" (SCA) in application security?",
+      "opciones": [
+        "To analyze the organization's software development team structure and identify productivity bottlenecks",
+        "To identify and track open-source and third-party libraries/dependencies used in an application, detecting known vulnerabilities (CVEs) in those components and license compliance risks",
+        "To automatically rewrite application code to remove vulnerabilities identified in source code",
+        "To test application performance under high load conditions"
+      ],
+      "respuesta": 1,
+      "explicacion": "SCA importance: Log4Shell (CVE-2021-44228) demonstrated that a vulnerability in a single widely-used library (Log4j) affected millions of applications. Organizations with SCA tools identified their exposure within hours; without SCA, it took weeks of manual code auditing. SCA capabilities: Dependency inventory (complete SBOM generation — required by EO 14028 for federal software), CVE detection in dependencies (with CVSS scores and fix versions), License compliance (GPL, MIT, Apache license detection — critical for commercial software IP protection), Reachability analysis (does the vulnerable code path actually execute?). Tools: Snyk, OWASP Dependency-Check, WhiteSource, Checkmarx SCA, GitHub Dependabot."
+    },
+    {
+      "pregunta": "A cloud security architect is designing a solution where multiple cloud tenants share the same underlying infrastructure, but each tenant's data and processes are completely isolated. Which cloud deployment model and isolation mechanism is MOST relevant?",
+      "opciones": [
+        "Private cloud with dedicated hardware for each tenant",
+        "Multi-tenant public cloud using hypervisor-enforced isolation (Type-1 hypervisor providing hardware-level VM separation)",
+        "Community cloud with shared credentials for all participating organizations",
+        "Hybrid cloud where on-premises resources are merged into a public cloud with no logical separation"
+      ],
+      "respuesta": 1,
+      "explicacion": "Multi-tenant cloud security relies on: Hypervisor isolation (Type-1 hypervisor hardware ring enforcement — VM memory is strictly separated at the CPU level); Secure boundaries: Each tenant's VMs, virtual networks (VPCs/VNets), storage buckets, and IAM namespaces are isolated; Shared Responsibility: Cloud provider ensures infrastructure isolation; tenant ensures application-level data isolation (not exposing data via misconfigured APIs). Side-channel risks: Even with hypervisor isolation, theoretical side-channel attacks (Spectre, Meltdown — CPU cache attacks) can cross VM boundaries — mitigated by microcode updates and process isolation. Dedicated hosts (AWS Dedicated Host) eliminate physical sharing for highest-sensitivity workloads."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of a \"security audit\" in a security program?",
+      "opciones": [
+        "To actively exploit vulnerabilities to demonstrate their real-world impact",
+        "To independently evaluate the effectiveness of security controls against defined standards or requirements, identifying gaps and providing evidence of compliance or non-compliance",
+        "To provide real-time monitoring of security threats and incidents",
+        "To update all system configurations to the latest security baseline"
+      ],
+      "respuesta": 1,
+      "explicacion": "Security audit types: Internal audit: Conducted by an internal audit function (independent of IT — reports to board/audit committee); assesses compliance with internal policies and external regulations; provides management with assurance. External audit: Conducted by an independent third party (QSA for PCI, external auditor for SOC 2, registered auditor for ISO 27001, OIG for HIPAA); provides higher assurance due to independence. Compliance audit: Verifies conformance with specific regulatory requirements (PCI DSS, HIPAA, SOX, GDPR). Technical audit: Evaluates technical control effectiveness (configuration review, access control review, code review). Frequency: PCI DSS — annual QSA assessment; ISO 27001 — annual surveillance audit + triennial recertification; HIPAA — periodic internal assessments + OCR (Office for Civil Rights) investigations."
+    },
+    {
+      "pregunta": "A healthcare organization is migrating its electronic health records (EHR) system to AWS. The security architect must design the architecture to meet HIPAA Technical Safeguards requirements. Which combination of AWS services and configurations BEST addresses the HIPAA encryption requirements for data at rest and in transit?",
+      "opciones": [
+        "Enable AWS CloudTrail logging and configure IAM roles — HIPAA only requires audit controls, not encryption",
+        "Enable AWS KMS-managed encryption (SSE-KMS) for all S3 buckets, RDS databases, and EBS volumes; enforce TLS 1.2+ for all data in transit using AWS Certificate Manager (ACM)",
+        "Enable public access to S3 buckets but use client-side AES-128 encryption before uploading data",
+        "Use AWS Shield for DDoS protection and consider encryption optional if the network is private"
+      ],
+      "respuesta": 1,
+      "explicacion": "HIPAA Technical Safeguards for ePHI (electronic Protected Health Information) require: (1) Encryption in transit (§164.312(e)(2)(ii)) — TLS 1.2+ for all ePHI transmissions; (2) Encryption at rest (§164.312(a)(2)(iv)) — AES-256 for stored ePHI. AWS HIPAA-eligible services: S3 (SSE-KMS or SSE-S3), RDS (encrypted at creation with KMS), EBS (encrypted volumes), DynamoDB (encryption at rest). AWS BAA (Business Associate Agreement) must be signed. Additional: VPC private subnets, security groups restricting access, CloudTrail audit logging, GuardDuty threat detection."
+    },
+    {
+      "pregunta": "A security analyst identifies a suspicious process (svchost.exe running from C:\\Users\\Public\\svchost.exe) on an endpoint. The process is communicating with an external IP address on port 443. Which type of threat does this MOST LIKELY represent, and what should the analyst do FIRST?",
+      "opciones": [
+        "This is legitimate Windows behavior; svchost.exe commonly runs from various directories and communicates externally",
+        "This is a process masquerading as a legitimate Windows service binary to evade detection (a common APT persistence technique); the analyst should immediately isolate the host from the network and initiate incident response",
+        "This is likely a legitimate third-party application installed by an administrator; no action is required",
+        "The analyst should update antivirus signatures and run a full scan"
+      ],
+      "respuesta": 1,
+      "explicacion": "Process masquerading is a Defense Evasion technique (MITRE ATT&CK T1036.005 — Match Legitimate Name or Location). Attackers name malware after known Windows processes (svchost.exe, lsass.exe, explorer.exe) to hide in plain sight. Red flags: executable in a user-writable directory (not System32), process communicating externally, parent process anomaly (svchost.exe should be spawned by services.exe). Incident Response steps: (1) Isolate host (remove from network), (2) Preserve memory image (Volatility), (3) Capture forensic disk image, (4) Analyze IOCs, (5) Search for lateral movement, (6) Contain and eradicate."
+    },
+    {
+      "pregunta": "What is the PRIMARY function of an \"endpoint detection and response\" (EDR) solution compared to traditional antivirus?",
+      "opciones": [
+        "EDR scans email attachments for malware; traditional antivirus scans local files",
+        "Traditional antivirus detects known malware via signature matching; EDR provides continuous behavioral monitoring, threat hunting capability, forensic telemetry collection, and automated response — detecting both known and unknown threats",
+        "EDR is only deployed on servers; traditional antivirus is only deployed on endpoints",
+        "EDR manages patch deployment; traditional antivirus manages user authentication"
+      ],
+      "respuesta": 1,
+      "explicacion": "EDR capabilities that exceed traditional AV: (1) Behavioral detection — detect process injection, credential dumping, lateral movement (TTPs not signatures); (2) Rich telemetry — complete process genealogy (parent-child process trees), file modifications, network connections, registry changes stored for retrospective hunting; (3) Threat hunting — analysts query historical telemetry (\"show me all instances where PowerShell spawned from Excel.exe in the past 30 days\"); (4) Automated response — isolate host, kill process, remediate registry key, automatically via policy or playbook. EDR vendors: CrowdStrike Falcon, SentinelOne Singularity, Microsoft Defender for Endpoint, Palo Alto XDR."
+    },
+    {
+      "pregunta": "A marketing team hosts a global, public-facing static website using an Amazon S3 bucket. To ensure rapid load times worldwide, the S3 bucket is placed behind an Amazon CloudFront Content Delivery Network (CDN), which is equipped with a Web Application Firewall (WAF). However, a security audit reveals the S3 bucket policy is currently set to PublicRead, meaning anyone on the internet can bypass the CDN and the WAF by accessing the direct S3 bucket URL. How must the cloud architect modify the infrastructure to completely privatize the S3 bucket while still allowing global users to view the website via the CDN?",
+      "opciones": [
+        "Configure an AWS WAF rule directly on the S3 bucket to drop all traffic that does not contain a specific, secret HTTP header injected by CloudFront.",
+        "Modify the S3 bucket policy to only allow s3:GetObject actions where the aws:SourceIp matches the published IP address ranges of the CloudFront edge locations.",
+        "Implement Origin Access Control (OAC) on the CloudFront distribution, and update the S3 bucket policy to strictly grant s3:GetObject permissions solely to the specific CloudFront Service Principal and Distribution ARN.",
+        "Enable S3 Block Public Access at the account level, and configure CloudFront to utilize a presigned URL generator for every individual user request.",
+        "Configure a VPC Gateway Endpoint for S3 and route all CloudFront traffic through a private NAT Gateway in a dedicated networking VPC."
+      ],
+      "respuesta": 2,
+      "explicacion": "Serving static websites via S3 and CloudFront is incredibly common, but misconfiguring the S3 permissions leads to data leakage and WAF bypasses. If the S3 bucket is public, attackers will find the underlying URL and hit it directly, ignoring the WAF protections applied at the CDN layer. The architecturally correct solution is to make the S3 bucket completely private. To allow the CDN to still fetch the files, AWS uses Origin Access Control (OAC) (the modern replacement for Origin Access Identity/OAI). OAC cryptographically authenticates the CloudFront distribution to S3. The architect updates the S3 bucket policy to deny the public, but explicitly allow the specific CloudFront distribution's Amazon Resource Name (ARN) to read the files."
+    },
+    {
+      "pregunta": "What is the PRIMARY security risk of using \"wildcard TLS certificates\" (e.g., *.example.com) in large enterprise environments?",
+      "opciones": [
+        "Wildcard certificates cannot be used with modern TLS versions",
+        "If the wildcard certificate's private key is compromised, ALL subdomains protected by that certificate are simultaneously compromised, representing a single point of failure",
+        "Wildcard certificates are not trusted by any modern browser",
+        "Wildcard certificates cannot be used with Extended Validation (EV) — this is not a security risk"
+      ],
+      "respuesta": 1,
+      "explicacion": "Wildcard certificate risks: (1) Broad scope — one compromised private key = all subdomains compromised (api.example.com, mail.example.com, admin.example.com); (2) Private key sprawl — deployed across many servers → difficult to track and protect; (3) No per-subdomain certificate validation — harder to detect rogue subdomain-level impersonation. Best practices: Use individual per-domain/subdomain certificates where possible (automated with ACME protocol / Let's Encrypt, AWS ACM); If using wildcards, store private keys in HSM, limit distribution, and use short validity periods with automated rotation; Consider Certificate Transparency (CT) logs to monitor issued certificates."
+    },
+    {
+      "pregunta": "An organization wants to implement a control that automatically prevents a user from logging in after three consecutive failed attempts. Which category of security control BEST describes this mechanism?",
+      "opciones": [
+        "Deterrent",
+        "Preventive",
+        "Corrective",
+        "Detective"
+      ],
+      "respuesta": 1,
+      "explicacion": "Security controls are classified by both type (administrative, technical, physical) and function (preventive, detective, corrective, deterrent, compensating, directive). An account lockout after failed login attempts is a preventive technical control — it proactively blocks the threat (brute-force attack) before it succeeds."
+    },
+    {
+      "pregunta": "What is the PRIMARY difference between symmetric and asymmetric encryption in terms of KEY MANAGEMENT complexity?",
+      "opciones": [
+        "Symmetric encryption requires a different key pair for each communication partner; asymmetric uses a single key for all parties",
+        "Symmetric encryption requires a secure channel to share a secret key between parties before communication; asymmetric encryption uses a public key (freely distributable) eliminating the need for a secure pre-communication key exchange",
+        "Symmetric encryption is mathematically more complex than asymmetric encryption",
+        "Symmetric encryption requires a Certificate Authority to function; asymmetric does not"
+      ],
+      "respuesta": 1,
+      "explicacion": "Key management comparison: Symmetric: n(n-1)/2 keys needed for n parties (100 parties = 4,950 unique keys) — the key distribution problem. Key must be exchanged via secure channel. Asymmetric: Each party has 1 public + 1 private key — public key is freely shared. n parties = 2n keys. No pre-shared secret required. Hybrid approach (TLS): Use asymmetric (RSA/ECDHE) for key exchange → derive a symmetric session key → use symmetric (AES) for bulk encryption. Combines security of asymmetric key exchange with speed of symmetric bulk encryption."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of \"Security as Code\" (SecaaC) in a DevSecOps pipeline?",
+      "opciones": [
+        "To write all application security policies in a programming language for developer readability",
+        "To embed security checks, compliance tests, vulnerability scanning, and policy enforcement directly into the CI/CD pipeline as automated code — ensuring security is continuously verified throughout the software delivery lifecycle",
+        "To replace the human security team with automated security testing tools",
+        "To encrypt all source code before committing to version control repositories"
+      ],
+      "respuesta": 1,
+      "explicacion": "DevSecOps / Security as Code pipeline integration: Pre-commit: IDE security plugins (Snyk, SonarLint — detect secrets and vulnerabilities as developer types); Commit/PR: SAST (Semgrep, Checkmarx, Veracode — static code analysis for OWASP Top 10), Secret scanning (GitLeaks, GitHub Advanced Security), IaC scanning (Checkov, tfsec); Build: SCA (OWASP Dependency-Check, Snyk — scan third-party dependencies for CVEs), Container image scanning (Trivy, Clair); Test: DAST (OWASP ZAP, Burp Suite Enterprise — dynamic testing of running application); Deploy: Compliance gates (must pass security thresholds to deploy to production). Security checks fail the build if critical findings are identified — preventing vulnerable code from reaching production."
+    },
+    {
+      "pregunta": "What is the PRIMARY purpose of the NIST Cybersecurity Framework's (CSF) \"Identify\" function?",
+      "opciones": [
+        "To detect security events and anomalies in the organization's environment",
+        "To develop the organizational understanding necessary to manage cybersecurity risk to systems, people, assets, data, and capabilities — including asset management, risk assessment, governance, and supply chain risk",
+        "To implement safeguards to ensure delivery of critical infrastructure services",
+        "To respond to detected cybersecurity events"
+      ],
+      "respuesta": 1,
+      "explicacion": "NIST CSF 2.0 Functions: Govern (NEW in CSF 2.0): Organizational context, risk management strategy, roles and responsibilities, policy. Identify: Asset management, risk assessment, risk management strategy, supply chain risk. Protect: Identity management and access control, awareness and training, data security, information protection processes, maintenance, protective technology. Detect: Continuous monitoring, detection processes. Respond: Response planning, communications, analysis, mitigation, improvements. Recover: Recovery planning, improvements, communications. The Identify function is foundational because: Asset inventory (ID.AM) enables protection decisions; Risk assessment (ID.RA) prioritizes investments; Governance (ID.GV) provides authority; Supply chain (ID.SC) addresses third-party risk."
+    },
+    {
+      "pregunta": "A military contractor relies on an extensive SCADA network to control a critical manufacturing pipeline. The Programmable Logic Controllers (PLCs) communicate using the Modbus TCP protocol over an internal operational technology (OT) network. An adversary gains access to the IT network and pivots to the OT network. They successfully execute a Man-in-the-Middle (MitM) attack between the Human Machine Interface (HMI) and a critical PLC. The adversary begins injecting forged \"start/stop\" commands, causing physical damage. Why was the MitM attack successful against the PLC, and what is the standard architectural mitigation for legacy ICS environments?",
+      "opciones": [
+        "Modbus TCP is fundamentally a cleartext protocol that lacks native encryption, mutual authentication, and integrity checks, allowing seamless interception and injection. Mitigation: Deploy transparent industrial protocol firewalls (Layer 7 OT Firewalls) to enforce deep packet inspection and strictly validate command execution based on stateful allow-lists.",
+        "The PLCs were using outdated RSA-1024 certificates for mutual TLS authentication. Mitigation: Upgrade the PLC firmware to enforce Elliptic Curve Cryptography (ECC) for stronger, faster key exchange.",
+        "The adversary exploited a buffer overflow in the HMI application interface. Mitigation: Implement Address Space Layout Randomization (ASLR) and Data Execution Prevention (DEP) on the HMI operating system.",
+        "Modbus TCP relies on UDP broadcast messages for command execution, allowing the attacker to spoof the source IP address. Mitigation: Segment the OT network using VLANs and disable all UDP broadcast traffic.",
+        "The attacker stole the pre-shared key (PSK) used by the Modbus protocol. Mitigation: Implement a central Key Management Server (KMS) to rotate the Modbus PSK every 24 hours."
+      ],
+      "respuesta": 0,
+      "explicacion": "Legacy Industrial Control Systems (ICS/SCADA) protocols like Modbus TCP, DNP3, and IEC 104 were designed decades ago for isolated serial networks where physical access was the only security. They inherently lack encryption, authentication, or anti-replay mechanisms. If an attacker gains network access, they can arbitrarily inject commands. Because you cannot simply \"patch\" a 20-year-old PLC to support TLS, the standard architectural mitigation is implementing compensating controls: strict network segmentation (the Purdue Model) combined with specialized OT firewalls capable of Deep Packet Inspection (DPI). These firewalls understand the Modbus protocol and can be configured to block malicious commands (e.g., allow \"read sensor\" but deny \"start motor\") before they reach the fragile PLC."
+    },
+    {
+      "pregunta": "What does \"CVSS\" stand for, and what does the CVSS Base Score measure?",
+      "opciones": [
+        "Common Vulnerability Scoring Scale — measures the number of systems affected by a vulnerability globally",
+        "Common Vulnerability Scoring System — measures the intrinsic severity of a vulnerability based on its attack vector, complexity, privileges required, user interaction requirement, and impact on confidentiality, integrity, and availability",
+        "Cyber Vulnerability Severity System — measures the financial cost of exploiting a vulnerability",
+        "Common Vulnerability Scanning System — a tool that performs automated vulnerability scans and assigns scores"
+      ],
+      "respuesta": 1,
+      "explicacion": "CVSS v3.1 Base Metrics: Attack Vector (AV): Network (N) / Adjacent (A) / Local (L) / Physical (P); Attack Complexity (AC): Low (L) / High (H); Privileges Required (PR): None (N) / Low (L) / High (H); User Interaction (UI): None (N) / Required (R); Scope (S): Unchanged (U) / Changed (C); Confidentiality (C), Integrity (I), Availability (A) Impact: None / Low / High. Example CVSS 10.0 (Maximum): AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H — remotely exploitable, no complexity, no privileges, no user interaction, full impact. CVSS only measures base severity — not actual risk (doesn't consider exploitability in wild, asset criticality, or environmental mitigations)."
+    }
+  ]
+}

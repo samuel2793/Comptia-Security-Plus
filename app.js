@@ -114,7 +114,7 @@ const OFFICIAL_PASSING_SCORE = 750;
 const OFFICIAL_SCORE_MIN = 100;
 const OFFICIAL_SCORE_MAX = 900;
 const EPUB_COVER_IMAGE = null;
-const TEST_ORIGIN_ORDER = ["oficial", "gpt-2026", "udemy", "github", "otros"];
+const TEST_ORIGIN_ORDER = ["oficial", "gpt-2026", "udemy", "github", "piratebay", "otros"];
 const TEST_PROGRESS_KEY = "secplus_test_progress_v1";
 const TEST_SESSION_KEY = "secplus_test_session_v1";
 const THEME_STORAGE_KEY = "secplus_theme";
@@ -345,6 +345,7 @@ const TEST_ORIGIN_LABELS = {
   "gpt-2026": "GPT · SY0-701",
   udemy: "Udemy",
   github: "GitHub · MIT",
+  piratebay: "PirateBay",
   otros: "Otros"
 };
 const TEST_ORIGIN_ICONS = {
@@ -352,6 +353,7 @@ const TEST_ORIGIN_ICONS = {
   "gpt-2026": "✦",
   udemy: "🎓",
   github: "⌘",
+  piratebay: "🏴‍☠️",
   otros: "⋯"
 };
 const TEST_DOMAIN_OPTIONS = DOMAINS.map((domain, index) => ({
@@ -395,13 +397,6 @@ const SUMMARIES = [
     number: "Dominio 5",
     title: "Gestión y supervisión del programa de seguridad",
     file: "Resumenes y chuletas/Dominio 5 - Security Program Management and Oversight.md",
-    available: true
-  },
-  {
-    id: "resumen-simulacro-sy0-701",
-    number: "Examen final",
-    title: "Simulacro oficial SY0-701",
-    type: "exam",
     available: true
   }
 ];
@@ -1678,7 +1673,7 @@ function renderSummaryHome(errorMessage = "", activeSummaryId = "resumen-dominio
     <div class="summary-panel">
       <header class="summary-heading">
         <span class="summary-kicker">Repaso rápido para el examen</span>
-        <h1>Resúmenes / chuletas</h1>
+        <h1>Resúmenes</h1>
         <p>Ideas clave, comparaciones y pistas de examen para repasar cada dominio sin volver a leer todo el temario.</p>
       </header>
       <div class="summary-grid">${cards}</div>
@@ -1696,11 +1691,32 @@ function renderSummaryHome(errorMessage = "", activeSummaryId = "resumen-dominio
 }
 
 
-async function loadOfficialMock(summary, mount) {
+async function loadOfficialMock(mount) {
   if (!window.MockExamEngine) {
     throw new Error("El motor del simulacro oficial no está disponible.");
   }
   window.MockExamEngine.renderIn(mount);
+}
+
+async function loadOfficialMockView(updateHash = true) {
+  const reqId = nextViewRequest();
+  cleanupTestListeners();
+  setTestViewActive(false);
+  searchInput.placeholder = "Búsqueda no disponible en modo simulacro";
+  content.innerHTML = `
+    <div class="mock-view-shell">
+      <button id="returnToQuestionBanksBtn" class="pbq-btn-secondary" type="button">Volver a tests por curso</button>
+      <div id="officialMockMount"></div>
+    </div>
+  `;
+  if (updateHash) history.replaceState(null, "", "#simulacro");
+  document.querySelector("#returnToQuestionBanksBtn")?.addEventListener("click", () => loadTestsView(true));
+  const mount = document.querySelector("#officialMockMount");
+  try {
+    await loadOfficialMock(mount);
+  } catch (error) {
+    if (reqId === viewRequestId && mount) mount.innerHTML = `<div class="error-state">${escapeHtml(error.message)}</div>`;
+  }
 }
 
 async function loadSummary(summaryId = "resumen-dominio-1", updateHash = true) {
@@ -1716,26 +1732,17 @@ async function loadSummary(summaryId = "resumen-dominio-1", updateHash = true) {
 
   const mount = document.querySelector("#summaryDocument");
   try {
-    if (summary.type === "exam") {
-      activeSummary = null;
-      setGlobalSearchAvailable(false);
-      searchInput.disabled = true;
-      searchInput.placeholder = "Búsqueda no disponible en modo simulacro";
-      await loadOfficialMock(summary, mount);
-      if (reqId !== viewRequestId) return;
+    setGlobalSearchAvailable(true);
+    const response = await fetch(siteUrl(summary.file));
+    if (!response.ok) throw new Error(`No se pudo cargar la chuleta (${response.status})`);
+    const markdown = await response.text();
+    if (reqId !== viewRequestId) return;
+    activeSummary = { summary, markdown };
+    if (jump?.query) {
+      searchInput.value = jump.query;
+      filterSummary();
     } else {
-      setGlobalSearchAvailable(true);
-      const response = await fetch(siteUrl(summary.file));
-      if (!response.ok) throw new Error(`No se pudo cargar la chuleta (${response.status})`);
-      const markdown = await response.text();
-      if (reqId !== viewRequestId) return;
-      activeSummary = { summary, markdown };
-      if (jump?.query) {
-        searchInput.value = jump.query;
-        filterSummary();
-      } else {
-        mount.innerHTML = `<article class="markdown">${renderMarkdown(markdown, "Resumenes y chuletas")}</article>`;
-      }
+      mount.innerHTML = `<article class="markdown">${renderMarkdown(markdown, "Resumenes y chuletas")}</article>`;
     }
     if (updateHash) history.replaceState(null, "", `#${summary.id}`);
   } catch (error) {
@@ -1867,20 +1874,27 @@ function renderTestHome(errorMessage = "") {
           <div class="test-heading">
             <span class="test-kicker">Simulador CompTIA Security+</span>
             <h1>Tests</h1>
-            <p>Practica por dominio, origen y curso. El progreso y las respuestas se conservan al cambiar de sección; puedes consultar el historial.</p>
-            <div class="test-quick-links">
-              <button id="openOfficialMockBtn" class="pbq-btn-primary" type="button">Simulacro oficial (90q / 90 min)</button>
-              <button id="reviewMissedTestsBtn" class="pbq-btn-secondary" type="button"${missedCount === 0 ? " disabled" : ""}>${escapeHtml(missedButtonLabel())}</button>
-            </div>
+            <p>Responde, comprueba y revisa cada pregunta. El progreso se conserva entre secciones.</p>
           </div>
+          <div class="test-quick-links">
+            <button id="openOfficialMockBtn" class="pbq-btn-primary" type="button">Simulacro oficial · 90 preguntas / 90 min</button>
+            <button id="reviewMissedTestsBtn" class="pbq-btn-secondary" type="button"${missedCount === 0 ? " disabled" : ""}>${escapeHtml(missedButtonLabel())}</button>
+          </div>
+        </section>
 
+        ${errorMessage ? `<div class="error-state">${escapeHtml(errorMessage)}</div>` : ""}
+        ${resumeText ? `<p class="test-resume-notice" role="status">${resumeText}</p>` : ""}
+
+        <details id="testGroupPanel" class="group-picker-panel test-settings-panel">
+          <summary class="group-picker-summary">
+            <span>Ajustes de práctica</span>
+            <span id="testGroupSummary" class="group-picker-count"></span>
+          </summary>
           <div class="test-selector">
             <label class="field-label">
               Dominio
-              <select id="testDomainFilter" class="test-domain-select">
-              </select>
+              <select id="testDomainFilter" class="test-domain-select"></select>
             </label>
-
             <div class="field-label">
               Orígenes activos
               <div id="testOriginPicker" class="origin-picker">
@@ -1888,48 +1902,23 @@ function renderTestHome(errorMessage = "") {
               </div>
               <div id="testBatteryPicker" class="hidden-battery-picker" aria-hidden="true">${hiddenBatteryInputs}</div>
             </div>
-
-            ${orderedGroups.length ? `
-            <details id="testGroupPanel" class="group-picker-panel" open>
-              <summary class="group-picker-summary">
-                <span>Cursos / baterías activas</span>
-                <span id="testGroupSummary" class="group-picker-count"></span>
-              </summary>
-              <div class="group-picker-actions">
-                <button id="selectAllGroupsBtn" class="group-action-btn" type="button">Todos</button>
-                <button id="selectNoneGroupsBtn" class="group-action-btn" type="button">Ninguno</button>
-                <button id="selectOnly701Btn" class="group-action-btn" type="button">Solo SY0-701</button>
-              </div>
-              <div id="testGroupPicker" class="group-picker-list">
-                ${groupControls}
-              </div>
-            </details>` : ""}
           </div>
-        </section>
-
-        ${errorMessage ? `<div class="error-state">${escapeHtml(errorMessage)}</div>` : ""}
-        ${resumeText ? `<p class="test-resume-notice" role="status">${resumeText}</p>` : ""}
-
-        <section class="test-dashboard">
-          <div class="test-stat test-stat-emphasis">
-            <span id="statOriginsCount" class="test-stat-value">${orderedGroups.length}</span>
-            <span class="test-stat-label">Cursos disponibles</span>
+          <div class="group-picker-actions">
+            <button id="selectAllGroupsBtn" class="group-action-btn" type="button">Todos</button>
+            <button id="selectNoneGroupsBtn" class="group-action-btn" type="button">Ninguno</button>
+            <button id="selectOnly701Btn" class="group-action-btn" type="button">Solo SY0-701</button>
           </div>
-          <div class="test-stat">
-            <span id="statBatteriesCount" class="test-stat-value">${testBatteries.length}</span>
-            <span class="test-stat-label">Baterías activas</span>
+          <div id="testGroupPicker" class="group-picker-list">
+            ${groupControls}
           </div>
-          <div class="test-stat">
-            <span id="statQuestionsCount" class="test-stat-value">${totalQuestions}</span>
-            <span class="test-stat-label">Preguntas activas</span>
+          <div class="test-dashboard" aria-label="Resumen de selección">
+            <span class="test-stat"><strong id="statOriginsCount" class="test-stat-value">${orderedGroups.length}</strong><span class="test-stat-label"> cursos</span></span>
+            <span class="test-stat"><strong id="statBatteriesCount" class="test-stat-value">${testBatteries.length}</strong><span class="test-stat-label"> baterías</span></span>
+            <span class="test-stat"><strong id="statQuestionsCount" class="test-stat-value">${totalQuestions}</strong><span class="test-stat-label"> preguntas</span></span>
+            <span class="test-stat"><span class="test-stat-label">Umbral oficial </span><strong class="test-stat-value">${OFFICIAL_PASSING_SCORE}/${OFFICIAL_SCORE_MAX}</strong></span>
           </div>
-          <div class="test-stat">
-            <span class="test-stat-value">${OFFICIAL_PASSING_SCORE}/${OFFICIAL_SCORE_MAX}</span>
-            <span class="test-stat-label">Umbral de aprobado</span>
-          </div>
-        </section>
-
-      <p class="test-official-note">CompTIA Security+ exige 750 puntos en la escala oficial de 100 a 900. La equivalencia lineal del simulador es orientativa y no predice la puntuación escalada del examen.</p>
+          <p class="test-official-note">CompTIA Security+ exige 750 puntos en la escala oficial de 100 a 900. La equivalencia de los tests de práctica es orientativa.</p>
+        </details>
 
         <div id="testMount"></div>
       </div>
@@ -2040,7 +2029,7 @@ function renderTestHome(errorMessage = "") {
     applySelectionChange();
   });
   document.querySelector("#openOfficialMockBtn")?.addEventListener("click", () => {
-    loadSummariesView(true, "resumen-simulacro-sy0-701");
+    loadOfficialMockView(true);
   });
   document.querySelector("#reviewMissedTestsBtn")?.addEventListener("click", () => {
     const tp = readTestProgress();
@@ -3332,6 +3321,11 @@ window.addEventListener("hashchange", () => {
     return;
   }
 
+  if (hash === "simulacro" || hash === "resumen-simulacro-sy0-701") {
+    loadOfficialMockView(false);
+    return;
+  }
+
   if (hash === "pbqs") {
     loadPbqsView(false);
     return;
@@ -3380,7 +3374,7 @@ const sharedEngineDeps = {
   loadTestBatteries,
   recordTestAnswer,
   openMockExam() {
-    loadSummariesView(true, "resumen-simulacro-sy0-701");
+    loadOfficialMockView(true);
   },
   openTestsForDomain(domainId) {
     currentTestRun = null;
@@ -3421,7 +3415,9 @@ window.ProgressEngine?.init(sharedEngineDeps);
 applyTheme(readInitialTheme(), false);
 renderMenu();
 const initialHash = location.hash.slice(1);
-if (initialHash === "tests") {
+if (initialHash === "simulacro" || initialHash === "resumen-simulacro-sy0-701") {
+  loadOfficialMockView(false);
+} else if (initialHash === "tests") {
   loadTestsView(false);
 } else if (initialHash === "pbqs") {
   loadPbqsView(false);

@@ -1,0 +1,1327 @@
+{
+  "titulo": "CompTIA Security+ SY0-701 YD — Test 2",
+  "procedencia": "Udemy — CompTIA Security+ SY0-701 YD",
+  "descripcion": "Batería de práctica 2 para la preparación del examen CompTIA Security+ SY0-701.",
+  "preguntas": [
+    {
+      "pregunta": "A digital forensic investigator is analyzing logs from several cloud servers and on-premises databases to reconstruct the timeline of a sophisticated breach. During the analysis, the investigator notices that the timestamps in the database logs are three minutes ahead of the web server logs, making it nearly impossible to determine the exact sequence of the attackers actions across the hybrid environment. The organization must now implement a solution to ensure all system clocks are synchronized to a trusted reference for future investigations. Which protocol or mechanism should be strictly enforced to resolve this issue?",
+      "opciones": [
+        "Implement the Precision Time Protocol for sub-microsecond synchronization",
+        "Configure the Network Time Protocol to sync with a Stratum 1 time source",
+        "Deploy a Hardware Security Module to manage cryptographic timestamps",
+        "Utilize the Simple Network Management Protocol for centralized clock reporting"
+      ],
+      "respuesta": 1,
+      "explicacion": "The scenario describes a classic log correlation failure due to clock skew between different systems. In digital forensics, maintaining a consistent timeline is critical for reconstructing events. Network Time Protocol (NTP) is specifically designed to synchronize the clocks of computers over a network to within a few milliseconds of UTC, which is sufficient for security logging. By using a Stratum 1 source (a system directly connected to an atomic clock or GPS), the organization ensures a highly accurate and authoritative time reference across all infrastructure components."
+    },
+    {
+      "pregunta": "A large e-commerce company utilizes a high-performance load balancer to distribute incoming traffic across a pool of four identical web servers. Recently, several users have reported that their shopping carts are unexpectedly emptied when they navigate from a product page to the checkout page. The network architect determines that the load balancer is sending the users subsequent requests to different backend servers that do not share session state information. Which configuration should the network architect implement on the load balancer to ensure users remain connected to the same backend server throughout their session?",
+      "opciones": [
+        "Enable Round Robin scheduling to distribute traffic evenly",
+        "Configure Active-Passive failover for high availability",
+        "Implement session affinity using source IP or cookie-based persistence",
+        "Activate Content Switching based on the requested URL path"
+      ],
+      "respuesta": 2,
+      "explicacion": "The issue of disappearing shopping carts in a load-balanced environment is almost always related to the lack of session persistence. When a load balancer uses standard distribution algorithms like Round Robin, different requests from the same user session can land on different backend servers. If those servers do not share a centralized session database, the user appears as a 'new' visitor on each server. Implementing session affinity (sticky sessions) via cookies or source IP ensures the user's journey remains on a single server, preserving their session data."
+    },
+    {
+      "pregunta": "Two defense contractors are establishing a dedicated fiber optic link to share sensitive project data and synchronize their internal research databases. Before the physical connection is made, the legal and IT security teams of both organizations must document the specific technical parameters, encryption standards, and communication requirements for the link. They also need to define the roles and responsibilities for managing the gateway devices on both ends of the connection to ensure ongoing security compliance. Which document is most appropriate for defining these technical and security requirements for the interconnection?",
+      "opciones": [
+        "Interconnection Security Agreement",
+        "Memorandum of Understanding",
+        "Service Level Agreement",
+        "Non-Disclosure Agreement"
+      ],
+      "respuesta": 0,
+      "explicacion": "When two distinct entities connect their IT systems, an Interconnection Security Agreement (ISA) is the standard document used to define the technical details. Unlike an MOU, which is more of a 'handshake' agreement, the ISA specifies the security controls, encryption levels, communication protocols, and the specific interfaces involved. It ensures that both parties understand the risks and the technical requirements necessary to maintain the security posture of the interconnected environment, which is vital in high-sensitivity sectors like defense."
+    },
+    {
+      "pregunta": "A network administrator observes that the IP address pool for the guest Wi-Fi network at the corporate headquarters is exhausted within minutes every morning. Upon investigation, the administrator discovers thousands of DHCP Discover messages originating from a single MAC address, but each request uses a randomized client identifier. This activity is preventing legitimate guests from obtaining an IP address and accessing the internet, effectively creating a denial-of-service condition for the guest network. Which type of attack is occurring, and what is the best mitigation strategy?",
+      "opciones": [
+        "IP Spoofing mitigated by implementing Egress filtering",
+        "DNS Poisoning mitigated by deploying DNSSEC",
+        "MAC Filtering mitigated by implementing Port Security",
+        "DHCP Starvation mitigated by enabling DHCP Snooping"
+      ],
+      "respuesta": 3,
+      "explicacion": "DHCP Starvation is a common Layer 2 attack where an adversary uses tools to flood the DHCP server with requests using forged hardware addresses. Once the pool is exhausted, legitimate users cannot obtain an IP address. The most effective technical mitigation is DHCP Snooping combined with rate limiting on the switch. DHCP Snooping builds a binding table of trusted MAC-to-IP mappings and can be configured to limit the number of DHCP packets per second, preventing the exhaustion of the address pool by a single rogue device."
+    },
+    {
+      "pregunta": "A decommissioned server that previously handled top-secret government research data needs to be repurposed for a low-sensitivity internal development project. The organizations security policy dictates that for high-sensitivity hardware, the data must be rendered unrecoverable even by advanced laboratory techniques or physical disk forensic tools before the hardware can be downgraded to a lower security tier. The technician must ensure the process is repeatable and documented for compliance auditing. Which sanitization method should the technician use to meet these requirements?",
+      "opciones": [
+        "Clearing the media by performing a standard factory reset",
+        "Purging the media using a secure cryptographic erase or overwriting",
+        "Destroying the media by using a physical industrial shredder",
+        "Formatting the media using a high-level operating system tool"
+      ],
+      "respuesta": 1,
+      "explicacion": "When hardware is transitioned from a high-sensitivity environment to a lower-sensitivity one, the process of 'Purging' is required. Purging goes beyond 'Clearing' (which is for same-level reuse) by making the data unrecoverable even against laboratory-level attacks. Techniques like NIST-approved overwriting or Cryptographic Erase (sanitizing the encryption key) are common purging methods. Since the server must be repurposed for a development project, physical destruction is not an option, making Purging the most appropriate and compliant choice."
+    },
+    {
+      "pregunta": "A security engineering team is implementing a Zero Trust architecture within their software-defined data center. They are specifically concerned about the risk of a compromised web server being used as a staging point for an attacker to probe and exploit internal database servers located in the same logical subnet. To address this, they plan to implement microsegmentation and deep packet inspection for all traffic that does not cross the perimeter gateway. Which traffic pattern or direction are they primarily targeting with these new security controls?",
+      "opciones": [
+        "North-South traffic entering and exiting the data center",
+        "Service-to-Service traffic via an external API gateway",
+        "East-West traffic moving laterally between internal systems",
+        "Cloud-to-On-premises traffic via a dedicated VPN tunnel"
+      ],
+      "respuesta": 2,
+      "explicacion": "In modern data center security, 'East-West' traffic refers to the communication between servers or containers within the internal environment. Historically, security focused on 'North-South' traffic (traffic crossing the perimeter), leaving the internal network 'flat' and vulnerable to lateral movement once an attacker gained a foothold. By implementing microsegmentation, the security team is specifically targeting East-West traffic, ensuring that even if one server is compromised, the attacker cannot easily communicate with other internal resources on the same subnet."
+    },
+    {
+      "pregunta": "A high-profile executive attending an international technology conference notices that several of their private contact entries and sensitive text messages have been accessed and downloaded without their permission. The executive was using a wireless Bluetooth headset throughout the event and had Bluetooth discovery enabled on their smartphone for easier pairing. A security assessment confirms that no malware was installed on the device, but the logs show an unauthorized connection from an unknown device using a legacy Bluetooth profile. What specific Bluetooth-related threat has been executed?",
+      "opciones": [
+        "Bluesnarfing to steal data from the mobile device",
+        "Bluejacking to send unsolicited messages to the executive",
+        "Bluefragging to execute a denial-of-service attack",
+        "Bluetalking to intercept real-time voice communications"
+      ],
+      "respuesta": 0,
+      "explicacion": "The scenario describes the unauthorized theft of data (contacts and messages) from a device via Bluetooth, which is the definition of Bluesnarfing. Unlike Bluejacking, which is primarily a nuisance (sending unwanted messages), Bluesnarfing is a significant security breach where the attacker exploits vulnerabilities in the Bluetooth protocol or implementation to pull data from the victim's device. Leaving a device in 'discoverable' mode in public places like conferences significantly increases the risk of this type of targeted attack."
+    },
+    {
+      "pregunta": "A software development company is revising its internal security standards for managing their source code repositories. The lead engineer wants to ensure that every change to the production code is attributed to a specific developer, and that in the event of a compromised or erroneous update, the team can immediately identify the change and roll back the entire system to a known-good configuration. This approach is intended to prevent unauthorized or accidental modifications from remaining in the production environment. Which configuration management concept is being applied here?",
+      "opciones": [
+        "Asset Management to track hardware lifecycle",
+        "Patch Management to ensure software is updated",
+        "Infrastructure as Code to automate server deployment",
+        "Version Control to maintain a history of code changes"
+      ],
+      "respuesta": 3,
+      "explicacion": "Version Control is a fundamental aspect of configuration management in secure software development. It provides a complete audit trail (who changed what and when), which is essential for security auditing and accountability. If a malicious or buggy piece of code is introduced into production, the version control system allows the team to pinpoint the exact commit and revert the repository to a functional state. This satisfies the requirements of attribution, integrity, and availability described in the scenario."
+    },
+    {
+      "pregunta": "A retail store manager is performing a routine physical inspection of the checkout counters and discovers an unusual, thin electronic component hidden inside the slot of a legitimate credit card reader. The device appears to be designed to sit between the customer's chip card and the internal contacts of the reader to intercept data during the transaction. This device is more sophisticated than older magnetic stripe readers and is specifically designed to bypass some of the protections of EMV-enabled cards. What type of physical hardware attack is this?",
+      "opciones": [
+        "Skimming the magnetic stripe data",
+        "Shimming the EMV chip communication",
+        "Cloning the RFID signal of the card",
+        "Sniffing the wireless NFC transaction"
+      ],
+      "respuesta": 1,
+      "explicacion": "As payment technology has evolved from magnetic stripes to EMV chips, attackers have developed 'Shimming'. A shimmer is a paper-thin device that contains a microprocessor and flash memory, which is inserted into the card slot. It intercepts the communication between the chip on the credit card and the reader. While EMV is more secure than magnetic stripes, shimming allows attackers to capture the data necessary to potentially create a fraudulent magnetic stripe clone or perform other types of unauthorized transactions if the backend verification is weak."
+    },
+    {
+      "pregunta": "An IT department is planning to deploy a critical security patch to the organization's primary production database, which supports all global customer transactions. Because of the high risk of service disruption, the proposal must be reviewed by a committee of representatives from the business, IT, and security teams. This committee is tasked with evaluating the testing results, assessing the potential impact on other systems, and either authorizing or denying the deployment based on the balance of risk and benefit. Which entity is responsible for this formal review and approval process?",
+      "opciones": [
+        "Incident Response Team",
+        "Computer Emergency Response Team",
+        "Change Control Board",
+        "Project Management Office"
+      ],
+      "respuesta": 2,
+      "explicacion": "The Change Control Board (CCB) is a critical component of the Change Management process. Its primary purpose is to ensure that no changes are made to the production environment without a thorough review of the potential impact. This process involves verifying that the change has been tested in a sandbox environment and that a back-out plan exists. In the context of a critical security patch for a production database, the CCB ensures that the security benefits of the patch are balanced against the operational risk of the database going offline."
+    },
+    {
+      "pregunta": "A facility manager at a secure data center finds a high-capacity portable SSD drive left on a public bench in the visitor reception area. The drive has a label that says Private Executive Compensation Data. Instead of turning it in, the manager plugs the drive into a workstation that is connected to the internal management network to identify the owner. Shortly after, the workstation begins encrypting local files and sends beaconing signals to an external command-and-control server. Which of the following social engineering tactics was most likely employed in this scenario?",
+      "opciones": [
+        "Sending targeted emails with malicious attachments to specific high-level executives",
+        "Calling employees while pretending to be a member of the technical support team",
+        "Leaving physical media in a public place for an employee to find and use",
+        "Following an authorized person through a secure door without using a badge"
+      ],
+      "respuesta": 2,
+      "explicacion": "The scenario describes a classic baiting attack, a form of social engineering where an attacker exploits human curiosity or greed by leaving a physical object, such as a USB flash drive or SSD, in a location where it is likely to be found. The label on the drive is designed to entice the finder to plug it into a computer, at which point the malicious payload is executed to compromise the system and provide the attacker with a foothold in the network."
+    },
+    {
+      "pregunta": "While investigating an alert from the Security Information and Event Management system, a security analyst discovers that a compromised administrative account was used to create several new user accounts with high-level privileges in the middle of the night. The analyst needs to immediately stop any further actions by these rogue accounts while preserving evidence for a later investigation. What should be the analyst's first action to contain the threat while minimizing impact on legitimate business operations?",
+      "opciones": [
+        "Disable the compromised administrative account and the newly created rogue accounts",
+        "Reformat the domain controller and restore the entire directory from a previous backup",
+        "Shut down the primary network switch to disconnect the entire department from the internet",
+        "Change the passwords for every administrative user in the entire organization immediately"
+      ],
+      "respuesta": 0,
+      "explicacion": "In incident response, the containment phase aims to limit the damage of an ongoing attack. Disabling the accounts involved (both the source of the compromise and the resulting rogue accounts) is the most effective way to stop the attacker's progress without taking down critical infrastructure or destroying evidence. This allows business operations to continue for unaffected users while security teams analyze the extent of the breach."
+    },
+    {
+      "pregunta": "An organization is designing a security framework for its new hybrid cloud deployment. The project requirements state that access to sensitive internal resources should not depend solely on the user's location within the network perimeter. Instead, every access request must be authenticated, authorized, and continuously validated based on various context-aware signals like device health, user behavior, and geographic location before granting access. Which of the following security models is the organization implementing?",
+      "opciones": [
+        "A traditional perimeter-based security model focusing on firewall rules at the edge",
+        "A decentralized security model where each department manages its own access policies",
+        "A legacy VPN-centric architecture that trusts all traffic coming from a remote client",
+        "A zero trust architecture that removes implicit trust based on network location"
+      ],
+      "respuesta": 3,
+      "explicacion": "Zero Trust Architecture (ZTA) is a security framework that requires all users, whether in or outside the organization's network, to be authenticated, authorized, and continuously validated for security configuration and posture before being granted or keeping access to applications and data. It moves away from the old 'castle-and-moat' mentality and focuses on protecting individual resources based on dynamic policies."
+    },
+    {
+      "pregunta": "During a security audit, a company realizes that several former employees still have active access to the corporate VPN and internal file shares. The IT department's current process relies on manual notifications from the HR department, which are often delayed or forgotten. To address this risk and ensure that access is removed immediately upon an employee's termination, which of the following processes should the organization implement as part of its identity lifecycle management?",
+      "opciones": [
+        "Performing a weekly manual review of all active user accounts against a list of employees",
+        "Implementing automated account deprovisioning triggered by the HR management system",
+        "Enforcing a policy where users must change their network passwords every thirty days",
+        "Requiring multi-factor authentication for all remote access connections to the network"
+      ],
+      "respuesta": 1,
+      "explicacion": "Identity lifecycle management includes the stages of provisioning, maintenance, and deprovisioning. Automated deprovisioning is a critical security control that reduces the risk associated with 'orphaned accounts'. By integrating the Identity and Access Management (IAM) system with the Human Resources Information System (HRIS), the organization can ensure that access is revoked in real-time as part of the offboarding process, closing the gap left by manual procedures."
+    },
+    {
+      "pregunta": "A global enterprise is reviewing its third-party risk management program after a major supplier experienced a data breach. The enterprise wants to ensure that all future service providers adhere to specific security standards and that the enterprise has the legal right to verify these security controls through independent evaluations or on-site visits. Which of the following should be included in the vendor contracts to provide this legal standing?",
+      "opciones": [
+        "A right-to-audit clause allowing for periodic security assessments of the vendor",
+        "A non-disclosure agreement preventing the vendor from sharing sensitive company data",
+        "A service level agreement specifying the uptime requirements for the provided services",
+        "A memorandum of understanding outlining the general partnership goals between firms"
+      ],
+      "respuesta": 0,
+      "explicacion": "A 'right-to-audit' clause is a vital component of third-party risk management. It grants the customer the legal right to examine the books, records, and security practices of a service provider. This ensures that the vendor is actually implementing the security controls they claimed to have in place. Without this clause, an organization may have no way to verify a supplier's security posture until after a breach has occurred."
+    },
+    {
+      "pregunta": "A cybersecurity researcher discovers a critical vulnerability in a widely used web server software that allows for remote code execution without authentication. The software vendor has not yet released a patch, but the researcher has published a proof-of-concept exploit online. A company using this software needs to protect its internet-facing servers from this specific threat until a formal update is available. Which of the following actions provides the best immediate mitigation against this zero-day exploit?",
+      "opciones": [
+        "Running a full virus scan on all production servers to detect if they have been infected",
+        "Updating the antivirus definitions on all workstations within the internal network",
+        "Implementing a virtual patch via a web application firewall to block the exploit pattern",
+        "Disabling the local administrator account on the servers to prevent privilege escalation"
+      ],
+      "respuesta": 2,
+      "explicacion": "When a zero-day vulnerability is identified and no official patch is available, organizations must use mitigating controls. A Web Application Firewall (WAF) can be configured with a 'virtual patch', which is a custom rule or signature designed to detect and block the specific traffic patterns used by the exploit. This provides immediate protection and buys time for the software vendor to develop and release a formal security update."
+    },
+    {
+      "pregunta": "A digital forensics specialist is investigating a potential data exfiltration incident. The specialist identifies that large amounts of data were transferred to an unfamiliar IP address using an encrypted tunnel over port 443. To determine exactly what data was stolen, the specialist needs to inspect the contents of the encrypted traffic that was captured during the event. Which of the following tools or techniques would be most effective for analyzing this encrypted traffic after the fact, provided the private keys are available?",
+      "opciones": [
+        "Using a network mapper to identify all active services on the destination IP address",
+        "Performing a dictionary attack against the capture file to guess the session keys",
+        "Running a vulnerability scanner against the server that originated the data transfer",
+        "Importing the server private key into a protocol analyzer to decrypt the captured packets"
+      ],
+      "respuesta": 3,
+      "explicacion": "In digital forensics, analyzing encrypted traffic requires the ability to decrypt the payload. If the investigator has access to the server's private keys (and the traffic didn't use Perfect Forward Secrecy with ephemeral keys that weren't captured), they can import these keys into a protocol analyzer. This allows the tool to reconstruct the session and reveal the plaintext data, such as HTTP requests and file contents, that were sent over the encrypted channel."
+    },
+    {
+      "pregunta": "A manufacturing company uses specialized industrial control systems to manage its production line. These systems run on outdated operating systems that cannot be patched and are highly susceptible to modern malware. The company needs to connect these systems to the corporate network for reporting purposes but must ensure they are completely isolated from any potential internet-borne threats or lateral movement from the office network. Which of the following architectural solutions would best meet these requirements?",
+      "opciones": [
+        "Installing a host-based firewall on each of the industrial control system controllers",
+        "Deploying a screened subnet with a unidirectional security gateway for data export",
+        "Placing the industrial systems on the same VLAN as the corporate workstations for visibility",
+        "Setting up a point-to-point VPN between the controllers and the corporate servers"
+      ],
+      "respuesta": 1,
+      "explicacion": "To protect highly vulnerable legacy Industrial Control Systems (ICS) while still allowing for data reporting, a screened subnet (DMZ) combined with a unidirectional security gateway (or data diode) is the most secure architecture. This ensures that data can move out of the production environment for analysis, but no network traffic—malicious or otherwise—can enter the production environment from the corporate network or the internet."
+    },
+    {
+      "pregunta": "An insurance company wants to ensure the non-repudiation of its digital claims processing system. When a client submits a claim, the system must provide proof that the claim was submitted by that specific client and that the contents of the claim have not been altered since the time of submission. Which of the following cryptographic techniques should the company use to achieve both integrity and non-repudiation for the submitted claims?",
+      "opciones": [
+        "Using digital signatures created with the client private key and verified with their public key",
+        "Encrypting the entire claim using a symmetric AES-256 block cipher with a shared secret",
+        "Calculating a SHA-256 hash of the claim and storing it in a separate secure database",
+        "Protecting the claim transmission using a TLS 1.3 tunnel between the client and the server"
+      ],
+      "respuesta": 0,
+      "explicacion": "Non-repudiation is the assurance that someone cannot deny the validity of something. Digital signatures are the primary cryptographic tool used to achieve this. By hashing the document and then encrypting that hash with the sender's private key, the sender provides proof of both integrity (the hash matches) and origin (only they have the private key). This prevents the sender from later claiming they did not submit the document."
+    },
+    {
+      "pregunta": "A multinational corporation is preparing for a compliance audit against the ISO/IEC 27001 standard. The Chief Information Security Officer (CISO) wants to conduct a preliminary assessment to identify gaps between the current security controls and the requirements of the standard. This assessment will be performed by an internal team that was not involved in the design or implementation of the controls to ensure objectivity. Which of the following best describes this type of assessment?",
+      "opciones": [
+        "A formal third-party audit conducted by an accredited external certification body",
+        "A technical vulnerability assessment using automated tools to find software flaws",
+        "An internal audit performed to identify control gaps before the official certification",
+        "A regulatory inspection conducted by a government agency to ensure legal compliance"
+      ],
+      "respuesta": 2,
+      "explicacion": "An internal audit (also known as a first-party audit) is conducted by an organization to evaluate its own processes and controls. In the context of ISO/IEC 27001, it is a required activity where the organization checks its own Information Security Management System (ISMS) for compliance. By using an internal team that was not involved in creating the controls, the CISO ensures a level of independence and objectivity during the gap analysis."
+    },
+    {
+      "pregunta": "A security analyst at a large insurance company is reviewing identity logs and notices thousands of failed login attempts occurring over the span of an hour. Curiously, each unique username in the directory is only targeted once or twice with a common set of passwords like Summer2023! or Company123. The source IP addresses are distributed across multiple global botnet nodes, making traditional IP-based blocking less effective. Which specific threat is being described in this scenario?",
+      "opciones": [
+        "Executing a traditional brute force attack",
+        "Performing a password spraying attack",
+        "Conducting a dictionary-based attack",
+        "Launching a credential stuffing campaign"
+      ],
+      "respuesta": 1,
+      "explicacion": "In this scenario, the attacker is using a password spraying technique. Unlike brute force attacks that target one account with many passwords, password spraying targets many accounts with a few common passwords. This method is highly effective because it often avoids triggering account lockout thresholds that are usually based on failed attempts per individual account, and the distributed nature of the source IPs helps bypass simple firewall rules."
+    },
+    {
+      "pregunta": "A network engineer is designing a secure administrative pathway for a series of high-value internal database servers located in a restricted network segment. To minimize the attack surface, the engineer decides that all administrative sessions (SSH and RDP) must originate from a single, hardened intermediary server that logs all activity and requires multi-factor authentication before allowing a jump to the target servers. What is the most accurate technical term for the intermediary server being implemented?",
+      "opciones": [
+        "Implementing a transparent proxy",
+        "Configuring a reverse proxy",
+        "Establishing a site-to-site VPN",
+        "Deploying a dedicated bastion host"
+      ],
+      "respuesta": 3,
+      "explicacion": "The engineer is deploying a bastion host, also known as a jump server. This security architecture pattern centralizes administrative access to a single point that can be heavily monitored, hardened, and secured with MFA. By forcing all management traffic through this intermediary, the organization significantly reduces the attack surface of the internal database servers and ensures a clear audit trail of all administrative actions."
+    },
+    {
+      "pregunta": "A financial software development team needs to use a copy of the production database to test a new reporting module. To comply with privacy regulations, the team must ensure that sensitive fields like social security numbers and credit card digits are replaced with realistic but fictitious data that retains the original format. This ensures that developers cannot view actual customer identities during the testing process while maintaining the data's utility. Which technique should be applied?",
+      "opciones": [
+        "Applying data masking techniques",
+        "Implementing data encryption at rest",
+        "Utilizing data hashing algorithms",
+        "Performing full data anonymization"
+      ],
+      "respuesta": 0,
+      "explicacion": "Data masking is the appropriate technique for this scenario. It provides developers with a realistic dataset that mimics the structure and characteristics of real production data without exposing sensitive information. This is critical in financial and healthcare environments where developers need to verify that reporting logic handles data formats correctly (like 16-digit card numbers) without actually seeing the private data of customers."
+    },
+    {
+      "pregunta": "An IT administrator for a regional utility provider discovers that traffic intended for the company's web portal is being diverted to a malicious server located in another country. Further investigation reveals that an attacker successfully compromised a routing protocol by announcing unauthorized prefixes, causing the internet's routing tables to prioritize the attacker's path over the legitimate one. This allowed the attacker to intercept and potentially modify traffic. Which attack is occurring?",
+      "opciones": [
+        "Launching a DNS poisoning attack",
+        "Conducting an ARP spoofing attack",
+        "Executing a BGP hijacking attack",
+        "Performing a man-in-the-middle relay"
+      ],
+      "respuesta": 2,
+      "explicacion": "The scenario describes BGP (Border Gateway Protocol) hijacking. This is a severe network-level threat where an attacker leverages the trust-based nature of BGP to redirect traffic at a global scale. By announcing more specific or shorter paths for a set of IP addresses, the attacker can force traffic through their own infrastructure, allowing for large-scale data interception, surveillance, or complete service disruption."
+    },
+    {
+      "pregunta": "A software vendor is responding to a request for proposal (RFP) from a government agency. The agency requires a detailed list of all third-party components, libraries, and dependencies used within the vendor's software application. This requirement is intended to help the agency manage supply chain risks and proactively identify known vulnerabilities in the code base before the procurement process is finalized. What should the vendor provide to satisfy this request?",
+      "opciones": [
+        "Conducting a static code analysis",
+        "Generating a Software Bill of Materials",
+        "Performing a third-party risk assessment",
+        "Providing a SOC 2 Type II report"
+      ],
+      "respuesta": 1,
+      "explicacion": "The correct response is to provide a Software Bill of Materials (SBOM). In modern software development, most applications rely heavily on open-source and third-party libraries. An SBOM provides transparency into this supply chain, allowing the customer (in this case, the government agency) to perform vulnerability management and verify that the software doesn't include components with known high-risk vulnerabilities like Log4j or Heartbleed."
+    },
+    {
+      "pregunta": "During the containment phase of an active ransomware incident on a critical database server, a digital forensics investigator must decide which evidence to collect first. The server is still powered on, and the investigator knows that certain types of data will be lost immediately if the system is rebooted. To ensure that highly volatile data such as RAM content and active network connections are preserved for analysis, which principle must the investigator follow?",
+      "opciones": [
+        "Creating a full bit-stream disk image",
+        "Exporting the system event logs",
+        "Capturing a snapshot of the hypervisor",
+        "Following the order of volatility"
+      ],
+      "respuesta": 3,
+      "explicacion": "The investigator must follow the order of volatility. In digital forensics, data disappears at different rates. CPU registers and cache are the most volatile, followed by RAM, then network state, and finally disk storage. If an investigator reboots a machine or images the disk first, they lose the critical evidence residing in memory, such as encryption keys, running malicious processes, or active network sockets used by the attacker."
+    },
+    {
+      "pregunta": "A DevOps engineer is managing a cloud environment where the infrastructure is defined through code templates. The engineer notices that several production resources have had their security group settings manually changed through the web console, deviating from the configurations defined in the original templates. This creates security gaps and makes it difficult to maintain a consistent security posture. Which strategy should be used to detect and fix these deviations?",
+      "opciones": [
+        "Enabling cloud-native logging and monitoring",
+        "Implementing Infrastructure as Code drift detection",
+        "Configuring a cloud access security broker",
+        "Deploying a host-based intrusion prevention system"
+      ],
+      "respuesta": 1,
+      "explicacion": "The engineer should implement Infrastructure as Code (IaC) drift detection. Drift occurs when manual changes (often called 'click-ops') are made to resources, bypassing the automated deployment pipeline. Drift detection tools compare the 'source of truth' in the IaC templates with the 'live' environment. This is critical for Security Architecture as it ensures that security controls like firewall rules and encryption settings remain exactly as they were audited and approved in the code."
+    },
+    {
+      "pregunta": "A high-security research firm issues corporate tablets to its field researchers. To prevent data leakage, the security team wants to ensure that the tablets can only access the internal research portal when the device's GPS coordinates indicate that the researcher is physically located within one of the approved regional office campuses. If a researcher leaves the campus perimeter, access to the portal must be automatically revoked. Which security control is being implemented?",
+      "opciones": [
+        "Implementing geofencing restrictions",
+        "Configuring geoproximity authentication",
+        "Enabling location-based IP filtering",
+        "Utilizing context-aware access control"
+      ],
+      "respuesta": 0,
+      "explicacion": "The security team is implementing geofencing. This technology uses the global positioning system (GPS), cellular data, or Wi-Fi networks to define a virtual perimeter. When combined with Mobile Device Management (MDM) or Identity and Access Management (IAM) systems, it allows an organization to enforce strict access policies based on the physical location of the device, which is a powerful tool for preventing data access in insecure or unauthorized environments."
+    },
+    {
+      "pregunta": "A small retail business lacks the internal staff to monitor security alerts 24/7. They decide to partner with an external provider that offers proactive threat hunting, incident investigation, and response capabilities. This provider integrates with the business's existing security tools and endpoints to provide a managed service that focuses specifically on detecting and neutralizing advanced threats that bypass standard defenses. Which type of service is being described?",
+      "opciones": [
+        "Contracting a Managed Security Service Provider",
+        "Hiring an independent security consultant",
+        "Implementing a Managed Cloud Access Security Broker",
+        "Engaging a Managed Detection and Response provider"
+      ],
+      "respuesta": 3,
+      "explicacion": "The service described is Managed Detection and Response (MDR). While similar to an MSSP, MDR is more specialized and focuses on the 'Response' aspect of the security lifecycle. MDR providers use advanced analytics, threat intelligence, and human expertise to hunt for threats that have already bypassed perimeter defenses. This is a common choice for organizations that need high-end security operations capabilities without the cost of building a full internal SOC."
+    },
+    {
+      "pregunta": "A financial services organization has transitioned to a permanent remote-work model. The IT security team is concerned that personal or unmanaged corporate laptops might introduce malware into the internal environment. They require a mechanism that automatically verifies the security posture of an endpoint—checking for active endpoint detection and response (EDR) agents, the latest security patches, and disabled local administrator rights—prior to granting full network access. If a device fails these checks, it should be isolated in a restricted VLAN for remediation. Which of the following solutions should the security team implement to meet these requirements?",
+      "opciones": [
+        "Deploy a jump server in a DMZ to proxy all remote administrative traffic.",
+        "Enforce an Always On VPN with split tunneling disabled for all remote employees.",
+        "Implement a Network Access Control (NAC) solution with posture assessment.",
+        "Configure a Web Application Firewall (WAF) to filter incoming traffic from remote users."
+      ],
+      "respuesta": 2,
+      "explicacion": "The primary objective is to ensure posture assessment, which is a core feature of Network Access Control (NAC) systems. NAC validates that a device is compliant with the organization's security policy before granting access. If the device is found to be non-compliant (e.g., missing patches), it is typically placed in a quarantine or remediation VLAN where the necessary updates can be applied without exposing the internal network to potential threats from the non-compliant host."
+    },
+    {
+      "pregunta": "A large-scale smart city project utilizes thousands of IoT sensors distributed across a metropolitan area to monitor air quality and traffic flow. The IT department is concerned about the high latency and bandwidth costs associated with sending all raw data to a centralized cloud server for processing. To address these concerns and enhance real-time response capabilities for emergency services, the lead architect suggests implementing a decentralized computing layer that processes data closer to the sensors themselves while still maintaining connectivity with the cloud for long-term analytics. Which of the following architectural concepts is being described?",
+      "opciones": [
+        "Implementing a fog computing architecture to distribute processing and storage",
+        "Deploying a centralized mainframe to handle all sensor telemetry data",
+        "Utilizing a traditional wide area network with standard hub-and-spoke topology",
+        "Transitioning all sensor management to a serverless computing framework"
+      ],
+      "respuesta": 0,
+      "explicacion": "The scenario describes fog computing, which is designed to bridge the gap between IoT devices and the cloud. By placing compute and storage resources at the edge of the local network, organizations can achieve the low latency required for real-time applications, such as emergency service responses, while minimizing the cost of data transmission to the primary cloud provider."
+    },
+    {
+      "pregunta": "A cybersecurity firm is developing a proprietary machine learning model to detect malicious software based on code patterns. During the testing phase, a researcher discovers that a motivated adversary could potentially submit specifically crafted, benign-looking files to the training dataset. This would eventually cause the model to misclassify future malware as safe, effectively creating a permanent blind spot in the security software. What specific type of threat is the firm currently attempting to mitigate during the development of this AI-driven tool?",
+      "opciones": [
+        "Mitigating an adversarial machine learning attack focused on data poisoning",
+        "Preventing a distributed denial of service attack on the training infrastructure",
+        "Applying a traditional signature-based detection method to identify the files",
+        "Implementing a mandatory access control system for the data scientists"
+      ],
+      "respuesta": 0,
+      "explicacion": "This scenario specifically illustrates a data poisoning attack, a subset of adversarial machine learning. The attacker's goal is to corrupt the training process so the resulting model has built-in vulnerabilities or biases. Protecting against this requires rigorous validation of training data and monitoring for anomalies in the model's behavior over time."
+    },
+    {
+      "pregunta": "A software engineer is designing a secure authentication module for a new web-based financial platform. To protect user passwords against offline brute-force and rainbow table attacks in the event of a database breach, the engineer decides to use a hashing algorithm that incorporates a salt and is intentionally computationally expensive. The requirement is to allow the system to increase the work factor over time as hardware becomes more powerful, without changing the underlying algorithm. Which of the following should the engineer implement?",
+      "opciones": [
+        "Implement the Argon2 algorithm to provide robust key stretching capabilities",
+        "Utilize a standard MD5 hash with a static salt for all user accounts",
+        "Apply a single round of SHA-256 to minimize the impact on server performance",
+        "Encrypt all passwords using the AES-256 symmetric encryption standard"
+      ],
+      "respuesta": 0,
+      "explicacion": "The scenario refers to key stretching, a technique used to make the process of hashing a password slow enough to thwart brute-force attacks while remaining unnoticeable to a single user. Argon2, along with PBKDF2 and bcrypt, provides the necessary salt management and tunable work factors required for high-security environments."
+    },
+    {
+      "pregunta": "The Security Operations Center (SOC) of a global retail corporation is struggling to keep up with the volume of alerts generated by its various security tools, including the SIEM, firewalls, and EDR. Many of the alerts are low-priority and require repetitive manual investigation, such as checking IP reputation or looking up user account details in Active Directory. To improve response times and allow analysts to focus on complex threats, the manager wants to implement a solution that can automatically execute pre-defined playbooks in response to specific triggers. Which technology is most suitable?",
+      "opciones": [
+        "Deploying a Security Orchestration, Automation, and Response (SOAR) platform",
+        "Upgrading the existing Security Information and Event Management system",
+        "Installing a Next-Generation Firewall with deep packet inspection features",
+        "Configuring a basic Intrusion Detection System to monitor network traffic"
+      ],
+      "respuesta": 0,
+      "explicacion": "SOAR technology is the primary solution for alert fatigue and manual task overload in a SOC. By creating playbooks, the SOC can automate the initial enrichment and containment phases of an incident, significantly reducing the Mean Time to Respond (MTTR) and freeing up human analysts for higher-value work."
+    },
+    {
+      "pregunta": "A risk management team is evaluating the potential impact of a hardware failure on a critical database server. The server has an asset value (AV) of $200,000. Based on historical data, the team estimates that a single failure would result in a 40% loss of the asset's total value due to downtime and repair costs. If the statistics suggest that such a failure is likely to occur once every five years, which of the following represents the correct Annualized Loss Expectancy (ALE) for this specific risk?",
+      "opciones": [
+        "The calculated Annualized Loss Expectancy for the database server is $16,000",
+        "The Single Loss Expectancy for the database server is estimated at $120,000",
+        "The Annualized Rate of Occurrence is set at 0.5 based on the five-year cycle",
+        "The total risk value after five years would be equivalent to $400,000"
+      ],
+      "respuesta": 0,
+      "explicacion": "Quantitative risk analysis uses specific formulas: SLE (Asset Value x Exposure Factor) and ALE (SLE x Annualized Rate of Occurrence). In this scenario, $200,000 * 0.40 = $80,000 (SLE), and since the event happens every 5 years, the ARO is 0.2. $80,000 * 0.2 equals $16,000."
+    },
+    {
+      "pregunta": "During a malware investigation, a security researcher notices that a suspicious process appears to be executing legitimate Windows code, but its behavior in memory is highly anomalous. Further analysis reveals that the attacker has started a legitimate system process in a suspended state, unmapped its memory, and replaced it with malicious code before resuming execution. This technique allows the malware to hide its presence by appearing as a trusted application in the task manager. Which advanced exploitation technique is being described?",
+      "opciones": [
+        "Utilizing process hollowing to evade detection by security monitoring tools",
+        "Performing a buffer overflow attack to overwrite the instruction pointer",
+        "Implementing a SQL injection to extract data from a backend database",
+        "Executing a cross-site scripting attack to steal session cookies from users"
+      ],
+      "respuesta": 0,
+      "explicacion": "Process hollowing is a sophisticated fileless malware technique. By using the identity of a legitimate process (like svchost.exe), the attacker can bypass many security controls that rely on process names or path-based whitelisting, making it an effective method for maintaining stealth."
+    },
+    {
+      "pregunta": "A mid-sized company is migrating its collaboration tools to a variety of Software-as-a-Service (SaaS) platforms, including Microsoft 365 and Slack. The IT director is concerned about sensitive data being shared with external parties and the lack of visibility into unauthorized cloud application usage (Shadow IT). The organization wants to enforce security policies, such as data loss prevention and access control, directly on the cloud traffic regardless of whether the users are on-premises or remote. Which solution is most appropriate?",
+      "opciones": [
+        "Deploying a Cloud Access Security Broker (CASB) using an API or proxy mode",
+        "Implementing a local hardware-based firewall at the headquarters office",
+        "Installing a host-based intrusion detection system on every employee laptop",
+        "Setting up a Virtual Private Network to encrypt all traffic to the internet"
+      ],
+      "respuesta": 0,
+      "explicacion": "CASBs provide the necessary visibility and control for cloud-centric organizations. By using API-based integration or a proxy (forward or reverse), the CASB can inspect cloud traffic, identify unauthorized applications, and prevent sensitive data from being uploaded or shared improperly."
+    },
+    {
+      "pregunta": "A security engineer is reviewing the TLS configuration for the company's customer-facing web servers. The engineer wants to ensure that even if the server's private key is compromised in the future, past encrypted sessions cannot be decrypted by an attacker who has recorded the traffic. This protection is critical for maintaining long-term confidentiality of customer transactions. Which of the following cryptographic properties must be enabled in the cipher suites to meet this requirement?",
+      "opciones": [
+        "Enabling Perfect Forward Secrecy (PFS) by using ephemeral key exchanges",
+        "Implementing a strong hashing algorithm like SHA-512 for data integrity",
+        "Increasing the length of the RSA public key to at least 4096 bits",
+        "Switching from symmetric encryption to asymmetric encryption for all data"
+      ],
+      "respuesta": 0,
+      "explicacion": "Perfect Forward Secrecy (PFS) is achieved by using ephemeral Diffie-Hellman (DHE or ECDHE) key exchanges. This ensures that the session keys are never transmitted and cannot be recalculated even if the server's static private key is compromised at a later date."
+    },
+    {
+      "pregunta": "A data center manager is reviewing the service level agreements (SLAs) for the facility's cooling systems. The manager notes that the average time required for a technician to arrive and successfully fix a failed cooling unit is four hours. Additionally, the manufacturer claims the units are expected to operate for an average of 50,000 hours before experiencing a hardware failure. Which metric specifically refers to the four-hour repair time identified by the manager?",
+      "opciones": [
+        "Mean Time to Repair (MTTR) for the cooling system hardware",
+        "Mean Time Between Failures (MTBF) for the cooling system units",
+        "Recovery Point Objective (RPO) for the environmental control systems",
+        "Annualized Rate of Occurrence (ARO) for the cooling equipment"
+      ],
+      "respuesta": 0,
+      "explicacion": "MTTR is a critical operational metric used to understand the impact of failures on availability. While MTBF tells you how often things might break, MTTR tells you how long you will be down when they do, which is essential for planning maintenance and emergency response."
+    },
+    {
+      "pregunta": "An insurance company handles thousands of sensitive customer records, including Social Security Numbers and credit card details. To comply with privacy regulations while still allowing the analytics team to perform trend analysis on the data, the security team decides to replace the original sensitive values with non-sensitive placeholders that have no mathematical relationship to the original data. These placeholders are stored in a secure vault that maps them back to the original values when necessary for authorized business processes. What technique is being implemented?",
+      "opciones": [
+        "Implementing a tokenization solution to protect sensitive data fields",
+        "Applying a data masking technique to obscure characters in the records",
+        "Encrypting the database using a transparent data encryption (TDE) method",
+        "Utilizing a digital signature to ensure the authenticity of the records"
+      ],
+      "respuesta": 0,
+      "explicacion": "Tokenization is highly effective for reducing the scope of compliance (like PCI DSS) because the 'tokens' cannot be reversed by an attacker without access to the secure token vault. This allows data to be used for business processes without exposing the actual sensitive information to less secure systems."
+    },
+    {
+      "pregunta": "A network administrator at a large legal firm is investigating reports of intermittent connection issues. Upon reviewing the local network traffic on a specific VLAN, the administrator observes that multiple frames intended for the corporate gateway are being directed to the MAC address of a junior developer's laptop. Further analysis shows that the laptop is sending unsolicited responses to address resolution requests, causing other clients to update their local tables with incorrect mapping information. Which of the following describes the specific technical activity occurring on this subnet?",
+      "opciones": [
+        "Implementing an ARP poisoning attack to facilitate an on-path interception",
+        "Configuring a DNS hijacking sequence to redirect traffic to a malicious site",
+        "Executing a MAC flooding attack to force the switch into a fail-open state",
+        "Deploying a rogue DHCP server to assign incorrect gateway information to clients"
+      ],
+      "respuesta": 0,
+      "explicacion": "The scenario clearly describes ARP poisoning, a technique where an attacker sends falsified ARP (Address Resolution Protocol) messages onto a local area network. This results in the linking of an attacker's MAC address with the IP address of a legitimate server or gateway on the network. Once the attacker's MAC address is connected to an authentic IP address, the attacker will begin receiving any data that is intended for that IP address. This is a common method for initiating an on-path (man-in-the-middle) attack within a local broadcast domain."
+    },
+    {
+      "pregunta": "A financial technology company is designing a secure payment processing gateway that must comply with strict FIPS 140-2 Level 3 requirements. The architecture team needs a solution to manage the root of trust and store master encryption keys. The solution must ensure that keys are never exposed in plaintext in the system memory and that any physical attempt to open the device casing results in the immediate destruction of the stored cryptographic material. Which of the following is the most appropriate component to meet these requirements?",
+      "opciones": [
+        "Installing a dedicated Hardware Security Module to manage the key lifecycle",
+        "Utilizing the Trusted Platform Module embedded on the server motherboard",
+        "Implementing a Software-based Key Vault with multifactor authentication",
+        "Deploying a Cloud Access Security Broker to encrypt data at the edge"
+      ],
+      "respuesta": 0,
+      "explicacion": "For high-security environments like payment processing, a Hardware Security Module (HSM) is the standard choice. HSMs are hardened, tamper-resistant devices that strengthen the encryption process by managing, processing, and storing cryptographic keys inside a secure enclosure. FIPS 140-2 Level 3 specifically requires physical tamper-resistance and response mechanisms, which are core features of enterprise-grade HSMs, ensuring that keys are zeroized if the physical integrity of the device is compromised."
+    },
+    {
+      "pregunta": "During a late-night incident response operation, a security analyst identifies a production web server that has been compromised via a zero-day exploit. The attacker currently has an active remote shell session. The analyst needs to collect evidence for a formal forensic investigation while the system is still running. According to the order of volatility, which of the following actions should the analyst perform first to ensure the most transient data is preserved?",
+      "opciones": [
+        "Perform a full capture of the system physical memory and active connections",
+        "Create a bit-stream image of the primary solid-state drive and partitions",
+        "Export the application logs and system event logs to a central syslog server",
+        "Capture the current routing table and the ARP cache from the network interface"
+      ],
+      "respuesta": 0,
+      "explicacion": "The order of volatility is a fundamental concept in digital forensics that dictates the sequence in which data should be collected. RAM is at the top of this list because its contents are lost the moment the system loses power. In the case of an active compromise, the RAM contains the most valuable evidence, such as running processes, memory-resident malware, and the current state of the attacker's shell session. Only after the memory is captured should the analyst move to less volatile data like disk drives and archived logs."
+    },
+    {
+      "pregunta": "An organization is transitioning to a Zero Trust Architecture (ZTA) to better protect its distributed workforce and cloud resources. The security architect is defining the components responsible for making access decisions. According to the NIST Zero Trust framework, which specific component is responsible for evaluating the access request against defined security policies and external threat intelligence before either granting or denying access to a resource?",
+      "opciones": [
+        "The Policy Decision Point which integrates the Engine and Administrator",
+        "The Policy Enforcement Point located at the resource or gateway level",
+        "The Security Information and Event Management system for log correlation",
+        "The Identity Provider responsible for authenticating the user credentials"
+      ],
+      "respuesta": 0,
+      "explicacion": "In a Zero Trust Architecture, the Policy Decision Point (PDP) is responsible for the 'decide' phase. It consists of the Policy Engine (which uses algorithms to evaluate the request) and the Policy Administrator (which communicates with the PEP). The PDP evaluates the subject, the asset, and the environment against security policies to determine if the request is valid. This is distinct from the Policy Enforcement Point (PEP), which is the 'action' phase that applies the PDP's decision to the data flow."
+    },
+    {
+      "pregunta": "As part of a comprehensive Business Continuity Plan (BCP), an insurance company is conducting a Business Impact Analysis (BIA) for its primary database cluster. The stakeholders have determined that the company can tolerate a maximum data loss of 4 hours in the event of a catastrophic failure. They also require that the system must be fully operational within 12 hours of the incident being declared. Which of the following technical requirements should be specified in the service level agreement?",
+      "opciones": [
+        "A Recovery Point Objective of 4 hours and a Recovery Time Objective of 12 hours",
+        "A Recovery Time Objective of 4 hours and a Recovery Point Objective of 12 hours",
+        "A Maximum Tolerable Downtime of 16 hours and a Work Recovery Time of 8 hours",
+        "An Annualized Loss Expectancy of 4 hours and an Annual Rate of Occurrence of 12"
+      ],
+      "respuesta": 0,
+      "explicacion": "The Recovery Point Objective (RPO) refers to the point in time to which data must be restored (indicating the maximum tolerable data loss). In this case, 4 hours. The Recovery Time Objective (RTO) is the duration of time within which a business process must be restored after a disaster to avoid unacceptable consequences associated with a break in business continuity. In this case, 12 hours. These two metrics are critical for defining backup frequencies and disaster recovery infrastructure requirements."
+    },
+    {
+      "pregunta": "A web security engineer is reviewing the configuration of a global load balancer for an e-commerce platform. The platform uses session 'stickiness' (source IP affinity) to ensure that users remain connected to the same backend server during their shopping session. However, the engineer is concerned that this configuration might lead to an uneven distribution of traffic because many corporate users are connecting through a single large proxy server. Which of the following is the most secure and effective alternative to maintain session state?",
+      "opciones": [
+        "Implementing application-layer session cookies injected by the load balancer",
+        "Increasing the timeout value for the source IP affinity table on the balancer",
+        "Using Round Robin distribution without any session persistence mechanisms",
+        "Enabling SSL/TLS session ID tracking to identify unique client connections"
+      ],
+      "respuesta": 0,
+      "explicacion": "Source IP affinity is often problematic when multiple users are behind a single NAT or proxy, as the load balancer sees them as one client. The most effective alternative is using application-layer session cookies. The load balancer (or the application) sends a cookie to the client; in subsequent requests, the client returns the cookie, allowing the load balancer to correctly identify the specific session and route it to the appropriate backend server, ensuring balanced load even for users behind a proxy."
+    },
+    {
+      "pregunta": "A security analyst at a corporate headquarters is performing a routine wireless site survey and notices a high-strength SSID named 'Corporate_Guest_WiFi' that is not listed in the company's authorized wireless controller. The analyst suspects that an employee has plugged a consumer-grade wireless router into an open ethernet port in a conference room to bypass network restrictions. Which of the following terms describes this specific security threat?",
+      "opciones": [
+        "Installing a Rogue Access Point within the internal network perimeter",
+        "Setting up an Evil Twin to harvest credentials from unsuspecting users",
+        "Performing a Bluejacking attack to send unsolicited messages to devices",
+        "Configuring a Wireless Disassociation attack to disrupt client connectivity"
+      ],
+      "respuesta": 0,
+      "explicacion": "A Rogue Access Point is any wireless access point that has been installed on a secure network without explicit authorization from a local network administrator. Rogue APs pose a significant risk because they can provide a back door into the network, bypassing firewalls and other perimeter defenses. Unlike an Evil Twin, which is designed to deceive users into connecting to a malicious external network, a rogue AP is usually a device connected to the internal network for the purpose of extending connectivity."
+    },
+    {
+      "pregunta": "The Security Operations Center (SOC) team has captured a suspicious executable file from a compromised workstation. Before running the file to analyze its behavior, the team wants to ensure that any network traffic or system changes generated by the malware are completely isolated from the production environment and cannot affect other systems. They need an automated environment that can reset to a known clean state after every analysis session. Which of the following should the SOC team implement?",
+      "opciones": [
+        "Deploying a Sandboxing environment for dynamic malware analysis",
+        "Creating a Snapshot of a virtual machine for manual forensic review",
+        "Utilizing a Honeypot to lure attackers into a monitored subnet",
+        "Implementing an Air-gapped workstation with no network connectivity"
+      ],
+      "respuesta": 0,
+      "explicacion": "Sandboxing is the practice of running suspicious or untrusted code in a highly isolated environment. In the context of malware analysis, a sandbox monitors the file's actions, such as registry changes, file creations, and network requests, without allowing those actions to impact the underlying host or the corporate network. Modern sandboxes often automate this process and provide a detailed report of the malware's characteristics before reverting the environment to a pristine state."
+    },
+    {
+      "pregunta": "A multinational corporation is preparing to deploy a significant update to its global Enterprise Resource Planning (ERP) system. To minimize risk, the IT Director insists that the deployment must follow a formal process where a diverse group of stakeholders reviews the technical risks, provides approval, and ensures that a verified rollback plan is in place. Which of the following management structures is primarily responsible for this oversight?",
+      "opciones": [
+        "The Change Control Board which approves or rejects system modifications",
+        "The Incident Response Team which handles active security breaches",
+        "The Board of Directors which provides high-level strategic governance",
+        "The Data Privacy Officer who ensures compliance with GDPR requirements"
+      ],
+      "respuesta": 0,
+      "explicacion": "Change Management is a critical security and operational process. The Change Control Board (CCB) or Change Advisory Board (CAB) is the body responsible for reviewing and approving changes to the IT environment. Their goal is to ensure that changes do not cause unintended disruptions. This includes verifying that the change has been tested, assessing the impact on other systems, and ensuring that a back-out (rollback) plan exists in case the deployment fails."
+    },
+    {
+      "pregunta": "A software developer is building a new user authentication system and wants to protect the stored passwords against rainbow table attacks and high-speed cracking attempts. The developer decides to append a unique, randomly generated string of bits to each plaintext password before applying a slow, iterative hashing algorithm like Argon2 or bcrypt. Which of the following cryptographic techniques is the developer implementing?",
+      "opciones": [
+        "Implementing a Salt to ensure unique hashes for identical passwords",
+        "Utilizing a Pepper stored in the application source code for extra security",
+        "Applying a Digital Signature to verify the authenticity of the user",
+        "Using Key Stretching to increase the computational cost of the hash"
+      ],
+      "respuesta": 0,
+      "explicacion": "Salting is a technique used to protect password hashes. By adding a unique, random 'salt' to each password before hashing, the developer ensures that the resulting hash is unique even if two users choose the same password. This effectively prevents the use of rainbow tables (pre-computed hash lists) because the attacker would need a separate table for every possible salt value. When combined with key stretching (slow algorithms), it significantly increases the difficulty of brute-force attacks."
+    },
+    {
+      "pregunta": "A multinational corporation is expanding its regional logistics operations and needs to ensure that its hardware supply chain is protected against counterfeit components. The procurement team is concerned that unauthorized modifications could be introduced during the manufacturing or shipping phases, potentially compromising the integrity of the data center equipment before it is even powered on. Which of the following strategies should the security architect implement to most effectively mitigate this specific supply chain risk?",
+      "opciones": [
+        "Implementing a rigorous hardware root of trust using Trusted Platform Modules and secure boot processes.",
+        "Performing a quarterly vulnerability scan on all network-connected logistics management systems.",
+        "Establishing a vendor code of conduct that mandates annual third-party financial audits for all suppliers.",
+        "Deploying a centralized Security Information and Event Management system to monitor log data."
+      ],
+      "respuesta": 0,
+      "explicacion": "To mitigate supply chain risks related to hardware integrity and counterfeit components, the most effective technical approach is implementing a hardware root of trust. This involves using components like the Trusted Platform Module (TPM) to create a secure foundation for the system's operations. Secure boot ensures that only firmware and software signed by trusted entities can execute, effectively preventing the use of tampered hardware or unauthorized low-level code. This approach directly addresses the concern of unauthorized modifications introduced during the manufacturing or shipping phases by validating the hardware identity and integrity upon every startup."
+    },
+    {
+      "pregunta": "An organization recently discovered that several employees were redirected to a malicious website that perfectly mimicked the company's internal portal. Investigation revealed that the attackers registered a domain name that was visually identical to the legitimate one, but utilized a Cyrillic character that looked exactly like a Latin 'a'. This allowed the attackers to capture corporate credentials without triggering standard browser warnings or user suspicion. What specific type of threat is being described in this scenario?",
+      "opciones": [
+        "Conducting a wide-scale distributed denial of service attack using a botnet of IoT devices.",
+        "Performing a homograph attack by leveraging internationalized domain names to deceive users.",
+        "Executing a structured query language injection to bypass the web application firewalls.",
+        "Utilizing a cross-site scripting vulnerability to steal session tokens from active user browsers."
+      ],
+      "respuesta": 1,
+      "explicacion": "The scenario describes a homograph attack, a sophisticated form of typo-squatting or domain deception. By utilizing characters from different alphabets (like Cyrillic or Greek) that appear identical to Latin characters in many fonts—a concept known as homoglyphs—attackers can register Internationalized Domain Names (IDNs) that look identical to a target's legitimate domain. This is used to bypass human visual inspection and lure users into providing credentials on a site they believe is internal. This technique is particularly dangerous because the URL in the browser bar may look correct at a glance, making it an effective social engineering tool."
+    },
+    {
+      "pregunta": "A financial services company is moving toward a more agile infrastructure model and wants to automate the deployment of its cloud environment using Infrastructure as Code templates. To ensure that security is integrated into the development pipeline, the security lead wants to prevent the deployment of any resources that do not comply with the corporate security baseline, such as open S3 buckets or unencrypted databases. Which of the following techniques should the DevOps team implement to achieve this goal?",
+      "opciones": [
+        "Utilizing static application security testing to analyze the compiled binaries of the cloud application.",
+        "Implementing a dynamic analysis tool to scan the running production environment for open ports.",
+        "Integrating a pre-deployment policy-as-code scanner to evaluate templates during the CI/CD process.",
+        "Configuring a manual approval step where a security analyst reviews every change in the Git repository."
+      ],
+      "respuesta": 2,
+      "explicacion": "Integrating a pre-deployment policy-as-code scanner into the CI/CD pipeline is the most effective way to automate security guardrails for Infrastructure as Code (IaC). This technique allows security teams to define compliance rules (e.g., 'no public buckets', 'encryption must be enabled') as code. During the build process, the scanner evaluates the templates (Terraform, CloudFormation, Bicep) against these rules. If a violation is found, the deployment is blocked before the resources are ever created in the cloud environment. This 'shift-left' approach ensures that security baselines are maintained without slowing down the development lifecycle."
+    },
+    {
+      "pregunta": "A corporation is updating its physical security posture after a series of incidents where unauthorized individuals entered the building by following closely behind employees with valid badges. Despite having security cameras, the lack of immediate intervention has made this a recurring issue. The facility manager wants to implement a physical control that forces each individual to be authenticated separately before entering the secure area. Which of the following physical security controls would be the most effective solution?",
+      "opciones": [
+        "Installing high-resolution infrared cameras with motion detection and facial recognition capabilities.",
+        "Deploying a mantrap or access control vestibule that uses interlocking doors and weight sensors.",
+        "Increasing the brightness of external lighting and installing more visible 'No Trespassing' signage.",
+        "Requiring all employees to wear their identification badges on a visible lanyard at all times."
+      ],
+      "respuesta": 1,
+      "explicacion": "The most effective physical control to prevent tailgating (or piggybacking) is a mantrap or access control vestibule. This system uses two sets of doors where the second door cannot open until the first door is closed and the individual has been successfully authenticated. Many mantraps also incorporate weight sensors or optical sensors to detect if more than one person is inside the chamber. This physical barrier forces a 'one-at-a-time' entry process, directly addressing the vulnerability identified in the scenario where unauthorized people follow valid badge holders into the facility."
+    },
+    {
+      "pregunta": "During a routine audit of network traffic, a security engineer notices an unusual amount of ARP traffic originating from a single workstation on the internal VLAN. Further analysis shows that this workstation is sending unsolicited ARP replies to other devices on the network, claiming that the MAC address for the default gateway is its own. This results in the workstation intercepting all traffic destined for the internet. Which of the following attacks is currently in progress, and which mitigation should be prioritized?",
+      "opciones": [
+        "The attack is a DNS poisoning attempt, and the engineer should implement DNSSEC on the internal servers.",
+        "The attack is ARP spoofing, and the engineer should enable Dynamic ARP Inspection on the network switches.",
+        "The attack is a MAC flooding attack, and the engineer should implement port security with a limited MAC count.",
+        "The attack is a VLAN hopping attack, and the engineer should disable DTP on all trunk ports and access ports."
+      ],
+      "respuesta": 1,
+      "explicacion": "The scenario describes an ARP spoofing attack, which is a type of on-path (man-in-the-middle) attack. By sending unsolicited ARP replies, the attacker tricks other devices on the local segment into updating their ARP caches with the attacker's MAC address for the default gateway's IP. Consequently, all traffic intended for the gateway is sent to the attacker first. The prioritized mitigation for this is Dynamic ARP Inspection (DAI). DAI is a security feature on switches that intercepts, logs, and discards ARP packets with invalid IP-to-MAC address bindings by cross-referencing them with the DHCP snooping binding database."
+    },
+    {
+      "pregunta": "A high-security government agency is establishing an internal Private Key Infrastructure (PKI) to issue certificates for classified communications. The security policy dictates that the Root Certificate Authority's private key must be stored in a way that prevents it from being exported, even by an administrator with physical access to the server. Furthermore, all cryptographic operations involving the root key must occur within a tamper-resistant hardware environment. Which of the following should be implemented to meet these requirements?",
+      "opciones": [
+        "Encrypting the root key using a 256-bit AES symmetric key stored in a software-based vault.",
+        "Utilizing a Hardware Security Module to generate and store the Root CA's private key.",
+        "Storing the private key on a FIPS 140-2 Level 3 certified encrypted USB flash drive in a safe.",
+        "Implementing a Trusted Platform Module on the server motherboard to store the administrative credentials."
+      ],
+      "respuesta": 1,
+      "explicacion": "A Hardware Security Module (HSM) is the standard solution for protecting highly sensitive keys like those of a Root Certificate Authority. An HSM is a physical computing device that safeguards and manages digital keys for strong authentication and provides crypto-processing. Keys stored in an HSM are typically non-exportable; cryptographic functions like signing occur within the HSM itself, meaning the private key never exists in the host server's memory. HSMs are also built with physical tamper-resistance and tamper-evidence mechanisms, fulfilling the agency's requirement for a hardened hardware environment for all root key operations."
+    },
+    {
+      "pregunta": "A security operations team is concerned about 'low and slow' attacks that might bypass traditional signature-based detection systems. The manager wants the team to proactively search through system logs, network traffic, and endpoint telemetry to identify signs of malicious activity that have not yet triggered an alert. The goal is to discover existing compromises before they lead to major data exfiltration. What specific activity is the SOC team being asked to perform?",
+      "opciones": [
+        "Conducting a formal compliance audit against the NIST Cybersecurity Framework controls.",
+        "Performing a threat hunting exercise to identify indicators of compromise within the environment.",
+        "Executing a black-box penetration test to find exploitable vulnerabilities in external web servers.",
+        "Running a credentialed vulnerability scan to identify missing security patches on internal servers."
+      ],
+      "respuesta": 1,
+      "explicacion": "The activity described is threat hunting. Unlike reactive monitoring, which relies on alerts from tools like SIEM or IDS, threat hunting is a proactive technique. Analysts start with a hypothesis (e.g., 'an attacker might be using living-off-the-land techniques for persistence') and then manually or semi-automatically search through telemetry and logs to find evidence of that behavior. The primary goal is to reduce the 'dwell time' of an attacker—the period during which an adversary has access to the environment before being detected—by identifying Indicators of Compromise (IoCs) or Indicators of Attack (IoAs) that automated systems missed."
+    },
+    {
+      "pregunta": "A multinational company is reviewing its data residency and privacy obligations following the acquisition of a European subsidiary. The legal department is concerned that some customer data currently stored in a North American data center may violate strict regional regulations regarding where data can be processed and who can access it. Which of the following concepts is most relevant to this concern, and what should the IT department implement to address it?",
+      "opciones": [
+        "Data sovereignty; the company should migrate the European data to a local regional data center.",
+        "Data masking; the company should replace all sensitive fields with random characters in the database.",
+        "Data loss prevention; the company should implement a cloud-based broker to monitor all file uploads.",
+        "Data integrity; the company should use digital signatures to ensure the records haven't been changed."
+      ],
+      "respuesta": 0,
+      "explicacion": "The scenario highlights the issue of data sovereignty, which is the principle that digital data is subject to the laws of the country in which it is physically collected, held, or processed. Regulations like the General Data Protection Regulation (GDPR) in the EU impose strict rules on the cross-border transfer of personal data and require specific protections for EU citizens' information. To comply with these legal mandates and address the concerns of the legal department, the IT department must ensure that data is stored in accordance with local residency requirements, often necessitating a migration to data centers located within the specific geographical region."
+    },
+    {
+      "pregunta": "A large e-commerce platform is experiencing a surge in unauthorized account access incidents. The security team observes that the attackers are using valid username and password combinations that were leaked from other unrelated website breaches. There is no evidence of a direct compromise of the e-commerce platform's own database. Which of the following best describes this type of attack, and what is the most effective long-term technical mitigation for the platform?",
+      "opciones": [
+        "The attack is a brute-force attack; the platform should implement a stricter password complexity policy.",
+        "The attack is credential stuffing; the platform should implement multi-factor authentication for all users.",
+        "The attack is a dictionary attack; the platform should implement an account lockout policy after three tries.",
+        "The attack is session hijacking; the platform should reduce the timeout duration for all active web cookies."
+      ],
+      "respuesta": 1,
+      "explicacion": "This scenario describes a credential stuffing attack, a subset of account takeover (ATO) attacks. It relies on the fact that users often reuse the same password across multiple services. Attackers take large lists of credentials leaked from one breach and use automated tools to 'stuff' them into the login pages of other popular sites, hoping for a match. The most effective long-term mitigation is multi-factor authentication (MFA). Even if the attacker has the correct username and password, they will be unable to access the account without the second factor (e.g., a TOTP code, push notification, or hardware key), thereby neutralizing the stolen credentials."
+    },
+    {
+      "pregunta": "A large multinational organization relies on SAML 2.0 to provide single sign-on (SSO) capabilities for its corporate web-based intranet portal, integrating with a third-party Identity Provider (IdP). During a red team exercise, an analyst intercepts a valid SAML response packet from the network traffic, modifies the user identifier inside the XML assertion block to masquerade as an enterprise administrator, and submits the modified payload to the intranet's Assertion Consumer Service (ACS) endpoint. The application successfully logs the analyst in as an administrator because the portal only validated the cryptographic signature on the root SAML response element rather than the specific assertion block. To remediate this critical federation flaw, which of the following actions should the security engineering team enforce on the Service Provider (SP) application configuration?",
+      "opciones": [
+        "Configure the Service Provider to enforce HTTPS and reject any SAML assertions that are not encrypted with the Identity Provider's public key.",
+        "Implement strict verification of both the SAML response signature and the individual assertion signatures within the XML parser configuration.",
+        "Enable ephemeral Diffie-Hellman key exchange for all TLS sessions terminating at the Assertion Consumer Service endpoint to prevent replay attacks.",
+        "Deploy a web application firewall in front of the intranet portal with generic XML injection rules enabled to sanitize incoming assertion blocks."
+      ],
+      "respuesta": 1,
+      "explicacion": "The issue described is a classic SAML assertion wrapping or signature validation bypass vulnerability. In SAML federated identity setups, the Identity Provider (IdP) typically signs either the entire SAML response, the individual assertions inside the response, or both. If the Service Provider (SP) only validates the signature of the outer SAML response, an attacker can modify the assertion contents (like the username or roles) while keeping the outer response envelope intact, leading to privilege escalation. Therefore, the SP must be configured to strictly parse and cryptographically validate the signatures of both the outer response and the nested assertions, ensuring that any modification of the user's details invalidates the assertion."
+    },
+    {
+      "pregunta": "A security analyst at a technology startup is investigating a series of cross-site scripting (XSS) attacks targeting the company's internal administrative portal. The analyst discovers that the attackers are successfully extracting session identifiers by executing malicious scripts in the browsers of authenticated administrators. To mitigate this specific risk and ensure that session cookies cannot be accessed or manipulated by client-side scripts, even if an XSS vulnerability exists, the analyst needs to modify the application's configuration. Which of the following should be implemented as the primary control?",
+      "opciones": [
+        "Apply the HttpOnly flag to all session-related cookies via the web server configuration",
+        "Implement the Secure flag to ensure cookies are only transmitted over encrypted channels",
+        "Set the SameSite attribute to Strict to prevent cross-site request forgery attacks",
+        "Use a Content Security Policy (CSP) header to restrict the sources of executable scripts"
+      ],
+      "respuesta": 0,
+      "explicacion": "To protect session integrity against XSS-based theft, the HttpOnly flag is the most direct technical control. It instructs the browser that the cookie should not be accessible via the document.cookie API. This ensures that even if an attacker manages to execute a malicious script, they cannot steal the session token. Other flags like Secure or SameSite serve different security purposes such as transit encryption or CSRF protection, but do not provide the specific isolation required to block script access to cookie data."
+    },
+    {
+      "pregunta": "A high-traffic financial services website requires a robust method for checking the revocation status of its SSL/TLS certificates. The current implementation relies on Certificate Revocation Lists (CRLs), but the security team is concerned about the increasing size of the CRL files, which causes latency for clients and places a significant burden on the Certificate Authority's infrastructure. The team wants to move to a more efficient real-time solution where the web server itself provides the proof of certificate validity to the client during the initial handshake, reducing the need for the client to contact the CA directly. Which technology meets these requirements?",
+      "opciones": [
+        "HTTP Strict Transport Security (HSTS)",
+        "Implement OCSP Stapling on the web server",
+        "Online Certificate Status Protocol (OCSP)",
+        "HTTP Public Key Pinning (HPKP)"
+      ],
+      "respuesta": 1,
+      "explicacion": "OCSP Stapling is the most efficient solution for large-scale certificate status checking. By having the web server periodically query the CA and 'staple' the verified response into the handshake, the client receives the status immediately without an extra round-trip to the CA. This resolves the scalability issues associated with massive CRL files and the privacy/performance issues of standard OCSP. The server-side caching of the status ensures that the CA infrastructure is not overwhelmed by thousands of individual client requests."
+    },
+    {
+      "pregunta": "Following a recent security breach, an internal audit at a large manufacturing firm reveals that several system administrators have been sharing a single root account to manage the company's primary database cluster. During the investigation, it was discovered that a critical table was deleted, but the logs only show the shared account as the performer of the action. The IT director is now unable to determine which specific individual was responsible for the data loss, leading to a breakdown in the company's security governance and incident response procedures. Which security principle must be enforced to resolve this issue?",
+      "opciones": [
+        "Implement a mandatory vacation policy",
+        "Utilize a jump server with multi-factor authentication",
+        "Enforce individual account accountability",
+        "Configure a password rotation policy"
+      ],
+      "respuesta": 2,
+      "explicacion": "Accountability is a fundamental security concept that requires actions to be uniquely traceable to a specific person. Shared accounts destroy this property because the system cannot distinguish between different physical users using the same logical identity. To prevent non-repudiation issues in the future, the organization must eliminate shared credentials and ensure that every administrative action is logged against a unique user identifier. This allows for clear forensic evidence and supports the principle of least privilege by assigning rights to individuals."
+    },
+    {
+      "pregunta": "While monitoring the network traffic of a high-security research laboratory, a security operations center (SOC) analyst identifies a recurring pattern of DNS queries originating from a single workstation. The workstation attempts to resolve hundreds of seemingly random and non-existent domain names every hour. Upon further inspection, the analyst notes that most of these domains follow a structured but pseudo-random alphanumeric pattern. This behavior is highly indicative of a compromised host attempting to establish a communication channel with an external command-and-control (C2) infrastructure. Which of the following describes this technique?",
+      "opciones": [
+        "Distributed Denial of Service (DDoS)",
+        "DNS Sinkhole implementation",
+        "DNS Amplification attack",
+        "Domain Generation Algorithm (DGA)"
+      ],
+      "respuesta": 3,
+      "explicacion": "The behavior described is a classic implementation of a Domain Generation Algorithm (DGA). Malware uses DGAs to bypass static blacklists and firewalls by generating new domain names for its C2 communications at regular intervals. Because the domains are generated pseudo-randomly, the SOC analyst sees many failed resolutions for non-existent domains (NXDOMAIN) until the malware successfully hits a domain that the attacker has actually registered. This 'beaconing' behavior is a key indicator of compromise in modern threat hunting."
+    },
+    {
+      "pregunta": "A digital forensics investigator is responding to a suspected intrusion on a critical web server. The investigator's goal is to preserve evidence that could be used in legal proceedings. According to best practices and the standard order of volatility, the investigator must decide which component to image or dump first. The server is currently powered on, and the investigator is concerned that crucial information regarding active network connections and running processes might be lost if the system is shut down or if the wrong storage medium is prioritized. Which data source should be collected first?",
+      "opciones": [
+        "Physical hard drives",
+        "CPU cache and registers",
+        "Random access memory (RAM)",
+        "Network routing table"
+      ],
+      "respuesta": 2,
+      "explicacion": "In digital forensics, the 'Order of Volatility' dictates that the most transient data must be captured first. RAM is a primary target because it holds current session information, encryption keys, and malware residing only in memory (fileless). If the investigator images the hard drive first, the time taken could result in the loss of memory data or the system could be shut down by an attacker. Standard protocol prioritizes RAM (and sometimes registers/cache) over non-volatile storage like SSDs, HDDs, and optical media."
+    },
+    {
+      "pregunta": "A large financial institution is upgrading its internal infrastructure to better manage the lifecycle of its cryptographic keys. The institution handles a high volume of transactions and requires a solution that can securely store private keys, perform high-speed digital signatures, and ensure that the keys cannot be exported or tampered with by unauthorized personnel or even high-level system administrators. The solution must be a dedicated, network-attached physical appliance that provides a tamper-evident environment and meets FIPS 140-2 Level 3 or higher certification standards. What should be deployed?",
+      "opciones": [
+        "Trusted Platform Module (TPM)",
+        "Cloud Key Management Service (KMS)",
+        "Virtual Private Network (VPN)",
+        "Hardware Security Module (HSM)"
+      ],
+      "respuesta": 3,
+      "explicacion": "The Hardware Security Module (HSM) is the correct choice because it is a dedicated physical appliance designed for high-performance cryptographic tasks and secure key storage. Unlike a TPM, which is bound to a single local machine, an HSM can serve the entire network and handle thousands of requests per second. Its tamper-evident and tamper-responsive design ensures that if someone attempts to open the device physically, the keys are instantly zeroized, meeting the strict FIPS 140-2 Level 3 security requirements."
+    },
+    {
+      "pregunta": "A network architect is tasked with redesigning the internal network of a university to improve security between different departments, such as Finance, Research, and Student Services. Currently, all departments are on the same flat network, which has led to unauthorized access to sensitive research data. The architect wants to group users and resources logically based on their functional requirements rather than their physical location, while also reducing broadcast traffic and providing a mechanism to apply granular access control lists (ACLs) between the different groups on a Layer 3 device. Which technology is best suited for this?",
+      "opciones": [
+        "Physical firewalls between offices",
+        "Virtual Local Area Networks (VLANs)",
+        "Software-Defined Wide Area Network (SD-WAN)",
+        "Network Address Translation (NAT)"
+      ],
+      "respuesta": 1,
+      "explicacion": "VLANs are the standard solution for network segmentation in a campus or corporate environment. They allow the architect to create separate broadcast domains for each department regardless of where the users are physically plugged into the switches. This logical separation is essential for implementing security zones. Once the network is segmented into VLANs, a Layer 3 device (like a router or multilayer switch) is used to route traffic between them, providing the perfect point to apply Access Control Lists (ACLs) to restrict who can access sensitive research or finance servers."
+    },
+    {
+      "pregunta": "A global e-commerce company is updating its Disaster Recovery Plan (DRP) for its primary order processing system. During the planning phase, the executive leadership team specifies that in the event of a catastrophic failure, the system must be restored and fully operational within a maximum of 4 hours to minimize financial losses and maintain customer trust. This time-based objective is critical for the technical teams to determine the necessary redundancy levels and the speed of the recovery processes that must be implemented in the secondary data center location. What is this requirement called?",
+      "opciones": [
+        "Recovery Point Objective (RPO)",
+        "Maximum Tolerable Downtime (MTD)",
+        "Recovery Time Objective (RTO)",
+        "Work Recovery Time (WRT)"
+      ],
+      "respuesta": 2,
+      "explicacion": "The 4-hour requirement is the Recovery Time Objective (RTO). The RTO is a key metric in business continuity planning that sets the limit for how long the IT team has to get a service back online. To meet a 4-hour RTO, the company might need to invest in 'hot' or 'warm' site technologies, as traditional tape backups and off-site restores typically take much longer. This differs from RPO, which defines data loss limits, and MTD, which is the absolute 'drop-dead' time before the business fails entirely."
+    },
+    {
+      "pregunta": "A financial technology firm is deploying a new web-based portal that allows institutional clients to manage high-value transactions. During the security architecture review, the lead engineer notices that the portal relies on JSON Web Tokens (JWT) for session management. The tokens are stored in the browser local storage, and the application does not implement any mechanisms to refresh them automatically. A security analyst raises a concern regarding the risk of cross-site scripting (XSS) attacks where a malicious script could steal these persistent tokens and allow an attacker to impersonate a client for an extended period without re-authentication.",
+      "opciones": [
+        "Implement HTTP-only and Secure flags on session cookies instead of using local storage for sensitive tokens",
+        "Configure a Content Security Policy (CSP) to strictly define which scripts can be executed within the portal",
+        "Deploy a Web Application Firewall (WAF) with pre-configured signatures for common cross-site scripting patterns",
+        "Integrate a shorter token expiration time combined with a secure refresh token mechanism stored on the server side"
+      ],
+      "respuesta": 0,
+      "explicacion": "In a secure architecture, sensitive session identifiers such as JWTs should not be stored in browser local storage because this storage is accessible to any script running on the page, making it highly vulnerable to Cross-Site Scripting (XSS). By moving the token to a cookie with the HttpOnly flag, the browser prevents any JavaScript from reading the token value. This architectural change specifically addresses the analyst's concern regarding impersonation after an XSS event. Additionally, the Secure flag ensures that the token is only sent over HTTPS, providing protection against man-in-the-middle interceptions."
+    },
+    {
+      "pregunta": "A large manufacturing plant is concerned about the security of its industrial control systems (ICS) and supervisory control and data acquisition (SCADA) network. These legacy systems cannot support modern authentication protocols or frequent patching. A recent internal audit found that the plant floor workstations, which manage the PLC (Programmable Logic Controller) configurations, are connected to the same VLAN as the corporate office machines. The security director wants to minimize the attack surface and prevent a ransomware infection on the corporate side from traversing into the production environment while still allowing engineers to access the controllers for maintenance.",
+      "opciones": [
+        "Deploy an air-gapped network for all industrial control systems to ensure total physical separation from the corporate network",
+        "Establish a jump server within a demilitarized zone (DMZ) to facilitate controlled and monitored administrative access to the ICS",
+        "Implement host-based firewalls on all legacy SCADA controllers to filter incoming traffic based on authorized MAC addresses",
+        "Configure an Intrusion Prevention System (IPS) in transparent mode to automatically block malicious signatures within the corporate VLAN"
+      ],
+      "respuesta": 1,
+      "explicacion": "Network segmentation is a critical security operation for protecting sensitive environments like ICS/SCADA. Since these legacy systems are difficult to patch, isolating them from the general corporate network is the most effective mitigation strategy. The use of a jump server (or bastion host) allows for a 'choke point' where all administrative traffic can be inspected, authenticated, and logged. This setup ensures that even if a corporate workstation is compromised by ransomware, the infection cannot easily spread to the production controllers due to the lack of direct network routing and the requirement for authenticated access through the jump server."
+    },
+    {
+      "pregunta": "An employee at a large software company receives a phone call from an individual claiming to be a researcher from the company internal IT department. The caller offers a twenty dollar digital gift card in exchange for completing a short survey regarding the employee satisfaction with recent software updates. During the survey, the caller asks the employee to confirm their username and the answer to one of their security questions to verify their identity for the prize distribution. Which of the following best describes this specific social engineering technique?",
+      "opciones": [
+        "Implementing a pretexting strategy to establish a false sense of trust and authority",
+        "Utilizing a quid pro quo approach by offering a benefit in exchange for sensitive information",
+        "Executing a baiting attack by leaving physical media in common areas to entice users",
+        "Conducting a vishing attempt solely to redirect the user to a malicious website for credential harvesting"
+      ],
+      "respuesta": 1,
+      "explicacion": "This scenario illustrates a classic quid pro quo attack, a subset of social engineering where something of value is offered to a victim in exchange for sensitive information or access. Unlike simple phishing or vishing, the attacker provides a perceived benefit (the gift card) to lower the victim's defenses. It is a highly effective method because it exploits the human tendency to reciprocate when receiving a gift or favor."
+    },
+    {
+      "pregunta": "A multinational corporation has recently adopted several different Software as a Service (SaaS) applications, including cloud-based CRM, accounting, and project management tools. The security team is concerned that sensitive corporate data is being uploaded to these platforms without proper oversight, and they need a centralized solution to enforce security policies, such as data loss prevention (DLP) and access controls, across all these disparate cloud environments. Which of the following technologies should the security team implement to meet these requirements?",
+      "opciones": [
+        "Deploying a Cloud Access Security Broker to provide visibility and policy enforcement between users and cloud services",
+        "Configuring a Next-Generation Firewall with deep packet inspection at the network perimeter",
+        "Implementing an Endpoint Detection and Response solution on all corporate workstations and mobile devices",
+        "Establishing a Secure Web Gateway to filter malicious content and enforce acceptable use policies for web traffic"
+      ],
+      "respuesta": 0,
+      "explicacion": "A Cloud Access Security Broker (CASB) is the most appropriate solution for this scenario because it provides a centralized point of control for multiple cloud services. CASBs offer visibility into cloud usage, help ensure regulatory compliance, protect against data loss by monitoring sensitive information movement, and provide advanced threat protection by analyzing user behavior across different SaaS platforms."
+    },
+    {
+      "pregunta": "A legal firm is notified by a regulatory body that it is under investigation for potential financial irregularities. As a result, the firm's IT department is instructed to ensure that all electronic communications, server logs, and financial records related to the last three fiscal years are preserved and protected from any form of alteration or deletion until the investigation is concluded. Which of the following processes must the IT department immediately initiate to comply with this requirement?",
+      "opciones": [
+        "Establishing a formal Chain of Custody for all physical and digital evidence collected during the audit",
+        "Implementing a Legal Hold on all relevant data repositories to prevent automated or manual data purging",
+        "Creating a bit-stream forensic image of all primary storage devices to ensure data integrity",
+        "Executing a full system backup to an off-site location with write-once-read-many capabilities"
+      ],
+      "respuesta": 1,
+      "explicacion": "The initiation of a Legal Hold is a critical step in the legal and forensic process. It mandates that an organization stop its standard data retention and disposal policies for any information that might be relevant to a legal case or investigation. Failure to implement a Legal Hold correctly can lead to accusations of spoliation of evidence, resulting in severe legal and financial penalties for the organization."
+    },
+    {
+      "pregunta": "An administrator at a medium-sized enterprise is troubleshooting a connectivity issue on a critical application server. Without consulting the change advisory board or following the established documentation process, the administrator modifies several firewall rules and adjusts the load balancer configuration to restore access. Although the application becomes reachable, several other departments report that their internal tools are now failing. This incident highlights a failure in which of the following security management processes?",
+      "opciones": [
+        "Configuration Management by failing to maintain an accurate baseline of the network infrastructure",
+        "Change Management by neglecting the formal review and approval process for system modifications",
+        "Incident Response by not following the predefined steps for containment and eradication of the issue",
+        "Vulnerability Management by allowing unauthorized personnel to modify security settings on core devices"
+      ],
+      "respuesta": 1,
+      "explicacion": "This scenario is a textbook example of a failure in Change Management. By bypassing the formal review process, the administrator introduced new issues while trying to solve an existing one. Change Management is designed to prevent such outcomes by requiring testing, risk assessment, and peer review before any modifications are implemented in a production environment, ensuring stability and accountability."
+    },
+    {
+      "pregunta": "During a performance review of a high-traffic web server, a systems administrator notices that the CPU usage is unusually high, yet the task manager and standard monitoring tools show no processes consuming excessive resources. Further investigation reveals that several system binary files on the disk appear to have different file sizes than those in the official repository, despite the antivirus software reporting that the system is clean. Which of the following types of malware has most likely compromised the server?",
+      "opciones": [
+        "A polymorphic worm that is spreading across the network through unpatched service vulnerabilities",
+        "A rootkit that has modified the operating system kernel to hide its presence and associated processes",
+        "A fileless malware that resides exclusively in the system memory to avoid detection by disk-based scanners",
+        "A logic bomb that has been dormant and was recently triggered by a specific administrative action"
+      ],
+      "respuesta": 1,
+      "explicacion": "The presence of modified system binaries combined with the inability of standard administrative tools to see the resource-consuming processes is a hallmark of a rootkit infection. Rootkits operate at a high level of privilege (often the kernel level) and can intercept system calls to hide their existence. Because they can manipulate the very tools used to detect them, they often require specialized scanners or offline analysis to be identified."
+    },
+    {
+      "pregunta": "An organization is conducting a comprehensive Business Impact Analysis (BIA) to refine its disaster recovery strategy. The leadership team needs to define the absolute maximum amount of time that the company's primary e-commerce platform can be offline before the resulting financial and reputational damage becomes irreversible and threatens the very existence of the business. Which of the following recovery metrics are they currently defining?",
+      "opciones": [
+        "Recovery Time Objective which specifies the target time to restore a system after an outage occurs",
+        "Recovery Point Objective which defines the maximum amount of data loss measured in time",
+        "Maximum Tolerable Downtime which represents the total time a business process can be disrupted",
+        "Mean Time to Repair which measures the average time required to fix a failed component or system"
+      ],
+      "respuesta": 2,
+      "explicacion": "The Maximum Tolerable Downtime (MTD) is a strategic metric determined during a Business Impact Analysis. It encompasses the entire duration of a disruption, including the time for detection, repair, and restoration of the business process. Understanding MTD is crucial because it sets the upper bound for the Recovery Time Objective (RTO), ensuring that recovery plans are aggressive enough to save the company."
+    },
+    {
+      "pregunta": "A security analyst is reviewing the results of a vulnerability scan and identifies a critical vulnerability with a high Common Vulnerability Scoring System (CVSS) base score on a legacy database server. However, upon further inspection, the analyst notes that the server is completely air-gapped and requires physical access to a highly secured room with biometric controls to be reached. Which CVSS metric group should the analyst use to adjust the risk level based on these specific environmental factors?",
+      "opciones": [
+        "Base Score Metrics which represent the intrinsic qualities of the vulnerability itself",
+        "Temporal Score Metrics which reflect the characteristics of the vulnerability that change over time",
+        "Environmental Score Metrics which allow the analyst to customize the score based on the specific IT environment",
+        "Threat Intelligence Metrics which incorporate external data about the likelihood of the vulnerability being exploited"
+      ],
+      "respuesta": 2,
+      "explicacion": "Environmental Score Metrics allow an organization to modify the CVSS score to reflect its unique security posture. In this scenario, the fact that the server is air-gapped and physically secured significantly reduces the actual risk of exploitation, even if the vulnerability is critical. By adjusting environmental metrics like Confidentiality Requirement or Modified Attack Vector, the analyst can prioritize remediation efforts more effectively."
+    },
+    {
+      "pregunta": "A cloud security architect is designing a high-security software-defined data center (SDDC) for a financial institution. The institution is concerned about the risk of lateral movement, where an attacker who gains a foothold on one virtual machine (VM) can move to another VM within the same subnet. The architect wants to implement a solution that provides granular filtering of traffic between individual workloads, regardless of their network location. Which of the following approaches should be implemented?",
+      "opciones": [
+        "Configuring Microsegmentation to apply security policies to individual virtual machine interfaces",
+        "Deploying a Virtual Private Network to encrypt all traffic between the virtual machines",
+        "Implementing a Signature-based Intrusion Detection System at the subnet gateway",
+        "Utilizing a Honeynet to distract attackers and monitor their movement within the environment"
+      ],
+      "respuesta": 0,
+      "explicacion": "Microsegmentation is a critical component of Zero Trust architecture in modern data centers. Unlike traditional network security that focuses on the perimeter (North-South traffic), microsegmentation focuses on securing the traffic between workloads (East-West traffic). By applying firewall rules directly to the virtual interfaces of VMs, organizations can ensure that even if one system is compromised, the attacker's ability to move laterally is strictly limited."
+    },
+    {
+      "pregunta": "A research laboratory is working on a highly sensitive project involving top-secret government communications. To prevent any unauthorized transmission of data via radio frequency (RF) signals, the lab manager needs to implement a physical security measure that completely blocks all electromagnetic fields from entering or leaving the testing facility. Which of the following physical security controls should be installed?",
+      "opciones": [
+        "Installing a Faraday Cage to shield the entire room from external and internal electromagnetic interference",
+        "Implementing a Screened Room with heavy lead-lined walls to prevent the penetration of X-ray radiation",
+        "Deploying an Active RF Jammer to disrupt all wireless signals within a specific frequency range",
+        "Using TEMPEST-certified hardware to minimize the unintended emission of electromagnetic radiation"
+      ],
+      "respuesta": 0,
+      "explicacion": "A Faraday Cage is a specialized enclosure used to block electromagnetic radiation. It operates by distributing the charge around the exterior of the cage, canceling out the radiation's effect within the interior. This is essential in high-security environments where sensitive electronic equipment must be protected from external interference or where 'Van Eck phreaking' (eavesdropping on electromagnetic emissions) must be prevented."
+    },
+    {
+      "pregunta": "Following a significant security incident where an external attacker successfully exfiltrated customer data, the Security Operations Center (SOC) team is in the final phase of their response. The team lead organizes a meeting to review the timeline of the attack, the effectiveness of the detection mechanisms, and the performance of the response personnel. The goal is to identify gaps in current procedures and update the incident response plan to prevent similar occurrences. This activity is best described as which of the following?",
+      "opciones": [
+        "Conducting a Root Cause Analysis to determine the fundamental reason the breach occurred",
+        "Performing a Lessons Learned session to improve future incident response capabilities",
+        "Executing a Post-Incident Forensics investigation to gather evidence for legal prosecution",
+        "Updating the Business Continuity Plan to ensure the organization can survive future attacks"
+      ],
+      "respuesta": 1,
+      "explicacion": "The 'Lessons Learned' phase is arguably the most important part of the incident response lifecycle for long-term security. It provides an opportunity for the organization to grow from the experience. By analyzing what went well and what failed, the SOC can refine its alerting rules, improve communication protocols, and update technical controls, transforming a negative event into a catalyst for a more robust security posture."
+    },
+    {
+      "pregunta": "A cybersecurity researcher observes that several employees from a specific defense contractor have been infected with the same modular malware after visiting a popular niche forum for aerospace engineers. The forum was secretly compromised to deliver a malicious payload only to visitors from specific IP ranges belonging to the defense sector, while appearing normal to other users. What type of social engineering attack is most likely being used in this situation?",
+      "opciones": [
+        "Implementing a tailgating maneuver to gain physical access to the lab",
+        "Conducting a pretexting campaign via social media messaging",
+        "Executing a watering hole attack by compromising a trusted website",
+        "Using a typosquatting technique with a domain similar to the forum"
+      ],
+      "respuesta": 2,
+      "explicacion": "This scenario describes a classic watering hole attack. The attacker identifies a website frequently used by a specific group (aerospace engineers at a defense contractor) and compromises that site. By injecting malware into the trusted site, the attacker can infect the target population without sending direct phishing emails. The use of IP filtering to target only specific visitors is a hallmark of sophisticated watering hole operations aimed at maintaining stealth."
+    },
+    {
+      "pregunta": "A company is migrating its monolithic application to a containerized microservices architecture in a public cloud. The security team is concerned that if one container is compromised, the attacker could easily move horizontally through the network to access the sensitive database tier or other workloads. They want to implement a security control that applies granular policies to each individual workload regardless of its location. Which of the following should the team implement?",
+      "opciones": [
+        "Implementing microsegmentation at the workload level to restrict traffic",
+        "Configuring a bastion host to manage all administrative connections",
+        "Establishing a virtual private network for secure remote management",
+        "Deploying a network address translation gateway for outbound traffic"
+      ],
+      "respuesta": 0,
+      "explicacion": "Microsegmentation is the process of partitioning a data center or cloud environment into small, isolated segments to control traffic between individual workloads. This approach is essential in a Zero Trust framework to stop lateral movement. By defining policies that only allow specific traffic between microservices (e.g., only the API gateway can talk to the authentication service), the impact of a single container compromise is significantly minimized."
+    },
+    {
+      "pregunta": "An organization is reviewing its data protection policies for storing customer passwords and sensitive session tokens. The legal department specifies that for passwords, the process must be one-way, ensuring that even if the database is stolen, the original plain-text values cannot be recovered through decryption. Which cryptographic concept should the engineering team prioritize to meet this specific requirement for data at rest?",
+      "opciones": [
+        "Applying symmetric encryption using the AES-256 algorithm",
+        "Implementing asymmetric encryption with RSA public and private keys",
+        "Utilizing digital signatures to ensure the authenticity of the records",
+        "Enforcing a salting and hashing mechanism for all stored credentials"
+      ],
+      "respuesta": 3,
+      "explicacion": "Hashing is the standard method for storing passwords because it is a one-way function; it is mathematically infeasible to reverse a hash back to its original plain text. Salting adds unique, random data to each password before hashing, which ensures that two users with the same password have different hash values and protects against rainbow table attacks. This combination perfectly satisfies the legal requirement for non-reversible storage."
+    },
+    {
+      "pregunta": "A Security Operations Center (SOC) is struggling with a high volume of repetitive alerts from their intrusion detection system. The lead analyst wants to integrate a solution that can automatically query threat intelligence feeds, correlate the reputation of external IP addresses, and isolate compromised hosts without manual intervention when a high-confidence threat is detected. Which technology would best meet these specific automation requirements?",
+      "opciones": [
+        "Deploying a Security Information and Event Management platform",
+        "Implementing a Security Orchestration, Automation, and Response tool",
+        "Configuring a Next-Generation Firewall with deep packet inspection",
+        "Activating a Data Loss Prevention system to monitor outbound traffic"
+      ],
+      "respuesta": 1,
+      "explicacion": "A Security Orchestration, Automation, and Response (SOAR) tool is designed to streamline security operations. It uses 'playbooks' to automate complex workflows, such as taking an alert from a SIEM, checking an IP address against VirusTotal (threat intelligence), and then instructing a firewall or EDR to block the threat. This directly addresses the need to reduce repetitive manual tasks and speed up incident response times for high-confidence alerts."
+    },
+    {
+      "pregunta": "A multinational corporation is launching a new customer analytics platform that will process the personal data of millions of residents in the European Union. Before the project begins, the Data Protection Officer (DPO) insists on a formal process to identify and minimize the data protection risks associated with this new processing activity, as required by regional privacy regulations. Which of the following best describes this mandatory process?",
+      "opciones": [
+        "Conducting a Data Protection Impact Assessment for the project",
+        "Performing a Business Impact Analysis to determine recovery times",
+        "Executing a full vulnerability assessment against the database",
+        "Developing a Disaster Recovery Plan for the analytics servers"
+      ],
+      "respuesta": 0,
+      "explicacion": "A Data Protection Impact Assessment (DPIA) is a mandatory requirement under many privacy frameworks, such as the GDPR, when processing activities are likely to result in a high risk to the rights and freedoms of individuals. It involves analyzing how data is collected, used, and stored to ensure compliance with privacy principles and to reduce the risk of data breaches or privacy violations before the system is actually deployed."
+    },
+    {
+      "pregunta": "A finance company is issuing new laptops to its remote workforce and wants to ensure that the boot process is secure and that the disk encryption keys are protected by a dedicated hardware module. They require a solution that provides a hardware-based root of trust to prevent unauthorized modifications to the firmware and bootloaders while storing cryptographic secrets. Which of the following components should be verified in the hardware specifications?",
+      "opciones": [
+        "Verification of a Hardware Security Module for network traffic",
+        "Implementation of a Self-Encrypting Drive for storage protection",
+        "Configuration of the Unified Extensible Firmware Interface mode",
+        "Presence of a Trusted Platform Module on the computer motherboard"
+      ],
+      "respuesta": 3,
+      "explicacion": "The Trusted Platform Module (TPM) is a specialized hardware component that provides a secure environment for cryptographic keys and measurements of the system's boot state. It serves as the 'Root of Trust' for the platform. When combined with technologies like BitLocker and Secure Boot, the TPM ensures that the system has not been tampered with at the firmware level and that the encryption keys are never exposed to the main OS memory, protecting the device from offline attacks."
+    },
+    {
+      "pregunta": "During a penetration test of a legacy industrial control system, a researcher discovers that sending an unexpectedly large string of data to a specific network service causes the application to crash and allows for the execution of arbitrary code in the system memory space. This occurs because the application does not properly validate the length of the input before copying it to a fixed-size storage area. What type of vulnerability has been identified in this scenario?",
+      "opciones": [
+        "Exploitation of a stored cross-site scripting vulnerability",
+        "Injection of malicious SQL commands into a database query",
+        "Execution of a buffer overflow attack against the service",
+        "Manipulation of an integer overflow condition in the code"
+      ],
+      "respuesta": 2,
+      "explicacion": "A buffer overflow is a vulnerability where an application fails to perform bounds checking on input data. When the input exceeds the size of the allocated buffer, the extra data overflows into adjacent memory. Attackers exploit this to overwrite return addresses on the stack, allowing them to redirect the execution flow to their own malicious code. This is a common and critical vulnerability in legacy C/C++ applications used in industrial systems."
+    },
+    {
+      "pregunta": "A network security analyst is investigating a suspected data exfiltration event that occurred over the last weekend. While the organization does not have full packet captures for the entire month due to storage limitations, they have access to summarized records that include source and destination IP addresses, ports, and the total volume of data transferred during each session. Which of the following sources is the analyst most likely using to perform this historical traffic analysis?",
+      "opciones": [
+        "Analyzing NetFlow data to identify large outbound transfers",
+        "Reviewing Syslog messages from the central logging server",
+        "Inspecting Simple Network Management Protocol trap notifications",
+        "Examining application server logs for unauthorized access"
+      ],
+      "respuesta": 0,
+      "explicacion": "NetFlow is a network protocol developed by Cisco for collecting IP traffic information and monitoring network flow. Because it only records metadata (the 'envelope' of the communication) rather than the payload, it requires significantly less storage than full packet capture (PCAP). For investigating data exfiltration, NetFlow is invaluable because it allows an analyst to quickly see which internal host sent an unusually large amount of data to an external IP address."
+    },
+    {
+      "pregunta": "A software company is entering into a critical partnership with a third-party vendor that provides a proprietary billing engine integrated into their product. The company risk management team is concerned that if the vendor goes out of business or fails to support the product, the company will lose access to the critical source code needed to maintain the billing engine. Which of the following should be included in the legal contract to mitigate this specific risk?",
+      "opciones": [
+        "Inclusion of a right to audit clause in the service contract",
+        "Establishment of a comprehensive service level agreement",
+        "Requirement for a non-disclosure agreement for all employees",
+        "Execution of a software escrow agreement with a trusted third party"
+      ],
+      "respuesta": 3,
+      "explicacion": "A software escrow agreement is a risk mitigation strategy where the vendor's source code is placed in the hands of an independent third-party escrow agent. If the vendor goes out of business, stops supporting the software, or breaches the contract in specific ways, the escrow agent releases the source code to the customer. This ensures business continuity for the customer, allowing them to maintain the software themselves even if the vendor is no longer available."
+    },
+    {
+      "pregunta": "A cloud-native startup is implementing a new identity and access management (IAM) policy for its infrastructure administrators. To reduce the risk of account compromise, they decide that administrators should not have permanent elevated permissions. Instead, permissions should be granted only when a specific task is required and for a very limited duration, automatically reverting after the task is complete. Which concept is the startup implementing?",
+      "opciones": [
+        "Deployment of a mandatory access control system for all users",
+        "Implementation of just-in-time access for administrative tasks",
+        "Configuration of attribute-based access control for cloud resources",
+        "Enforcement of a strict role-based access control architecture"
+      ],
+      "respuesta": 1,
+      "explicacion": "Just-In-Time (JIT) access is a core component of Privileged Access Management (PAM). It follows the principle of least privilege by ensuring that administrative accounts do not have high-level permissions active by default ('standing privileges'). Instead, when an admin needs to perform a task, they request access, which is granted for a specific window (e.g., 2 hours). This reduces the risk that a compromised admin account can be used for malicious purposes during non-working hours."
+    },
+    {
+      "pregunta": "A security operations team is investigating a brand reputation alert. They discover that several unauthorized subdomains, such as billing.company.com and promo.company.com, have been created under their primary corporate domain name. These subdomains host malicious credential harvesting sites, yet the main corporate website remains fully functional and its DNS zone file at the domain registrar has not been completely replaced, only modified with new resource records. The administrative accounts for the DNS registrar did not have multi-factor authentication enabled. Which of the following best describes this specific type of attack?",
+      "opciones": [
+        "Domain shadowing where attackers compromise domain registrar credentials to silently insert unauthorized subdomains.",
+        "DNS poisoning where attackers inject forged resolution data into the local caching resolver.",
+        "URL hijacking where attackers register lookalike domains containing common typographical errors.",
+        "Cross-site scripting where attackers inject malicious scripts into the database of the main website."
+      ],
+      "respuesta": 0,
+      "explicacion": "In a domain shadowing attack, adversaries gain access to the victim's domain registrar account using stolen credentials. Instead of changing the existing DNS records, which would quickly alert the organization by breaking existing services, they stealthily create new subdomains pointing to malicious servers. This allows them to launch phishing campaigns and host malware under a highly trusted domain identity, bypassing many reputation-based filters."
+    },
+    {
+      "pregunta": "A retail banking company is redesigning its transaction-processing backend. The system requires high-speed cryptographic operations for transaction signing and needs to securely store master private keys that cannot be extracted under any circumstances, even if an administrator-level operating system compromise occurs on the application servers. The solution must accommodate central key management across multiple clustered application servers on the local network. Which of the following architectural components is best suited to meet these requirements?",
+      "opciones": [
+        "Utilizing motherboard-mounted Trusted Platform Modules on each individual transaction server.",
+        "Deploying a network-attached Hardware Security Module to securely process and store the cryptographic keys.",
+        "Implementing a software-defined storage area network with local volume-level BitLocker encryption.",
+        "Establishing an asymmetric public key infrastructure using localized self-signed certificates on the web hosts."
+      ],
+      "respuesta": 1,
+      "explicacion": "A network-attached Hardware Security Module (HSM) is a dedicated physical appliance designed specifically for cryptographic operations, key generation, and ultra-secure key storage. Unlike a TPM which is bound to a single physical motherboard, an HSM can securely serve multiple clustered servers across a network, ensuring that critical transaction keys are never exposed in plaintext in the host server's memory or disk, satisfying strict compliance requirements."
+    },
+    {
+      "pregunta": "A pharmaceutical company utilizes a critical, legacy lab computer running Windows 7 to control an outdated mass spectrometer. The software vendor is out of business, preventing any operating system upgrades. Industry regulations demand that all active endpoints on the network run actively maintained operating systems with the latest security updates. Because this machine cannot be upgraded or patched, the IT security team isolates the machine in a dedicated VLAN, disables all outbound internet traffic, and enforces strict access control lists on the local switch. Which of the following security control categories best describes the actions taken by the security team?",
+      "opciones": [
+        "Corrective controls applied to return the operating system to a secure and compliant state.",
+        "Detective controls configured to alert administrators when a security policy violation occurs.",
+        "Compensating controls implemented to mitigate the risk associated with an unpatched legacy system.",
+        "Deterrent controls deployed to discourage unauthorized operators from accessing the mass spectrometer."
+      ],
+      "respuesta": 2,
+      "explicacion": "When an organization cannot meet a primary security or regulatory requirement, such as running a fully maintained and updated operating system, they must implement compensating controls. In this scenario, isolating the vulnerable legacy Windows 7 machine into a separate, non-routable VLAN with strict firewall rules and no internet access serves as an effective compensating control. This significantly reduces the attack surface and mitigates risk without disrupting critical business operations."
+    },
+    {
+      "pregunta": "A digital forensics investigator is called to respond to an active intrusion on a database server containing highly sensitive intellectual property. The server is still running, and the incident response team suspects that malicious processes are actively exfiltrating data to an external server. The investigator needs to preserve digital evidence in a legally defensible manner while capturing ephemeral state information that would be lost if the machine were powered down. According to the standard order of volatility, which of the following evidence sources should the investigator capture first?",
+      "opciones": [
+        "The allocation tables and files stored on the local solid-state drive.",
+        "The temporary files and cached web pages on the mechanical hard drive.",
+        "The archived event logs and system configuration backups on network storage.",
+        "The contents of system memory and active network connections."
+      ],
+      "respuesta": 3,
+      "explicacion": "The order of volatility dictates that forensic investigators must capture the most fragile, short-lived data before moving on to more persistent media. System memory (RAM), active network connections, routing tables, and process states are extremely volatile and can be altered or destroyed by running processes or system shutdown. Therefore, capturing physical RAM and active connection states is always the priority during live response before acquiring non-volatile drive images."
+    },
+    {
+      "pregunta": "A corporate security analyst reviews the authentication logs for an enterprise single sign-on portal. The analyst detects a pattern where a single external IP address attempts to authenticate to thousands of different active directory user accounts over a 24-hour period. Each account experiences exactly one failed login attempt using a common, weak password variation, such as Autumn2023!, before the attacker moves to the next username. This slow rate allows the attacker to bypass the domain's default account lockout threshold of five failed attempts. Which of the following attack types is the analyst observing in the logs?",
+      "opciones": [
+        "A password spraying attack aimed at discovering weak credentials across many user accounts.",
+        "A credential stuffing attack using a database of compromised usernames and passwords from other breaches.",
+        "A dictionary attack targeted at breaking into a single administrative account using extensive wordlists.",
+        "A brute force attack designed to systematically test every possible character combination for a single host."
+      ],
+      "respuesta": 0,
+      "explicacion": "Password spraying is a specialized horizontal brute-force attack where the threat actor attempts to access many accounts using a single or small set of common passwords (such as seasons, years, or simple words). By keeping the number of attempts per account extremely low (e.g., one attempt per account per day), the attacker bypasses account lockout policies that are designed to block multiple rapid failed login attempts on a single account, making detection difficult without advanced log correlation."
+    },
+    {
+      "pregunta": "A defense contractor is establishing a dedicated network connection with a federal agency to exchange sensitive, unclassified project tracking data. Both organizations need to document the technical requirements, connection parameters, security controls, and operational rules for the interface between their respective systems to ensure mutual protection of resources. The legal departments have already signed a non-disclosure agreement and a high-level memorandum of understanding. Which of the following documents should the technical teams execute next to specify these technical and security requirements of the connection?",
+      "opciones": [
+        "A Service Level Agreement to outline the performance metrics and uptime guarantees of the link.",
+        "An Interconnection Security Agreement to define the technical requirements and security controls of the interface.",
+        "A Business Partners Agreement to establish the financial terms and profit-sharing models of the venture.",
+        "A Memorandum of Agreement to summarize the mutual goals and non-binding intent of the partnership."
+      ],
+      "respuesta": 1,
+      "explicacion": "An Interconnection Security Agreement (ISA) is a detailed technical document required when two organizations connect their IT infrastructures. The ISA specifies the technical details of the connection, including cryptographic protocols, port numbers, security controls, data transmission rules, and incident reporting mechanisms. It serves to protect both networks by ensuring that both parties maintain an agreed-upon security baseline, supplementing high-level agreements like a Memorandum of Understanding."
+    },
+    {
+      "pregunta": "A software engineering team is designing a database schema for a new user portal. During a review of the security architecture, the database administrator points out that storing user passwords in plain text or using a simple MD5 hash function would expose user accounts to offline dictionary and precomputed table attacks if the database were ever compromised. The lead architect recommends using a slow hashing algorithm like bcrypt that automatically appends a unique, random string of characters to each password before generating the final cryptographic hash. Which of the following cryptographic techniques is the architect recommending to mitigate these attacks?",
+      "opciones": [
+        "Utilizing symmetric key wrapping to encrypt the stored hashes with a master database key.",
+        "Implementing key stretching to decrease the overall computational complexity of the hashing process.",
+        "Appending a cryptographic salt to the password before hashing to neutralize rainbow table attacks.",
+        "Applying homomorphic encryption to allow the application to search the database without decrypting passwords."
+      ],
+      "respuesta": 2,
+      "explicacion": "A cryptographic salt is a unique, random string of bits generated for each user and appended to their password before it is run through a hashing algorithm. Salting ensures that if two users select the exact same password, their stored hashes will still be completely different. This effectively neutralizes precomputed rainbow table attacks, as the attacker would have to generate a custom rainbow table for every single salt variation, making offline attacks computationally impractical."
+    },
+    {
+      "pregunta": "A security researcher is conducting an authorized assessment of a company's cloud-hosted administrative portal. The portal contains a feature that allows administrators to input a URL of an external server to fetch a custom profile image. The researcher inputs a metadata IP address specific to the cloud provider, such as http://169.254.169.254/latest/meta-data/, instead of an external image link. The portal's backend server processes the request, retrieves the cloud instance's temporary administrative credentials, and displays them back to the researcher on the screen. Which of the following vulnerabilities has the researcher successfully exploited?",
+      "opciones": [
+        "Server-Side Request Forgery by forcing the web server to make an unauthorized request to internal resources.",
+        "Cross-Site Request Forgery by tricking a client browser into executing malicious commands in a trusted session.",
+        "Local File Inclusion by manipulating file paths to read local system configuration files.",
+        "Cross-Origin Resource Sharing misconfiguration by bypassing domain restrictions on client-side requests."
+      ],
+      "respuesta": 0,
+      "explicacion": "Server-Side Request Forgery (SSRF) occurs when a web application accepts a user-supplied URL and attempts to retrieve its contents without proper validation. Attackers exploit this by supplying internal loopback addresses or cloud metadata endpoints (like 169.254.169.254). Because the web server is inside the security perimeter, it is trusted to read these internal APIs, allowing the attacker to steal cloud IAM credentials, scan internal networks, or bypass network firewalls."
+    },
+    {
+      "pregunta": "A financial sector ISAC is establishing an automated system to distribute real-time threat intelligence data, such as malicious IP addresses, domain names, and file hashes, to its member banks. The goal is to allow member security tools to automatically ingest and parse this data. The ISAC wants to use an open-source, standardized XML/JSON-based language to describe the threat indicators, along with a secure application-layer protocol specifically designed to transport these threat communications over HTTPS. Which of the following combined standards should the ISAC implement to meet these requirements?",
+      "opciones": [
+        "OpenIOC to structure the indicators of compromise and SFTP to securely transfer the files.",
+        "CVE to classify the software vulnerabilities and CVSS to score their relative severity level.",
+        "Syslog to aggregate the log data and SNMP to monitor the status of the network devices.",
+        "STIX to format the threat information and TAXII to transport the formatted threat intelligence."
+      ],
+      "respuesta": 3,
+      "explicacion": "STIX (Structured Threat Information Expression) and TAXII (Trusted Automated Exchange of Indicator Information) are industry-standard, open-source specifications. STIX defines 'what' is being shared (threat indicators, actors, campaigns, observables) using a structured JSON format, while TAXII defines 'how' that information is securely communicated (exchange models, API endpoints over HTTPS). Together, they enable automated, real-time cyber threat intelligence sharing between organizations and security products."
+    },
+    {
+      "pregunta": "A multinational logistics corporation is auditing its internal financial operations after a series of discrepancies were discovered in its accounts payable ledger. The investigation reveals that a senior accountant had been executing a complex invoice fraud scheme over several years. The fraud was never detected because the accountant never took any time off, personally handled all billing disputes, and strictly refused to allow other employees to manage their assigned accounts during absences. Which of the following human resources security policies would have been most effective at detecting this ongoing fraudulent activity earlier?",
+      "opciones": [
+        "Enforcing a strict clean desk policy to prevent sensitive financial documents from being left unattended.",
+        "Conducting annual background checks and credit monitoring for all employees in the finance department.",
+        "Implementing a mandatory vacation policy requiring employees to take consecutive days off while others perform their duties.",
+        "Providing regular security awareness programs on social engineering and phishing tactics targeting accountants."
+      ],
+      "respuesta": 2,
+      "explicacion": "A mandatory vacation policy is a critical administrative control designed to detect internal fraud and collusion. When an employee is forced to take consecutive days off (usually a minimum of one to two weeks), another employee must step in to manage their workload. If the primary worker was concealing a fraudulent scheme—such as diverting payments or generating fake invoices—the temporary replacement is highly likely to uncover the irregularities during the course of their normal daily duties."
+    },
+    {
+      "pregunta": "An employee at a large financial institution receives an SMS notification claiming that their corporate cloud account has been locked due to suspicious activity. The message provides a link to a portal that appears identical to the official corporate login page. After entering their username and password, the employee is prompted to provide the current six-digit code from their hardware multi-factor authentication (MFA) token. The attacker immediately uses these intercepted credentials and the real-time MFA code to log into the actual corporate portal before the code expires. Which of the following best describes this specific attack methodology?",
+      "opciones": [
+        "Implementing a credential stuffing attack using automated bots and previously leaked databases",
+        "Executing an adversary-in-the-middle phishing attack to intercept real-time MFA tokens",
+        "Performing a session hijacking attack by capturing valid session cookies via a cross-site scripting vulnerability",
+        "Conducting a birthday attack to find collisions in the cryptographic hashing algorithm used for passwords"
+      ],
+      "respuesta": 1,
+      "explicacion": "The scenario describes a sophisticated form of phishing known as Adversary-in-the-Middle (AiTM). In this attack, the threat actor sits between the victim and the legitimate service. By using a reverse proxy or a malicious landing page that communicates with the real site in real-time, the attacker can capture not only the static password but also the dynamic one-time password (OTP) or session cookie, effectively bypassing standard multi-factor authentication protections that rely on time-based codes."
+    },
+    {
+      "pregunta": "A multinational corporation is looking to optimize its wide area network (WAN) architecture to improve the performance of cloud-hosted SaaS applications for its remote branch offices. Historically, all traffic was backhauled to the central data center via expensive MPLS circuits for security inspection. The network architect proposes a solution that allows branch offices to route traffic directly to the internet based on the application type, while maintaining centralized security policies and automated path selection. Which of the following solutions should the organization implement to meet these requirements?",
+      "opciones": [
+        "Deploying a Software-Defined Wide Area Network to manage traffic routing and security centrally",
+        "Configuring a split-tunnel Virtual Private Network for every individual branch office workstation",
+        "Increasing the bandwidth of the existing Multiprotocol Label Switching circuits to handle the increased load",
+        "Implementing a series of transparent proxy servers at each branch to cache web content locally"
+      ],
+      "respuesta": 0,
+      "explicacion": "Software-Defined Wide Area Network (SD-WAN) is the ideal solution for this scenario. It decouples the network hardware from its control mechanism, allowing the organization to use various transport methods (broadband, 5G, MPLS) and intelligently route traffic. By using application-aware routing, SD-WAN can send SaaS traffic directly to the internet while keeping internal traffic on secure private links, significantly reducing latency and costs compared to traditional backhauling."
+    },
+    {
+      "pregunta": "A security operations center (SOC) analyst is reviewing network traffic logs and identifies a persistent pattern where an internal server initiates an outbound HTTPS connection to an unknown external IP address exactly every 15 minutes. Each connection lasts for approximately five seconds and involves the exchange of less than 10 kilobytes of data. There is no corresponding user activity on the server during these intervals. After checking the server's scheduled tasks, no legitimate updates or sync processes are found to be running. What is the most likely activity occurring in this scenario?",
+      "opciones": [
+        "A large-scale data exfiltration event where sensitive files are being compressed and sent to a cloud storage provider",
+        "An automated vulnerability scan being conducted by an external third-party security auditing firm",
+        "A beaconing signal sent by a compromised host to a command-and-control server to check for instructions",
+        "A distributed denial of service attack where the internal server is being used as an amplification vector"
+      ],
+      "respuesta": 2,
+      "explicacion": "Beaconing is a standard behavior of malware that has established a foothold in a network. It involves sending small, regular signals to a command-and-control (C2) server to indicate that the compromised host is still active and to receive further instructions. The highly consistent timing (every 15 minutes) and the small amount of data exchanged are key indicators used by security analysts to identify botnets or advanced persistent threat (APT) activity."
+    },
+    {
+      "pregunta": "A pharmaceutical company is collaborating with a third-party research lab on a new drug development project. The security manager wants to ensure that both organizations clearly understand which entity is responsible for specific security tasks, such as managing encryption keys, patching virtual machines in the cloud, and monitoring physical access to the data center. The manager needs a document that maps out these obligations to ensure no security gaps exist during the partnership. Which of the following should the manager utilize to define these roles?",
+      "opciones": [
+        "A Memorandum of Understanding to outline the general intent and goals of the partnership",
+        "A Service Level Agreement to define the expected uptime and performance metrics for the network",
+        "A Business Impact Analysis to determine the potential financial loss if the project is delayed",
+        "A Shared Responsibility Model to delineate the security duties between the provider and the client"
+      ],
+      "respuesta": 3,
+      "explicacion": "In the context of cloud services and third-party partnerships, the Shared Responsibility Model is the framework used to clearly define security obligations. It ensures that both the provider and the client know who is responsible for each layer of security (e.g., physical, network, host, application, and data). This prevents situations where both parties assume the other is handling a task, such as patching a specific software component, which could lead to critical vulnerabilities."
+    },
+    {
+      "pregunta": "A retail organization wants to prevent fraud in its accounts payable department. Currently, the same employee who approves a new vendor in the system also has the authority to authorize payments to that vendor. The IT Director proposes a change where the person who creates a vendor profile cannot be the same person who processes payments for that vendor. This requirement is intended to prevent a single individual from having enough control to divert funds to a fraudulent account. Which security principle is being applied here?",
+      "opciones": [
+        "Implementing Separation of Duties to ensure that no single individual can complete a sensitive process",
+        "Enforcing the Principle of Least Privilege to limit user access to only the resources they need",
+        "Requiring Mandatory Vacations to uncover potential fraudulent activity during an employee's absence",
+        "Applying Dual Control to require two people to simultaneously perform a single specific action"
+      ],
+      "respuesta": 0,
+      "explicacion": "Separation of Duties (SoD) is a fundamental internal control designed to prevent fraud and errors by disseminating the tasks and associated privileges for a specific business process among multiple users. In this scenario, by ensuring that the person who sets up a vendor cannot also authorize payments, the organization significantly reduces the risk of an employee creating a fake vendor and paying themselves without being detected by another party."
+    },
+    {
+      "pregunta": "An insurance company is migrating its sensitive customer records to a public cloud environment. To comply with strict data privacy laws, the company must ensure that even if the cloud provider's infrastructure is compromised, the data remains unreadable. The organization decides to implement a solution where they generate, manage, and store their own cryptographic keys in an on-premises hardware security module (HSM), while the cloud service uses these keys to encrypt the data stored in the cloud. Which of the following best describes this implementation?",
+      "opciones": [
+        "Configuring Client-Side Encryption where data is encrypted before it is uploaded to the cloud",
+        "Implementing a Bring Your Own Key strategy to maintain control over the cryptographic lifecycle",
+        "Utilizing Cloud-Native Key Management Services provided and managed by the cloud vendor",
+        "Applying Transparent Data Encryption at the database level using provider-managed keys"
+      ],
+      "respuesta": 1,
+      "explicacion": "The Bring Your Own Key (BYOK) model allows organizations to maintain sovereignty over their data by controlling the root of trust. By keeping the master keys in an on-premises Hardware Security Module (HSM) and only allowing the cloud provider to use them for specific encryption/decryption operations, the organization ensures that the cloud provider never has full, unmonitored access to the plaintext data or the keys themselves, satisfying high-security compliance requirements."
+    },
+    {
+      "pregunta": "A large software firm recently suffered a security breach where attackers gained access to several high-profile customers' networks. Forensic analysis revealed that the attackers did not exploit a vulnerability in the customers' perimeters. Instead, the attackers successfully compromised the software firm's build server and inserted a backdoor into a legitimate security patch. When the customers downloaded and installed the signed update, the backdoor was executed with administrative privileges. What type of attack does this represent?",
+      "opciones": [
+        "A watering hole attack targeting a specific group of users by infecting a common website",
+        "A side-loading attack where malicious code is placed in a library that a legitimate program calls",
+        "A supply chain attack that compromises the integrity of software before it reaches the end user",
+        "An on-path attack where the update file was intercepted and modified during the download process"
+      ],
+      "respuesta": 2,
+      "explicacion": "Supply chain attacks are particularly dangerous because they exploit the trust between a vendor and its customers. By compromising the build server or the code repository of a trusted software provider, an attacker can inject malicious code into a legitimate product. Because the software is distributed and signed by the trusted vendor, traditional security controls at the customer site often fail to detect the threat during the installation and execution of the update."
+    },
+    {
+      "pregunta": "A global retail company's Security Operations Center (SOC) is currently overwhelmed by thousands of low-priority alerts generated by their Security Information and Event Management (SIEM) system. Most of these alerts are for repeated failed login attempts that eventually resolve or blocked port scans. The SOC manager wants to implement a solution that can automatically execute pre-defined scripts to verify the source of these alerts, check them against threat intelligence feeds, and block the offending IPs on the firewall without human intervention. Which technology is most suitable for this goal?",
+      "opciones": [
+        "Deploying an Endpoint Detection and Response system on all corporate workstations",
+        "Upgrading the existing SIEM to a newer version with better log indexing and storage",
+        "Implementing an Intrusion Prevention System with signature-based detection capabilities",
+        "Integrating a Security Orchestration, Automation, and Response platform into the SOC workflow"
+      ],
+      "respuesta": 3,
+      "explicacion": "Security Orchestration, Automation, and Response (SOAR) is the correct technology for this requirement. SOAR platforms use 'playbooks' (automated workflows) to perform tasks that would normally require a human analyst, such as querying threat intelligence providers, gathering context from multiple logs, and taking active measures like updating firewall rules. This allows the SOC to respond to high-volume, low-complexity alerts at machine speed, freeing up analysts for deeper investigations."
+    },
+    {
+      "pregunta": "A multinational technology corporation operates data centers in several countries, including Germany, the United States, and Singapore. The legal department is concerned about a new regulation that requires all personal data of German citizens to be stored and processed exclusively on servers located within the borders of Germany. This is to ensure that the data is subject to the privacy protections of that specific nation and cannot be seized by foreign governments under different legal frameworks. Which concept is the legal department addressing?",
+      "opciones": [
+        "Implementing Data Masking to hide sensitive information from unauthorized internal users",
+        "Establishing Data Sovereignty to comply with regional laws regarding data location",
+        "Using Data Tokenization to replace sensitive fields with non-sensitive placeholders",
+        "Enforcing Data Loss Prevention policies to prevent the unauthorized transfer of records"
+      ],
+      "respuesta": 1,
+      "explicacion": "Data sovereignty is the idea that data is subject to the laws of the country in which it is physically located. As countries implement stricter privacy regulations (like GDPR in the EU), organizations must carefully manage where their data centers are located and how data is routed to ensure compliance with local statutes. This often requires complex architectural decisions to ensure that data belonging to specific citizens never leaves their national jurisdiction."
+    },
+    {
+      "pregunta": "A security operations team at a major retail organization detects that a public Certificate Authority (CA) was recently compromised, resulting in the unauthorized issuance of several certificates for their primary domain. Although their own internal CA is secure and the legitimate certificate is still valid, they want to implement a mechanism that forces modern browsers to reject any certificates for their domain that have not been publicly logged in an open, auditable cryptographic registry. This control must mitigate the risk of rogue certificates being used in man-in-the-middle (MitM) attacks without requiring manual client-side configuration changes. Which of the following technologies or configurations should the security operations team deploy to meet this requirement?",
+      "opciones": [
+        "Configure the web server to send the HTTP Public Key Pinning header to restrict accepted public keys.",
+        "Implement HTTP Strict Transport Security with the preload parameter in the web server response headers.",
+        "Require Signed Certificate Timestamps embedded directly within the TLS handshake or certificate extensions.",
+        "Deploy an Online Certificate Status Protocol stapling configuration on the reverse proxy."
+      ],
+      "respuesta": 2,
+      "explicacion": "To mitigate the risk of rogue certificates issued by a compromised public CA, Certificate Transparency (CT) is the industry standard mechanism. CT requires all publicly trusted certificates to be logged in open registries. Web browsers require proof of this logging, known as Signed Certificate Timestamps (SCTs). If an attacker obtains a rogue certificate from a compromised CA but cannot log it (since the real domain owner would detect it in the public logs), modern browsers will block the connection because the certificate lacks the necessary SCTs. Other technologies like HSTS enforce HTTPS, HPKP is deprecated, and OCSP stapling checks revocation status but cannot verify log inclusion."
+    },
+    {
+      "pregunta": "A software firm provides nightly builds of their security software to a limited group of beta testers through a secure portal. A tester reports that the SHA-256 checksum published on the portal does not match the checksum of the downloaded file, even though the connection was encrypted via TLS and the user's credentials were valid. The tester confirms the file is accessible and can be executed, but is concerned about the discrepancy. Based on this scenario, which of the following security concepts has most likely been compromised?",
+      "opciones": [
+        "Deployment of insufficient encryption protocols for the transit of data",
+        "Failure to maintain the integrity of the software package provided to users",
+        "Breach of confidentiality regarding the secure portal authentication process",
+        "Reduced availability of the distribution system during the download window"
+      ],
+      "respuesta": 1,
+      "explicacion": "In security terms, integrity ensures that information is not altered by unauthorized persons or in an unauthorized manner. A hash mismatch is a classic indicator that the file's state has changed since the hash was generated. While TLS protects the data in transit (confidentiality and integrity during transfer), it does not guarantee that the source file on the server remained intact before the transfer began."
+    },
+    {
+      "pregunta": "An administrator at a large legal firm notices that traffic destined for the default gateway is being redirected to a workstation owned by a temporary contractor. Upon further inspection using a protocol analyzer, the administrator finds numerous unsolicited ARP replies being sent from the contractor's MAC address to other hosts on the same VLAN, mapping the gateway's IP to the contractor's hardware address. Which of the following is the most effective mitigation to prevent this activity?",
+      "opciones": [
+        "Implementing Port Security and Dynamic ARP Inspection on the access switches",
+        "Configuring DNSSEC to ensure the validity of internal name resolution records",
+        "Deploying a transport layer security proxy to intercept and inspect encrypted traffic",
+        "Enforcing BGP Route Filtering at the network perimeter to block malicious advertisements"
+      ],
+      "respuesta": 0,
+      "explicacion": "The scenario describes an ARP poisoning attack, a form of on-path attack where the attacker associates their MAC address with the IP address of a legitimate network resource. Dynamic ARP Inspection (DAI) combined with DHCP Snooping is the standard industry mitigation to prevent such unauthorized ARP advertisements by checking them against a trusted binding table."
+    },
+    {
+      "pregunta": "A cloud-native financial services startup is designing its infrastructure in a public cloud environment. The engineering team wants to ensure that if a single web server is compromised, the attacker cannot move laterally to the database servers or other application tiers within the same virtual private cloud. The solution must provide granular security policies at the individual workload level regardless of IP addresses or subnet boundaries. Which of the following should the architect implement?",
+      "opciones": [
+        "Establishing a site-to-site VPN tunnel between the local office and the cloud provider",
+        "Deploying a traditional perimeter firewall at the entrance of the cloud network",
+        "Configuring a Network Address Translation gateway for outbound internet traffic only",
+        "Implementing microsegmentation using host-based firewalls or security groups"
+      ],
+      "respuesta": 3,
+      "explicacion": "Microsegmentation is a security technique that enables fine-grained security policies to be assigned to data center applications, down to the workload level. In a Zero Trust framework, this is essential to limit the blast radius of a potential compromise by ensuring that internal services can only communicate with specifically authorized peers."
+    },
+    {
+      "pregunta": "A digital forensics examiner is tasked with collecting evidence from a high-end workstation suspected of being used for corporate espionage. The examiner needs to ensure that the original data on the NVMe storage drive remains completely unaltered during the imaging process to maintain the chain of custody and meet legal requirements for evidence admissibility in court. Which of the following tools or techniques is most critical for this operation?",
+      "opciones": [
+        "Performing a logical copy of the files using a standard operating system utility",
+        "Running a live memory dump while the system is powered on to capture keys",
+        "Using a hardware-based write blocker during the forensic acquisition process",
+        "Executing a secure erase command before beginning the forensic analysis"
+      ],
+      "respuesta": 2,
+      "explicacion": "To maintain the integrity of evidence, digital forensic professionals use write blockers to prevent any accidental modification of the source drive during the imaging process. This ensures that the cryptographic hash of the original drive matches the hash of the forensic image, which is a fundamental requirement for the evidence to be considered valid in legal proceedings."
+    },
+    {
+      "pregunta": "A multinational corporation is entering into a multi-year partnership with a third-party data analytics provider. The legal and security teams want to ensure that they have the contractual authority to verify the provider's security controls through periodic on-site inspections or by requesting specific evidence of compliance with their internal security standards throughout the duration of the contract. Which of the following should be included in the service level agreement?",
+      "opciones": [
+        "Including a right-to-audit clause in the final service agreement",
+        "Requiring a non-disclosure agreement for all the provider's employees",
+        "Implementing a data loss prevention solution on the provider's internal network",
+        "Establishing a business impact analysis for the vendor's primary services"
+      ],
+      "respuesta": 0,
+      "explicacion": "Governance and risk management in third-party relationships require formal mechanisms for oversight. The right-to-audit clause is the specific legal tool used to ensure that a service provider is actually following the security standards they committed to in the contract, allowing for independent verification through audits or assessments."
+    },
+    {
+      "pregunta": "A large enterprise is struggling with the management of administrative credentials for its cloud infrastructure. To mitigate the risk of credential theft and ensure that administrators only have the permissions necessary to perform specific tasks for a limited duration, the security team decides to implement a solution that requires multi-factor authentication and provides temporary, high-level access upon approval. Which of the following best describes this implementation?",
+      "opciones": [
+        "Enforcing a complex password policy with mandatory 90-day rotations",
+        "Deploying a Privileged Access Management solution with Just-In-Time provisioning",
+        "Implementing a standard Single Sign-On portal with static administrative roles",
+        "Creating a shared administrative account with a long-term API access key"
+      ],
+      "respuesta": 1,
+      "explicacion": "Privileged Access Management (PAM) is a specialized category of identity management focused on securing high-value accounts. Just-In-Time (JIT) provisioning is a key feature that grants users temporary access to perform a task, automatically revoking the permissions afterward, which aligns perfectly with the principle of least privilege."
+    },
+    {
+      "pregunta": "During a routine review of web server logs, a security analyst identifies a series of suspicious HTTP POST requests directed at a login form. The input values contain strings such as 'admin' --' and '1' OR '1'='1'. The analyst notes that while the server returned a 200 OK status, the backend database seems to have returned significantly more data than expected for a single user login attempt. Which of the following is the most effective long-term remediation?",
+      "opciones": [
+        "Increasing the session timeout value for all authenticated web users",
+        "Disabling the directory browsing feature on the web server configuration",
+        "Migrating the database to a secondary geographic region for redundancy",
+        "Implementing parameterized queries within the application source code"
+      ],
+      "respuesta": 3,
+      "explicacion": "The scenario describes a classic SQL injection attack. By using parameterized queries, developers separate the command logic from the data. This prevents the database from executing malicious strings provided by the user, as the database engine pre-compiles the SQL command and treats the inputs strictly as literal values."
+    },
+    {
+      "pregunta": "A retail company detects a ransomware strain that is rapidly encrypting files on a central file share. The incident response team determines that the malware is spreading via the Server Message Block (SMB) protocol by exploiting a known vulnerability. To stop the immediate spread of the infection to other departments while they investigate the source, the team needs to choose the most effective containment action. Which of the following should be the priority?",
+      "opciones": [
+        "Isolating the affected servers by disconnecting them from the network",
+        "Running a full antivirus scan on all workstations in the corporate office",
+        "Notifying all employees to change their network passwords immediately",
+        "Reinstalling the operating system on the primary domain controller"
+      ],
+      "respuesta": 0,
+      "explicacion": "In the incident response lifecycle, containment is the step taken to limit the damage and prevent further spread. For network-borne threats like ransomware spreading via SMB, isolating the infected hosts from the network is the fastest and most reliable way to break the infection chain and protect the remaining infrastructure."
+    },
+    {
+      "pregunta": "An IT department at a financial institution is planning to update the firmware on several core switches that handle sensitive transaction data. To minimize the risk of service disruption and ensure that all stakeholders are aware of the potential impact, the department must submit a detailed plan including a rollback strategy and a testing schedule for formal approval by a specialized committee. Which of the following processes are they following?",
+      "opciones": [
+        "Executing an emergency patch management procedure for zero-day threats",
+        "Submitting the update request to the Change Control Board for review",
+        "Performing a vulnerability assessment to identify potential switch flaws",
+        "Updating the network topology documentation after the installation is finished"
+      ],
+      "respuesta": 1,
+      "explicacion": "Change management is a critical part of security operations and program management. The Change Control Board (CCB) ensures that all changes are documented, tested, and authorized before implementation. This process helps prevent accidental outages and ensures that there is a clear plan to revert changes if something goes wrong."
+    },
+    {
+      "pregunta": "A security analyst at an insurance firm is reviewing Event ID 4769 (A Kerberos service ticket was requested) within the SIEM console. The analyst notices a sudden surge in requests for service tickets with RC4 encryption (0x17) instead of the standard AES-256 (0x12) from a workstation that normally has minimal network activity. The requests target multiple high-value service principal names (SPNs) across different domain controllers. The analyst suspects a Kerberoasting attack is underway to perform offline password cracking. Which of the following technical controls should the security analyst recommend to directly mitigate or detect this specific exploitation vector?",
+      "opciones": [
+        "Deploy an intrusion prevention system (IPS) rule to automatically block all Kerberos service ticket requests containing Event ID 4769.",
+        "Configure a local firewall rule on the domain controllers to block incoming traffic on UDP port 88 from non-administrative subnets.",
+        "Enforce AES-256 encryption for Kerberos tickets and configure Group Policy to disallow legacy RC4 encryption.",
+        "Transition the active directory environment to use NTLMv2 authentication exclusively and disable all Kerberos-based authentication services."
+      ],
+      "respuesta": 2,
+      "explicacion": "The scenario describes a Kerberoasting attack, where an adversary requests Kerberos service tickets (TGS) for accounts with Service Principal Names (SPNs) in order to crack the service account passwords offline. Attackers often request these tickets using RC4 encryption (cipher type 0x17) because RC4 is cryptographically weaker and significantly faster to crack using tools like Hashcat compared to modern AES-128 or AES-256 encryption. By enforcing AES-256 and disabling legacy RC4 encryption algorithms via Group Policy, the organization drastically increases the computational overhead required for the attacker to successfully perform offline brute-force attacks, thereby neutralizing the primary advantage of the exploitation vector without disrupting standard authentication flows."
+    }
+  ]
+}

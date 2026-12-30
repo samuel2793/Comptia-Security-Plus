@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#c43b43">
     <title>CompTIA Security+ - Dominios</title>
+    <script>
+      (() => {
+        let theme = null;
+        try {
+          const saved = localStorage.getItem("secplus_theme");
+          if (saved === "dark" || saved === "light") theme = saved;
+        } catch {}
+        if (!theme) theme = window.matchMedia?.("(prefers-color-scheme: dark)")?.matches ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#171316" : "#c43b43");
+      })();
+    </script>
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <link rel="stylesheet" href="styles.css">
@@ -16,7 +28,7 @@
         <nav id="domainMenu" class="domain-menu" aria-label="Dominios"></nav>
         <div class="sidebar-section">
           <p class="sidebar-label">Material de estudio</p>
-          <button id="summaryMenuButton" class="sidebar-action" type="button">Resúmenes / chuletas</button>
+          <button id="summaryMenuButton" class="sidebar-action" type="button">Resúmenes</button>
           <button id="testMenuButton" class="sidebar-action" type="button">Tests</button>
           <button id="pbqMenuButton" class="sidebar-action" type="button">PBQs</button>
           <button id="glossaryMenuButton" class="sidebar-action" type="button">Glosario / Acrónimos</button>

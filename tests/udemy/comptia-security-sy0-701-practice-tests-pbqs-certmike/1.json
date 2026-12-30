@@ -1,0 +1,1006 @@
+{
+  "titulo": "CompTIA Security+ SY0-701 Practice Tests PBQs CertMike — Test 1",
+  "procedencia": "Udemy — CompTIA Security+ SY0-701 Practice Tests PBQs CertMike",
+  "descripcion": "Batería de práctica 1 para la preparación del examen CompTIA Security+ SY0-701.",
+  "preguntas": [
+    {
+      "pregunta": "Note that this is a simulated performance-based question (PBQ). You should think through the scenario and write your proposed configuration on a piece of paper. When you are finished, select “yes”, and then compare your answers to the solution.Review the network diagram shown below:You are the firewall administrator for this organization. You are configuring firewall rules to meet the following business requirements:1. Users on any of the networks should be able to access any websites they wish to access2. Users on the Chicago network should be able to SSH to the Admin server on the New York network3. Any users should be able to connect to the web server but only using a secure connection4. Users on any of your networks should be able to perform DNS resolution using any DNS server of their choice5. Users on the Internet should be able to resolve names using your DNS server\nWhat rules would you configure on each of the firewalls below? You may use as many or as few rules as required on each server.When creating a new rule:1. For the Action, you may choose either “Allow” or “Deny”2. For the Source and Destination, you may provide a single IP address, a network range, or the word “ANY”3. For the Service, you may provide a service name or the word “ANY”.\nYou may not modify or remove the final rule that is already filled in.\nHave you completed your firewall rules?",
+      "opciones": [
+        "Yes",
+        "No"
+      ],
+      "respuesta": 0,
+      "explicacion": "You should configure the firewalls as shown below:The first three rules on each of these firewalls are designed to meet the business requirement that users be allowed to access any website or DNS server located on the Internet. They permit traffic with a source address on each of the local networks to access any remote server using the HTTP protocol for unencrypted web communications, the HTTPS protocol for encrypted web communications, and the DNS protocol for domain name resolution.The last rule on each firewall implements the “Deny all” rule that is the default premise of any firewall. This was provided to you in the initial configuration because it is not normally a rule that firewall administrators must add to the firewall themselves.The fourth rule on the Chicago firewall implements the requirement to allow Chicago users to access the Admin server in New York using the SSH protocol. This rule allows the outbound connection from Chicago. The fourth rule on the New York firewall permits the inbound connection from Chicago to the New York Admin server. Both of these rules are necessary to meet the requirement, as the first rule allows traffic to leave Chicago and the second one allows the traffic to enter the New York network.The fourth rule on the London firewall allows inbound web connections from any user on the Internet to the web server located at 10.3.1.6. The fifth rule on that firewall allows Internet users to resolve DNS names on the DNS server located at 10.3.1.1."
+    },
+    {
+      "pregunta": "During a risk assessment, an IT team uses expert judgment and historical data to assign a likelihood and impact rating to each identified risk without using numerical data. What type of risk analysis is being conducted?",
+      "opciones": [
+        "Qualitative",
+        "Quantitative",
+        "Continuous",
+        "Recurring"
+      ],
+      "respuesta": 0,
+      "explicacion": "Qualitative risk analysis is being conducted, as it involves using expert judgment and historical data to assign likelihood and impact ratings to risks without relying on numerical data. This approach typically uses descriptive terms like \"high,\" \"medium,\" or \"low\" to evaluate the risks.\n\nQuantitative risk analysis, in contrast, involves numerical data and statistical methods to calculate the potential impact and likelihood of risks.\n\nContinuous risk analysis refers to an ongoing process of regularly reviewing and updating risk assessments, which can involve either qualitative or quantitative methods.\n\nRecurring risk analysis involves conducting risk assessments at regular intervals but does not specify the use of qualitative or quantitative techniques.\n\nThis question comes from Security+ exam objective 5.2 Explain elements of the risk management process.\n\nFor more information, see Sybex Security+ Study Guide Chapter 17."
+    },
+    {
+      "pregunta": "Fred created a set of IP restrictions on his Cisco router using Cisco’s extended access control list (ACL) functionality. What type of access control model is Fred enforcing?",
+      "opciones": [
+        "Rule-based access control",
+        "Role-based access control",
+        "Attribute-based access control",
+        "Discretionary access control"
+      ],
+      "respuesta": 0,
+      "explicacion": "Network access control lists are examples of rule-based access control because the router will make decisions based upon the rules that Fred provides. The router does not know the identity of the user, so it cannot perform role-based or attribute-based access control. Users have no authority to delegate access control decisions, so this is not an example of discretionary access control.\n\nThis question comes from Security+ exam objective 4.6 Given a scenario, implement and maintain identity and access management.\n\nFor more information, see Sybex Security+ Study Guide Chapter 8."
+    },
+    {
+      "pregunta": "Monica is hardening a database server and runs an external port scan on the device. During this scan, she receives the scan results shown below. What is the best action that she could take to improve her organization’s security posture?",
+      "opciones": [
+        "Close all open ports on the network firewall",
+        "Close all open ports on the host firewall",
+        "Close port 22 on the host firewall",
+        "No action is necessary"
+      ],
+      "respuesta": 0,
+      "explicacion": "This is a tricky question because you are being asked to interpret requirements that are not clearly stated in the question itself. Best practice dictates that a database server should not be open to the outside world, but the server needs to be open to at least some internal systems to function properly. Therefore, the most important action she can take is to block all external access by implementing a network firewall rule protecting the server.\n\nThis question comes from Security+ exam objective 2.5 Explain the purpose of mitigation techniques used to secure the enterprise.\n\nFor more information, see Sybex Security+ Study Guide Chapter 11."
+    },
+    {
+      "pregunta": "Ron is concerned about the potential of attackers exploiting issues in the operating system supporting a virtualization hypervisor to gain access to information stored by guest operating systems. What type of hypervisor can he use to minimize this risk?",
+      "opciones": [
+        "Type 1 hypervisor",
+        "Type 2 hypervisor",
+        "Type 3 hypervisor",
+        "Type 4 hypervisor"
+      ],
+      "respuesta": 0,
+      "explicacion": "A Type 1 hypervisor runs directly on the system hardware, eliminating the need for an underlying operating system and thereby reducing the environment's attack surface. This minimizes the risk of attackers exploiting operating system vulnerabilities to access guest operating systems.\n\nType 2 hypervisors run on top of a host operating system, increasing the attack surface and the potential for exploitation of underlying OS vulnerabilities.\n\nType 3 and Type 4 hypervisors do not exist, making them irrelevant options in this context.\n\n\nThis question comes from Security+ exam objective 2.3 Explain various types of vulnerabilities.\n\nFor more information, see Sybex Security+ Study Guide Chapter 10."
+    },
+    {
+      "pregunta": "Refer to the packet capture shown below. Which packet indicates the end of a TCP connection?",
+      "opciones": [
+        "217",
+        "211",
+        "233",
+        "234"
+      ],
+      "respuesta": 0,
+      "explicacion": "The end of a TCP connection may occur in two different ways. The first is a three-way handshake using three sequential packets with the FIN, FIN/ACK, and ACK flags set, respectively. This sequence does not occur in the packet capture. The second way is an abrupt termination by one system, indicated by a single packet with the RST flag set. This occurs in lines 217 and 218.\n\nThis question comes from Security+ exam objective 4.9 Given a scenario, use data sources to support an investigation.\n\nFor more information, see Sybex Security+ Study Guide Chapter 14."
+    },
+    {
+      "pregunta": "Examine the digital certificate shown here. Which one of the following URLs would not be covered by this certificate?",
+      "opciones": [
+        "https://www.mike.nd.edu/",
+        "https://www.nd.edu/",
+        "https://www.nd.edu/mike",
+        "https://mike.nd.edu/"
+      ],
+      "respuesta": 0,
+      "explicacion": "This certificate is a wildcard certificate with the wildcard character (*) put in place as a subdomain of nd.edu. Therefore, the certificate will work for any URL following the format https://*.nd.edu followed by any other directories or document names. This would apply to both mike.nd.edu and www.nd.edu and any folders or documents contained under those domains. \n\nIt would not apply to www.mike.nd.edu because that is a second-level subdomain. A wildcard certificate covering that domain would need to be of the format https://*.mike.nd.edu.\n\n\nThis question comes from Security+ exam objective 1.4 Explain the importance of using appropriate cryptographic solutions.\n\nFor more information, see Sybex Security+ Study Guide Chapter 7."
+    },
+    {
+      "pregunta": "Pete is investigating a domain hijacking attack against his company that successfully redirected web traffic to a third party website. Which one of the following techniques is the most effective way to carry out a domain hijacking attack?",
+      "opciones": [
+        "Social engineering",
+        "ARP poisoning",
+        "Network eavesdropping",
+        "DNS poisoning"
+      ],
+      "respuesta": 0,
+      "explicacion": "The most effective way to carry out a domain hijacking attack is through social engineering. This technique often involves tricking individuals into providing access credentials or other sensitive information that can then be used to change domain registration details, thus redirecting web traffic to a third-party site.\n\nARP poisoning is a method for intercepting network traffic within a local network but does not directly impact domain registrations. \n\nNetwork eavesdropping involves intercepting communications, which can lead to information theft but not directly to domain hijacking. \n\nDNS poisoning involves corrupting DNS records to redirect traffic, which can cause similar effects but is distinct from gaining control over the domain registration itself.\n\n\nThis question comes from Security+ exam objective 2.4 Given a scenario, analyze indicators of malicious activity.\n\nFor more information, see Sybex Security+ Study Guide Chapter 12."
+    },
+    {
+      "pregunta": "Tom is investigating a report from his organization’s intrusion detection system. After an exhaustive investigation, he determines that the activity detected by the system was actually not an attack. What type of report took place?",
+      "opciones": [
+        "False positive",
+        "False negative",
+        "True positive",
+        "True negative"
+      ],
+      "respuesta": 0,
+      "explicacion": "In a true positive report, the system reports an attack when an attack actually exists. A false positive report occurs when the system reports an attack that did not take place. A true negative report occurs when the system reports no attack and no attack took place. A false negative report occurs when the system does not report an attack that did take place.\n\nThis question comes from Security+ exam objective 4.3 Explain various activities associated with vulnerability management.\n\nFor more information, see Sybex Security+ Study Guide Chapter 5."
+    },
+    {
+      "pregunta": "During what stage of the account management lifecycle should a user receive his or her first exposure to security awareness training?",
+      "opciones": [
+        "Onboarding",
+        "Deprovisioning",
+        "Renewal",
+        "Privilege assignment"
+      ],
+      "respuesta": 0,
+      "explicacion": "Security awareness training should begin at the earliest possible stage of the account management lifecycle, which is during onboarding. This ensures that new users understand the organization's security policies and practices from the start. Deprovisioning, renewal, and privilege assignment occur later in the lifecycle and are not the first opportunities for introducing security awareness training.\n\nThis question comes from Security+ exam objective 5.1 Summarize elements of effective security governance.\n\nFor more information, see Sybex Security+ Study Guide Chapter 16."
+    },
+    {
+      "pregunta": "What is the minimum number of disks necessary to implement RAID level 1?",
+      "opciones": [
+        "2",
+        "1",
+        "3",
+        "5"
+      ],
+      "respuesta": 0,
+      "explicacion": "RAID level 1 is disk mirroring, which requires at least two disks. This approach duplicates the same data onto two disks, providing redundancy and ensuring data availability in case one disk fails. Therefore, the minimum number of disks necessary to implement RAID level 1 is two.\n\nThis question comes from Security+ exam objective 3.4 Explain the importance of resilience and recovery in security architecture.\n\nFor more information, see Sybex Security+ Study Guide Chapter 9."
+    },
+    {
+      "pregunta": "Under GDPR, which individual bears responsibility for ensuring that the company understands its privacy responsibilities and serves as the primary liaison to the supervising authority?",
+      "opciones": [
+        "Data protection officer",
+        "Chief executive officer",
+        "Chief information officer",
+        "Chief information security officer"
+      ],
+      "respuesta": 0,
+      "explicacion": "The data protection officer (DPO) is a formal designation under GDPR and the individual designated as DPO bears significant responsibilities for GDPR compliance, including ensuring that the company understands its privacy responsibilities and serving as the primary liaison to the supervising authority.\n\nThe chief executive officer (CEO) holds overall responsibility for the company's operations and strategy but does not specifically focus on GDPR compliance.\n\nThe chief information officer (CIO) is responsible for the overall technology strategy and infrastructure of the company but does not have a specific role related to GDPR compliance.\n\nThe chief information security officer (CISO) focuses on information security and risk management within the company but does not primarily serve as the liaison for GDPR compliance.\n\n\nThis question comes from Security+ exam objective 5.4 Summarize elements of effective security compliance.\n\nFor more information, see Sybex Security+ Study Guide Chapter 16."
+    },
+    {
+      "pregunta": "Which one of the following regulations contains specific provisions requiring that the organization maintain the availability of protected information to facilitate medical treatment?",
+      "opciones": [
+        "HIPAA",
+        "GDPR",
+        "PCI DSS",
+        "GLBA"
+      ],
+      "respuesta": 0,
+      "explicacion": "The Health Insurance Portability and Accountability Act (HIPAA) governs health information and includes specific provisions requiring that organizations preserve the availability of that data. PCI DSS governs credit card information, while GLBA covers financial records. GDPR is a European privacy regulation that is most concerned with the confidentiality and integrity of information and does not contain specific provisions about the availability of health records for medical treatment.\n\nThis question comes from Security+ exam objective 5.1 Summarize elements of effective security governance.\n\nFor more information, see Sybex Security+ Study Guide Chapter 16."
+    },
+    {
+      "pregunta": "Eric would like to determine whether users on his network are transmitting sensitive information without the use of encryption. What technology, of the following choices, can best assist Eric in completing this task?",
+      "opciones": [
+        "Protocol analyzer",
+        "Exploitation framework",
+        "Port scanner",
+        "Honeypot"
+      ],
+      "respuesta": 0,
+      "explicacion": "A protocol analyzer can sniff network traffic and inspect the contents, allowing Eric to identify any sensitive information being transmitted without encryption. This tool captures and analyzes network packets, making it possible to detect unencrypted data and understand potential security vulnerabilities in the network.\n\nAn exploitation framework is used to develop and execute exploits against vulnerabilities in software, which does not help in monitoring network traffic for unencrypted sensitive information. A port scanner identifies open ports on a network, which is useful for assessing network vulnerabilities but not for inspecting the content of transmitted data. A honeypot is a decoy system set up to attract attackers and study their methods, which is unrelated to monitoring or analyzing network traffic for unencrypted sensitive information.\n\n\nThis question comes from Security+ exam objective 4.9 Given a scenario, use data sources to support an investigation.\n\nFor more information, see Sybex Security+ Study Guide Chapter 14."
+    },
+    {
+      "pregunta": "Val is conducting a black box penetration test against a website and would like to try to gain access to a user account. If she has not yet gained access to any systems on the target network, which one of the following attacks would be most effective?",
+      "opciones": [
+        "Online brute force",
+        "Rainbow table",
+        "Offline brute force",
+        "Offline dictionary"
+      ],
+      "respuesta": 0,
+      "explicacion": "While it is not an incredibly productive attack, an online brute force attack is Val’s only option of the choices provided. Val does not have access to a password file, which would be a requirement for an offline attack, such as an offline dictionary attack, a rainbow table attack, or an offline brute force attack.\n\nThis question comes from Security+ exam objective 2.4 Given a scenario, analyze indicators of malicious activity.\n\nFor more information, see Sybex Security+ Study Guide Chapter 4."
+    },
+    {
+      "pregunta": "Laurie encountered some old personnel records stored in a file system scheduled for decommissioning and is wondering if the records should be maintained or destroyed. They are nine years old. What should Laurie do?",
+      "opciones": [
+        "Consult the data retention policy",
+        "Preserve the records indefinitely",
+        "Destroy the records as they are more than seven years old",
+        "Destroy the records because the system is being decommissioned"
+      ],
+      "respuesta": 0,
+      "explicacion": "The maintenance and destruction of records is a policy decision that should be made by consulting the organization’s data retention policy. This policy should contain time periods that different types of records should be kept and the appropriate process for destroying unneeded records.\n\nPreserving the records indefinitely is not advisable without consulting the data retention policy, as it may not be necessary or compliant with regulations.\n\nDestroying the records simply because they are more than seven years old may not align with the specific retention requirements of the organization.\n\nDestroying the records because the system is being decommissioned is not a valid reason without ensuring compliance with the data retention policy.\n\n\nThis question comes from Security+ exam objective 4.2 Explain the security implications of proper hardware, software, and data asset management.\n\nFor more information, see Sybex Security+ Study Guide Chapter 11."
+    },
+    {
+      "pregunta": "Harold is designing an access control system that will require the concurrence of two system administrators to gain emergency access to a root password. What security principle is he most directly enforcing?",
+      "opciones": [
+        "Two-person control",
+        "Least privilege",
+        "Separation of duties",
+        "Security through obscurity"
+      ],
+      "respuesta": 0,
+      "explicacion": "Systems that require two individuals to concur before performing a single action follow the principle of two-person control. This principle ensures that no single person has complete control, reducing the risk of misuse or unauthorized access.\n\nLeast privilege involves granting users the minimum level of access necessary to perform their duties, but it is not directly related to requiring two people for a single action.\n\nSeparation of duties is about dividing tasks and responsibilities among multiple people to prevent fraud or error, but it does not specifically require two-person control for a single action.\n\nSecurity through obscurity relies on secrecy for security, which is not relevant to requiring the concurrence of two administrators.\n\n\nThis question comes from Security+ exam objective 4.6 Given a scenario, implement and maintain identity and access management.\n\nFor more information, see Sybex Security+ Study Guide Chapter 8."
+    },
+    {
+      "pregunta": "Joan is trying to break a cryptographic algorithm where she has the encryption key but does not have the decryption key. She is generating a series of encrypted messages and using them in her cryptanalysis. Which term best describes Joan’s attack?",
+      "opciones": [
+        "Chosen plaintext",
+        "Known plaintext",
+        "Chosen ciphertext",
+        "Known ciphertext"
+      ],
+      "respuesta": 0,
+      "explicacion": "This is a tricky question, because any of the answers other than chosen ciphertext could be correct. We can rule out that answer because Joan cannot choose her own ciphertext. She can however, choose the plaintext used to create the ciphertext. When she does choose her own plaintext, she must, therefore, have knowledge of the plaintext. Once she encrypts the message, she also has access to the ciphertext. However, the best term to describe this attack is a chosen plaintext attack because it is the most specific of the three names. Every chosen plaintext attack is also a known plaintext and a known ciphertext attack.\n\nThis question comes from Security+ exam objective 1.4 Explain the importance of using appropriate cryptographic solutions.\n\nFor more information, see Sybex Security+ Study Guide Chapter 7."
+    },
+    {
+      "pregunta": "Which one of the following awareness exercises is most likely to cause anger among end users?",
+      "opciones": [
+        "Phishing simulation",
+        "Online training",
+        "Posters",
+        "Reminder emails"
+      ],
+      "respuesta": 0,
+      "explicacion": "It is possible that users will find any cybersecurity awareness efforts annoying. However, phishing simulations have a higher level of risk of angering users because they are deceptive in nature. Organizations should only conduct phishing simulations with the full support of management.\n\nOnline training, posters, and reminder emails are more straightforward awareness methods and are less likely to cause significant anger among end users compared to the deceptive approach of phishing simulations.\n\n\nThis question comes from Security+ exam objective 5.6 Given a scenario, implement security awareness practices.\n\nFor more information, see Sybex Security+ Study Guide Chapter 16."
+    },
+    {
+      "pregunta": "Ricky is configuring a directory server that must be accessible to users passing through a firewall. He would like to allow only encrypted LDAPS sessions through the firewall. What port should Ricky enable?",
+      "opciones": [
+        "TCP port 636",
+        "TCP port 3389",
+        "TCP port 389",
+        "TCP port 443"
+      ],
+      "respuesta": 0,
+      "explicacion": "Encrypted LDAPS sessions use TCP port 636. Unencrypted LDAP sessions use TCP port 389. Port 3389 is used for GUI connections to devices using the Remote Desktop Protocol (RDP). Port 443 is used for encrypted web connections using HTTPS.\n\nThis question comes from Security+ exam objective 4.6 Given a scenario, implement and maintain identity and access management.\n\nFor more information, see Sybex Security+ Study Guide Chapter 8."
+    },
+    {
+      "pregunta": "Paul is designing a system that will allow users from Acme Corporation, one of his organization’s vendors, to access Paul’s accounts payable system using the accounts provided by Acme Corporation. What type of authentication system is Paul attempting to design?",
+      "opciones": [
+        "Federated authentication",
+        "Single sign-on",
+        "Transitive trust",
+        "Multifactor authentication"
+      ],
+      "respuesta": 0,
+      "explicacion": "This type of authentication, where one domain trusts users from another domain, is called federation. Federation may involve transitive trusts, where the trusts may be followed through a series of domains, but this scenario only describes the use of two domains. The scenario only describes use of credentials for a single system and does not describe a multiple-system scenario where single sign-on would be relevant. There is no requirement described for the use of multifactor authentication, which would require the use of two or more diverse authentication techniques.\n\nThis question comes from Security+ exam objective 4.6 Given a scenario, implement and maintain identity and access management.\n\nFor more information, see Sybex Security+ Study Guide Chapter 8."
+    },
+    {
+      "pregunta": "You are deploying a new web server in an IaaS environment. Under the shared responsibility model of cloud computing, who is responsible for maintaining the security of the operating system on that server?",
+      "opciones": [
+        "You",
+        "IaaS vendor",
+        "Third-party support provider",
+        "Operating system vendor"
+      ],
+      "respuesta": 0,
+      "explicacion": "You are responsible for maintaining the security of the operating system on a new web server deployed in an IaaS environment. In the shared responsibility model of cloud computing, while the IaaS vendor manages the underlying infrastructure, such as physical servers, storage, and networking, the customer is responsible for the security and management of the operating system, applications, and data on their instances.\n\nThe IaaS vendor is responsible for securing the physical infrastructure and foundational services but not the operating system or applications installed by the customer.\n\nA third-party support provider might assist in maintaining the operating system, but the ultimate responsibility lies with the customer who deployed the server.\n\nThe operating system vendor provides the OS software and updates, but maintaining security, including applying patches and configuring security settings, is the customer's responsibility.\n\nThis question comes from Security+ exam objective 3.1 Compare and contrast security implications of different architecture models.\n\nFor more information, see Sybex Security+ Study Guide Chapter 10."
+    },
+    {
+      "pregunta": "You recently implemented a new SIEM in your organization and are building a SOC capacity to monitor that system on a regular basis. What term best describes the type of this control?",
+      "opciones": [
+        "Detective",
+        "Corrective",
+        "Preventive",
+        "Deterrent"
+      ],
+      "respuesta": 0,
+      "explicacion": "Detective best describes the type of this control. A Security Information and Event Management (SIEM) system and a Security Operations Center (SOC) are primarily used to detect and monitor security incidents and suspicious activities, allowing the organization to respond to threats in real-time.\n\nCorrective controls are measures taken to fix security vulnerabilities and mitigate the impact of security incidents after they have been detected, which is a subsequent step after the detection provided by the SIEM and SOC.\n\nPreventive controls are designed to prevent security incidents from occurring in the first place, such as firewalls and access controls, which is different from the monitoring and detection role of a SIEM and SOC.\n\nDeterrent controls are intended to discourage malicious activities by instilling fear of consequences, such as warning banners or security policies, which is not the primary function of a SIEM and SOC.\n\nThis question comes from Security+ exam objective 1.1 Compare and contrast various types of security controls.\n\nFor more information, see Sybex Security+ Study Guide Chapter 1."
+    },
+    {
+      "pregunta": "Libby is reviewing the logs generated by her organization’s application allow list system. Which one of the following circumstances is most likely to generate a false positive alert?",
+      "opciones": [
+        "Software update to authorized application",
+        "Downloading software from the web",
+        "Execution of malware on a system",
+        "Installation of a rootkit"
+      ],
+      "respuesta": 0,
+      "explicacion": "A software update to an authorized application is likely to generate a false positive alert because the update changes the application's signature, which the allow list system may not recognize as legitimate without prior authorization.\n\nDownloading software from the web would typically generate an alert, as it is not pre-approved and might be unauthorized, thus not a false positive.\n\nThe execution of malware on a system would also trigger an alert correctly, as it represents unauthorized and harmful activity.\n\nThe installation of a rootkit would similarly generate a valid alert, as it is indicative of a security breach and not a false positive.\n\n\nThis question comes from Security+ exam objective 1.3 Explain the importance of change management processes and the impact to security.\n\nFor more information, see Sybex Security+ Study Guide Chapter 9."
+    },
+    {
+      "pregunta": "During a recent audit, the auditors wrote a finding that system administrators are directly connecting to sensitive servers from their laptops on the wireless network.  Those servers are intended to be located on an isolated network.  What technology should administrators be using to connect to these servers that is not currently in place and would address this finding?",
+      "opciones": [
+        "Jump servers",
+        "MFA",
+        "Firewalls",
+        "IPS"
+      ],
+      "respuesta": 0,
+      "explicacion": "Jump servers should be used by administrators to connect to these sensitive servers. Jump servers, also known as jump hosts or bastion hosts, act as intermediaries between administrators' workstations and the isolated network where the sensitive servers are located. This setup ensures that direct connections from potentially less secure networks, such as a wireless network, are prevented, thereby reducing the attack surface and enhancing security.\n\nMulti-factor authentication (MFA) improves the security of login processes by requiring multiple forms of verification, but it does not address the issue of direct connections from insecure networks to sensitive servers.\n\nFirewalls can control traffic between networks and can help segment the network, but they do not provide a direct mechanism for securely accessing isolated servers from an administrator's laptop on a wireless network.\n\nIntrusion Prevention Systems (IPS) monitor network traffic to detect and prevent malicious activities, but they are not designed to facilitate secure connections between administrators' devices and isolated servers.\n\nThis question comes from Security+ exam objective 3.2 Given a scenario, apply security principles to secure enterprise infrastructure.\n\nFor more information, see Sybex Security+ Study Guide Chapter 12."
+    },
+    {
+      "pregunta": "Which one of the following statements about iris recognition technology is incorrect?",
+      "opciones": [
+        "Iris patterns change gradually during a person’s lifetime.",
+        "Iris recognition technology has a very low false acceptance rate.",
+        "Iris patterns may be recognized from a distance.",
+        "Iris recognition scanners can be fooled by an image of a face."
+      ],
+      "respuesta": 0,
+      "explicacion": "The statement that iris patterns change gradually during a person’s lifetime is incorrect. Iris patterns remain stable throughout a person's life, making iris recognition a reliable biometric authentication method.\n\nIris recognition technology has a very low false acceptance rate, making it a highly accurate form of biometric authentication.\n\nIris patterns can be recognized from a distance, which allows for nonintrusive scanning.\n\nOne disadvantage of iris recognition technology is that scanners can be fooled by high-quality images of a person's face.\n\n\nThis question comes from Security+ exam objective 4.6 Given a scenario, implement and maintain identity and access management.\n\nFor more information, see Sybex Security+ Study Guide Chapter 8."
+    },
+    {
+      "pregunta": "During a security assessment, Ryan learns that the Accounts Receivable department prints out records containing customer credit card numbers and files them in unlocked filing cabinets. Which one of the following approaches is most appropriate for resolving the security issues this situation raises?",
+      "opciones": [
+        "Modify business process",
+        "Physically secure paper records",
+        "Encrypt sensitive information",
+        "Monitor areas containing sensitive records"
+      ],
+      "respuesta": 0,
+      "explicacion": "All of the controls mentioned in this question would improve the security of this scenario. However, the best way to handle sensitive information is to not retain it in the first place. It is unlikely that there is a valid business reason for storing copies of records containing customer credit card information. Therefore, the most appropriate solution would be to modify the business process to avoid this inappropriate data retention.\n\nThis question comes from Security+ exam objective 1.3 Explain the importance of change management processes and the impact to security.\n\nFor more information, see Sybex Security+ Study Guide Chapter 16."
+    },
+    {
+      "pregunta": "Which one of the following groups is not normally part of an organization’s cybersecurity incident response team?",
+      "opciones": [
+        "Law enforcement",
+        "Cybersecurity experts",
+        "Management",
+        "Technical subject matter experts"
+      ],
+      "respuesta": 0,
+      "explicacion": "The incident response team normally includes a wide range of internal experts, including those from cybersecurity and other technical disciplines. It also includes management representation. The team would not normally include outside organizations, such as representatives of law enforcement, although it may interact with those groups through a liaison function.\n\nThis question comes from Security+ exam objective 4.8 Explain appropriate incident response activities.\n\nFor more information, see Sybex Security+ Study Guide Chapter 14."
+    },
+    {
+      "pregunta": "When providing security awareness training to privileged users, what threat should be emphasized that is a more likely risk with these employees than standard users?",
+      "opciones": [
+        "Spear phishing attack",
+        "Water cooler attack",
+        "Brute force attack",
+        "On-path attack"
+      ],
+      "respuesta": 0,
+      "explicacion": "Privileged users are clearly susceptible to all of these attacks. However, there is no reason to believe that they are more likely to be victims of water cooler attacks, brute force attacks, or on-path attacks than any other user. Spear phishing attacks target specific people and are more likely to target privileged users because of their elevated privileges.\n\nThis question comes from Security+ exam objective 5.6 Given a scenario, implement security awareness practices.\n\nFor more information, see Sybex Security+ Study Guide Chapter 16."
+    },
+    {
+      "pregunta": "You are using a deception technology to identify potential intruders in your organization’s database.  You insert a personal email address that you use for no other purpose into a field and know that if you receive a message at that address it comes from someone who had access to the database.  What term best describes this technique?",
+      "opciones": [
+        "Honeytoken",
+        "Honeypot",
+        "Honeynet",
+        "Honeyfile"
+      ],
+      "respuesta": 0,
+      "explicacion": "This is a honeytoken, a fictitious data element that is planted in a system to detect unauthorized access or use. If someone accesses or uses the honeytoken, it indicates a potential security breach.A honeypot is a decoy system or server designed to attract and trap attackers by mimicking a legitimate target, but it is not just a single data element.A honeynet is a network of honeypots set up to monitor and analyze attacker behaviors on a broader scale, rather than a single data element like an email address.A honeyfile is a specific type of honeytoken that takes the form of a file, designed to detect unauthorized access or use when someone interacts with it.This question comes from Security+ exam objective 1.2 Summarize fundamental security concepts.  For more information, see Sybex Security+ Study Guide Chapter 12."
+    },
+    {
+      "pregunta": "Nick runs a vulnerability scan on his server and the scanner reports the issue shown below. What action should he take?",
+      "opciones": [
+        "No action is necessary",
+        "The web server should be updated",
+        "The operating system should be updated",
+        "The firewall rule should be adjusted"
+      ],
+      "respuesta": 0,
+      "explicacion": "The scan report indicates the type and version of the remote web server. This is an informational report that does not highlight any specific vulnerabilities.\n\nSince the report is purely informational and does not indicate any vulnerabilities that require remediation, no action is necessary. The report simply identifies the web server's software and version details, which can be useful for inventory and compliance purposes but does not necessitate immediate changes to the web server, operating system, or firewall rules.\n\n\nThis question comes from Security+ exam objective 4.3 Explain various activities associated with vulnerability management.\n\nFor more information, see Sybex Security+ Study Guide Chapter 5."
+    },
+    {
+      "pregunta": "Ryan is reviewing logs for his wireless network controller and discovers that a single system attempted to connect to the wireless network once every minute with incorrect credentials until finally logging in successfully after several hours. In reviewing the logs, Ryan noticed that the system had been used by the same user on the network several days ago. What is the most likely explanation of these log entries?",
+      "opciones": [
+        "The user changed his or her password.",
+        "The user’s password was compromised via a brute force attack.",
+        "The user fell victim to a social engineering attack.",
+        "The user’s device was stolen."
+      ],
+      "respuesta": 0,
+      "explicacion": "While any of these explanations are plausible, this pattern of activity is indicative of a password change. After the user changed their password, the device continued attempting to connect with the old, incorrect credentials. The repeated failed attempts reflect the device's automated retries, which persisted until the user updated the password on the device, allowing it to connect successfully again.\n\nA brute force attack would likely show a much higher frequency of attempts and would not necessarily come from a device previously recognized on the network.\n\nA social engineering attack could lead to compromised credentials, but it would not typically result in the observed pattern of repeated, automated connection attempts with the old password.\n\nIf the user’s device was stolen, it would not explain the previous legitimate use of the same system on the network several days ago and the pattern of automated retries seen in the logs.\n\n\nThis question comes from Security+ exam objective 4.9 Given a scenario, use data sources to support an investigation.\n\nFor more information, see Sybex Security+ Study Guide Chapter 14."
+    },
+    {
+      "pregunta": "Which one of the following activities is not a passive test of security controls?",
+      "opciones": [
+        "Penetration testing",
+        "Configuration analysis",
+        "Network monitoring",
+        "Intrusion detection"
+      ],
+      "respuesta": 0,
+      "explicacion": "Penetration tests interact with systems and seek to exploit vulnerabilities. Therefore, they are an active test of security controls.\n\nConfiguration analysis involves reviewing system settings and configurations without actively engaging with the system, making it a passive activity.\n\nNetwork monitoring involves observing and analyzing network traffic without interacting with it, making it a passive activity.\n\nIntrusion detection involves monitoring systems for signs of unauthorized access or anomalies without actively engaging with the systems, making it a passive activity.\n\n\nThis question comes from Security+ exam objective 4.3 Explain various activities associated with vulnerability management.\n\nFor more information, see Sybex Security+ Study Guide Chapter 5."
+    },
+    {
+      "pregunta": "Helen is the compliance officer for a healthcare system that treats patients, accepts credit cards for payment, and also provides financing for patients who cannot pay immediately. Which one of the following regulations is least likely to apply to Helen’s organization?",
+      "opciones": [
+        "FERPA",
+        "GLBA",
+        "HIPAA",
+        "PCI DSS"
+      ],
+      "respuesta": 0,
+      "explicacion": "As a healthcare provider, Helen’s organization is almost certainly covered by HIPAA. Accepting credit cards makes them subject to PCI DSS and extending financing likely makes them a financial institution regulated by GLBA. The healthcare system is less likely to be covered by FERPA, which regulates educational institutions.\n\nThis question comes from Security+ exam objective 5.1 Summarize elements of effective security governance.\n\nFor more information, see Sybex Security+ Study Guide Chapter 16."
+    },
+    {
+      "pregunta": "Don would like to ensure that traveling users are provided with encryption services for all of their network connections while on the road. Which one of the following cryptographic technologies would best meet this need?",
+      "opciones": [
+        "VPN",
+        "SSH",
+        "Encrypted web proxy",
+        "Web browser supporting HTTPS"
+      ],
+      "respuesta": 0,
+      "explicacion": "All of these techniques will provide some degree of cryptographic security. However, the best approach is to use a VPN that will tunnel all communications to the main office over a secure encrypted tunnel. A proxy using HTTPS will only support the specific applications that are proxied. The HTTPS web browser will only encrypt web communications. SSH will only provide encrypted terminal sessions between systems.\n\nThis question comes from Security+ exam objective 3.2 Given a scenario, apply security principles to secure enterprise infrastructure.\n\nFor more information, see Sybex Security+ Study Guide Chapter 12."
+    },
+    {
+      "pregunta": "Paul is conducting a penetration test and has gained a foothold on a web server used by the target organization. He is now attempting to use that web server to gain access to a file server on the organization’s internal network. What stage of the penetration testing process is Paul in?",
+      "opciones": [
+        "Pivot",
+        "Reconnaissance",
+        "Initial exploitation",
+        "Scoping"
+      ],
+      "respuesta": 0,
+      "explicacion": "Paul has already gained initial access to a system: the web server. He is now attempting to take that access and pivot from the initial compromise to a more lucrative target: the file server.\n\nReconnaissance involves gathering information about the target before gaining access.\n\nInitial exploitation is the phase where the attacker first gains access to a target system, which Paul has already accomplished.\n\nScoping involves defining the boundaries and objectives of the penetration test before any active testing begins.\n\n\nThis question comes from Security+ exam objective 5.5 Explain types and purposes of audits and assessments.\n\nFor more information, see Sybex Security+ Study Guide Chapter 5."
+    },
+    {
+      "pregunta": "What encryption protocol does the WPA2 algorithm use to provide confidentiality for wireless communications?",
+      "opciones": [
+        "CCMP",
+        "3DES",
+        "TKIP",
+        "SAE"
+      ],
+      "respuesta": 0,
+      "explicacion": "WPA2 uses the Counter Mode Cipher Block Chaining Message Authentication Code Protocol (CCMP) to provide enhanced security using AES.  The Temporal Key Integrity Protocol (TKIP) is used by WPA to rapidly cycle encryption keys and overcome the weaknesses of WEP. WPA3 uses Simultaneous Authentication of Equals (SAE).\n\nThis question comes from Security+ exam objective 4.1 Given a scenario, apply common security techniques to computing resources.\n\nFor more information, see Sybex Security+ Study Guide Chapter 13."
+    },
+    {
+      "pregunta": "Which one of the following risks would be addressed by applying full disk encryption to a computer?",
+      "opciones": [
+        "Theft of the device",
+        "Malware infection on the device",
+        "Eavesdropping on the network segment used by the device",
+        "Insider attack"
+      ],
+      "respuesta": 0,
+      "explicacion": "Full disk encryption is effective against data-at-rest situations where the data is not being actively accessed. For example, full disk encryption protects the contents of a lost or stolen device. Full disk encryption is not effective when a user has accessed the device legitimately, so it would not be effective against an insider attack or against malware running within a user account. It also does not protect data in transit so it would not be effective against an eavesdropping attack.\n\nThis question comes from Security+ exam objective 1.4 Explain the importance of using appropriate cryptographic solutions.\n\nFor more information, see Sybex Security+ Study Guide Chapter 7."
+    },
+    {
+      "pregunta": "Alan’s firm recently engaged a cloud service provider to handle credit card transactions on the company’s behalf. What role is the provider playing in this scenario?",
+      "opciones": [
+        "Data processor",
+        "Data controller",
+        "Data owner",
+        "Data regulator"
+      ],
+      "respuesta": 0,
+      "explicacion": "In this scenario, the cloud service provider is processing data on behalf of Alan’s organization, making it a data processor. Alan’s firm remains the data owner and controller. Neither organization serves as a regulator, as those responsibilities are reserved for government agencies and self-regulatory bodies.\n\nThis question comes from Security+ exam objective 5.1 Summarize elements of effective security governance.\n\nFor more information, see Sybex Security+ Study Guide Chapter 17."
+    },
+    {
+      "pregunta": "Which one of the following attacks exploits a race condition in a software implementation?",
+      "opciones": [
+        "TOC/TOU",
+        "Integer overflow",
+        "Buffer overflow",
+        "SQL injection"
+      ],
+      "respuesta": 0,
+      "explicacion": "A time-of-check/time-of-use (TOC/TOU) attack exploits a race condition by taking advantage of the time lag between when a system checks access permissions and when it uses those permissions. This delay allows an attacker to alter conditions or data between the check and the use, thereby gaining unauthorized access or causing unintended actions.\n\nAn integer overflow attack involves manipulating a program to exceed its numerical limits, causing unexpected behavior or errors, but it does not involve timing issues.\n\nA buffer overflow attack occurs when more data is written to a buffer than it can hold, which can overwrite adjacent memory and potentially lead to arbitrary code execution or crashes, but it does not exploit race conditions.\n\nSQL injection is an attack that inserts or manipulates SQL queries to interfere with the execution of database operations, typically used to gain unauthorized access or manipulate data, and it does not rely on timing or race conditions.\n\n\nThis question comes from Security+ exam objective 2.3 Explain various types of vulnerabilities.\n\nFor more information, see Sybex Security+ Study Guide Chapter 6."
+    },
+    {
+      "pregunta": "Yvonne is investigating an attack where a user visited a malicious website and the website sent an instruction that caused the browser to access the user’s bank website and initiate a money transfer. The user was logged into the bank website in a different browser tab. What type of attack most likely took place?",
+      "opciones": [
+        "XSRF",
+        "Stored XSS",
+        "Reflected XSS",
+        "DOM XSS"
+      ],
+      "respuesta": 0,
+      "explicacion": "In this attack, the attacker executed a request against a third-party website by taking advantage of the fact that the user already had an established session with that site. This is an example of a cross-site request forgery (XSRF) attack.\n\nStored XSS involves injecting malicious scripts into a website's database, which are then served to users.\n\nReflected XSS occurs when malicious scripts are reflected off a web server and executed immediately by the user's browser.\n\nDOM XSS involves the modification of the Document Object Model in the user's browser to execute scripts.\n\n\nThis question comes from Security+ exam objective 2.4 Given a scenario, analyze indicators of malicious activity.\n\nFor more information, see Sybex Security+ Study Guide Chapter 6."
+    },
+    {
+      "pregunta": "Tina is selecting a firewall for her organization and would like to choose a technology that is capable of serving as her organization’s front line connection to the Internet and blocking a variety of attacks, including SYN floods, TCP probes, and SQL injection. Which one of the following devices would best meet her needs?",
+      "opciones": [
+        "Next generation firewall",
+        "Packet filter",
+        "Router ACL",
+        "Web application firewall"
+      ],
+      "respuesta": 0,
+      "explicacion": "Next generation firewalls (NGFW) are traditional firewalls with advanced capabilities, including defense against application-layer attacks, such as SQL injection. Of the choices listed, a NGFW is the best solution to meet all of these requirements. Packet filters and router ACLs would not be effective against all of the attacks listed. A web application firewall does not normally contain the routing technology necessary to be the organization’s main connection to the Internet.\n\nThis question comes from Security+ exam objective 3.2 Given a scenario, apply security principles to secure enterprise infrastructure.\n\nFor more information, see Sybex Security+ Study Guide Chapter 12."
+    },
+    {
+      "pregunta": "Which one of the following categories of account should normally exist on a secured server?",
+      "opciones": [
+        "Service account",
+        "Guest account",
+        "Generic account",
+        "Shared account"
+      ],
+      "respuesta": 0,
+      "explicacion": "Generic, shared, and guest accounts should not be used on secure servers due to their lack of accountability to an individual user. Service accounts normally exist on all servers and are required for routine operation of services.\n\nThis question comes from Security+ exam objective 4.6 Given a scenario, implement and maintain identity and access management.\n\nFor more information, see Sybex Security+ Study Guide Chapter 8."
+    },
+    {
+      "pregunta": "Roger’s organization recently activated their disaster recovery plan in response to a facility emergency. At what point would the organization typically deactivate the plan?",
+      "opciones": [
+        "When the organization is returned to its normal operating environment",
+        "When the organization completes the initial response effort",
+        "When the organization has a stable operating environment set up in an alternate facility",
+        "When senior leaders arrive on scene to take command"
+      ],
+      "respuesta": 0,
+      "explicacion": "The disaster recovery plan is deactivated when the organization is returned to its normal operating environment. This marks the end of the disaster recovery process, as the goal is to restore normal operations and ensure all systems are functioning as they were before the emergency.\n\nCompleting the initial response effort is just the first phase of the disaster recovery process, and deactivating the plan at this stage would be premature. Setting up a stable operating environment in an alternate facility is a temporary measure and does not signify the return to normal operations. The arrival of senior leaders to take command is part of the response coordination and does not indicate the end of the disaster recovery efforts.\n\n\nThis question comes from Security+ exam objective 5.1 Summarize elements of effective security governance.\n\nFor more information, see Sybex Security+ Study Guide Chapter 17."
+    },
+    {
+      "pregunta": "Helen recently moved from the marketing department to the sales department and retained the permissions assigned to her previous job, despite the fact that they are no longer necessary. What security principle does this violate?",
+      "opciones": [
+        "Least privilege",
+        "Security through obscurity",
+        "Separation of duties",
+        "Two-person control"
+      ],
+      "respuesta": 0,
+      "explicacion": "There is no evidence presented that this violates any separation of duties or two-person control requirements. Security through obscurity is the idea that the details of security controls should be kept secret, which is not an issue in this scenario. The fact that Helen is retaining privileges from a prior position violates the principle of least privilege.\n\nThis question comes from Security+ exam objective 2.5 Explain the purpose of mitigation techniques used to secure the enterprise.\n\nFor more information, see Sybex Security+ Study Guide Chapter 8."
+    },
+    {
+      "pregunta": "Domer Industries is conducting a risk analysis of the risk of an earthquake damaging their data center. The data center is valued at $10 million and seismologists expect that a serious earthquake will damage 75% of the facility once every 50 years. In this scenario, what is the annualized loss expectancy?",
+      "opciones": [
+        "$150,000",
+        "$5,625,000",
+        "$7,500,000",
+        "$10,000,000"
+      ],
+      "respuesta": 0,
+      "explicacion": "In this scenario, the annualized rate of occurrence (ARO) is once every 50 years, or a 0.02 ARO on an annual basis. The asset value (AV) is $10,000,000 and the exposure factor (EF) is 75%, resulting in a single loss expectancy (SLE) of $7,500,000. The annualized loss expectancy (ALE) is computed by multiplying the SLE by the ARO to get $150,000.\n\nThis question comes from Security+ exam objective 5.2 Explain elements of the risk management process.\n\nFor more information, see Sybex Security+ Study Guide Chapter 17."
+    },
+    {
+      "pregunta": "Alyssa discovered the Python script shown below in a directory used by an attacker who compromised a system she administers. What is the purpose of this script?",
+      "opciones": [
+        "Perform a brute force password attack",
+        "Perform an on-path attack",
+        "Perform a meet-in-the-middle attack",
+        "Perform a rainbow table attack"
+      ],
+      "respuesta": 0,
+      "explicacion": "This script tests all possible passwords composed of the word “mike” followed by a number. This is an example of a brute force password attack.\n\nAn on-path attack involves intercepting and potentially altering communications between two parties, which is not what this script does.\n\nA meet-in-the-middle attack is a cryptographic attack that involves two points of encryption, which is not relevant to this script.\n\nA rainbow table attack uses precomputed hash values to crack passwords, which is not the method used by this script.\n\n\nThis question comes from Security+ exam objective 2.4 Given a scenario, analyze indicators of malicious activity.\n\nFor more information, see Sybex Security+ Study Guide Chapter 4."
+    },
+    {
+      "pregunta": "Ted is working with a cloud service provider to provision new virtual servers for use by his application developers. What cloud service model is in use in this environment?",
+      "opciones": [
+        "IaaS",
+        "PaaS",
+        "SaaS",
+        "XaaS"
+      ],
+      "respuesta": 0,
+      "explicacion": "Infrastructure-as-a-service (IaaS) is the cloud service model where customers provision and manage virtual servers provided by the cloud service provider, giving the customer control over the operating systems and applications deployed.\n\nPlatform-as-a-service (PaaS) provides a platform allowing customers to develop, run, and manage applications without dealing with the underlying infrastructure.\n\nSoftware-as-a-service (SaaS) delivers software applications over the Internet, managed by the service provider, with customers accessing them via a web browser.\n\nEverything (or Anything) as a Service (XaaS) is a broad term encompassing various service models, including IaaS, PaaS, and SaaS, but does not specify a particular model like the provisioning and managing of virtual servers in IaaS.\n\n\nThis question comes from Security+ exam objective 3.1 Compare and contrast security implications of different architecture models.\n\nFor more information, see Sybex Security+ Study Guide Chapter 10."
+    },
+    {
+      "pregunta": "Haley recently started a new job and was issued a multifactor authentication token during her account provisioning. The token has a button that she pushes when she wishes to obtain a new authentication code. What algorithm does this token use?",
+      "opciones": [
+        "HOTP",
+        "IPSec",
+        "TLS",
+        "TOTP"
+      ],
+      "respuesta": 0,
+      "explicacion": "Tokens that generate passcodes based upon a counter that increments when the user pushes a button are using the HMAC-based one-time password (HOTP) algorithm. Those that increment automatically based upon the current time are using the time-based one-time password (TOTP) algorithm.\n\nIPSec is a suite of protocols used for securing Internet protocol (IP) communications through authentication and encryption, not for generating authentication codes.\n\nTLS (Transport Layer Security) is a protocol for securing communications over a computer network, not for generating authentication codes.\n\nTOTP generates passcodes based on the current time, not based on a button press and counter increment.\n\n\nThis question comes from Security+ exam objective 4.6 Given a scenario, implement and maintain identity and access management.\n\nFor more information, see Sybex Security+ Study Guide Chapter 8."
+    },
+    {
+      "pregunta": "Fred is designing a new web application that will be hosted with a cloud service provider. He would like to configure the web application so that it adds additional servers when demand spikes and then removes those servers from the pool when demand falls again. What characteristic of cloud computing is Fred most directly taking advantage of ?",
+      "opciones": [
+        "Elasticity",
+        "Agility",
+        "Economies of scale",
+        "Scalability"
+      ],
+      "respuesta": 0,
+      "explicacion": "Fred is likely taking advantage of all of the characteristics listed in this question. However, the situation described in the scenario, adding additional servers when demand spikes and then removing those servers from the pool when demand falls again, is the definition of elasticity.\n\nThis question comes from Security+ exam objective 3.1 Compare and contrast security implications of different architecture models.\n\nFor more information, see Sybex Security+ Study Guide Chapter 10."
+    },
+    {
+      "pregunta": "Rob is conducting a penetration test against a wireless network and would like to gather network traffic containing successful authentication attempts but the network is not heavily trafficked and he wants to speed up the information gathering process. What technique can he use?",
+      "opciones": [
+        "Disassociation",
+        "Replay",
+        "Brute force",
+        "Rainbow table"
+      ],
+      "respuesta": 0,
+      "explicacion": "Disassociation attacks intentionally disconnect a wireless user from their access point to force a reauthentication that the attacker may collect with a wireless eavesdropping tool. Brute force attacks, rainbow table attacks and replay attacks do not gather network traffic and, therefore, would not be useful in this scenario.\n\nThis question comes from Security+ exam objective 2.4 Given a scenario, analyze indicators of malicious activity.\n\nFor more information, see Sybex Security+ Study Guide Chapter 13."
+    },
+    {
+      "pregunta": "Mike accesses the wireless network in a local coffee shop and sees the login screen shown here. What type of authentication is in use on this network?",
+      "opciones": [
+        "Captive portal",
+        "WPA-PSK",
+        "WPA3-Enterprise",
+        "WPA2-Enterprise"
+      ],
+      "respuesta": 0,
+      "explicacion": "The screen displayed here is a captive portal, which intercepts network communications and requires the user to complete an authentication process, such as logging in or agreeing to terms, before gaining access to the network.\n\nWPA-PSK (Wi-Fi Protected Access - Pre-Shared Key) involves entering a pre-shared password to access the network, not a login screen like this.\n\nWPA2-Enterprise and WPA3-Enterprise use 802.1X authentication with a RADIUS server, requiring credentials at the device level, not through a web-based login screen.\n\n\nThis question comes from Security+ exam objective 4.1 Given a scenario, apply common security techniques to computing resources.\n\nFor more information, see Sybex Security+ Study Guide Chapter 13."
+    },
+    {
+      "pregunta": "Shahla is concerned that her organization may unintentionally purchase counterfeit network gear.  Which one of the following controls would best protect against this risk?",
+      "opciones": [
+        "Supply chain analysis",
+        "Redundant devices",
+        "HSMs",
+        "TPMs"
+      ],
+      "respuesta": 0,
+      "explicacion": "Supply chain analysis would best protect against the risk of purchasing counterfeit network gear. By thoroughly analyzing and vetting suppliers, an organization can ensure that they are sourcing genuine and certified equipment from reputable vendors, thus reducing the risk of introducing counterfeit hardware into their network.\n\nRedundant devices provide backup systems to enhance reliability and availability but do not specifically address the issue of counterfeit equipment.\n\nHardware security modules (HSMs) are used for managing digital keys and performing cryptographic operations, which enhance security but do not help in identifying counterfeit hardware.\n\nTrusted platform modules (TPMs) provide hardware-based security functions, such as secure boot and encryption, but are not designed to detect or prevent the purchase of counterfeit network gear.\n\nThis question comes from Security+ exam objective 2.3 Explain various types of vulnerabilities.\n\nFor more information, see Sybex Security+ Study Guide Chapter 2."
+    },
+    {
+      "pregunta": "A natural gas utility recently sent customers messages similar to the one below in an effort to convince them to reduce their energy consumption. What principle of social engineering is this message attempting to exploit?",
+      "opciones": [
+        "Consensus",
+        "Authority",
+        "Familiarity",
+        "Intimidation"
+      ],
+      "respuesta": 0,
+      "explicacion": "This message is attempting to influence behavior by telling a customer that they differ from the energy consumption habits of their energy-efficient neighbors. This is an example of consensus, or social proof, where individuals are influenced to change their behavior based on the actions and behaviors of others around them.\n\nAuthority would involve leveraging the influence of a respected or authoritative figure to convince someone to take action, which is not the case here.\n\nFamiliarity relies on using a sense of personal connection or known relationships to influence behavior, which is not directly being used in this message.\n\nIntimidation uses fear or threats to compel someone to take action, which is not the tactic employed in this comparison of energy usage.\n\nThis question comes from Security+ exam objective 2.2 Explain common threat vectors and attack surfaces.\n\nFor more information, see Sybex Security+ Study Guide Chapter 4."
+    },
+    {
+      "pregunta": "An organization wants to test its disaster recovery plan to ensure that its systems can fail over to a backup site smoothly during an actual incident. They decide to perform an exercise that activates their hot site without causing any disruption to current operations. What type of testing is being conducted?",
+      "opciones": [
+        "Parallel processing",
+        "Tabletop",
+        "Simulation",
+        "Failover"
+      ],
+      "respuesta": 0,
+      "explicacion": "Parallel processing is being conducted because it involves activating the hot site and running it alongside the primary site to verify that the backup can seamlessly take over operations without disrupting current business processes. This type of testing ensures that the systems can fail over smoothly in the event of an actual incident.\n\nA tabletop exercise is a discussion-based session where participants review and discuss the disaster recovery plan without actually executing any part of it. It does not involve activating any backup systems or running them in parallel.\n\nFailover testing involves deliberately causing a disruption to switch operations to the backup site, which typically results in some level of operational interruption. This testing focuses on verifying the failover process by actively shifting the workload.\n\nA simulation involves creating a realistic scenario to test the response to a disaster but can vary in its approach and would not necessarily involve running systems in parallel or activating a hot site without disruption. \n\nThis question comes from Security+ exam objective 3.4 Explain the importance of resilience and recovery in security architecture.\n\nFor more information, see Sybex Security+ Study Guide Chapter 9."
+    },
+    {
+      "pregunta": "Ron has a hard disk that contains sensitive information. He tried connecting the drive to a computer but a component failure will not allow him to access the drive. Which one of the following destruction techniques would be most effective?",
+      "opciones": [
+        "Degaussing",
+        "Wiping",
+        "Purging",
+        "Pulping"
+      ],
+      "respuesta": 0,
+      "explicacion": "Degaussing is the most effective destruction technique in this scenario. It uses strong magnetic fields to destroy the data on the drive, rendering it unreadable, even if the drive itself is not functioning properly.\n\nWiping and purging require the drive to be accessible to overwrite or erase the data, which is not possible if the drive has a component failure.\n\nPulping is a method used to destroy paper records and is not applicable to hard disk drives.\n\n\nThis question comes from Security+ exam objective 4.2 Explain the security implications of proper hardware, software, and data asset management.\n\nFor more information, see Sybex Security+ Study Guide Chapter 11."
+    },
+    {
+      "pregunta": "Darlene is concerned about the level of security at a cloud service provider that her organization is considering using and would like to review the results of an independent audit that verifies that the cloud provider has appropriate controls in place and that they are operating efficiently and effectively. What type of audit report would provide this assurance?",
+      "opciones": [
+        "SOC 2 Type 2",
+        "SOC 1 Type 1",
+        "SOC 1 Type 2",
+        "SOC 2 Type 1"
+      ],
+      "respuesta": 0,
+      "explicacion": "System and Organization Control (SOC) reports provide the results of an independent audit of a service provider. SOC 1 reports are done to verify controls that could impact a client’s financial reporting. SOC 2 reports are done to verify controls that could impact security and privacy of data. Type 1 reports simply verify that controls are in place. Type 2 reports verify that the controls are operating efficiently and effectively. Therefore, Darlene should choose a SOC 2 Type 2 report.\n\nThis question comes from Security+ exam objective 5.4 Summarize elements of effective security compliance.\n\nFor more information, see Sybex Security+ Study Guide Chapter 5."
+    },
+    {
+      "pregunta": "When choosing an appropriate off-site storage location for backup media, which one of the following factors is most important when choosing the distance between the storage location and the primary facility?",
+      "opciones": [
+        "Nature of the risk",
+        "Facility usage fees",
+        "Convenience",
+        "Transportation fees"
+      ],
+      "respuesta": 0,
+      "explicacion": "The most important factor when choosing the distance between the off-site storage location and the primary facility is the nature of the risk. The off-site facility should be located far enough away to ensure it would not be impacted by the same disaster that affects the primary facility.\n\nWhile facility usage fees, convenience, and transportation fees are all important considerations, they are secondary to ensuring that the backup media is safe from the same risks that could affect the primary location.\n\n\nThis question comes from Security+ exam objective 3.4 Explain the importance of resilience and recovery in security architecture.\n\nFor more information, see Sybex Security+ Study Guide Chapter 9."
+    },
+    {
+      "pregunta": "Brianne is accessing a website over a TLS connection. When her browser retrieves the digital certificate from the website, what key should she use to verify that the certificate may be trusted?",
+      "opciones": [
+        "CA’s public key",
+        "CA’s private key",
+        "Website’s public key",
+        "Website’s private key"
+      ],
+      "respuesta": 0,
+      "explicacion": "Digital certificates are signed by a certificate authority (CA). When a user or browser wishes to verify a digital certificate, it does so by validating the digital signature using the CA’s public key.\n\nThe CA’s private key is used to sign the certificate and should be kept secure, never used by the end user or browser for verification.\n\nThe website’s public key is part of the certificate but is not used for verifying the certificate's trustworthiness.\n\nThe website’s private key is used for decrypting data sent to it but should remain confidential and is not involved in the verification process of the certificate.\n\n\nThis question comes from Security+ exam objective 1.4 Explain the importance of using appropriate cryptographic solutions.\n\nFor more information, see Sybex Security+ Study Guide Chapter 7."
+    },
+    {
+      "pregunta": "Brianne is concerned that the logs generated by different devices on her network have inaccurate timestamps generated by the differing internal clocks of each device. What protocol can best assist her with remediating this situation?",
+      "opciones": [
+        "NTP",
+        "TLS",
+        "SSH",
+        "OCSP"
+      ],
+      "respuesta": 0,
+      "explicacion": "The Network Time Protocol (NTP) is used to synchronize the clocks of devices to a standardized time source. NTP is quite useful in helping to ensure consistent timestamps on log entries.\n\nTLS is used to secure communications over a network, but it does not address time synchronization.\n\nSSH provides secure remote access to devices, but it does not synchronize device clocks.\n\nOCSP (Online Certificate Status Protocol) checks the revocation status of digital certificates, but it does not synchronize device clocks.\n\n\nThis question comes from Security+ exam objective 4.5 Given a scenario, modify enterprise capabilities to enhance security.\n\nFor more information, see Sybex Security+ Study Guide Chapter 12."
+    },
+    {
+      "pregunta": "Fran recently completed development of a new code module and the module successfully completed user acceptance testing. Now that testing is complete, she would like to request that the module be moved to the next step in the process. What environment is most appropriate for the code at this stage of the process?",
+      "opciones": [
+        "Staging environment",
+        "Development environment",
+        "Production environment",
+        "Test environment"
+      ],
+      "respuesta": 0,
+      "explicacion": "After successfully completing user acceptance testing, the most appropriate environment for Fran's code module is the staging environment. The staging environment serves as the final preparation area before deployment to the production environment, ensuring that the code works correctly in a setting that closely mimics the live production environment.\n\nThe development environment is for creating and modifying new code and is no longer appropriate once testing is complete.\n\nThe production environment is the live environment where the application is used by end users, and the code should only be moved here after passing through staging.\n\nThe test environment is used for initial testing and has already been completed, so it is no longer the correct stage for the code module.\n\n\nThis question comes from Security+ exam objective 5.1 Summarize elements of effective security governance.\n\nFor more information, see Sybex Security+ Study Guide Chapter 16."
+    },
+    {
+      "pregunta": "Rhonda is preparing a role-based awareness training program and recently developed a module designed to raise awareness among users of wire transfer fraud schemes where the attacker poses as a business leader seeking to transfer money to a foreign account. Of the following audiences, which would be the most likely to need this training?",
+      "opciones": [
+        "Accounts payable clerk",
+        "System administrator",
+        "Executive user",
+        "Sales director"
+      ],
+      "respuesta": 0,
+      "explicacion": "While basic awareness of wire transfer fraud schemes is beneficial for everyone in the company, the accounts payable clerk is the individual most in need of this training. This role is directly responsible for initiating wire transfers and is therefore the primary target for fraudsters attempting these schemes. System administrators, executive users, and sales directors may benefit from general awareness, but they are not typically the ones processing wire transfers.\n\nThis question comes from Security+ exam objective 5.6 Given a scenario, implement security awareness practices.\n\nFor more information, see Sybex Security+ Study Guide Chapter 16."
+    },
+    {
+      "pregunta": "Gwen is preparing a security awareness training session for her organization on business email compromise attacks.  She would like to provide some realistic examples.  Which one of the following attacks best represents a business email compromise attack?",
+      "opciones": [
+        "An accounts payable clerk receives an email from the CEO's account requesting a wire transfer to a new business partner but the CEO sent no such email",
+        "A supervisor in the HR department receives an email from a Yahoo email address with the name of the CFO in the \"From\" field requesting that they hire a new employee but the CFO sent no such email",
+        "A salesperson opens an infected email attachment and has their computer compromised by malware",
+        "A database administrator receives an email from their supervisor telling them to implement a change that was not approved through the change management process"
+      ],
+      "respuesta": 0,
+      "explicacion": "An accounts payable clerk receiving an email from the CEO's account requesting a wire transfer to a new business partner but the CEO sent no such email best represents a business email compromise attack. This scenario illustrates an actual compromise of the CEO’s email account, where attackers use the compromised account to deceive employees into executing unauthorized financial transactions.\n\nA supervisor in the HR department receiving an email from a Yahoo email address with the name of the CFO in the \"From\" field requesting the hiring of a new employee is a bad forgery. Although it involves impersonation, the use of a non-corporate email address makes it less credible and easier to detect as a scam.\n\nA salesperson opening an infected email attachment and having their computer compromised by malware describes a malware attack. This attack focuses on infecting the computer with malicious software rather than using compromised email accounts to deceive employees into taking specific actions.\n\nA database administrator receiving an email from their supervisor telling them to implement a change that was not approved through the change management process involves a legitimate internal email. This situation does not involve email compromise but rather a potential policy violation or misuse of authority within the organization.\n\nThis question comes from Security+ exam objective 2.2 Explain common threat vectors and attack surfaces.\n\nFor more information, see Sybex Security+ Study Guide Chapter 4."
+    },
+    {
+      "pregunta": "Which one of the following backup types typically takes the shortest amount of time to perform when done several times per day?",
+      "opciones": [
+        "Incremental backup",
+        "Complete backup",
+        "Full backup",
+        "Differential backup"
+      ],
+      "respuesta": 0,
+      "explicacion": "Incremental backups only back up files that were changed since the most recent full or incremental backup. Therefore, they are faster than full/complete backups, which would back up all files. Differential backups contain all files modified since the last full or incremental backup and would therefore take longer, as each differential backup in a series grows larger by including all files from previous incremental backups. Each differential backup in a series contains all of the files included in prior differential backups, while each file is only contained in one incremental backup from a series.\n\nThis question comes from Security+ exam objective 3.4 Explain the importance of resilience and recovery in security architecture.\n\nFor more information, see Sybex Security+ Study Guide Chapter 9."
+    },
+    {
+      "pregunta": "Brianna recently accepted a position working for a U.S. financial institution that handles U.S. consumer checking account records. Which one of the following laws regulates this type of information?",
+      "opciones": [
+        "GLBA",
+        "GDPR",
+        "PCI DSS",
+        "SOX"
+      ],
+      "respuesta": 0,
+      "explicacion": "Financial institutions are required to preserve the privacy of consumer records by the Gramm-Leach-Bliley Act (GLBA). The Payment Card Industry Data Security Standard (PCI DSS) does apply to financial records, but its scope is limited to credit and debit card records. The General Data Protection Regulation (GDPR) would apply to these records if they were about European Union residents but that is not the case here. The Sarbanes Oxley Act (SOX) regulates the financial accounting practices of publicly traded companies and is not applicable here.\n\nThis question comes from Security+ exam objective 5.1 Summarize elements of effective security governance.\n\nFor more information, see Sybex Security+ Study Guide Chapter 16."
+    },
+    {
+      "pregunta": "Vic is the security administrator for a field engineering team that must make connections back to the home office. Engineers also must be able to simultaneously connect to systems on their customer’s networks to perform troubleshooting. Vic would like to ensure that connections to the home office use a VPN. What type of VPN would best meet his needs?",
+      "opciones": [
+        "Split tunnel",
+        "Full tunnel",
+        "TLS",
+        "IPSec"
+      ],
+      "respuesta": 0,
+      "explicacion": "A split tunnel VPN policy allows Vic to specify that only traffic destined to the home office should be routed through the VPN. If Vic used a full tunnel policy, engineers would not be able to access systems on the customer’s local network. Vic may use either an IPSec or TLS VPN to meet this requirement. That technology decision is separate from determining what traffic is sent through the VPN.\n\nThis question comes from Security+ exam objective 3.2 Given a scenario, apply security principles to secure enterprise infrastructure.\n\nFor more information, see Sybex Security+ Study Guide Chapter 12."
+    },
+    {
+      "pregunta": "Kevin runs a vulnerability scan on a system on his network and identifies a SQL injection vulnerability. Which one of the following security controls is likely not present on the network?",
+      "opciones": [
+        "WAF",
+        "TLS",
+        "DLP",
+        "IDS"
+      ],
+      "respuesta": 0,
+      "explicacion": "A web application firewall (WAF), if present, would likely block SQL injection attack attempts, making SQL injection vulnerabilities invisible to a vulnerability scanner. A data loss prevention system (DLP) does not protect against web application vulnerabilities, such as SQL injection. An intrusion detection system (IDS) might identify a SQL injection exploit attempt but it is not able to block the attack. Transport layer security (TLS) encrypts web content but encryption would not prevent an attacker from engaging in SQL injection attacks.\n\nThis question comes from Security+ exam objective 3.2 Given a scenario, apply security principles to secure enterprise infrastructure.\n\nFor more information, see Sybex Security+ Study Guide Chapter 6."
+    },
+    {
+      "pregunta": "After a user enters an incorrect password, many authentication systems record this activity in an authentication log. What phase of the identity and access management process is taking place?",
+      "opciones": [
+        "Accounting",
+        "Identification",
+        "Authentication",
+        "Authorization"
+      ],
+      "respuesta": 0,
+      "explicacion": "Logging the activity of an incorrect password entry is part of the accounting phase of the identity and access management process. Accounting involves creating an unalterable record of authentication activity, which helps in tracking and monitoring user actions.\n\nThe identification phase occurs when the user provides their username or user ID.\n\nThe authentication phase occurs when the user attempts to verify their identity by entering a password, which in this case was incorrect.\n\nAuthorization does not take place because the authentication attempt was unsuccessful.\n\n\nThis question comes from Security+ exam objective 4.6 Given a scenario, implement and maintain identity and access management.\n\nFor more information, see Sybex Security+ Study Guide Chapter 8."
+    },
+    {
+      "pregunta": "Cecilia is a system administrator who occasionally works from home. She would like to select a secure protocol for accessing Windows systems with a graphical interface. Which one of the following protocols would meet her requirements and be the easiest to implement?",
+      "opciones": [
+        "RDP",
+        "FTPS",
+        "SFTP",
+        "SSH"
+      ],
+      "respuesta": 0,
+      "explicacion": "All of these protocols provide secure remote access to systems. However, only RDP provides a native graphical interface, allowing for Windows Remote Desktop Connections out of the box.\n\nFTPS (File Transfer Protocol Secure) is used for secure file transfer and does not provide a graphical interface for system access.\n\nSFTP (SSH File Transfer Protocol) is also used for secure file transfer and does not provide a graphical interface for system access.\n\nSSH (Secure Shell) provides secure command-line access but does not natively support a graphical interface for accessing Windows systems.\n\n\nThis question comes from Security+ exam objective 4.5 Given a scenario, modify enterprise capabilities to enhance security.\n\nFor more information, see Sybex Security+ Study Guide Chapter 10."
+    },
+    {
+      "pregunta": "Taylor is accessing a website that would like to access information stored in her Google account. The site makes a request to access that information using the OAuth protocol. In this scenario, who is the OAuth resource owner?",
+      "opciones": [
+        "Taylor",
+        "Google",
+        "Website",
+        "Both Google and the website"
+      ],
+      "respuesta": 0,
+      "explicacion": "In this scenario, the website would like to access information in Taylor’s Google account. This makes Taylor, as the account owner, the resource owner. Google, the service that maintains the account, is the resource provider, and the third-party website is the application.\n\nThis question comes from Security+ exam objective 4.6 Given a scenario, implement and maintain identity and access management.\n\nFor more information, see Sybex Security+ Study Guide Chapter 8."
+    },
+    {
+      "pregunta": "An employee reports that their new company laptop is running very slowly, even though it has not been used for any intensive tasks yet. Upon inspection, you notice that the laptop is loaded with numerous unnecessary applications that were pre-installed by the manufacturer. What type of issue is most likely causing the performance degradation?",
+      "opciones": [
+        "Bloatware",
+        "Spyware",
+        "Logic bomb",
+        "Ransomware"
+      ],
+      "respuesta": 0,
+      "explicacion": "Bloatware is most likely causing the performance degradation on the new company laptop. These are unnecessary applications pre-installed by the manufacturer that consume system resources, slowing down the device even if it hasn't been used for intensive tasks.\n\nSpyware gathers information about a user without their knowledge, which can slow down a system, but it is not typically pre-installed by manufacturers.\n\nA logic bomb is malicious code that activates under specific conditions, but it would not usually be pre-installed on a new laptop.\n\nRansomware encrypts files and demands payment for their release, causing significant disruption, but it is not typically pre-installed and does not align with the description of numerous unnecessary applications.\n\nThis question comes from Security+ exam objective 2.4 Given a scenario, analyze indicators of malicious activity.\n\nFor more information, see Sybex Security+ Study Guide Chapter 3."
+    },
+    {
+      "pregunta": "In the backup strategy shown below, what type of backup is occurring on Thursday?",
+      "opciones": [
+        "Differential",
+        "Full",
+        "Incremental",
+        "Snapshot"
+      ],
+      "respuesta": 0,
+      "explicacion": "This diagram shows a full backup taking place on Sunday, followed by differential backups on Mondays through Thursdays. The key indicator is that the backups are being replaced each weekday because each day’s differential backup contains all of the data that was modified on prior days.\n\nThis question comes from Security+ exam objective 3.4 Explain the importance of resilience and recovery in security architecture.\n\nFor more information, see Sybex Security+ Study Guide Chapter 9."
+    },
+    {
+      "pregunta": "You are working with the HR team to improve the onboarding process for new employees and would like to create a script to automate many tasks that will ensure consistency in new employee accounts.  What process are you automating?",
+      "opciones": [
+        "User provisioning",
+        "Resource provisioning",
+        "Continuous testing",
+        "Autoscaling"
+      ],
+      "respuesta": 0,
+      "explicacion": "User provisioning is the process being automated, as it involves creating and managing user accounts, permissions, and access rights for new employees, ensuring consistency and efficiency in onboarding.\n\nResource provisioning refers to allocating the necessary resources, such as hardware and software, for users or systems, which is broader and not solely focused on user accounts.\n\nContinuous testing involves the ongoing execution of automated tests to ensure software quality, which is unrelated to the onboarding of new employees.\n\nAutoscaling adjusts the amount of computational resources automatically based on the load, which is relevant to system performance and scalability but not related to setting up new employee accounts.\n\nThis question comes from Security+ exam objective 4.7 Explain the importance of automation and orchestration related to secure operations.\n\nFor more information, see Sybex Security+ Study Guide Chapter 6."
+    },
+    {
+      "pregunta": "Val runs a vulnerability scan of her network and finds issues similar to the one shown below on many systems. What action should Val take?",
+      "opciones": [
+        "Conduct a risk assessment",
+        "Immediately replace all certificates",
+        "No action is necessary",
+        "Replace certificates as they expire"
+      ],
+      "respuesta": 0,
+      "explicacion": "The use of self-signed certificates is not, by itself, cause for alarm. It is acceptable to use self-signed certificates for internal use. Val should conduct a risk assessment to identify whether this use is appropriate and replace any certificates used by external users.\n\nThis question comes from Security+ exam objective 1.4 Explain the importance of using appropriate cryptographic solutions.\n\nFor more information, see Sybex Security+ Study Guide Chapter 7."
+    },
+    {
+      "pregunta": "Linda is investigating a security incident that took place in her organization. The attacker issued himself checks from an organization account and then created false journal entries in the accounting system to cover them up. There are no signs of unauthorized activity in IPS or firewall logs. What type of attacker most likely conducted this attack?",
+      "opciones": [
+        "Insider",
+        "Unskilled attacker",
+        "Organized crime",
+        "Competitor"
+      ],
+      "respuesta": 0,
+      "explicacion": "The most likely culprit is an insider with access to the accounting system. There are no signs of IPS or firewall anomalies, which reduces the likelihood that this was an external attack.\n\nAn unskilled attacker typically lacks the skills and access required for this level of manipulation within an accounting system.\n\nOrganized crime might be involved in financial fraud, but the lack of external signs suggests an insider is more likely.\n\nA competitor would likely target more strategic data rather than direct financial theft and manipulation of internal records.\n\n\nThis question comes from Security+ exam objective 2.1 Compare and contrast common threat actors and motivations.\n\nFor more information, see Sybex Security+ Study Guide Chapter 2."
+    },
+    {
+      "pregunta": "Keith is planning a new IaaS deployment and, after consulting with his organization's legal counsel learns that he cannot use data centers located in a specific country because the organization does not want to be subject to the privacy laws in that country.  What term best describes this concern?",
+      "opciones": [
+        "Data sovereignty",
+        "Geolocation",
+        "Data localization",
+        "Data masking"
+      ],
+      "respuesta": 0,
+      "explicacion": "Keith's concern is best described as data sovereignty. Data sovereignty refers to the concept that data is subject to the laws and regulations of the country in which it is located. Since Keith's organization wants to avoid the privacy laws of a specific country, they are concerned with ensuring that their data does not reside in data centers within that country's jurisdiction.\n\nGeolocation refers to the identification of the geographical location of a device or user, but it does not directly address legal concerns about data storage.\n\nData localization involves the requirement that data collected on a country's residents be stored within that country, but Keith's issue is about avoiding specific privacy laws rather than complying with such a requirement.\n\nData masking is a technique used to protect sensitive data by replacing it with fictional but realistic data, which is not related to Keith's concern about the legal jurisdiction of data storage.\n\nThis question comes from Security+ exam objective 3.3 Compare and contrast concepts and strategies to protect data.\n\nFor more information, see Sybex Security+ Study Guide Chapter 10."
+    },
+    {
+      "pregunta": "Rory is reviewing an iPhone used by a former employee and finds that the device contains apps that were not purchased through the app store. These apps allow the modification of security controls on the device. What most likely occurred on this device?",
+      "opciones": [
+        "Jailbreaking",
+        "Carrier unlocking",
+        "Geofencing",
+        "Tethering"
+      ],
+      "respuesta": 0,
+      "explicacion": "The presence of apps not purchased through the Apple App Store and allowing modification of security controls indicates that the device was likely jailbroken. Jailbreaking removes the restrictions imposed by Apple, enabling users to install unauthorized apps and modify the operating system.\n\nCarrier unlocking involves removing restrictions set by a carrier to allow the phone to be used on different networks but does not affect app installation or security controls.\n\nGeofencing restricts device functionality based on geographic location, which is unrelated to the installation of unauthorized apps.\n\nTethering allows a device to share its Internet connection with other devices and does not relate to installing unapproved apps or modifying security controls.\n\n\nThis question comes from Security+ exam objective 2.3 Explain various types of vulnerabilities.\n\nFor more information, see Sybex Security+ Study Guide Chapter 13."
+    },
+    {
+      "pregunta": "Taylor is building a server where data will be infrequently written but frequently read. He would like to use a redundant storage solution that maximizes read performance. Which one of the following approaches would best meet his needs?",
+      "opciones": [
+        "RAID 1",
+        "RAID 0",
+        "RAID 3",
+        "RAID 5"
+      ],
+      "respuesta": 0,
+      "explicacion": "RAID 1, also known as disk mirroring, writes identical data to two disks. This approach allows read operations to recover all data by accessing a single disk and is quite efficient for that use. RAID 3 and RAID 5 stripe data across multiple disks and incur overhead in reassembling information that reduces read performance. RAID 0 does not provide redundancy, as it simply stripes data across multiple disks without parity information.\n\nThis question comes from Security+ exam objective 3.1 Compare and contrast security implications of different architecture models.\n\nFor more information, see Sybex Security+ Study Guide Chapter 9."
+    },
+    {
+      "pregunta": "Brian recently determined the number of times that a system experienced a failure during the past year. In disaster recovery terms, what metric has he documented?",
+      "opciones": [
+        "MTBF",
+        "MTTR",
+        "RPO",
+        "RTO"
+      ],
+      "respuesta": 0,
+      "explicacion": "The mean time between failures (MTBF) describes the frequency of system failures over a specified period, in this case, the past year.\n\nThe mean time to repair (MTTR) measures the amount of time required to repair a damaged system and restore it to normal operation.\n\nThe recovery point objective (RPO) is the maximum tolerable amount of data loss measured in time, indicating how often data should be backed up.\n\nThe recovery time objective (RTO) is the maximum amount of time that a business can tolerate an outage or disruption during a disaster before normal operations must be restored.\n\n\nThis question comes from Security+ exam objective 5.2 Explain elements of the risk management process.\n\nFor more information, see Sybex Security+ Study Guide Chapter 17."
+    },
+    {
+      "pregunta": "Lila is concerned about the security of a database table that contains Social Security Numbers. The organization needs to maintain this information for tax reporting purposes, but Lila wants to make sure that database administrators are not able to access this very sensitive field. Which one of the following security controls would best meet Lila’s need?",
+      "opciones": [
+        "Column-level encryption",
+        "Database activity monitoring",
+        "Column-level hashing",
+        "Database access controls"
+      ],
+      "respuesta": 0,
+      "explicacion": "Lila should encrypt the Social Security Number column using an encryption key that is not known to the database administrators. Hashing is not a good solution because it would not be possible to reverse the hash and retrieve the SSN for tax reporting purposes. Database access controls would not be effective against a database administrator, who likely has the privileges necessary to bypass those controls. Database activity monitoring might detect unauthorized access but cannot prevent it.\n\nThis question comes from Security+ exam objective 1.4 Explain the importance of using appropriate cryptographic solutions.\n\nFor more information, see Sybex Security+ Study Guide Chapter 7."
+    },
+    {
+      "pregunta": "Which one of the following disaster recovery facility options is generally the most expensive to implement?",
+      "opciones": [
+        "Hot site",
+        "Black site",
+        "Cold site",
+        "Warm site"
+      ],
+      "respuesta": 0,
+      "explicacion": "Hot sites are the most advanced of the disaster recovery facilities offered as options in this question. They are running 24x7 and ready to assume primary responsibility at a moment’s notice. Other sites require more extensive configuration to assume control. Because of their 24x7 readiness, hot sites are the most expensive to build and operate.\n\nBlack sites are not a standard term in disaster recovery planning, so they are not considered in this context.\n\nCold sites are basic facilities with little to no hardware or data, requiring significant setup before they can be used, making them less expensive than hot sites.\n\nWarm sites have some pre-installed hardware and data but are not fully operational, placing their cost between hot and cold sites.\n\n\nThis question comes from Security+ exam objective 3.4 Explain the importance of resilience and recovery in security architecture.\n\nFor more information, see Sybex Security+ Study Guide Chapter 9."
+    },
+    {
+      "pregunta": "Hannah is investigating a security incident and discovers that a network client sent false MAC address information to a switch. What type of attack likely took place?",
+      "opciones": [
+        "ARP poisoning",
+        "DNS poisoning",
+        "On-path",
+        "Eavesdropping"
+      ],
+      "respuesta": 0,
+      "explicacion": "An ARP poisoning attack likely took place, as this attack involves sending false MAC address information to a network switch, causing the switch to associate the incorrect MAC address with a particular IP address. This can disrupt network traffic and potentially lead to further attacks like eavesdropping or an on-path attack, but those cannot be confirmed without more information.\n\nDNS poisoning involves manipulating the DNS server to redirect traffic to malicious sites, which is unrelated to the scenario of false MAC address information being sent.\n\nAn on-path attack involves intercepting and potentially altering communication between two parties, which might be facilitated by ARP poisoning but is not explicitly indicated by the provided information.\n\nEavesdropping refers to unauthorized listening to private communications, which could be a result of ARP poisoning but is not specifically indicated in this scenario.\n\n\nThis question comes from Security+ exam objective 2.4 Given a scenario, analyze indicators of malicious activity.\n\nFor more information, see Sybex Security+ Study Guide Chapter 12."
+    },
+    {
+      "pregunta": "Dennis is reviewing the logs from a content filter and notices that a user has been visiting pornographic websites during business hours. What action should Dennis take next?",
+      "opciones": [
+        "Report the issue to management.",
+        "Take no action.",
+        "Discuss the issue with the user.",
+        "Block access to the websites."
+      ],
+      "respuesta": 0,
+      "explicacion": "Dennis should consult with his manager to determine appropriate next steps. He should not confront the user directly. While his manager may direct him to block the websites, this is a management decision that Dennis should not take himself.\n\nThis question comes from Security+ exam objective 4.9 Given a scenario, use data sources to support an investigation.\n\nFor more information, see Sybex Security+ Study Guide Chapter 14."
+    },
+    {
+      "pregunta": "You are investigating a physical intrusion where the intruder was able to drive into your parking garage and the access gate simply opened for them.  You checked the logs of the access control system and it showed that the access was made by another employee.  That employee confirmed that they had their access control device in their possession the entire time.  What is the most likely explanation for this scenario?",
+      "opciones": [
+        "The attacker cloned the employee’s RFID device",
+        "The security system malfunctioned",
+        "The attacker stole the device from the employee without their knowledge",
+        "The attacker conducted a privilege escalation attack"
+      ],
+      "respuesta": 0,
+      "explicacion": "The attacker likely cloned the employee’s RFID device, which would allow them to gain access using a duplicate device without the employee’s knowledge. Cloning an RFID device involves copying the signal or data from the original device to a new one, which can then be used to access secure areas.\n\nA security system malfunction would typically not show access being made by a specific employee; it would more likely show an error or lack of entry in the logs.\n\nIf the attacker stole the device from the employee, the employee would not have had the device in their possession the entire time.\n\nA privilege escalation attack usually pertains to gaining higher access privileges within a computer system, not physically accessing secure areas.\n\n\nThis question comes from Security+ exam objective 2.4 Given a scenario, analyze indicators of malicious activity.\n\nFor more information, see Sybex Security+ Study Guide Chapter 9."
+    },
+    {
+      "pregunta": "Wanda is developing an incident response team for her organization. Which one of the following individuals would be the best person to have direct oversight of the team’s activities?",
+      "opciones": [
+        "CISO",
+        "CEO",
+        "CIO",
+        "CFO"
+      ],
+      "respuesta": 0,
+      "explicacion": "The incident response team should be overseen by the Chief Information Security Officer (CISO), who has the authority and responsibility for cybersecurity activities. The CISO is best positioned to provide direct oversight and ensure that the team's actions align with the organization's security policies and objectives.\n\nThe CEO has overall responsibility for the organization but typically does not focus on the day-to-day oversight of cybersecurity efforts. The CIO is responsible for the overall IT strategy and infrastructure but may not have the specialized focus on security that the CISO has. The CFO handles financial aspects and would not typically oversee cybersecurity activities.\n\n\nThis question comes from Security+ exam objective 5.1 Summarize elements of effective security governance.\n\nFor more information, see Sybex Security+ Study Guide Chapter 16."
+    },
+    {
+      "pregunta": "Carla found the following page on her web server. What type of attacker most likely waged this attack?",
+      "opciones": [
+        "Hacktivist",
+        "Nation-state",
+        "Unskilled attacker",
+        "Organized crime"
+      ],
+      "respuesta": 0,
+      "explicacion": "The defacement of Carla's web server with political messages and slogans indicates a hacktivist attack, where the attacker is motivated by political or social causes. Hacktivists often deface websites to spread their message or to make a political statement.\n\nNation-state attackers are typically more sophisticated and focus on espionage, data theft, or sabotage rather than website defacement with political messages.\n\nUnskilled attackers, also known as script kiddies, might deface websites, but their attacks are usually not politically motivated and lack the focused message seen here.\n\nOrganized crime groups typically pursue financial gain through activities like ransomware, fraud, or theft, rather than defacing websites for political reasons.\n\n\nThis question comes from Security+ exam objective 2.1 Compare and contrast common threat actors and motivations.\n\nFor more information, see Sybex Security+ Study Guide Chapter 2."
+    },
+    {
+      "pregunta": "Kim is reviewing the logs on a Linux server that she administers and finds the records shown below. What conclusion should she draw from these logs?",
+      "opciones": [
+        "The server was targeted with an unsuccessful SSH brute force attack",
+        "The server was the victim of a successful SSH attack",
+        "The server was targeted with an unsuccessful SSH decryption attack",
+        "These logs represent normal activity that was likely authorized"
+      ],
+      "respuesta": 0,
+      "explicacion": "These log files show repeated, unsuccessful attempts to log onto the server via SSH using different usernames. There are no successful attempts. This is most likely due to an unsuccessful SSH brute force attack.\n\nThis question comes from Security+ exam objective 2.4 Given a scenario, analyze indicators of malicious activity.\n\nFor more information, see Sybex Security+ Study Guide Chapter 4."
+    },
+    {
+      "pregunta": "Patrick is investigating a security incident. He believes that the incident is originating from a single system on the Internet and targeting multiple systems on his network. What control could he put in place to stop the incident as quickly as possible?",
+      "opciones": [
+        "Network firewall rule",
+        "DDoS mitigation",
+        "Host firewall rule",
+        "Operating system update"
+      ],
+      "respuesta": 0,
+      "explicacion": "The attack in question could be most quickly stopped with a network firewall rule blocking all traffic from the origin system. Host firewall rules would also address the issue but would be more time-consuming to create on every system. An operating system update would not stop attack traffic. There is also no indication that a DDoS attack is underway, so a DDoS mitigation service would not be helpful.\n\nThis question comes from Security+ exam objective 4.5 Given a scenario, modify enterprise capabilities to enhance security.\n\nFor more information, see Sybex Security+ Study Guide Chapter 12."
+    },
+    {
+      "pregunta": "Which one of the following approaches attaches an OCSP validation message to the digital certificate sent to users by a website?",
+      "opciones": [
+        "Certificate stapling",
+        "Certificate attachment",
+        "Certificate chaining",
+        "Certificate pinning"
+      ],
+      "respuesta": 0,
+      "explicacion": "Certificate stapling attaches an OCSP validation to the digital certificate, saving the client and server the time of repeatedly querying the OCSP server for certificate validity. Certificate pinning is a technique used to prevent changes in the valid certificate for a domain. Certificate chaining is used to delegate authority to subordinate certificate authorities. Certificate attachment is not a valid technique.\n\nThis question comes from Security+ exam objective 1.4 Explain the importance of using appropriate cryptographic solutions.\n\nFor more information, see Sybex Security+ Study Guide Chapter 7."
+    },
+    {
+      "pregunta": "What type of risk assessment focuses on evaluating the security controls put in place by vendors and contractors?",
+      "opciones": [
+        "Supply chain assessment",
+        "Penetration test",
+        "Quantitative assessment",
+        "Qualitative assessment"
+      ],
+      "respuesta": 0,
+      "explicacion": "Supply chain assessments specifically focus on evaluating the security controls put in place by vendors and other suppliers. This type of assessment aims to ensure that third-party partners maintain adequate security measures to protect the organization's assets and data. Penetration tests, quantitative assessments, and qualitative assessments can include evaluations of supplier controls but are not exclusively focused on them.\n\nThis question comes from Security+ exam objective 5.3 Explain the processes associated with third-party risk assessment and management.\n\nFor more information, see Sybex Security+ Study Guide Chapter 16."
+    },
+    {
+      "pregunta": "Brian is the physical security official for a data center hosting organization. While entering the building this morning, he noticed that one employee used his badge to enter the building and then held the door open for two other employees. Which one of the following situations occurred?",
+      "opciones": [
+        "Piggybacking",
+        "Dumpster diving",
+        "Shoulder surfing",
+        "Impersonation"
+      ],
+      "respuesta": 0,
+      "explicacion": "This is a classic example of a piggybacking attack where one person enters a physical facility and then holds the door open for others to enter without requiring that they also use the access control system. In a dumpster diving attack, individuals rummage through the trash searching for sensitive information. In a shoulder surfing attack, the perpetrator looks over the shoulder of an individual while they use a computer. There is no sign that the individuals entering the building without authenticating were making false claims of identity, so there is no evidence of an impersonation attack.\n\nThis question comes from Security+ exam objective 2.2 Explain common threat vectors and attack surfaces.\n\nFor more information, see Sybex Security+ Study Guide Chapter 9."
+    }
+  ]
+}

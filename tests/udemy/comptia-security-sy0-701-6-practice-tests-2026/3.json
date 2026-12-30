@@ -1,0 +1,997 @@
+{
+  "titulo": "CompTIA Security+ SY0-701 — 6 Practice Tests 2026 — Test 3",
+  "procedencia": "Udemy — CompTIA Security+ SY0-701 6 Practice Tests 2026",
+  "descripcion": "Batería de práctica 3 para la preparación del examen CompTIA Security+ SY0-701.",
+  "preguntas": [
+    {
+      "pregunta": "<p>A company issues smartphones to sales employees who use a cloud CRM. The security team must prevent unapproved applications from accessing CRM data, enforce encryption and screen-lock requirements, and remove company data when an employee leaves without deleting personal photos. Which solution BEST meets these requirements?</p>",
+      "opciones": [
+        "Configure a full-device factory reset whenever the device becomes noncompliant.",
+        "Require employees to connect through a VPN before opening any application on the phone.",
+        "Use unified endpoint management to enforce a managed work container, compliance policies, and selective wipe.",
+        "Allow CRM access only from the mobile browser and disable device backups."
+      ],
+      "respuesta": 2,
+      "explicacion": "The requirements combine mobile configuration enforcement, data separation, and lifecycle control. Unified endpoint management with a managed container can require encryption and screen locks, restrict data sharing with unmanaged applications, and remove only corporate data during offboarding."
+    },
+    {
+      "pregunta": "<p>A security analyst reviews DNS telemetry for a newly registered domain. During a 20-minute period, the domain resolves to 46 different IP addresses across many autonomous systems. Each record has a 60-second TTL, and several unrelated suspicious domains rotate through the same addresses. Which technique is MOST consistent with these indicators?</p>",
+      "opciones": [
+        "DNS tunneling that encodes stolen data in subdomain labels",
+        "Domain shadowing that creates unauthorized subdomains under a compromised parent",
+        "Typosquatting that relies on a misspelled version of a trusted domain",
+        "Fast-flux hosting that rapidly changes the infrastructure behind the domain"
+      ],
+      "respuesta": 3,
+      "explicacion": "Fast flux makes malicious services harder to block and take down by continuously changing the IP addresses associated with a domain. The short TTL and distribution across many autonomous systems distinguish it from tunneling, domain shadowing, and typosquatting."
+    },
+    {
+      "pregunta": "<p>EDR confirms that a file server is actively encrypting shared folders and using a compromised service account to open SMB sessions to other servers. Which sequence should the incident-response team perform FIRST to limit damage while preserving the investigation?</p>",
+      "opciones": [
+        "Isolate the server and disable the compromised account, preserve volatile and disk evidence according to the response plan, then eradicate and recover.",
+        "Reimage the server immediately, restore the newest backup, and investigate only if encryption resumes.",
+        "Notify all customers, publish the suspected indicators, and then decide whether to disconnect the server.",
+        "Delete the suspicious processes, keep the server online to observe the attacker, and rotate the account after business hours."
+      ],
+      "respuesta": 0,
+      "explicacion": "Containment must stop the ongoing spread before eradication and recovery. Isolating the affected server and disabling the abused identity addresses both the host and credential paths. Evidence preservation should follow the approved plan so the organization can determine scope and root cause."
+    },
+    {
+      "pregunta": "<p>Text-based PBQ-style challenge: An application-control policy uses the following rules in order:\n\n1. Allow operating-system files signed by the OS vendor from protected system directories.\n2. Allow scripts signed by the organization&#x27;s valid code-signing certificate.\n3. Allow a named accounting application signed by its approved publisher.\n4. Deny all other executable content from user-writable directories.\n\nWhich execution request should be ALLOWED by this policy?</p>",
+      "opciones": [
+        "An unsigned troubleshooting utility launched from a user&#x27;s Downloads folder",
+        "A PowerShell maintenance script with a valid organizational code-signing signature",
+        "A renamed executable in AppData that displays the accounting application&#x27;s icon but is unsigned",
+        "A macro downloaded from email that launches an unsigned command shell"
+      ],
+      "respuesta": 1,
+      "explicacion": "Application allowlisting authorizes execution based on trusted attributes such as valid signatures, publishers, hashes, or protected paths. Only the internally signed maintenance script satisfies an explicit rule. Cosmetic similarity, user need, or a familiar file name does not make unsigned content trusted."
+    },
+    {
+      "pregunta": "<p>A company federates its identity provider with an accounts-payable SaaS platform. The IdP sends these claims for a user: department=Finance, employmentType=Contractor, and group=AP-Reviewers. Contractors may review invoices but must never approve payments. Which claim-mapping rule BEST enforces least privilege?</p>",
+      "opciones": [
+        "Map every user with the Finance department claim to the Payment-Administrator role.",
+        "Map users with the corporate email domain to the standard employee role and ignore group claims.",
+        "Map AP-Reviewers to the read-only reviewer role, add a contractor restriction that blocks approval privileges, and deny unmapped access.",
+        "Map all authenticated federated users to the approver role and rely on quarterly access reviews."
+      ],
+      "respuesta": 2,
+      "explicacion": "Federation transfers identity assertions, but the service provider must map those claims to appropriate authorization. Specific group membership plus an employment-type restriction supports least privilege, while deny-by-default prevents unintended access from incomplete or unexpected claims."
+    },
+    {
+      "pregunta": "<p>A risk committee uses inherent risk = likelihood × impact on a 1-to-5 scale. Which entry should be addressed FIRST, considering both score and current exposure?\n\nA. Phishing of interns: 5 × 2; MFA and filtering reduce residual risk to 2 × 2.\nB. Unsupported internal printer server: 3 × 4; isolated from user networks and scheduled for retirement.\nC. Backup-key loss: 2 × 5; offline duplicate keys were tested successfully last week.\nD. Internet-facing customer API injection flaw: 4 × 5; exploit attempts are occurring and no effective mitigation is deployed.</p>",
+      "opciones": [
+        "Entry A, because it has the highest likelihood before controls",
+        "Entry B, because unsupported systems always take precedence over all other risks",
+        "Entry C, because any risk with maximum impact must be remediated first",
+        "Entry D, because it has the highest untreated score and evidence of active exploitation"
+      ],
+      "respuesta": 3,
+      "explicacion": "Risk prioritization considers likelihood, impact, residual controls, exposure, and threat activity. A high score that is already well controlled may be less urgent than a similarly high or higher risk with no mitigation and active exploitation."
+    },
+    {
+      "pregunta": "<p>An organization is replacing insecure management and file-transfer protocols. Which migration sequence BEST reduces the chance of an outage while eliminating the insecure services?</p>",
+      "opciones": [
+        "Enable and test SSH, SFTP, HTTPS, and SNMPv3; distribute required keys or certificates; update clients and monitoring; then disable Telnet, FTP, HTTP administration, and SNMPv2c.",
+        "Disable all legacy protocols first; then generate keys, configure secure services, and identify clients that no longer connect.",
+        "Place the legacy protocols behind the firewall indefinitely and enable secure protocols only for new devices.",
+        "Replace Telnet with RDP, FTP with TFTP, HTTP administration with a nonstandard port, and SNMPv2c with a longer community string."
+      ],
+      "respuesta": 0,
+      "explicacion": "A controlled protocol migration enables secure services and their trust dependencies first, validates functionality, moves clients and monitoring, and then removes the insecure services. This sequence combines change safety with a clear end state."
+    },
+    {
+      "pregunta": "<p>Authentication logs show 620 different usernames receiving one or two failed sign-in attempts each over six hours from the same small group of source addresses. The attempts use the same client fingerprint, stay below per-account lockout thresholds, and produce three successful logins. Which detection logic would BEST identify this activity?</p>",
+      "opciones": [
+        "Alert when one username receives more than 100 failed passwords in five minutes.",
+        "Correlate a high number of distinct usernames attempted by the same source or client fingerprint over a longer window, including sparse successes.",
+        "Alert only when a single account is locked out repeatedly from many countries.",
+        "Correlate large outbound file transfers immediately following every failed login."
+      ],
+      "respuesta": 1,
+      "explicacion": "Password spraying uses one or a few likely passwords against many accounts at a deliberately low rate. Effective detection aggregates distinct usernames by source, client fingerprint, and time window instead of relying only on failures for an individual account."
+    },
+    {
+      "pregunta": "<p>A SIEM rule alerts on every successful privileged login outside business hours. Most alerts come from a documented backup service account running noninteractive jobs from one managed automation host, while analysts still need to detect unusual human administrator access. Which tuning change is BEST?</p>",
+      "opciones": [
+        "Disable the rule because the service account makes after-hours activity normal.",
+        "Raise the threshold so an alert occurs only after 50 privileged logins from any source.",
+        "Suppress the known noninteractive service-account pattern from the approved host, but retain alerts for interactive logins, new sources, and other anomalous context.",
+        "Whitelist all privileged accounts when they authenticate from the corporate network."
+      ],
+      "respuesta": 2,
+      "explicacion": "SIEM tuning should reduce predictable false positives without discarding the behavior the rule is meant to detect. Constraining the exception to a known service account, approved host, and noninteractive session preserves sensitivity to unusual human privileged access."
+    },
+    {
+      "pregunta": "<p>After several phishing simulations, the click rate has decreased, but most employees still delete suspicious messages instead of reporting them. The security team needs earlier visibility so it can remove campaigns from other inboxes. Which action BEST reinforces the desired behavior?</p>",
+      "opciones": [
+        "Publish the names of employees who fail simulations so coworkers can remind them.",
+        "Stop simulations and send a yearly policy document describing phishing.",
+        "Measure only the click rate because reporting behavior does not affect incident response.",
+        "Deploy a one-click reporting button, provide immediate feedback, track reporting rate and time-to-report, and recognize accurate reports."
+      ],
+      "respuesta": 3,
+      "explicacion": "A mature phishing program measures more than avoidance. Convenient reporting, just-in-time feedback, and positive reinforcement help employees become detection sensors, while reporting rate and time-to-report show whether the organization can respond quickly."
+    },
+    {
+      "pregunta": "<p>A vulnerability team must choose the first remediation from the following findings. Which finding should receive the HIGHEST priority?\n\nA. CVSS 9.1 on an isolated laboratory workstation; no exploit is known and the system contains test data.\nB. CVSS 7.5 on an internet-facing customer portal; active exploitation is confirmed, the affected component processes regulated data, and no compensating control is present.\nC. CVSS 8.8 on an internal print server; network segmentation limits access and replacement is scheduled this week.\nD. CVSS 6.5 on a public marketing site; a web application firewall blocks the demonstrated exploit.</p>",
+      "opciones": [
+        "Finding B, because active exploitation, external exposure, sensitive data, and absent controls increase the current risk.",
+        "Finding A, because its CVSS score is the highest.",
+        "Finding C, because unsupported internal services must always be fixed before public applications.",
+        "Finding D, because every public-facing vulnerability takes precedence over internal findings."
+      ],
+      "respuesta": 0,
+      "explicacion": "Effective vulnerability prioritization combines technical severity with threat intelligence, exploitability, asset criticality, exposure, business impact, and compensating controls. The actively exploited, internet-facing portal handling regulated data has the greatest residual risk."
+    },
+    {
+      "pregunta": "<p>A privileged maintenance utility checks that a temporary file is owned by root and then opens that file several milliseconds later. A local attacker repeatedly replaces the file with a symbolic link during the interval, causing the utility to overwrite a protected configuration file. Which vulnerability is being exploited?</p>",
+      "opciones": [
+        "Integer overflow",
+        "Time-of-check to time-of-use race condition",
+        "Cross-site request forgery",
+        "Directory traversal"
+      ],
+      "respuesta": 1,
+      "explicacion": "A race condition exists when security depends on the order or timing of operations. In a TOCTOU flaw, the program verifies an object and then later uses it without ensuring that the object has not changed. Atomic operations, secure file handles, and safer temporary-file practices mitigate the issue."
+    },
+    {
+      "pregunta": "<p>Text-based PBQ-style challenge: A container platform team reviews four workload specifications. Which specification BEST follows a secure runtime baseline?\n\nA. Run as root, mount the host root filesystem read/write, and use the latest image tag.\nB. Run as a named user, allow privilege escalation, add all Linux capabilities, and store a database password in an environment variable.\nC. Run as a non-root user, use a read-only root filesystem, drop unnecessary capabilities, reference an immutable signed image, and retrieve secrets from the platform secret store.\nD. Run as root in a privileged container, but restrict the application to an internal network segment.</p>",
+      "opciones": [
+        "Specification A",
+        "Specification B",
+        "Specification C",
+        "Specification D"
+      ],
+      "respuesta": 2,
+      "explicacion": "A secure container runtime baseline minimizes privileges and writable surfaces, removes unnecessary capabilities, uses verified immutable images, and separates secrets from application configuration. Network controls are helpful but cannot replace workload-level hardening."
+    },
+    {
+      "pregunta": "<p>A retailer determines why and how customer purchase data will be processed. It hires a cloud analytics company to process that data only under documented instructions. Which role assignment is MOST accurate?</p>",
+      "opciones": [
+        "The retailer is the data custodian, and the analytics company is the data owner.",
+        "The retailer is the data processor, and the analytics company is the data controller.",
+        "Both organizations are independent controllers because both use computing resources.",
+        "The retailer is the data controller, and the analytics company is the data processor."
+      ],
+      "respuesta": 3,
+      "explicacion": "Privacy roles depend on decision authority and processing responsibility. The retailer defines the business purpose and processing method, making it the controller. The analytics company performs processing under contract and instructions, making it the processor."
+    },
+    {
+      "pregunta": "<p>An employee denies accessing a payroll application at 02:14. The identity-provider log shows a successful MFA sign-in for the employee from 198.51.100.24. The VPN log shows the employee&#x27;s managed laptop connected from the same public address at 02:11, and EDR records an interactive browser session on that laptop at 02:13. Which conclusion is BEST supported by the combined data?</p>",
+      "opciones": [
+        "The managed laptop and the employee&#x27;s identity were used for the payroll session, but the logs alone do not prove who was physically operating the device.",
+        "The payroll session must be legitimate because MFA succeeded.",
+        "The employee could not have connected because private VPN addresses never share a public source address.",
+        "The identity-provider log should be ignored because endpoint telemetry always has higher evidentiary value."
+      ],
+      "respuesta": 0,
+      "explicacion": "Investigations should correlate timestamps, source addresses, identities, sessions, and endpoint activity across independent data sources. The evidence supports use of the account and managed laptop, but it does not independently establish the physical operator or intent."
+    },
+    {
+      "pregunta": "<p>A company must provide administrators remote access to production servers. Which architecture BEST limits exposure and creates a controlled administrative path?</p>",
+      "opciones": [
+        "Publish SSH and RDP directly from every production server to the internet, require strong passwords, and retain local logs.",
+        "Require MFA to a hardened remote-access gateway in a screened network, route administrators through a monitored jump host, and allow management traffic only from that host to approved server segments.",
+        "Allow administrators to connect to any internal server after joining the corporate wireless network.",
+        "Place the jump host inside each production server&#x27;s local subnet and permit unrestricted east-west traffic after login."
+      ],
+      "respuesta": 1,
+      "explicacion": "Secure remote administration uses a controlled ingress point, strong authentication, segmentation, restricted management flows, centralized monitoring, and hardened intermediary systems. Production servers should not expose management services directly to the internet."
+    },
+    {
+      "pregunta": "<p>During an insider-data-theft investigation, legal counsel issues a hold covering the employee&#x27;s mailbox, cloud drive, laptop, and relevant access logs. Which action BEST supports the hold and future admissibility of evidence?</p>",
+      "opciones": [
+        "Ask the employee&#x27;s manager to copy important files to a shared folder and delete duplicates to reduce storage.",
+        "Allow normal retention policies to continue because the investigation team has already viewed the suspected files.",
+        "Suspend deletion for the scoped sources, collect forensic images or defensible exports, document custody and hashes, and restrict access to authorized personnel.",
+        "Reconfigure the laptop and reset the mailbox immediately so the employee cannot access company systems."
+      ],
+      "respuesta": 2,
+      "explicacion": "A legal hold prevents routine alteration or destruction of relevant information. Defensible collection, cryptographic integrity checks, chain-of-custody records, controlled storage, and scoped access help preserve evidentiary value."
+    },
+    {
+      "pregunta": "<p>Employees receive printed flyers near the office elevators claiming that a new benefits portal requires enrollment. The flyer contains a QR code that opens a look-alike login page on personal phones, bypassing the company&#x27;s email filtering and managed-browser protections. Which description BEST characterizes the attack?</p>",
+      "opciones": [
+        "A watering-hole attack against a website frequently visited by employees",
+        "A removable-media attack that relies on autorun functionality",
+        "A business email compromise attack using an executive&#x27;s mailbox",
+        "QR-code phishing that moves the victim to an unmanaged channel and a credential-harvesting site"
+      ],
+      "respuesta": 3,
+      "explicacion": "QR-code phishing, sometimes called quishing, uses a scannable code to direct victims to malicious content. It can evade controls focused on email links and corporate browsers, especially when employees use personal mobile devices."
+    },
+    {
+      "pregunta": "<p>A security team is automating response to suspected credential theft. The playbook can disable accounts, revoke sessions, isolate endpoints, and block indicators. Which design BEST balances rapid response with operational safety?</p>",
+      "opciones": [
+        "Use confidence thresholds and asset criticality to select actions, require approval for disruptive steps on high-impact accounts, log every action, and provide tested rollback paths.",
+        "Automatically perform every action whenever any single alert fires, because speed is more important than false positives.",
+        "Limit the playbook to sending notifications so no automated action can ever affect production.",
+        "Allow analysts to edit the production playbook without version control so they can respond flexibly."
+      ],
+      "respuesta": 0,
+      "explicacion": "Secure orchestration requires guardrails: validated inputs, confidence and criticality thresholds, approvals for high-impact actions, least-privilege integrations, complete logging, change control, and rollback. These controls preserve automation's speed without creating unmanaged operational risk."
+    },
+    {
+      "pregunta": "<p>A company is evaluating four vendors that will store confidential customer records. The due-diligence score weights security controls at 50%, incident-response capability at 30%, and financial stability at 20%. Scores are on a 0-to-100 scale.\n\nVendor A: 82, 70, 90\nVendor B: 78, 88, 85\nVendor C: 92, 60, 60\nVendor D: 75, 80, 95\n\nWhich vendor has the HIGHEST weighted score?</p>",
+      "opciones": [
+        "Vendor A with a weighted score of 80.0",
+        "Vendor B with a weighted score of 82.4",
+        "Vendor C with a weighted score of 76.0",
+        "Vendor D with a weighted score of 80.5"
+      ],
+      "respuesta": 1,
+      "explicacion": "Weighted due diligence makes evaluation criteria explicit and comparable. Vendor B has the strongest combined score after applying the organization's stated security, response, and financial weights. The score should inform—not replace—contract terms, evidence review, risk acceptance, and ongoing monitoring."
+    },
+    {
+      "pregunta": "<p>A terminated employee&#x27;s directory account was disabled within minutes, but the employee continued accessing two SaaS applications through existing sessions and a locally created application account. The company wants future terminations to remove access consistently across connected and unmanaged services. Which improvement BEST addresses the root cause?</p>",
+      "opciones": [
+        "Increase the directory password length and require managers to review disabled accounts monthly.",
+        "Delete the employee&#x27;s mailbox first and wait for each SaaS session to expire naturally.",
+        "Use the authoritative HR termination event to trigger identity-governance workflows that disable federated access, revoke sessions and tokens, remove entitlements, and reconcile local application accounts.",
+        "Convert all former-employee accounts to shared service accounts so application data remains available."
+      ],
+      "respuesta": 2,
+      "explicacion": "Complete deprovisioning must extend beyond the primary directory. An authoritative termination event should drive account disablement, session and token revocation, entitlement removal, and reconciliation across federated and locally managed applications. This closes the gap that allowed residual access."
+    },
+    {
+      "pregunta": "<p>Text-based PBQ-style challenge: A customer-service application stores full payment card numbers in an encrypted database. The display policy requires agents to see only the last four digits, supervisors to reveal the full value only after step-up authentication, and exported support reports to contain no recoverable card data. Which control mapping BEST meets the policy?</p>",
+      "opciones": [
+        "Agents: database encryption key; Supervisors: plaintext by default; Reports: encrypted full card numbers with the report password attached.",
+        "Agents: hashing; Supervisors: reverse the hash after MFA; Reports: copy the hash as the customer identifier.",
+        "Agents: tokenization that always returns the full value; Supervisors: shared token-vault credentials; Reports: export the token and the lookup table.",
+        "Agents: dynamic masking that displays only the last four digits; Supervisors: controlled unmasking after step-up authorization; Reports: irreversible masking or synthetic replacement before export."
+      ],
+      "respuesta": 3,
+      "explicacion": "Different data uses require different protection strategies. Dynamic masking can restrict presentation without changing the stored encrypted value, controlled unmasking supports approved supervisory workflows, and irreversible masking or synthetic substitution protects exported reports that should never contain recoverable card data."
+    },
+    {
+      "pregunta": "<p>A ransomware incident spread from a compromised engineering workstation to file shares, build servers, and management interfaces because all systems in the data center could communicate east-west. Which mitigation would MOST directly limit similar lateral movement while preserving required application flows?</p>",
+      "opciones": [
+        "Apply default-deny microsegmentation using workload identities or labels, then permit only documented service-to-service and administrative flows.",
+        "Increase internet bandwidth and place additional DNS resolvers in the data center.",
+        "Move every server into one larger subnet and monitor aggregate traffic at the perimeter firewall.",
+        "Require longer passwords for engineering users but leave existing network paths unchanged."
+      ],
+      "respuesta": 0,
+      "explicacion": "Microsegmentation reduces the blast radius of a compromised endpoint by enforcing least-privilege communication between workloads. A default-deny policy with explicit application and administrative flows directly addresses the unrestricted east-west paths that enabled the ransomware spread."
+    },
+    {
+      "pregunta": "<p>A newly acquired business unit has incomplete loss records and inconsistent asset valuations. Leadership needs an initial risk ranking within two weeks, followed later by a financial analysis to support cyber-insurance limits and control investments. Which approach is MOST appropriate?</p>",
+      "opciones": [
+        "Begin with annualized loss expectancy calculations using assumed asset values, and treat the results as final.",
+        "Perform a qualitative assessment using defined likelihood and impact criteria now, then conduct quantitative analysis after reliable frequency, exposure, and cost data are available.",
+        "Skip risk analysis and apply the parent company&#x27;s controls identically to every acquired asset.",
+        "Use only vulnerability severity scores because they provide objective numbers without requiring business data."
+      ],
+      "respuesta": 1,
+      "explicacion": "Qualitative analysis is appropriate for early prioritization when dependable financial and frequency data are unavailable. Quantitative methods become more useful once the organization can estimate asset values, exposure factors, event frequency, control costs, and other financial inputs with reasonable confidence."
+    },
+    {
+      "pregunta": "<p>A red-team exercise used an encoded PowerShell command to download and execute malware. The endpoint platform recorded the final process but did not capture script content, and several pilot systems had tamper protection disabled. Which implementation sequence BEST improves detection without creating an uncontrolled production change?</p>",
+      "opciones": [
+        "Block PowerShell on every endpoint immediately, remove the pilot group, and investigate any business outages afterward.",
+        "Create a SIEM dashboard for process counts, but leave endpoint telemetry and tamper settings unchanged.",
+        "Enable script-content and command-line telemetry plus tamper protection in a controlled pilot, validate detections and performance, tune approved exceptions, then deploy in stages with rollback criteria.",
+        "Replace the endpoint platform with a new product before documenting the detection gap or testing configuration changes."
+      ],
+      "respuesta": 2,
+      "explicacion": "Detection enhancement should begin with the missing telemetry and sensor-protection capabilities, then proceed through pilot validation, tuning, staged deployment, and rollback planning. This improves visibility into script-based attacks while preserving controlled change management."
+    },
+    {
+      "pregunta": "<p>An organization is deploying an inline web application firewall in front of a public payment portal. Security policy requires malicious requests to remain blocked during a single-appliance failure, but the portal must remain available when one device is offline for maintenance. Which design BEST meets both requirements?</p>",
+      "opciones": [
+        "Deploy one appliance in fail-open mode so all traffic bypasses inspection whenever it fails.",
+        "Deploy one appliance in fail-closed mode and accept that all portal traffic stops during maintenance.",
+        "Deploy two independent appliances in fail-open mode without health checks or shared policy synchronization.",
+        "Deploy a synchronized high-availability pair with health-checked automatic failover, redundant network paths, and a fail-closed inspection policy for the active traffic path."
+      ],
+      "respuesta": 3,
+      "explicacion": "The requirements call for both security and availability. A synchronized high-availability pair removes the single point of failure, while health checks and redundant paths support automatic failover. Keeping the inspected path fail closed prevents a failed device from becoming an unmonitored bypass."
+    },
+    {
+      "pregunta": "<p>A web application log contains repeated requests such as:\n\nGET /download?file=..%2f..%2f..%2fetc%2fpasswd\nGET /download?file=%252e%252e%252f%252e%252e%252fconfig.yml\n\nThe requests return HTTP 403 responses from the application gateway. Which attack is MOST likely being attempted?</p>",
+      "opciones": [
+        "Directory traversal using encoded path sequences to access files outside the intended download directory",
+        "Cross-site scripting using script tags to execute code in a victim&#x27;s browser",
+        "Password spraying against the application&#x27;s authentication endpoint",
+        "Server-side request forgery targeting an internal metadata service"
+      ],
+      "respuesta": 0,
+      "explicacion": "Directory traversal attacks use sequences such as ../ and encoded variants to escape an application's intended directory and access arbitrary files. Double encoding may be used to bypass filters that decode input only once. The 403 responses indicate the gateway blocked the attempts."
+    },
+    {
+      "pregunta": "<p>A six-month exception allowed a legacy manufacturing system to remain without endpoint protection while network isolation and daily integrity checks served as compensating controls. The exception expires tomorrow, the original business owner has left, and the integrity checks have failed repeatedly for two weeks. What should governance require?</p>",
+      "opciones": [
+        "Automatically renew the exception because replacing the manufacturing system would be expensive.",
+        "Expire or suspend the exception unless a new accountable owner submits updated risk analysis, effective compensating controls, a remediation date, and formal approval.",
+        "Remove the failed integrity checks from the exception record so the original approval remains valid.",
+        "Convert the exception into a permanent standard that applies to all manufacturing systems."
+      ],
+      "respuesta": 1,
+      "explicacion": "Exception governance is not a one-time waiver. Renewal should depend on current ownership, risk, control effectiveness, scope, expiration, remediation plans, and formal authorization. When the owner is gone and a compensating control is ineffective, continued operation requires reassessment rather than automatic renewal."
+    },
+    {
+      "pregunta": "<p>A DLP system blocks an employee from uploading a spreadsheet to a personal cloud account. The alert reports 240 matches to the customer-record fingerprint and labels the file Confidential. The employee claims the file contains only sample data. Which sequence should the analyst follow FIRST?</p>",
+      "opciones": [
+        "Disable the DLP policy, allow the upload, and tune the fingerprint later if another user complains.",
+        "Terminate the employee immediately, delete the file, and close the alert without preserving event details.",
+        "Preserve the alert and file metadata, validate the fingerprint matches and data classification, confirm the destination and business authorization, then contain or escalate if the transfer is unauthorized.",
+        "Approve the upload because a blocked transfer cannot create any risk after the DLP system intervenes."
+      ],
+      "respuesta": 2,
+      "explicacion": "DLP alerts require both content and context validation. The analyst should preserve evidence, confirm the fingerprint and classification, verify the destination and business purpose, and then determine containment, escalation, or carefully scoped tuning. Tuning should follow evidence rather than precede it."
+    },
+    {
+      "pregunta": "<p>A serverless function receives order events from an external partner and immediately uses a privileged service identity to update an internal fulfillment API. Security testing shows that malformed partner payloads can reach the privileged processing code. Which redesign BEST establishes an appropriate trust boundary?</p>",
+      "opciones": [
+        "Give the partner the privileged service identity so both sides use the same credentials and event format.",
+        "Move the function to a larger runtime and increase its timeout so malformed events can be processed completely.",
+        "Allow the function to call every internal API but place detailed logging around the privileged requests.",
+        "Use an authenticated ingestion function to validate schema and partner identity, place accepted events on a controlled queue, and let a separate least-privileged processing function consume them and call only the fulfillment API."
+      ],
+      "respuesta": 3,
+      "explicacion": "Serverless components still require explicit trust boundaries. Separating ingestion from privileged processing prevents external input from directly invoking sensitive capabilities. Authentication, schema validation, a controlled queue, and a narrowly scoped service identity reduce both injection risk and blast radius."
+    },
+    {
+      "pregunta": "<p>Text-based PBQ-style challenge: A cloud-hosted web application was vulnerable to server-side request forgery. The attacker used the application to query the instance metadata service and obtained temporary role credentials. Which remediation set BEST reduces the likelihood and impact of this attack path?</p>",
+      "opciones": [
+        "Require token-based metadata requests, restrict metadata hop limits, assign a least-privileged instance role, validate outbound destinations, and block unnecessary access to link-local metadata addresses.",
+        "Replace the temporary role credentials with long-lived access keys stored in the application configuration file.",
+        "Allow metadata requests from any process but rotate the instance role credentials once per year.",
+        "Move the application to a larger instance type and enable verbose web-server logging."
+      ],
+      "respuesta": 0,
+      "explicacion": "Cloud metadata exposure often becomes dangerous when SSRF can reach a link-local metadata endpoint and retrieve role credentials. Defense in depth combines hardened metadata access, egress and destination controls, secure request validation, and least-privileged roles so a single application flaw does not provide broad cloud access."
+    },
+    {
+      "pregunta": "<p>The security team finds that finance staff are targeted by invoice fraud, developers frequently expose secrets in repositories, and help-desk agents are manipulated into resetting MFA. Which awareness strategy is MOST effective?</p>",
+      "opciones": [
+        "Assign the same annual phishing video to every employee and measure only completion.",
+        "Provide role-specific training and simulations for payment verification, secret handling, and identity-proofing procedures, then measure reporting, policy adherence, and observed behavior.",
+        "Train only the finance team because financial fraud produces the most visible losses.",
+        "Send monthly policy documents without exercises so employees are not exposed to realistic attack examples."
+      ],
+      "respuesta": 1,
+      "explicacion": "Security awareness should be tailored to role, access, and threat exposure. Finance needs payment-verification practice, developers need secure coding and secret-management reinforcement, and help-desk staff need identity-proofing and social-engineering resistance. Meaningful metrics focus on reporting and behavior, not attendance alone."
+    },
+    {
+      "pregunta": "<p>A vulnerability was assigned a 30-day remediation SLA, but the system owner cannot patch because a critical application is incompatible. The owner proposes a firewall restriction while the application is upgraded. Which tracking approach BEST maintains accountability?</p>",
+      "opciones": [
+        "Close the vulnerability as remediated after the firewall rule is requested.",
+        "Leave the vulnerability open indefinitely with a note that the application is important.",
+        "Record an approved, time-limited exception linked to the finding, document the owner and risk rationale, verify the compensating control, set an expiration and remediation date, and require retesting before closure.",
+        "Delete the scan result and add the affected server to the scanner exclusion list."
+      ],
+      "respuesta": 2,
+      "explicacion": "Vulnerability exceptions should remain linked to the underlying finding and include accountable ownership, business justification, approval, verified compensating controls, expiration, and a committed remediation plan. Closure should require evidence and retesting rather than administrative suppression."
+    },
+    {
+      "pregunta": "<p>A customer platform requires an RTO of 60 minutes and an RPO of 10 minutes after a complete regional outage. Which design BEST supports both objectives?</p>",
+      "opciones": [
+        "Nightly backups stored in the same region and a manual rebuild procedure estimated to take six hours.",
+        "Weekly offline backups in another region with no tested restoration procedure.",
+        "A second-region cold site with infrastructure templates and database replication every four hours.",
+        "A warm standby in another region with continuous replication keeping lag below 10 minutes, automated infrastructure deployment and traffic failover, and regularly tested recovery runbooks."
+      ],
+      "respuesta": 3,
+      "explicacion": "Recovery architecture must be matched to measurable business objectives. A cross-region warm standby with sufficiently frequent replication addresses data loss, while automated deployment, traffic failover, and tested procedures reduce restoration time. Backups alone do not guarantee either objective."
+    },
+    {
+      "pregunta": "<p>Several employees install a browser extension advertised as a document converter. The extension requests permission to read and modify data on all websites, then sends session cookies and form contents to an external host. Which control would MOST directly reduce this attack surface?</p>",
+      "opciones": [
+        "Use enterprise browser management to allow only approved extensions, restrict permissions, and remove untrusted add-ons.",
+        "Increase the password expiration frequency for the affected employees.",
+        "Add more storage capacity to the endpoint logging platform.",
+        "Disable external DNS resolution for the entire organization."
+      ],
+      "respuesta": 0,
+      "explicacion": "Browser extensions execute within a trusted user context and may receive broad access to pages, cookies, and form data. Enterprise allowlisting, permission restrictions, extension inventory, and removal of unapproved add-ons directly reduce this client-side attack surface."
+    },
+    {
+      "pregunta": "<p>A company plans to provide customers with independent assurance about its security controls in nine months. Management also wants to identify and correct weaknesses before the formal examination. Which approach is BEST?</p>",
+      "opciones": [
+        "Use only the external examination because internal reviews cannot identify control weaknesses.",
+        "Conduct an internal readiness assessment first, remediate and retest identified gaps, then engage an independent external auditor for the formal assurance report.",
+        "Ask the control owners to certify their own controls and publish those statements as independent assurance.",
+        "Delay all assessment activity until one month before the customer deadline."
+      ],
+      "respuesta": 1,
+      "explicacion": "Internal and external assessments serve complementary purposes. Internal readiness reviews help management find and correct gaps before the deadline. An external auditor then evaluates evidence independently and issues the assurance customers require."
+    },
+    {
+      "pregunta": "<p>A cloud inventory contains hundreds of resources without an identifiable business owner, data classification, or retirement date. Security teams cannot determine who should approve patches or whether unused storage may contain regulated data. Which practice BEST addresses the problem?</p>",
+      "opciones": [
+        "Assign all resources to the cloud administrator regardless of business use.",
+        "Keep only the resource name because additional metadata increases management overhead.",
+        "Require standardized asset tags for accountable owner, application, environment, data classification, and lifecycle status, and reconcile them with the authoritative inventory.",
+        "Delete every resource that has not generated a security alert in 30 days."
+      ],
+      "respuesta": 2,
+      "explicacion": "Asset management requires both discovery and accountable metadata. Standardized tagging and reconciliation identify the business and technical owners, data sensitivity, purpose, environment, and lifecycle state. Without these attributes, security and retirement decisions become unreliable."
+    },
+    {
+      "pregunta": "<p>A retailer wants its order system to reference payment cards without storing card numbers, while a fraud-analysis service must occasionally retrieve the original number through a tightly controlled process. The retailer also needs to protect general business documents at rest. Which mapping is BEST?</p>",
+      "opciones": [
+        "Hash card numbers for reversible retrieval and store business documents in plaintext.",
+        "Mask card numbers in the database and use hashing as the sole protection for business documents.",
+        "Encrypt card numbers directly in every application database using one shared key, and tokenize business documents.",
+        "Replace card numbers with tokens in the order system, restrict detokenization to the protected token vault and authorized fraud workflow, and encrypt business documents with managed keys."
+      ],
+      "respuesta": 3,
+      "explicacion": "Tokenization substitutes a non-sensitive reference for a sensitive value and centralizes recovery in a protected vault. Encryption is appropriate when authorized users and applications must later read the original content. The controls solve different data-use requirements."
+    },
+    {
+      "pregunta": "<p>An advanced intrusion remains undetected in a defense research network for 14 months. The attackers use custom malware, compromise multiple suppliers, collect proprietary aerospace designs, and avoid disruptive or monetization activity. Which threat actor and motivation are MOST consistent with the evidence?</p>",
+      "opciones": [
+        "A nation-state actor conducting strategic espionage",
+        "A script kiddie seeking recognition through visible disruption",
+        "A financially motivated criminal group conducting ransomware extortion",
+        "An accidental insider causing unintentional data exposure"
+      ],
+      "respuesta": 0,
+      "explicacion": "Threat attribution relies on capability, targeting, behavior, duration, and motive. Strategic defense research, supply-chain compromise, custom tooling, and patient covert collection align with a well-resourced nation-state espionage campaign."
+    },
+    {
+      "pregunta": "<p>Text-based PBQ-style challenge: A zero-trust policy engine evaluates a request to a sensitive finance application.\n\nUser: valid employee, MFA completed\nDevice: company-owned but missing a critical security update\nLocation: new country for this user\nSession risk: high\nRequested action: approve a payment\n\nWhich decision BEST reflects zero-trust principles?</p>",
+      "opciones": [
+        "Allow the payment because the user completed MFA and the device is company-owned.",
+        "Deny the payment action, require device remediation and stronger re-verification, and reevaluate the request before granting narrowly scoped access.",
+        "Allow unrestricted finance access for the rest of the day but log the unusual location.",
+        "Trust the request because all traffic originates from the corporate VPN."
+      ],
+      "respuesta": 1,
+      "explicacion": "Zero trust assumes no implicit trust based on device ownership, network location, or a prior authentication event. Policy decisions should combine identity, device posture, location, behavior, resource sensitivity, and requested action, then grant only the minimum access after risk is reduced."
+    },
+    {
+      "pregunta": "<p>A healthcare organization confirms that an unauthorized party accessed a cloud repository containing patient records. The security team has preserved logs but has not yet determined the number of affected individuals or all applicable jurisdictions. Which action BEST supports a compliant reporting workflow?</p>",
+      "opciones": [
+        "Notify every customer immediately using an unverified estimate and revise the notice later.",
+        "Delay all internal escalation until the investigation identifies every affected record with certainty.",
+        "Activate the incident and privacy-response process, document discovery time, involve legal and privacy stakeholders, determine scope and jurisdictional obligations, preserve evidence, and track required notifications and deadlines.",
+        "Publish the repository logs so regulators and customers can determine the impact independently."
+      ],
+      "respuesta": 2,
+      "explicacion": "Compliance reporting requires a documented, coordinated process rather than either immediate speculation or indefinite delay. The organization should record when the event was discovered, preserve evidence, involve the appropriate legal, privacy, security, and communications stakeholders, identify affected data and jurisdictions, and track each required action and deadline."
+    },
+    {
+      "pregunta": "<p>Employees use managed laptops on a WPA3-Enterprise wireless network. During testing, a laptop connects automatically to a nearby access point broadcasting the corporate SSID and accepts a different authentication-server certificate without warning. Which client-side change would BEST prevent this behavior?</p>",
+      "opciones": [
+        "Increase the wireless transmit power on the legitimate access points.",
+        "Hide the corporate SSID and require users to enter it manually.",
+        "Configure a longer pre-shared key and distribute it to all employees.",
+        "Push a managed wireless profile that validates the approved authentication-server certificate and name, disables user approval of new certificates, and prevents automatic connection to unapproved networks."
+      ],
+      "respuesta": 3,
+      "explicacion": "Enterprise wireless clients must authenticate the network, not merely present credentials to it. A centrally managed profile should trust only the approved certificate chain and server identity, reject unexpected certificates, and restrict automatic connection behavior. This directly mitigates evil-twin and credential-capture attempts."
+    },
+    {
+      "pregunta": "<p>A campus must support corporate laptops, employee-owned phones, guest devices, and wireless building sensors. Which wireless design BEST limits lateral movement while preserving required services?</p>",
+      "opciones": [
+        "Map each device class to a separate role or VLAN, apply identity- and device-based access policies, isolate guests from internal networks, and permit sensors only to their management and application services.",
+        "Place all devices on one encrypted SSID because encryption prevents devices from attacking one another.",
+        "Create separate SSID names but bridge every SSID into the same unrestricted subnet.",
+        "Allow guests and sensors to reach the corporate network but block only outbound internet access."
+      ],
+      "respuesta": 0,
+      "explicacion": "Wireless security architecture should separate device populations by trust and business purpose. Role- or VLAN-based segmentation, identity and posture decisions, client isolation, and explicit access rules reduce lateral movement while still allowing approved corporate, guest, and sensor services."
+    },
+    {
+      "pregunta": "<p>A vulnerability scan finds an outdated web-management service listening on every interface of an industrial gateway. Operations confirms that the service is used only during quarterly maintenance from one administration subnet. Which remediation is BEST?</p>",
+      "opciones": [
+        "Leave the service unchanged because it is used only four times per year.",
+        "Test and apply the supported update, bind or firewall the service to the administration path only, disable it when not required if operationally feasible, and verify the change after implementation.",
+        "Change the service banner and move it to a nonstandard port.",
+        "Add the gateway to the scanner exclusion list so the finding no longer appears."
+      ],
+      "respuesta": 1,
+      "explicacion": "Service hardening combines supported patching, attack-surface reduction, access restriction, and post-change validation. Because the management service has a narrow legitimate use, it should not remain broadly reachable. The remediation should also be tested to avoid disrupting industrial operations."
+    },
+    {
+      "pregunta": "<p>An analyst runs an online certificate-status check after a web server&#x27;s private key may have been exposed. The output is:\n\nResponse verify OK\nSerial Number: 4A:91:2F:08\nCert Status: revoked\nRevocation Time: Jul 12 13:42:19 2026 GMT\nThis Update: Jul 12 13:45:00 2026 GMT\nNext Update: Jul 12 14:45:00 2026 GMT\n\nWhich conclusion is MOST accurate?</p>",
+      "opciones": [
+        "The certificate is trusted because the response signature verified successfully.",
+        "The certificate is expired because a revocation time is present.",
+        "The status responder has authenticated that the matching certificate was revoked, so clients performing successful status checking should reject it.",
+        "The certificate can remain in service until the listed next-update time."
+      ],
+      "respuesta": 2,
+      "explicacion": "Certificate-status responses must be interpreted in two parts: whether the response is authentic and what status it reports. A successfully verified response that says revoked confirms the certificate should no longer be trusted. The next-update time concerns response freshness, not continued certificate validity."
+    },
+    {
+      "pregunta": "<p>A company is negotiating with a SaaS provider that will store confidential customer data and use subprocessors. Which contract language BEST supports ongoing third-party risk management?</p>",
+      "opciones": [
+        "A statement that the provider will follow generally accepted security practices without defining evidence, notification, or data-handling obligations.",
+        "A discount if service availability falls below the target, with no security or privacy terms.",
+        "A requirement that the customer accept all provider control changes without notice because the provider owns the platform.",
+        "Defined security and privacy controls, breach-notification timelines, subprocessor obligations, data-location and deletion requirements, evidence or audit rights, remediation duties, and termination assistance."
+      ],
+      "respuesta": 3,
+      "explicacion": "Third-party contracts should convert risk expectations into enforceable obligations. Effective clauses address controls, evidence, incident notification, subprocessors, data handling, remediation, service continuity, and secure return or deletion at termination. Ongoing monitoring then verifies that the vendor continues to meet those commitments."
+    },
+    {
+      "pregunta": "<p>An analyst correlates the following events from one workstation:\n\n10:02:11 — Browser downloads invoice_viewer.zip\n10:02:36 — EDR records powershell.exe launched by explorer.exe\n10:02:38 — PowerShell creates updater.dll in a user-writable directory\n10:02:41 — Packet capture shows the workstation beginning periodic TLS connections to 203.0.113.77\n\nWhich conclusion is BEST supported?</p>",
+      "opciones": [
+        "The downloaded archive was followed by user-context script execution, payload creation, and likely command-and-control traffic; the archive and process chain should be preserved and contained for investigation.",
+        "The TLS traffic proves the external server successfully exfiltrated every file on the workstation.",
+        "PowerShell must be legitimate because explorer.exe launched it.",
+        "The archive can be deleted immediately because the packet capture already contains all evidence needed."
+      ],
+      "respuesta": 0,
+      "explicacion": "A defensible timeline correlates independent data sources without overstating what they prove. Here, the sequence strongly supports execution of content associated with the download and subsequent outbound communications. It does not by itself prove the exact command-and-control protocol or data loss, so containment and further analysis are required."
+    },
+    {
+      "pregunta": "<p>A microservices platform contains hundreds of short-lived workloads. Services currently trust any request originating inside the cluster, and developers maintain separate TLS libraries and access rules in each application. Which architecture change BEST improves consistent service-to-service security?</p>",
+      "opciones": [
+        "Place all services in one network namespace so internal requests no longer cross routed boundaries.",
+        "Deploy a service mesh that issues workload identities, enforces mutual TLS and service-level authorization policies, rotates credentials, and exports consistent telemetry.",
+        "Give every service the same long-lived client certificate to simplify authentication.",
+        "Rely only on the cluster perimeter firewall because internal traffic is trusted."
+      ],
+      "respuesta": 1,
+      "explicacion": "Microservices create highly dynamic east-west communication and make application-by-application security difficult to maintain consistently. A service mesh can provide workload identity, mutual authentication, encryption, fine-grained policy, short-lived credentials, and uniform telemetry without treating cluster location as trust."
+    },
+    {
+      "pregunta": "<p>Text-based PBQ-style challenge: A wireless analyst compares access points broadcasting the corporate SSID.\n\nAP-A — BSSID in controller inventory; WPA3-Enterprise; approved authentication-server certificate; wired switch port assigned to the wireless-controller network.\nAP-B — BSSID in controller inventory; WPA3-Enterprise; approved certificate; expected channel and power settings.\nAP-C — BSSID absent from inventory; WPA2-Personal; strong signal near the lobby; wired MAC appears on an unassigned wall-jack port.\nAP-D — BSSID in controller inventory; WPA3-Enterprise; approved certificate; recently changed channel due to interference.\n\nWhich access point is the MOST likely rogue device?</p>",
+      "opciones": [
+        "AP-A",
+        "AP-B",
+        "AP-C",
+        "AP-D"
+      ],
+      "respuesta": 2,
+      "explicacion": "Rogue-access-point detection relies on multiple indicators: inventory status, BSSID, authentication method, certificate identity, radio location, switch-port mapping, and configuration consistency. AP-C conflicts with the managed environment across several independent data points."
+    },
+    {
+      "pregunta": "<p>A visitor-registration application needs to issue a one-day building badge and notify the employee host. Which design BEST applies both data minimization and least privilege?</p>",
+      "opciones": [
+        "Collect the visitor&#x27;s full financial history and government records, then give all reception staff database-administrator access.",
+        "Collect every available field in case it becomes useful later, and allow the application account to read all human-resources records.",
+        "Collect only the visitor&#x27;s name but use a shared administrator account so any employee can create or delete badges.",
+        "Collect only identity and visit details required for the badge and host notification, retain them for the approved period, and give the application and reception roles only the create, view, and expiration functions they need."
+      ],
+      "respuesta": 3,
+      "explicacion": "Data minimization limits collection, use, and retention to a defined business purpose. Least privilege limits identities to necessary systems and actions. Applying both principles reduces privacy exposure and the impact of account or application compromise."
+    },
+    {
+      "pregunta": "<p>A board approves a moderate risk appetite for adopting new customer-facing technology but sets a tolerance of no more than $250,000 in annualized loss and no more than two hours of customer-service interruption from any single event. A proposed platform has an estimated residual annualized loss of $180,000 and a modeled outage duration of three hours. What is the BEST risk decision?</p>",
+      "opciones": [
+        "Escalate or further treat the risk because the outage estimate exceeds the approved tolerance even though the financial estimate is within tolerance.",
+        "Accept the risk because the annualized loss is below the financial tolerance.",
+        "Reject the platform because a moderate risk appetite means no residual risk is permitted.",
+        "Ignore the tolerance because risk appetite is the only governance statement that affects project approval."
+      ],
+      "respuesta": 0,
+      "explicacion": "Risk appetite expresses the organization's general willingness to pursue or retain risk. Risk tolerance translates that appetite into measurable limits. A proposal can align with the broad appetite and still require treatment when one of its residual-risk measures exceeds an approved tolerance."
+    },
+    {
+      "pregunta": "<p>An incident review contains the following timeline:\n\n08:11 — User opens a macro-enabled invoice attachment.\n08:12 — The macro launches PowerShell and downloads a payload.\n08:15 — The endpoint sensor reports that its prevention module has been disabled since a failed update two days earlier.\n08:21 — The payload uses a reused local administrator password to move to a file server.\n\nWhich statement BEST distinguishes the root cause from contributing control failures?</p>",
+      "opciones": [
+        "The failed sensor update is the sole root cause because the attack would not exist if the sensor were healthy.",
+        "Initial execution through the macro-enabled attachment is the root attack path, while the disabled prevention module and reused administrator password are contributing failures that increased impact.",
+        "The file server is the root cause because it was the final system reached by the attacker.",
+        "The reused password is the only root cause because lateral movement occurred after initial execution."
+      ],
+      "respuesta": 1,
+      "explicacion": "Lessons-learned analysis should separate the initiating attack path from weaknesses that increased likelihood, dwell time, or impact. Here, malicious attachment execution initiated the incident, while endpoint-control failure and credential reuse were contributing factors requiring separate corrective actions."
+    },
+    {
+      "pregunta": "<p>Ransomware encrypts production servers and the connected backup repository because both environments use the same administrative credentials. The organization also discovers that no full restoration has been tested in 18 months. Which improvement BEST addresses both recovery risks?</p>",
+      "opciones": [
+        "Increase backup frequency while continuing to use the production administrator account for backup management.",
+        "Copy backups to another folder on the same repository and review backup-job success messages weekly.",
+        "Maintain immutable or offline backup copies in a separate administrative security boundary and perform scheduled restoration tests that verify data integrity and recovery procedures.",
+        "Disable backup encryption so responders can access files more quickly during an emergency."
+      ],
+      "respuesta": 2,
+      "explicacion": "Resilient backups require isolation from the production compromise path, protection from alteration or deletion, and evidence that restoration works. Separate administrative identities, immutable or offline copies, integrity validation, and recurring recovery exercises address both ransomware resistance and recoverability."
+    },
+    {
+      "pregunta": "<p>A security review compares four container workload configurations. Which configuration creates the GREATEST risk that compromise of the application could lead to control of the host?</p>",
+      "opciones": [
+        "A non-root container with a read-only filesystem and no host-mounted volumes",
+        "A container using a dedicated service account and a read-only configuration volume",
+        "A container with a writable application-data volume backed by a dedicated storage service",
+        "A privileged root container with the host container-runtime socket and host root filesystem mounted read/write"
+      ],
+      "respuesta": 3,
+      "explicacion": "Container isolation is weakened by privileged mode, root execution, host namespaces, dangerous capabilities, and sensitive host mounts. Mounting the container-runtime socket and host filesystem into a privileged container effectively exposes host-control mechanisms to the workload."
+    },
+    {
+      "pregunta": "<p>A data center wants to prevent tailgating into the server room and detect when a privileged system login occurs shortly after an unusual badge event. Which pairing contains a physical preventive control and a technical detective control?</p>",
+      "opciones": [
+        "A mantrap at the server-room entrance and a SIEM correlation rule that alerts on unusual badge and privileged-login sequences",
+        "A security policy requiring badges and a disciplinary procedure for repeated violations",
+        "A fire-suppression system and an encrypted backup repository",
+        "A visitor log and annual security-awareness training"
+      ],
+      "respuesta": 0,
+      "explicacion": "Security controls can be classified by category and function. A mantrap is a physical control designed to prevent unauthorized entry. A SIEM correlation rule is a technical detective control that identifies suspicious relationships between access and system events."
+    },
+    {
+      "pregunta": "<p>A RACI matrix is being created for approval of a temporary exception to the encryption standard. The system owner prepares the business justification, the security architect evaluates compensating controls, the risk executive makes the final approval decision, and legal must provide advice because regulated data is involved. Which RACI assignment is BEST?</p>",
+      "opciones": [
+        "System owner — Accountable; security architect — Informed; risk executive — Responsible; legal — Responsible",
+        "System owner — Responsible; security architect — Consulted; risk executive — Accountable; legal — Consulted",
+        "System owner — Informed; security architect — Accountable; risk executive — Consulted; legal — Responsible",
+        "System owner — Responsible; security architect — Responsible; risk executive — Responsible; legal — Accountable"
+      ],
+      "respuesta": 1,
+      "explicacion": "RACI clarifies who performs work, who is ultimately answerable, who provides input, and who receives information. The role making the final decision should be Accountable, while the person preparing the request is Responsible and specialists who advise are Consulted."
+    },
+    {
+      "pregunta": "<p>A SOAR playbook disables a suspected account, revokes sessions, isolates the endpoint, and opens an incident ticket. During an API timeout, the account is disabled successfully but the playbook records the step as failed. Automatic retries then create duplicate tickets and repeatedly call the disable action. Which design change BEST improves reliability and safety?</p>",
+      "opciones": [
+        "Remove all retries so any transient API error permanently stops the response.",
+        "Retry the entire playbook continuously until every system returns a success response.",
+        "Make actions idempotent, record per-step state and external identifiers, verify outcomes before retrying with limits and backoff, and route unresolved failures to a monitored manual queue.",
+        "Allow each integrated system to use a shared administrator account so the playbook has fewer authentication failures."
+      ],
+      "respuesta": 2,
+      "explicacion": "Reliable security automation must expect partial success, timeouts, duplicate requests, and downstream failures. Idempotent operations, persistent state, bounded retries, backoff, outcome verification, error branches, and human escalation prevent automation from creating additional incidents."
+    },
+    {
+      "pregunta": "<p>Text-based PBQ-style challenge: An organization uses four labels:\n\nPublic — approved for unrestricted external release.\nInternal — routine business information for employees and approved contractors.\nConfidential — sensitive business information limited by need to know and encrypted outside managed systems.\nRestricted — regulated or highly sensitive data requiring named authorization, strong encryption, DLP controls, and prohibited transfer to unmanaged storage.\n\nWhich handling action BEST follows the policy?</p>",
+      "opciones": [
+        "Upload a Restricted customer-identity file to a personal cloud drive after password-protecting the spreadsheet.",
+        "Publish an Internal project schedule on a public website because it contains no passwords.",
+        "Send a Confidential acquisition plan to all employees so recipients can decide whether they need it.",
+        "Store a Restricted patient-data export in an approved encrypted repository, grant access only to named authorized analysts, enable DLP monitoring, and remove it according to the retention schedule."
+      ],
+      "respuesta": 3,
+      "explicacion": "Classification determines handling requirements across access, storage, transmission, monitoring, sharing, and retention. Controls must follow the label and business purpose; users cannot downgrade requirements merely by adding a password or deciding that the information seems harmless."
+    },
+    {
+      "pregunta": "<p>A build log shows the following events:\n\nResolving @company/format-helper...\nInternal registry version: 1.4.2\nPublic registry version: 9.9.9\nSelected version 9.9.9 from public registry\nRunning postinstall: node setup.js\nOutbound connection opened to 198.51.100.88\n\nWhich attack vector is MOST consistent with the evidence?</p>",
+      "opciones": [
+        "Dependency confusion using a higher-version public package that impersonates an internal dependency",
+        "A watering-hole attack that compromised a website frequently visited by developers",
+        "Password spraying against the build server&#x27;s administrative accounts",
+        "A buffer overflow in the package manager caused by the long version number"
+      ],
+      "respuesta": 0,
+      "explicacion": "Dependency-confusion attacks exploit package-resolution behavior by publishing a malicious public package with the same name and a version that is preferred over an internal dependency. Private namespace controls, registry pinning, lockfiles, signed packages, and restricted install scripts reduce the risk."
+    },
+    {
+      "pregunta": "<p>A company encrypts sensitive departmental files with user-specific keys. When an employee leaves unexpectedly, the organization must recover business records without allowing a single administrator to decrypt any employee&#x27;s files casually. Which design BEST meets the requirement?</p>",
+      "opciones": [
+        "Require employees to email their private keys to the help desk whenever they create encrypted files.",
+        "Use enterprise-managed key escrow or a recovery agent protected by split knowledge or dual control, strict authorization, tamper-evident logging, and periodic recovery tests.",
+        "Store one unprotected master decryption key in the shared administrator folder so any responder can use it.",
+        "Avoid all recovery mechanisms so encrypted files remain permanently inaccessible when a user&#x27;s key is lost."
+      ],
+      "respuesta": 1,
+      "explicacion": "Key escrow and recovery mechanisms balance confidentiality with organizational continuity. Recovery keys should be strongly protected, released only through defined authorization and separation-of-duties controls, logged, and periodically tested so the organization can recover data without normalizing unrestricted administrator access."
+    },
+    {
+      "pregunta": "<p>An employee notices that a coworker who recently announced a resignation is copying large numbers of confidential design files to an approved collaboration site outside normal working hours. The employee is unsure whether the activity is authorized. What should the employee do FIRST?</p>",
+      "opciones": [
+        "Ignore the activity because the collaboration site is approved for business use.",
+        "Confront the coworker and demand an explanation before notifying anyone.",
+        "Report the observed facts promptly through the approved security or insider-risk channel and avoid altering evidence or discussing the allegation broadly.",
+        "Post a warning in the department chat so other employees can watch the coworker."
+      ],
+      "respuesta": 2,
+      "explicacion": "Awareness programs should teach employees how to report suspicious behavior without investigating, confronting, or publicizing it. The reporter should provide objective observations through an approved channel, maintain confidentiality, and allow authorized security, legal, and management personnel to determine whether the activity is legitimate."
+    },
+    {
+      "pregunta": "<p>A company wants low-friction access for normal employee activity but stronger protection for risky sign-ins. Which adaptive authentication policy BEST meets this goal?</p>",
+      "opciones": [
+        "Require only a password for every sign-in so the user experience is consistent.",
+        "Require the same SMS code for every user and every application, regardless of device or risk.",
+        "Trust all sign-ins from the corporate network and skip device and identity checks.",
+        "Allow low-risk access from compliant managed devices with the standard approved method, require phishing-resistant step-up authentication for unusual or sensitive requests, and block or remediate high-risk noncompliant sessions."
+      ],
+      "respuesta": 3,
+      "explicacion": "Adaptive authentication reduces unnecessary friction while increasing assurance when context becomes risky. A well-designed policy combines device compliance, sign-in risk, location, behavior, requested resource, and action sensitivity to allow, step up, restrict, or block access."
+    },
+    {
+      "pregunta": "<p>A public web application uses multiple application servers. The design must inspect all inbound HTTP requests, distribute only approved traffic across healthy servers, hide the origin servers from direct internet access, and preserve encrypted connections to the application tier. Which traffic flow BEST meets the requirements?</p>",
+      "opciones": [
+        "Internet clients → WAF/reverse proxy → load balancer or integrated load-balancing tier → application servers, with origin access limited to the approved intermediary and TLS re-encrypted to the application tier.",
+        "Internet clients → application servers directly, with the WAF receiving a copy of traffic from a monitoring port.",
+        "Internet clients → load balancer → application servers, while the WAF protects only the administrative network.",
+        "Internet clients → WAF → one application server, with the remaining servers reachable directly for failover."
+      ],
+      "respuesta": 0,
+      "explicacion": "Protective intermediaries must be placed so they cannot be bypassed. The WAF or integrated reverse-proxy tier should inspect application traffic, health-aware load balancing should distribute approved requests, network policy should restrict origins to the intermediary, and TLS should remain protected across required trust boundaries."
+    },
+    {
+      "pregunta": "<p>A sales employee exports unreleased pricing models and high-value customer contacts, then sends messages to a competitor offering the files in exchange for payment. Which threat actor and motivation BEST match the evidence?</p>",
+      "opciones": [
+        "An accidental insider motivated by convenience",
+        "A malicious insider motivated by financial gain",
+        "A nation-state actor motivated by geopolitical espionage",
+        "A hacktivist motivated by public ideological protest"
+      ],
+      "respuesta": 1,
+      "explicacion": "Threat-actor classification considers access, intent, capability, and motive. An employee who deliberately exfiltrates commercial information and offers it for money is a malicious insider with a financial motivation."
+    },
+    {
+      "pregunta": "<p>An API gateway records the following events:\n\n09:14:22 — Token signature valid\n09:14:22 — Subject: analyst17\n09:14:22 — Requested resource: /payments/approve\n09:14:22 — Required scope: payments.approve\n09:14:22 — Token scopes: payments.read\n09:14:22 — Response: 403 Forbidden\n\nWhich interpretation is MOST accurate?</p>",
+      "opciones": [
+        "Authentication failed because the gateway could not identify the user.",
+        "The request failed because encryption was not used.",
+        "Authentication succeeded, but authorization failed because the token did not grant the required permission.",
+        "Accounting failed because the gateway did not record a timestamp."
+      ],
+      "respuesta": 2,
+      "explicacion": "Authentication establishes or verifies identity. Authorization determines what the authenticated identity may do. A valid token with an identified subject can still receive a 403 response when its roles or scopes do not permit the requested action."
+    },
+    {
+      "pregunta": "<p>A company wants a penetration test of a customer portal to include the public attack surface and authenticated tenant-isolation controls. The testers will receive standard user credentials and limited architecture information but will not receive source code or full administrator access. Which assessment approach is MOST appropriate?</p>",
+      "opciones": [
+        "A black-box assessment, because the testers receive no information or credentials.",
+        "A white-box assessment, because any architecture information makes the test fully transparent.",
+        "A vulnerability scan, because automated findings provide the same assurance as exploitation testing.",
+        "A gray-box assessment, because testers have limited internal knowledge and normal-user access while still evaluating external and authenticated attack paths."
+      ],
+      "respuesta": 3,
+      "explicacion": "Black-box testing provides little or no internal knowledge, white-box testing provides extensive knowledge and access, and gray-box testing lies between them. Limited architecture context and normal user credentials allow efficient testing of authenticated controls without creating a fully transparent assessment."
+    },
+    {
+      "pregunta": "<p>Text-based PBQ-style challenge: An organization is strengthening protection against phishing messages that use spoofed domains, unknown attachments, and links that become malicious after delivery. Which control set BEST addresses all three techniques?</p>",
+      "opciones": [
+        "Enforce sender-authentication policy for spoofing failures, detonate unknown attachments in a sandbox, and use URL rewriting with time-of-click reputation and content inspection.",
+        "Allow all messages from newly registered domains, disable attachment scanning for encrypted files, and check URLs only when the message first arrives.",
+        "Block all external email and allow users to open links only from personal devices.",
+        "Rely on annual awareness training and remove automated filtering to reduce false positives."
+      ],
+      "respuesta": 0,
+      "explicacion": "Phishing defenses should be layered. Sender-authentication enforcement reduces spoofing, sandboxing analyzes unknown or suspicious attachments, and time-of-click URL inspection reevaluates destinations when users actually follow links. Awareness complements these controls rather than replacing them."
+    },
+    {
+      "pregunta": "<p>A company operates an on-premises database and an application on infrastructure-as-a-service virtual machines. Which responsibility assignment is MOST accurate?</p>",
+      "opciones": [
+        "The cloud provider is responsible for patching the guest operating systems and configuring application identities, while the customer secures only the data.",
+        "The cloud provider secures the physical facilities and underlying virtualization platform, while the customer secures guest operating systems, virtual networks, identities, applications, and data; the customer remains responsible for the on-premises stack.",
+        "The provider assumes responsibility for every control once any part of the application moves to the cloud.",
+        "The customer is responsible for the provider&#x27;s data-center guards and hypervisor maintenance but not for virtual network rules."
+      ],
+      "respuesta": 1,
+      "explicacion": "Hybrid environments contain different responsibility boundaries. The organization retains full responsibility for its on-premises technology. In IaaS, the provider secures the physical and virtualization layers, while the customer manages guest systems, configurations, identities, applications, and data."
+    },
+    {
+      "pregunta": "<p>EDR reports a workstation running credential-dumping code and contacting a known command-and-control address. The workstation is used for a time-sensitive business process, but lateral movement may be in progress. Which sequence BEST limits risk while preserving investigation and recovery options?</p>",
+      "opciones": [
+        "Leave the workstation fully connected until the user finishes the process, then ask the user to delete suspicious files.",
+        "Power off the workstation immediately, erase it, and reconnect it using the same credentials.",
+        "Use EDR network isolation that retains the management channel, preserve volatile and relevant disk evidence, disable or rotate exposed credentials, block confirmed indicators, eradicate or rebuild, validate the endpoint, and then restore normal access.",
+        "Block only the known command-and-control IP and assume the endpoint is safe if alerts stop."
+      ],
+      "respuesta": 2,
+      "explicacion": "Isolation and quarantine should reduce connectivity without unnecessarily losing response control. A managed isolation channel supports evidence collection and remediation, while credential actions, indicator blocking, eradication, rebuilding, and validation address the broader compromise before the endpoint returns to production."
+    },
+    {
+      "pregunta": "<p>Which pairing contains a preventive control followed by a corrective control?</p>",
+      "opciones": [
+        "A security camera that records an intrusion, followed by a SIEM alert that notifies an analyst",
+        "A risk assessment, followed by an annual policy review",
+        "A honeypot that attracts an attacker, followed by a log-retention policy",
+        "Application allowlisting that blocks unauthorized executables, followed by restoring an affected endpoint from a known-good image"
+      ],
+      "respuesta": 3,
+      "explicacion": "Preventive controls reduce the likelihood that an unwanted event will occur. Corrective controls act after an event to repair damage, restore service, or return a system to an approved state. Application allowlisting and known-good restoration clearly perform these two functions."
+    },
+    {
+      "pregunta": "<p>A compliance platform records the following control-monitoring result:\n\nControl: AC-07 — Privileged access review\nTest time: 2026-07-12 02:00 UTC\nPopulation: 184 privileged accounts\nExceptions: 3\nEvidence links: identity export, reviewer decisions, ticket IDs\nEvidence hash: 8f5d...c27a\nRetention lock: 7 years\nOwner attestation: completed\n\nWhich conclusion is BEST supported by this record?</p>",
+      "opciones": [
+        "The organization has traceable, time-stamped evidence of the control test, identified exceptions, accountable review, and protected retention suitable for compliance follow-up.",
+        "The control is fully effective because three exceptions are too few to matter.",
+        "The evidence hash proves that every privileged account was appropriately authorized.",
+        "The retention lock replaces the need for reviewer decisions and remediation tickets."
+      ],
+      "respuesta": 0,
+      "explicacion": "Effective compliance monitoring produces repeatable evidence showing what was tested, when, against which population, with what result, and by whom. Integrity and retention controls protect the record, while documented exceptions and linked tickets support remediation and accountability."
+    },
+    {
+      "pregunta": "<p>A research workstation normally sends less than 200 MB per day to approved cloud services. Network-flow records show that it sent 38 GB over TLS to a newly observed external autonomous system between 01:00 and 03:00, using several long-lived sessions. No packet payloads are available. Which alert logic would BEST identify this behavior?</p>",
+      "opciones": [
+        "Alert whenever any internal host establishes a TLS session.",
+        "Compare outbound volume, destination rarity, session duration, and time of day against the host&#x27;s baseline, then alert when several deviations occur together.",
+        "Alert only when a packet signature identifies a known malware family.",
+        "Ignore the activity because TLS prevents network monitoring from identifying any useful indicators."
+      ],
+      "respuesta": 1,
+      "explicacion": "Network-flow monitoring is especially useful when payload inspection is unavailable. Detection should combine multiple contextual signals—volume, destination novelty, session duration, timing, and host-specific baselines—to reduce false positives while identifying likely exfiltration or command activity."
+    },
+    {
+      "pregunta": "<p>A transaction platform must continue operating through the failure of one utility feed, one UPS module, or one generator. It must also recover if the entire primary site is unavailable because of a regional disaster. Which design BEST meets these requirements?</p>",
+      "opciones": [
+        "One utility feed, one large UPS, one generator, and nightly backups stored in the same building",
+        "Two UPS modules connected to the same utility circuit and one generator, with a second server room on another floor",
+        "Independent A/B power paths with N+1 UPS and generator capacity, tested automatic transfer, and a geographically separate recovery site outside the primary regional hazard area",
+        "A larger battery bank at the primary site and a cloud backup account administered with the same production credentials"
+      ],
+      "respuesta": 2,
+      "explicacion": "Resilience requires eliminating single points of failure and avoiding common-mode dependencies. Independent power paths, N+1 capacity, automatic transfer testing, and geographic site diversity address both component-level and regional outages."
+    },
+    {
+      "pregunta": "<p>Endpoint telemetry shows a spreadsheet launching PowerShell, which uses certutil.exe to decode a file, rundll32.exe to load the decoded DLL, and schtasks.exe to create persistence. All executables are signed Microsoft binaries already present on the workstation. Which activity is MOST consistent with the evidence?</p>",
+      "opciones": [
+        "A hardware supply-chain attack replacing the workstation firmware",
+        "A denial-of-service attack exhausting network bandwidth",
+        "A browser-based cross-site scripting attack",
+        "Living-off-the-land activity that abuses trusted native tools for decoding, execution, and persistence"
+      ],
+      "respuesta": 3,
+      "explicacion": "Living-off-the-land techniques misuse trusted, signed utilities for malicious purposes. Detection should evaluate parent-child process relationships, command-line arguments, unusual execution context, and chained use of tools such as PowerShell, certutil, rundll32, and scheduled tasks."
+    },
+    {
+      "pregunta": "<p>A security review finds the following storage formats:\n\nUser password field: $argon2id$v=19$m=65536,t=3,p=2$&lt;salt&gt;$&lt;digest&gt;\nPayroll archive: AES-256-GCM, key ID pay-2026-07\nSoftware package: SHA-256 digest published on the vendor site\n\nWhich interpretation is MOST accurate?</p>",
+      "opciones": [
+        "The password uses a salted password-hashing function, the payroll archive uses reversible authenticated encryption, and the package digest can verify integrity but cannot keep the package confidential.",
+        "All three formats provide reversible encryption as long as the organization retains the correct key.",
+        "The package digest protects confidentiality because an attacker cannot read a file after its hash is published.",
+        "The payroll archive is hashed, so authorized payroll systems cannot recover its original content."
+      ],
+      "respuesta": 0,
+      "explicacion": "Hashing, password hashing, and encryption serve different purposes. Password hashing supports verification without storing the original secret, authenticated encryption protects readable data with a key, and a published digest helps recipients detect alteration but does not hide content."
+    },
+    {
+      "pregunta": "<p>Text-based PBQ-style challenge: A third-party monitoring dashboard reports four events.\n\nVendor A — Annual assurance report will expire in 45 days; renewal is scheduled.\nVendor B — Added an undisclosed subprocessor in a new country, changed the data-hosting location, and reported a recent breach affecting a similar service.\nVendor C — External security rating decreased slightly after one short-lived certificate expired; the certificate has been replaced.\nVendor D — Financial rating improved and the vendor completed the scheduled disaster-recovery exercise.\n\nWhich event requires the MOST immediate formal risk reassessment?</p>",
+      "opciones": [
+        "Vendor A",
+        "Vendor B",
+        "Vendor C",
+        "Vendor D"
+      ],
+      "respuesta": 1,
+      "explicacion": "Continuous third-party monitoring should escalate material changes in ownership, subprocessors, data location, service architecture, control effectiveness, legal exposure, or incident history. Vendor B presents several simultaneous changes that may alter the organization's accepted risk and contractual compliance."
+    },
+    {
+      "pregunta": "<p>A critical web vulnerability was marked remediated after the development team deployed a code change. Which evidence is BEST before closing the finding?</p>",
+      "opciones": [
+        "A developer email stating that the fix was completed",
+        "A screenshot of the source-code commit without evidence that the corrected build reached the affected environment",
+        "An independent retest of the affected production or representative environment showing the exploit no longer succeeds, the correct version is deployed, and no equivalent bypass remains",
+        "Removal of the finding from the scanner dashboard so it no longer appears in reports"
+      ],
+      "respuesta": 2,
+      "explicacion": "Vulnerability closure should be evidence based. The organization should confirm the correct change is deployed, retest the original attack path, check for bypasses or regression, document results, and update the finding only after the residual condition is understood."
+    },
+    {
+      "pregunta": "<p>A company must analyze highly sensitive records on a public-cloud platform. The records are encrypted at rest and in transit, but policy also requires that cloud administrators and the host operating system cannot read plaintext while the approved analytics code is executing. Which design BEST meets the requirement?</p>",
+      "opciones": [
+        "Decrypt the records on a standard virtual machine and rely on disk encryption plus administrator logging.",
+        "Hash every record before analysis so no plaintext is ever processed.",
+        "Place the analytics virtual machine on a private subnet and disable internet access.",
+        "Run the approved analytics workload in an attested trusted execution environment and release decryption keys only when the measured workload and security state are verified."
+      ],
+      "respuesta": 3,
+      "explicacion": "Data-at-rest and data-in-transit controls do not automatically protect data during computation. A trusted execution environment with remote attestation and controlled key release reduces exposure to the host operating system and privileged infrastructure personnel while allowing approved processing."
+    },
+    {
+      "pregunta": "<p>A web application accepts a base64-encoded serialized object from a client and reconstructs it using a general-purpose object deserializer. An attacker modifies the object so that deserialization invokes a known gadget chain and executes an operating-system command before the application validates the object&#x27;s fields. Which vulnerability is MOST directly responsible?</p>",
+      "opciones": [
+        "Insecure deserialization of untrusted data",
+        "Cross-site request forgery",
+        "Race condition",
+        "Weak password storage"
+      ],
+      "respuesta": 0,
+      "explicacion": "Insecure deserialization occurs when untrusted serialized data is converted back into objects using mechanisms that can instantiate unexpected classes or invoke dangerous code paths. Safer designs use simple data formats, strict schemas, allowlisted types, integrity protection, and validation before use."
+    },
+    {
+      "pregunta": "<p>An application log and change record show:\n\n21:04 — Active exploitation of a critical vulnerability confirmed\n21:18 — Emergency patch approved by the on-call incident manager\n21:31 — Patch deployed to production\n21:36 — Health checks passed\n22:10 — Exploit attempts blocked\nChange record fields still blank: test evidence, rollback result, affected assets, final approver, post-implementation review\n\nWhat should the team do NEXT?</p>",
+      "opciones": [
+        "Delete the incomplete change record because emergency work is exempt from change management.",
+        "Complete the emergency-change record, attach validation and monitoring evidence, confirm rollback readiness and affected assets, obtain required retrospective approval, and conduct a post-implementation review.",
+        "Roll back the patch immediately because the full normal approval process was not completed before deployment.",
+        "Treat successful health checks as sufficient and wait until the next annual audit to document the change."
+      ],
+      "respuesta": 1,
+      "explicacion": "Emergency change management accelerates decisions when delay creates greater risk, but it does not eliminate governance. Teams should document scope and authorization, preserve testing and monitoring evidence, maintain rollback capability, obtain retrospective approval, and review outcomes promptly."
+    },
+    {
+      "pregunta": "<p>A business impact analysis identifies the following processes:\n\nProcess A — customer payment authorization; maximum tolerable downtime 2 hours; recovery time objective 45 minutes; recovery point objective 5 minutes; depends on identity, network, and database services.\nProcess B — monthly marketing analytics; maximum tolerable downtime 5 days; recovery time objective 48 hours; recovery point objective 24 hours.\n\nWhich recovery-planning decision is BEST supported?</p>",
+      "opciones": [
+        "Recover Process B first because its recovery time objective is numerically larger.",
+        "Treat both processes identically because every business process should receive the same recovery investment.",
+        "Prioritize the services supporting Process A, provide recovery capability within 45 minutes with no more than five minutes of data loss, and schedule Process B for the lower recovery tier.",
+        "Use the maximum tolerable downtime as the backup interval and ignore the recovery time and recovery point objectives."
+      ],
+      "respuesta": 2,
+      "explicacion": "A BIA translates business consequences into recovery priorities and dependencies. The process with the tighter MTD, RTO, and RPO requires the stronger recovery tier, and its identity, network, and database dependencies must be restored in time for the application objective to be achievable."
+    },
+    {
+      "pregunta": "<p>A company is retiring self-encrypting solid-state drives that stored Restricted data. Some drives are operational and support a vendor-approved cryptographic erase command; several failed drives cannot be accessed or verified. Which disposal sequence is BEST?</p>",
+      "opciones": [
+        "Delete the file-system partitions on every drive, remove the asset labels, and send the drives to a general electronics recycler.",
+        "Format the operational drives and store the failed drives in an unlocked cabinet until their warranty expires.",
+        "Overwrite every drive once and discard any drive that cannot complete the overwrite without documenting the failure.",
+        "Verify asset identity and authorization, perform and validate cryptographic erase on supported operational drives, physically destroy inaccessible drives through an approved provider with documented chain of custody, then update the inventory and retain certificates of sanitization or destruction."
+      ],
+      "respuesta": 3,
+      "explicacion": "Media disposal must match the technology, data classification, device condition, and organizational standard. Cryptographic erase is appropriate only when the encryption implementation and erase result can be trusted; inaccessible sensitive media should be physically destroyed under controlled custody and documented in the asset lifecycle."
+    },
+    {
+      "pregunta": "<p>An attacker connects a device to an unused office switch port, runs a rogue DHCP server, and sends forged ARP replies to intercept local traffic. Which switch configuration BEST limits both attacks?</p>",
+      "opciones": [
+        "Disable unused ports, enable DHCP snooping with trusted uplink ports, use dynamic ARP inspection based on validated bindings, and apply appropriate port-security or network-access-control policies.",
+        "Enable jumbo frames and increase the switch&#x27;s MAC-address-table aging time.",
+        "Allow all switch ports to form trunks automatically so devices can reach the correct VLAN.",
+        "Configure a public DNS resolver on every client and disable switch logging."
+      ],
+      "respuesta": 0,
+      "explicacion": "Layer 2 protections should address both unauthorized attachment and forged local-network control traffic. Port shutdown or NAC reduces unauthorized access, DHCP snooping establishes trusted address bindings, and dynamic ARP inspection uses those bindings to reject spoofed ARP messages."
+    },
+    {
+      "pregunta": "<p>Endpoint logs show the following sequence after an employee connects an unapproved USB device:\n\n14:03:11 — New USB device class: Human Interface Device\n14:03:12 — Rapid keystrokes entered while the screen was unlocked\n14:03:13 — powershell.exe launched with an encoded command\n14:03:14 — No removable-storage volume mounted\n\nWhich attack vector is MOST consistent with the evidence?</p>",
+      "opciones": [
+        "Malware copied from a USB storage volume through autorun",
+        "A malicious USB device emulating a keyboard to inject commands",
+        "A rogue wireless access point using the USB port for power",
+        "A firmware rootkit installed through a system BIOS update"
+      ],
+      "respuesta": 1,
+      "explicacion": "Removable and peripheral devices create attack surfaces beyond ordinary file storage. A malicious HID-emulation device can type commands as if it were a trusted keyboard, bypassing controls focused only on USB storage. Device control, locked screens, port restrictions, and endpoint behavior monitoring reduce the risk."
+    },
+    {
+      "pregunta": "<p>Text-based PBQ-style challenge: A company wants layered controls for a restricted research room and early warning if an intruder reaches decoy digital assets. Which control mapping BEST meets the goal?</p>",
+      "opciones": [
+        "Physical deterrence: database encryption; physical prevention: password hashing; digital deception: a production administrator account",
+        "Physical deterrence: hidden door; physical prevention: visitor self-attestation; digital deception: copies of real customer records",
+        "Physical deterrence: visible warning signage and cameras; physical prevention: a badge-controlled mantrap; digital deception: monitored honeyfiles with unique canary tokens that alert when opened or transferred",
+        "Physical deterrence: disable logging; physical prevention: an unlocked emergency exit; digital deception: publish the room&#x27;s actual access codes"
+      ],
+      "respuesta": 2,
+      "explicacion": "Layered security combines controls with different functions. Deterrent controls discourage attempts, preventive physical controls restrict access, and deception technologies place monitored false assets or credentials that generate early, high-confidence alerts when an attacker interacts with them."
+    },
+    {
+      "pregunta": "<p>A password standard still requires settings that the identity platform no longer supports, and different departments have created unofficial local alternatives. Which governance action BEST restores consistency and accountability?</p>",
+      "opciones": [
+        "Let each department maintain its own password standard because local administrators understand their systems best.",
+        "Remove the standard and rely on verbal guidance from the identity team.",
+        "Ask the identity vendor to own the organization&#x27;s standard because it operates the platform.",
+        "Assign an accountable internal owner, reconcile the standard with policy and current platform capabilities, obtain stakeholder review and formal approval, publish a controlled version, map enforcement and exceptions, and establish a recurring review cycle."
+      ],
+      "respuesta": 3,
+      "explicacion": "Effective standards require an accountable owner, linkage to governing policy, technical and business review, formal approval, version control, communication, enforcement, exception processes, and scheduled reassessment. Unofficial local alternatives should be retired after the authoritative standard is updated."
+    },
+    {
+      "pregunta": "<p>A company must execute documents from unknown external senders so analysts can observe behavior without exposing production credentials or networks. Which sequence BEST implements a safe application sandbox?</p>",
+      "opciones": [
+        "Create an isolated, disposable environment with no production credentials, restrict and monitor egress, instrument file/process/network activity, execute the sample, preserve results, then destroy and recreate the environment from a trusted baseline.",
+        "Open each document on an analyst&#x27;s normal workstation, disconnect the network only if suspicious behavior appears, and delete the file afterward.",
+        "Run the document on a production application server because server monitoring is more comprehensive.",
+        "Use one permanent sandbox with unrestricted internet access and keep all previous samples and credentials inside it for comparison."
+      ],
+      "respuesta": 0,
+      "explicacion": "A malware or document sandbox should be isolated, disposable, instrumented, and free of production trust. Network access should be restricted or simulated, results should be preserved, and the environment should be reverted or rebuilt from a known-good state after each analysis."
+    },
+    {
+      "pregunta": "<p>A hosting platform runs workloads from mutually untrusted customers. Which architecture provides the STRONGEST isolation boundary for a high-risk customer workload when compatibility allows?</p>",
+      "opciones": [
+        "Run all customer applications as processes under one operating-system account on the same host.",
+        "Place the workload in a dedicated virtual machine with a separate guest kernel, hardened virtual hardware configuration, restricted management plane, and no unnecessary host-device passthrough.",
+        "Place the workload in a privileged container sharing the host kernel and runtime socket.",
+        "Run the workload as a separate thread inside the management service."
+      ],
+      "respuesta": 1,
+      "explicacion": "Isolation strength depends on which components are shared. A dedicated VM provides a separate guest kernel and virtualized hardware boundary, while containers generally share the host kernel. For mutually untrusted, high-risk workloads, the stronger isolation may justify the additional operational cost."
+    },
+    {
+      "pregunta": "<p>During a public controversy, an organization records the following activity:\n\n— A group claims responsibility on social media using an ideological slogan.\n— Coordinated traffic floods the public website during a scheduled announcement.\n— Defaced pages publish political messages.\n— No ransom demand or evidence of long-term covert collection is found.\n\nWhich actor and motivation are MOST consistent with the evidence?</p>",
+      "opciones": [
+        "A financially motivated criminal group seeking extortion payment",
+        "A nation-state actor conducting covert strategic espionage",
+        "A hacktivist group motivated by ideology and public disruption",
+        "An accidental insider causing an unintentional availability failure"
+      ],
+      "respuesta": 2,
+      "explicacion": "Threat-actor analysis considers motive, visibility, methods, target selection, and desired effect. Public ideological messaging combined with denial-of-service and defacement strongly supports hacktivism rather than financial crime, espionage, or accidental action."
+    },
+    {
+      "pregunta": "<p>A security program uses the following activities:\n\nA. Leadership approves an enterprise risk-treatment policy.\nB. The SOC follows a documented procedure to triage and escalate alerts.\nC. A firewall blocks unauthorized inbound connections.\nD. A guard verifies visitor identification at the data-center entrance.\n\nWhich mapping is MOST accurate?</p>",
+      "opciones": [
+        "A—technical; B—physical; C—managerial; D—operational",
+        "A—operational; B—managerial; C—physical; D—technical",
+        "A—physical; B—technical; C—operational; D—managerial",
+        "A—managerial; B—operational; C—technical; D—operational with a physical implementation"
+      ],
+      "respuesta": 3,
+      "explicacion": "Control classifications describe how security is governed and implemented. Managerial controls direct and oversee risk, operational controls are executed by people and processes, technical controls are enforced by systems, and many physical protections are operated by personnel or physical mechanisms. The requested mapping reflects both category and implementation."
+    }
+  ]
+}
