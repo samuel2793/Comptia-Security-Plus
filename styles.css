@@ -4398,6 +4398,85 @@
         border-color: var(--line);
       }
 
+      [data-theme="dark"] .domain-header h1,
+      [data-theme="dark"] .summary-heading h1,
+      [data-theme="dark"] .test-heading h1,
+      [data-theme="dark"] .pbq-heading h1,
+      [data-theme="dark"] .markdown h1,
+      [data-theme="dark"] .markdown h2,
+      [data-theme="dark"] .markdown h3,
+      [data-theme="dark"] .markdown h4,
+      [data-theme="dark"] .markdown h5 {
+        color: #f7f1f0;
+      }
+
+      [data-theme="dark"] .domain-meta {
+        color: var(--muted);
+      }
+
+      .filters-drawer {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--panel-soft);
+        padding: 10px 14px;
+      }
+
+      .filters-drawer-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.92rem;
+        color: var(--text);
+        list-style: none;
+      }
+
+      .filters-drawer-summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .filters-drawer-summary::before {
+        content: "▸";
+        display: inline-block;
+        margin-right: 6px;
+        color: var(--accent-strong);
+        transition: transform 0.15s ease;
+      }
+
+      .filters-drawer[open] > .filters-drawer-summary::before {
+        transform: rotate(90deg);
+      }
+
+      .filters-drawer-summary > span:first-child {
+        margin-right: auto;
+      }
+
+      .filters-drawer-meta {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .filters-drawer-badge {
+        border-radius: 999px;
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 2px 9px;
+      }
+
+      .filters-drawer > .pbq-filters {
+        margin-top: 12px;
+      }
+
+      [data-theme="dark"] .filters-drawer {
+        background: #231c20;
+        border-color: var(--line);
+      }
+
       [data-theme="dark"] .pbq-guide-panel,
       [data-theme="dark"] .gl-toggle-pill,
       [data-theme="dark"] .pbq-lang-switch,

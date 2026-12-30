@@ -1,7 +1,5 @@
 # Dominio 5 — Gestión y supervisión del programa de seguridad
 
-Chuleta de repaso para escenarios. Este dominio conecta la seguridad con el negocio: quién decide, qué riesgo se acepta, qué obligaciones aplican, cómo se controla a terceros, cómo se valida el programa y cómo se forma a las personas.
-
 ## 5.1 Gobernanza de seguridad
 
 ### GRC y dirección

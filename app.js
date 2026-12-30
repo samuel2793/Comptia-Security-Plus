@@ -125,7 +125,7 @@ function readInitialTheme() {
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === "dark" || saved === "light") return saved;
   } catch {}
-  return window.matchMedia?.("(prefers-color-scheme: dark)")?.matches ? "dark" : "light";
+  return "light";
 }
 
 function applyTheme(theme, persist = false) {

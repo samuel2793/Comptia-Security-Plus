@@ -1,7 +1,5 @@
 # Dominio 1 — Conceptos generales de seguridad
 
-> Chuleta de repaso para el examen. Úsala después de estudiar el temario: prioriza distinguir conceptos que se confunden en preguntas de escenario.
-
 ## 1.1 Controles de seguridad
 
 Un control, salvaguarda o contramedida reduce el riesgo. La defensa eficaz combina capas: técnica, de gestión, operativa y física.

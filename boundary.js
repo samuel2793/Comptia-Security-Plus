@@ -8,6 +8,7 @@
   let dataset = null;
   let boundaryMap = new Map();
   let isActive = false;
+  let filtersOpen = false;
   let lang = readLang();
   let progress = readProgress();
 
@@ -268,32 +269,43 @@
           </div>
         </section>
 
-        <section class="pbq-filters" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <label class="field-label">
-            ${esc(t("Dominio", "Domain"))}
-            <select id="bdDomainFilter" class="pbq-filter-select">
-              <option value="">${esc(t(`Todos (${total})`, `All (${total})`))}</option>
-              ${deps.DOMAINS.map((d) => `<option value="${esc(d.id)}"${filterDomain === d.id ? " selected" : ""}>${esc(d.number)} (${domCounts[d.id] || 0})</option>`).join("")}
-            </select>
-          </label>
-          <label class="field-label">
-            ${esc(t("Límite conceptual", "Boundary"))}
-            <select id="boundaryGroupFilter" class="pbq-filter-select">
-              <option value="">${esc(t("Todos los límites", "All boundaries"))}</option>
-              ${visibleBoundaries.map((b) => `<option value="${esc(b.id)}"${filterBoundary === b.id ? " selected" : ""}>${esc(boundaryLoc(b).name)} (${bCounts[b.id] || 0})</option>`).join("")}
-            </select>
-          </label>
-          <label class="field-label">
-            ${esc(t("Estado", "Status"))}
-            <select id="bdStatusFilter" class="pbq-filter-select">
-              <option value=""${filterStatus === "" ? " selected" : ""}>${esc(t("Todos", "All"))}</option>
-              <option value="due"${filterStatus === "due" ? " selected" : ""}>${esc(t(`Pendientes hoy (SRS) (${dueCount})`, `Due today (SRS) (${dueCount})`))}</option>
-              <option value="pending"${filterStatus === "pending" ? " selected" : ""}>${esc(t("Pendientes", "Pending"))}</option>
-              <option value="mastered"${filterStatus === "mastered" ? " selected" : ""}>${esc(t("Dominados", "Mastered"))}</option>
-              <option value="missed"${filterStatus === "missed" ? " selected" : ""}>${esc(t("Para repasar", "Review"))}</option>
-            </select>
-          </label>
-        </section>
+        <details id="bdFiltersDrawer" class="filters-drawer"${filtersOpen ? " open" : ""}>
+          <summary class="filters-drawer-summary">
+            <span>${esc(t("Filtros", "Filters"))}</span>
+            ${(() => {
+              const activeCount = [filterDomain, filterBoundary, filterStatus].filter(Boolean).length;
+              return activeCount > 0
+                ? `<span class="filters-drawer-badge">${activeCount} ${esc(activeCount === 1 ? t("activo", "active") : t("activos", "active"))}</span>`
+                : `<span class="filters-drawer-meta">${esc(t(`${list.length} de ${total}`, `${list.length} of ${total}`))}</span>`;
+            })()}
+          </summary>
+          <section class="pbq-filters" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+            <label class="field-label">
+              ${esc(t("Dominio", "Domain"))}
+              <select id="bdDomainFilter" class="pbq-filter-select">
+                <option value="">${esc(t(`Todos (${total})`, `All (${total})`))}</option>
+                ${deps.DOMAINS.map((d) => `<option value="${esc(d.id)}"${filterDomain === d.id ? " selected" : ""}>${esc(d.number)} (${domCounts[d.id] || 0})</option>`).join("")}
+              </select>
+            </label>
+            <label class="field-label">
+              ${esc(t("Límite conceptual", "Boundary"))}
+              <select id="boundaryGroupFilter" class="pbq-filter-select">
+                <option value="">${esc(t("Todos los límites", "All boundaries"))}</option>
+                ${visibleBoundaries.map((b) => `<option value="${esc(b.id)}"${filterBoundary === b.id ? " selected" : ""}>${esc(boundaryLoc(b).name)} (${bCounts[b.id] || 0})</option>`).join("")}
+              </select>
+            </label>
+            <label class="field-label">
+              ${esc(t("Estado", "Status"))}
+              <select id="bdStatusFilter" class="pbq-filter-select">
+                <option value=""${filterStatus === "" ? " selected" : ""}>${esc(t("Todos", "All"))}</option>
+                <option value="due"${filterStatus === "due" ? " selected" : ""}>${esc(t(`Pendientes hoy (SRS) (${dueCount})`, `Due today (SRS) (${dueCount})`))}</option>
+                <option value="pending"${filterStatus === "pending" ? " selected" : ""}>${esc(t("Pendientes", "Pending"))}</option>
+                <option value="mastered"${filterStatus === "mastered" ? " selected" : ""}>${esc(t("Dominados", "Mastered"))}</option>
+                <option value="missed"${filterStatus === "missed" ? " selected" : ""}>${esc(t("Para repasar", "Review"))}</option>
+              </select>
+            </label>
+          </section>
+        </details>
 
         <section class="pbq-nav-bar">
           <div class="pbq-nav-buttons">
@@ -321,6 +333,9 @@
 
   function bindEvents(list, active, activeIdx) {
     const mount = deps.content;
+    mount.querySelector("#bdFiltersDrawer")?.addEventListener("toggle", (e) => {
+      filtersOpen = e.currentTarget.open;
+    });
     mount.querySelectorAll("[data-bd-lang]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const next = btn.dataset.bdLang === "en" ? "en" : "es";

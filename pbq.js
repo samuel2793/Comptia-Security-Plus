@@ -23,6 +23,7 @@
   let allPbqs = [];
   let isActive = false;
   let guideOpen = false;
+  let filtersOpen = false;
   let lang = readStoredLang();
   let progress = readStoredProgress();
 
@@ -971,38 +972,49 @@
         ${renderStats()}
         ${guideOpen ? renderMethodologyHtml() : ""}
 
-        <section class="pbq-filters" aria-label="${esc(t("Filtros de PBQ", "PBQ filters"))}">
-          <label class="field-label">
-            ${esc(t("Dominio", "Domain"))}
-            <select id="pbqDomainFilter" class="pbq-filter-select">
-              <option value="">${esc(t(`Todos (${allPbqs.length})`, `All (${allPbqs.length})`))}</option>
-              ${deps.DOMAINS.map((d) => `<option value="${esc(d.id)}"${filterDomain === d.id ? " selected" : ""}>${esc(d.number)} (${domainCounts[d.id] || 0})</option>`).join("")}
-            </select>
-          </label>
-          <label class="field-label">
-            ${esc(t("Tipo de PBQ", "PBQ Type"))}
-            <select id="pbqTypeFilter" class="pbq-filter-select">
-              <option value="">${esc(t("Todos los tipos", "All types"))}</option>
-              ${Object.entries(typeCounts).sort((a, b) => b[1] - a[1]).map(([tp, cnt]) => `<option value="${esc(tp)}"${filterType === tp ? " selected" : ""}>${esc(typeLabel(tp))} (${cnt})</option>`).join("")}
-            </select>
-          </label>
-          <label class="field-label">
-            ${esc(t("Origen", "Source"))}
-            <select id="pbqOriginFilter" class="pbq-filter-select">
-              <option value="">${esc(t("Todos los orígenes", "All sources"))}</option>
-              ${Object.entries(originCounts).sort((a, b) => b[1] - a[1]).map(([org, cnt]) => `<option value="${esc(org)}"${filterOrigin === org ? " selected" : ""}>${esc(originLabels[org] || org)} (${cnt})</option>`).join("")}
-            </select>
-          </label>
-          <label class="field-label">
-            ${esc(t("Estado", "Status"))}
-            <select id="pbqStatusFilter" class="pbq-filter-select">
-              <option value=""${filterStatus === "" ? " selected" : ""}>${esc(t("Todos", "All"))}</option>
-              <option value="pending"${filterStatus === "pending" ? " selected" : ""}>${esc(t("Pendientes", "Pending"))}</option>
-              <option value="correct"${filterStatus === "correct" ? " selected" : ""}>${esc(t("Resueltos (100%)", "Solved (100%)"))}</option>
-              <option value="review"${filterStatus === "review" ? " selected" : ""}>${esc(t("Parciales / fallados", "Partial / missed"))}</option>
-            </select>
-          </label>
-        </section>
+        <details id="pbqFiltersDrawer" class="filters-drawer"${filtersOpen ? " open" : ""}>
+          <summary class="filters-drawer-summary">
+            <span>${esc(t("Filtros", "Filters"))}</span>
+            ${(() => {
+              const activeCount = [filterDomain, filterType, filterOrigin, filterStatus].filter(Boolean).length;
+              return activeCount > 0
+                ? `<span class="filters-drawer-badge">${activeCount} ${esc(activeCount === 1 ? t("activo", "active") : t("activos", "active"))}</span>`
+                : `<span class="filters-drawer-meta">${esc(t(`${list.length} de ${allPbqs.length}`, `${list.length} of ${allPbqs.length}`))}</span>`;
+            })()}
+          </summary>
+          <section class="pbq-filters" aria-label="${esc(t("Filtros de PBQ", "PBQ filters"))}">
+            <label class="field-label">
+              ${esc(t("Dominio", "Domain"))}
+              <select id="pbqDomainFilter" class="pbq-filter-select">
+                <option value="">${esc(t(`Todos (${allPbqs.length})`, `All (${allPbqs.length})`))}</option>
+                ${deps.DOMAINS.map((d) => `<option value="${esc(d.id)}"${filterDomain === d.id ? " selected" : ""}>${esc(d.number)} (${domainCounts[d.id] || 0})</option>`).join("")}
+              </select>
+            </label>
+            <label class="field-label">
+              ${esc(t("Tipo de PBQ", "PBQ Type"))}
+              <select id="pbqTypeFilter" class="pbq-filter-select">
+                <option value="">${esc(t("Todos los tipos", "All types"))}</option>
+                ${Object.entries(typeCounts).sort((a, b) => b[1] - a[1]).map(([tp, cnt]) => `<option value="${esc(tp)}"${filterType === tp ? " selected" : ""}>${esc(typeLabel(tp))} (${cnt})</option>`).join("")}
+              </select>
+            </label>
+            <label class="field-label">
+              ${esc(t("Origen", "Source"))}
+              <select id="pbqOriginFilter" class="pbq-filter-select">
+                <option value="">${esc(t("Todos los orígenes", "All sources"))}</option>
+                ${Object.entries(originCounts).sort((a, b) => b[1] - a[1]).map(([org, cnt]) => `<option value="${esc(org)}"${filterOrigin === org ? " selected" : ""}>${esc(originLabels[org] || org)} (${cnt})</option>`).join("")}
+              </select>
+            </label>
+            <label class="field-label">
+              ${esc(t("Estado", "Status"))}
+              <select id="pbqStatusFilter" class="pbq-filter-select">
+                <option value=""${filterStatus === "" ? " selected" : ""}>${esc(t("Todos", "All"))}</option>
+                <option value="pending"${filterStatus === "pending" ? " selected" : ""}>${esc(t("Pendientes", "Pending"))}</option>
+                <option value="correct"${filterStatus === "correct" ? " selected" : ""}>${esc(t("Resueltos (100%)", "Solved (100%)"))}</option>
+                <option value="review"${filterStatus === "review" ? " selected" : ""}>${esc(t("Parciales / fallados", "Partial / missed"))}</option>
+              </select>
+            </label>
+          </section>
+        </details>
 
         <section class="pbq-nav-bar">
           <div class="pbq-nav-buttons">
@@ -1040,6 +1052,10 @@
     mount.querySelector("#pbqGuideToggle")?.addEventListener("click", () => {
       guideOpen = !guideOpen;
       render();
+    });
+
+    mount.querySelector("#pbqFiltersDrawer")?.addEventListener("toggle", (e) => {
+      filtersOpen = e.currentTarget.open;
     });
 
     mount.querySelector("#pbqResetProgressBtn")?.addEventListener("click", () => {

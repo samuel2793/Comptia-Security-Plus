@@ -7,12 +7,11 @@
     <title>CompTIA Security+ - Dominios</title>
     <script>
       (() => {
-        let theme = null;
+        let theme = "light";
         try {
           const saved = localStorage.getItem("secplus_theme");
           if (saved === "dark" || saved === "light") theme = saved;
         } catch {}
-        if (!theme) theme = window.matchMedia?.("(prefers-color-scheme: dark)")?.matches ? "dark" : "light";
         document.documentElement.dataset.theme = theme;
         document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#171316" : "#c43b43");
       })();

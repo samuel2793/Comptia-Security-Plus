@@ -868,7 +868,7 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     assert.equal(await cdp.eval('document.documentElement.dataset.theme'), "dark", "Dark mode should activate");
     assert.equal(await cdp.eval('localStorage.getItem("secplus_theme")'), "dark", "Dark mode preference should persist");
     await cdp.send("Page.reload");
-    await cdp.waitFor('document.documentElement.dataset.theme === "dark" && Boolean(document.querySelector("#toolsMenuButton"))', 10000, "Dark mode after reload");
+    await cdp.waitFor('document.documentElement.dataset.theme === "dark" && document.querySelectorAll("#domainMenu button").length === 5', 10000, "Dark mode after reload");
     await cdp.eval('document.querySelector("#toolsMenuButton").click(); document.querySelector("#themeToggleButton").click();');
     assert.equal(await cdp.eval('document.documentElement.dataset.theme'), "light", "Theme toggle should restore light mode");
 

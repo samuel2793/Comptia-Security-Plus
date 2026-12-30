@@ -1,7 +1,5 @@
 # Dominio 2 — Amenazas, vulnerabilidades y mitigaciones
 
-> Chuleta de repaso para el examen. Identifica primero qué actor, vector, vulnerabilidad, indicador o control describe el escenario; después elige la respuesta más específica.
-
 ## 2.1 Actores de amenazas y motivaciones
 
 Un actor se valora por su **motivación**, intención, recursos, acceso, capacidad y oportunidad. La misma técnica no identifica de forma fiable al actor: se necesita contexto.

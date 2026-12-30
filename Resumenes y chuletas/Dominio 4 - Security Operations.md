@@ -1,7 +1,5 @@
 # Dominio 4 — Operaciones de seguridad
 
-Chuleta de repaso para escenarios. El Dominio 4 trata de ejecutar la seguridad: conocer los activos, mantenerlos endurecidos, vigilar evidencias, gestionar identidades, responder de forma controlada y mejorar continuamente.
-
 ## 4.1 Seguridad de recursos informáticos
 
 ### Hardening y línea base

@@ -1,7 +1,5 @@
 # Dominio 3 — Arquitectura de seguridad
 
-Chuleta de repaso para preguntas de escenario. Idea central: diseña la arquitectura para reducir la superficie de ataque, separar lo que no debe confiar entre sí, proteger el dato durante todo su ciclo y mantener el servicio ante fallos.
-
 ## 3.1 Modelos de arquitectura
 
 ### Nube, local e híbrida
