@@ -267,7 +267,7 @@
             </div>
             <p class="prog-card-note">
               ${snap.totals.lastMock
-                ? `Último simulacro: ${snap.totals.lastMock.scaledScore}/900 (${snap.totals.lastMock.percent}% · ${snap.totals.lastMock.passed ? "Apto" : "No apto"}).`
+                ? `Último simulacro: ${Number(snap.totals.lastMock.scaledScore) || 0}/900 (${Number(snap.totals.lastMock.percent) || 0}% · ${snap.totals.lastMock.passed ? "Apto" : "No apto"}).`
                 : "Aún no has completado ningún simulacro oficial de 90 preguntas."}
             </p>
           </article>

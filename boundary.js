@@ -76,7 +76,7 @@
           if (filterStatus === "pending" && st !== "pending") return false;
           if (filterStatus === "mastered" && st !== "mastered") return false;
           if (filterStatus === "missed" && st !== "missed") return false;
-          if (filterStatus === "due" && pr && srs && !srs.isDue(pr)) return false;
+          if (filterStatus === "due" && (!pr || (srs && !srs.isDue(pr)))) return false;
         }
       }
       if (q) {
@@ -127,7 +127,7 @@
     let hits = 0;
     dataset.items.forEach((it) => {
       const pr = progress[it.id];
-      if (!pr || (srs && srs.isDue(pr))) dueCount += 1;
+      if (pr && (!srs || srs.isDue(pr))) dueCount += 1;
       if (!pr) return;
       if (pr.status === "mastered") mastered += 1;
       else if (pr.status === "missed") missed += 1;
@@ -438,8 +438,10 @@
       deps.content.innerHTML = '<div class="loading-state">Cargando trampas y límites conceptuales...</div>';
       try {
         await ensureLoaded();
+        if (!isActive) return;
         render();
       } catch (err) {
+        if (!isActive) return;
         deps.content.innerHTML = `<div class="error-state">${esc(err.message)}</div>`;
       }
     },
@@ -463,6 +465,8 @@
     refreshStorage() {
       progress = readProgress();
       lang = readLang();
+      picks.clear();
+      graded.clear();
       if (isActive) render();
     }
   };

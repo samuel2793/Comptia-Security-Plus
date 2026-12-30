@@ -498,23 +498,28 @@
         "lines": [
           {
             "id": "n1",
-            "text": "10.0.0.5 -> 203.0.113.9 port 4444, 1 pkt/60s, 64B repeated (low-rate beacon)"
+            "text": "10.0.0.5 -> 203.0.113.9 port 4444, 1 pkt/60s, 64B repeated",
+            "rationale": "Low-rate periodic C2 beacon to a non-standard external port."
           },
           {
             "id": "n2",
-            "text": "10.0.0.10 -> 93.184.216.34 port 443, 12 MB, normal web browsing"
+            "text": "10.0.0.10 -> 93.184.216.34 port 443, 12 MB, 1420 pkts",
+            "rationale": "Normal HTTPS web browsing traffic."
           },
           {
             "id": "n3",
-            "text": "10.0.0.5 -> 198.51.100.7 port 53, 5000 queries/min, 200 B each (DNS tunnel)"
+            "text": "10.0.0.5 -> 198.51.100.7 port 53, 5000 queries/min, 200 B each",
+            "rationale": "DNS tunneling / exfiltration (abnormally high query rate and payload size on UDP/53)."
           },
           {
             "id": "n4",
-            "text": "10.0.0.0/24 -> 198.51.100.7 ports 1-1024 sweep (port scan)"
+            "text": "10.0.0.0/24 -> 198.51.100.7 ports 1-1024 sequential SYN",
+            "rationale": "Horizontal/vertical port scan across well-known ports."
           },
           {
             "id": "n5",
-            "text": "10.0.0.12 -> 8.8.8.8 port 53, 30 queries/min (normal DNS)"
+            "text": "10.0.0.12 -> 8.8.8.8 port 53, 30 queries/min, 72 B avg",
+            "rationale": "Routine DNS resolution traffic."
           }
         ]
       },
@@ -808,53 +813,53 @@
       "regions": [
         {
           "id": "r1",
-          "label": "Internet edge",
+          "label": "Zone A (External WAN)",
           "x1": 5,
           "y1": 2,
           "x2": 95,
           "y2": 20,
           "correct": false,
-          "rationale": ""
+          "rationale": "Untrusted external Internet cloud."
         },
         {
           "id": "r2",
-          "label": "Perimeter firewall",
+          "label": "Zone B (Inline Edge)",
           "x1": 30,
           "y1": 28,
           "x2": 70,
           "y2": 46,
           "correct": true,
-          "rationale": ""
+          "rationale": "Inline perimeter gateway between WAN and internal/DMZ segments."
         },
         {
           "id": "r3",
-          "label": "Internal switch",
+          "label": "Zone C (Core LAN Switch)",
           "x1": 12,
           "y1": 54,
           "x2": 52,
           "y2": 72,
           "correct": false,
-          "rationale": ""
+          "rationale": "Internal distribution switch inside the trusted LAN."
         },
         {
           "id": "r4",
-          "label": "DMZ server",
+          "label": "Zone D (Isolated Server Subnet)",
           "x1": 60,
           "y1": 54,
           "x2": 92,
           "y2": 72,
           "correct": false,
-          "rationale": ""
+          "rationale": "Public-facing server subnet (DMZ), not the inline perimeter boundary."
         },
         {
           "id": "r5",
-          "label": "Workstation",
+          "label": "Zone E (User Endpoint)",
           "x1": 6,
           "y1": 80,
           "x2": 32,
           "y2": 96,
           "correct": false,
-          "rationale": ""
+          "rationale": "Internal workstation endpoint."
         }
       ]
     },
@@ -2453,13 +2458,13 @@
         },
         {
           "id": "r4",
-          "label": "DMZ server segment",
+          "label": "Zone D (Isolated Server Segment)",
           "x1": 60,
           "y1": 54,
           "x2": 92,
           "y2": 72,
           "correct": true,
-          "rationale": ""
+          "rationale": "Screened subnet (DMZ) isolated from the internal LAN switch and workstations."
         },
         {
           "id": "r5",

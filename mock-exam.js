@@ -241,16 +241,24 @@
             <table>
               <thead><tr><th>Fecha</th><th>Origen</th><th>Resultado</th><th>Escala est.</th><th>PBQs</th><th>Estado</th></tr></thead>
               <tbody>
-                ${history.slice(0, 10).map((h) => `
+                ${history.slice(0, 10).map((h) => {
+                  const correct = Number(h.correct) || 0;
+                  const total = Number(h.total) || 0;
+                  const percent = Number(h.percent) || 0;
+                  const scaledScore = Number(h.scaledScore) || 0;
+                  const pbqEarned = Number(h.pbqEarned) || 0;
+                  const pbqTotal = Number(h.pbqTotal) || 0;
+                  return `
                   <tr>
                     <td>${esc(new Date(h.date).toLocaleString("es-ES"))}</td>
                     <td>${esc(h.sourceLabel)}</td>
-                    <td>${h.correct}/${h.total} (${h.percent}%)</td>
-                    <td>${h.scaledScore}/900</td>
-                    <td>${h.pbqTotal ? `${h.pbqEarned}/${h.pbqTotal}` : "—"}</td>
+                    <td>${correct}/${total} (${percent}%)</td>
+                    <td>${scaledScore}/900</td>
+                    <td>${pbqTotal ? `${pbqEarned}/${pbqTotal}` : "—"}</td>
                     <td>${h.passed ? "Apto" : "No apto"}</td>
                   </tr>
-                `).join("")}
+                `;
+                }).join("")}
               </tbody>
             </table>
           </div>
@@ -611,6 +619,15 @@
   function finishExam(timedOut) {
     const r = currentRun;
     if (!r) return;
+    if (!timedOut) {
+      const unanswered = r.questions.length - Object.keys(r.answers).length;
+      if (unanswered > 0) {
+        const confirmMsg = r.lang === "en"
+          ? `You still have ${unanswered} unanswered question(s). Submit the mock exam anyway?`
+          : `Aún te quedan ${unanswered} pregunta(s) sin responder. ¿Seguro que quieres finalizar y entregar el simulacro?`;
+        if (!window.confirm(confirmMsg)) return;
+      }
+    }
     stopTimer();
     clearSession();
 
@@ -625,8 +642,6 @@
     const correct = r.questions.filter((q, i) => r.answers[i] === answerIndex(q)).length;
     const total = r.questions.length;
     const percent = total ? Math.round((correct / total) * 100) : 0;
-    const scaledScore = 100 + Math.round((percent / 100) * 800);
-    const passed = scaledScore >= 750;
 
     let pbqEarned = 0;
     let pbqTotal = 0;
@@ -646,14 +661,19 @@
       };
     });
 
+    const combinedEarned = correct + pbqEarned;
+    const combinedTotal = total + pbqTotal;
+    const combinedPct = combinedTotal ? (combinedEarned / combinedTotal) : 0;
+    const scaledScore = 100 + Math.round(combinedPct * 800);
+    const passed = scaledScore >= 750;
+
     window.SecPlusSRS?.recordStudyActivity();
 
-    // Save missed questions to shared Tests missed store
+    // Save only actually answered questions (both hits and misses) so unanswered blanks don't corrupt domain accuracy or SRS
     r.questions.forEach((q, i) => {
+      if (r.answers[i] === undefined) return;
       const ok = r.answers[i] === answerIndex(q);
-      if (!ok) {
-        deps.recordTestAnswer?.(q.batteryId, q.questionIndex, q, false);
-      }
+      deps.recordTestAnswer?.(q.batteryId, q.questionIndex, q, ok);
     });
 
     const history = readHistory();
@@ -706,15 +726,21 @@
           </div>
         ` : ""}
         <h2>Revisión de respuestas incorrectas (${missed.length})</h2>
-        ${missed.length ? missed.map(({ q, picked }, idx) => `
+        ${missed.length ? missed.map(({ q, picked }, idx) => {
+          const useEn = r.lang === "en" && Boolean(q.en?.pregunta && Array.isArray(q.en?.opciones));
+          const qText = useEn ? q.en.pregunta : q.pregunta;
+          const qOpts = useEn ? q.en.opciones : q.opciones;
+          const qExp = useEn && q.en.explicacion ? q.en.explicacion : q.explicacion;
+          return `
           <article class="question-card mock-review-card">
             <div class="question-eyebrow"><span class="question-chip muted">Fallo ${idx + 1} · ${esc(q.dominio.replace("dominio-", "Dominio "))}</span></div>
-            <p class="question-title">${esc(q.pregunta)}</p>
-            <p><strong>Tu respuesta:</strong> ${esc(picked !== undefined ? q.opciones[picked] : "Sin responder")}</p>
-            <p><strong>Correcta:</strong> ${esc(q.opciones[answerIndex(q)])}</p>
-            ${q.explicacion ? `<p>${esc(q.explicacion)}</p>` : ""}
+            <p class="question-title">${esc(qText)}</p>
+            <p><strong>Tu respuesta:</strong> ${esc(picked !== undefined ? qOpts[picked] : "Sin responder")}</p>
+            <p><strong>Correcta:</strong> ${esc(qOpts[answerIndex(q)])}</p>
+            ${qExp ? `<p>${esc(qExp)}</p>` : ""}
           </article>
-        `).join("") : "<p>¡Perfecto! No hay respuestas incorrectas.</p>"}
+        `;
+        }).join("") : "<p>¡Perfecto! No hay respuestas incorrectas.</p>"}
       </article>
     `;
 

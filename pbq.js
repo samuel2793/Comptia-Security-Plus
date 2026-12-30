@@ -374,11 +374,11 @@
     `;
   }
 
-  function renderArtifact(artifact) {
+  function renderArtifact(artifact, lt = t) {
     if (!artifact?.lines?.length) return "";
     return `
       <div class="pbq-artifact">
-        <div class="pbq-artifact-label">${esc(artifact.label || t("Evidencia / Escenario", "Evidence / Scenario"))}</div>
+        <div class="pbq-artifact-label">${esc(artifact.label || lt("Evidencia / Escenario", "Evidence / Scenario"))}</div>
         <pre class="pbq-artifact-pre">${artifact.lines.map((l) => esc(l.text)).join("\n")}</pre>
       </div>
     `;
@@ -415,7 +415,7 @@
 
     if (item.tipo === "configuration") {
       return `
-        ${renderArtifact(item.artifact)}
+        ${renderArtifact(item.artifact, lt)}
         <div class="pbq-config-list">
           ${item.fields.map((f) => {
             const val = draft.fields?.[f.id] || "";
@@ -610,7 +610,7 @@
               const cx = r.x1 + w / 2;
               const cy = r.y1 + h / 2;
               return `
-                <g class="${cls}" data-pbq-path="${esc(pathPrefix)}" data-kind="hotspot" data-region-id="${esc(r.id)}" role="button" tabindex="0">
+                <g class="${cls}" data-pbq-path="${esc(pathPrefix)}" data-kind="hotspot" data-region-id="${esc(r.id)}" role="button" tabindex="0" aria-pressed="${isPicked}" aria-label="${esc(r.label)}">
                   <rect x="${r.x1}" y="${r.y1}" width="${w}" height="${h}" rx="2.5" />
                   <text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="middle">${esc(r.label)}</text>
                 </g>
@@ -771,6 +771,7 @@
       el.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
+          e.stopPropagation();
           activate();
         }
       });
@@ -1140,8 +1141,10 @@
       deps.content.innerHTML = '<div class="loading-state">Cargando banco de PBQs...</div>';
       try {
         await ensureLoaded();
+        if (!isActive) return;
         render();
       } catch (err) {
+        if (!isActive) return;
         deps.content.innerHTML = `<div class="error-state">${esc(err.message)}</div>`;
       }
     },
@@ -1186,6 +1189,9 @@
     refreshStorage() {
       progress = readStoredProgress();
       lang = readStoredLang();
+      draftState.clear();
+      gradedState.clear();
+      hintOpenSet.clear();
       if (isActive) render();
     }
   };

@@ -142,9 +142,13 @@ function applyTheme(theme, persist = false) {
 }
 
 function isEditableTarget(el) {
-  if (!el) return false;
+  if (!el || !(el instanceof Element)) return false;
   const tag = el.tagName?.toLowerCase();
-  return tag === "input" || tag === "textarea" || tag === "select" || el.isContentEditable;
+  if (tag === "input") {
+    const type = (el.getAttribute("type") || "text").toLowerCase();
+    return type !== "radio" && type !== "checkbox" && type !== "button" && type !== "submit" && type !== "reset";
+  }
+  return tag === "textarea" || tag === "select" || el.isContentEditable;
 }
 
 function toggleActiveLanguageShortcut() {
@@ -397,7 +401,6 @@ const SUMMARIES = [
     id: "resumen-simulacro-sy0-701",
     number: "Examen final",
     title: "Simulacro oficial SY0-701",
-    file: "Resumenes y chuletas/Simulacro oficial SY0-701.json",
     type: "exam",
     available: true
   }
@@ -3011,7 +3014,25 @@ img {
   return new Blob([createZip(entries)], { type: "application/epub+zip" });
 }
 
-function downloadBlob(blob, filename) {
+async function downloadBlob(blob, filename) {
+  const isNative = Boolean(window.Capacitor?.isNativePlatform?.());
+  if (isNative && typeof File === "function" && navigator.share) {
+    try {
+      const file = new File([blob], filename, { type: blob.type || "application/octet-stream" });
+      if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: filename });
+        return "shared";
+      }
+    } catch (err) {
+      if (err?.name === "AbortError") return "cancelled";
+    }
+  }
+  if (isNative && (blob.type === "application/json" || filename.endsWith(".json")) && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(await blob.text());
+      return "clipboard";
+    } catch {}
+  }
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
@@ -3019,7 +3040,8 @@ function downloadBlob(blob, filename) {
   document.body.append(link);
   link.click();
   link.remove();
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+  return "downloaded";
 }
 
 async function downloadEpub() {
@@ -3028,7 +3050,7 @@ async function downloadEpub() {
 
   try {
     const epub = await buildEpub();
-    downloadBlob(epub, "comptia-security-plus-completo.epub");
+    await downloadBlob(epub, "comptia-security-plus-completo.epub");
   } catch (error) {
     content.innerHTML = `<div class="error-state">${escapeHtml(error.message)}</div>`;
   } finally {
@@ -3054,7 +3076,7 @@ function showToast(message, isError = false) {
   toast._timer = window.setTimeout(() => toast.classList.remove("is-visible"), 3500);
 }
 
-function exportProgressJson() {
+async function exportProgressJson() {
   const storage = {};
   for (let i = 0; i < localStorage.length; i += 1) {
     const key = localStorage.key(i);
@@ -3069,9 +3091,13 @@ function exportProgressJson() {
     storage
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-  downloadBlob(blob, "comptia-security-plus-progreso.json");
+  const outcome = await downloadBlob(blob, "comptia-security-plus-progreso.json");
   closeToolsMenu();
-  showToast(`Progreso exportado (${Object.keys(storage).length} claves).`);
+  if (outcome === "clipboard") {
+    showToast(`Progreso copiado al portapapeles (${Object.keys(storage).length} claves).`);
+  } else if (outcome !== "cancelled") {
+    showToast(`Progreso exportado (${Object.keys(storage).length} claves).`);
+  }
 }
 
 async function importProgressFile(file) {
@@ -3081,6 +3107,13 @@ async function importProgressFile(file) {
     if (!parsed || parsed.app !== "comptia-security-plus" || !parsed.storage || typeof parsed.storage !== "object") {
       throw new Error("El archivo no es una copia válida de progreso de CompTIA Security+.");
     }
+    const existingKeys = [];
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith("secplus_")) existingKeys.push(key);
+    }
+    existingKeys.forEach((key) => localStorage.removeItem(key));
+
     let count = 0;
     for (const [k, v] of Object.entries(parsed.storage)) {
       if (k.startsWith("secplus_") && typeof v === "string") {
@@ -3088,12 +3121,16 @@ async function importProgressFile(file) {
         count += 1;
       }
     }
+    currentTestRun = null;
     window.PBQEngine?.refreshStorage?.();
     window.GlossaryEngine?.refreshStorage?.();
     window.BoundaryEngine?.refreshStorage?.();
     window.MockExamEngine?.refreshStorage?.();
     window.ProgressEngine?.refreshStorage?.();
     applyTheme(readInitialTheme(), false);
+    if (location.hash.slice(1) === "tests") {
+      await loadTestsView(false);
+    }
     const reviewBtn = document.querySelector("#reviewMissedTestsBtn");
     if (reviewBtn) {
       const tpNow = readTestProgress();
@@ -3273,12 +3310,13 @@ document.addEventListener("keydown", (event) => {
   }
 
   if (key === "ArrowRight" || key === "Enter") {
-    if (key === "Enter") {
-      const checkBtn = document.querySelector("#bdCheckBtn:not(:disabled)");
+    const isInteractiveTarget = event.target instanceof Element && Boolean(event.target.closest("button, a, [role='button']"));
+    if (key === "Enter" && !isInteractiveTarget) {
+      const checkBtn = document.querySelector("#bdCheckBtn:not(:disabled), #pbqCheckBtn:not(:disabled)");
       if (checkBtn) { checkBtn.click(); return; }
     }
-    const next = document.querySelector("#nextQuestionButton:not(:disabled), #mockNextMcqBtn:not(:disabled), #mockPbqNextBtn:not(:disabled), #bdNextInlineBtn:not(:disabled), #bdNextBtn:not(:disabled), #glNextCardBtn:not(:disabled), #pbqNextBtn:not(:disabled)");
-    if (next && (key === "ArrowRight" || !event.target.closest("button, a"))) {
+    const next = document.querySelector("#nextQuestionButton:not(:disabled), #mockNextMcqBtn:not(:disabled), #mockPbqNextBtn:not(:disabled), #mockStartMcqBtn:not(:disabled), #bdNextInlineBtn:not(:disabled), #bdNextBtn:not(:disabled), #glNextCardBtn:not(:disabled), #pbqNextBtn:not(:disabled)");
+    if (next && (key === "ArrowRight" || !isInteractiveTarget)) {
       next.click();
     }
   }
@@ -3400,7 +3438,7 @@ if (initialHash === "tests") {
   loadDomain(initialDomain?.id || DOMAINS[0].id, false, initialDomain && initialHash !== initialDomain.id ? initialHash : null);
 }
 
-if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+if ("serviceWorker" in navigator && !window.Capacitor?.isNativePlatform?.() && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(() => undefined);
   });

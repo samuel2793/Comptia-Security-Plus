@@ -75,15 +75,18 @@
   }
 
   function computeCurrentStreak(daysMap, now = Date.now()) {
-    const todayKey = localDateKey(now);
-    const yesterdayKey = localDateKey(now - DAY_MS);
-    let cursorTs = daysMap[todayKey] ? now : (daysMap[yesterdayKey] ? now - DAY_MS : null);
-    if (cursorTs === null) return 0;
+    const cursor = new Date(now);
+    cursor.setHours(12, 0, 0, 0);
+    const todayKey = localDateKey(cursor.getTime());
+    if (!daysMap[todayKey]) {
+      cursor.setDate(cursor.getDate() - 1);
+      if (!daysMap[localDateKey(cursor.getTime())]) return 0;
+    }
 
     let streak = 0;
-    while (daysMap[localDateKey(cursorTs)]) {
+    while (daysMap[localDateKey(cursor.getTime())]) {
       streak += 1;
-      cursorTs -= DAY_MS;
+      cursor.setDate(cursor.getDate() - 1);
     }
     return streak;
   }

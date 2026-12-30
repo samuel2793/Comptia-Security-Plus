@@ -135,8 +135,9 @@ async function runHttpChecks(baseUrl, allFiles) {
 }
 
 function findChromiumBinary() {
-  if (process.env.CHROME_PATH && fs.existsSync(process.env.CHROME_PATH)) {
-    return process.env.CHROME_PATH;
+  const envChrome = process.env.CHROME_PATH || process.env.CHROME_BIN;
+  if (envChrome && fs.existsSync(envChrome)) {
+    return envChrome;
   }
   const cacheDir = path.join(os.homedir(), ".cache", "ms-playwright");
   if (fs.existsSync(cacheDir)) {
@@ -674,7 +675,7 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     await cdp.eval('document.querySelector(\'[data-gl-tab="ports"]\').click()');
     await setSearch("");
     const portRows = await cdp.eval('document.querySelectorAll(".gl-ports-table tbody tr").length');
-    assert.equal(portRows, 35, `Expected 35 port rows, got ${portRows}`);
+    assert.equal(portRows, 36, `Expected 36 port rows, got ${portRows}`);
     await cdp.eval('document.querySelector(\'[data-gl-tab="practice"]\').click()');
     await cdp.waitFor('Boolean(document.querySelector(".gl-flashcard"))', 5000, "Glossary flashcard");
     const hasDuePool = await cdp.eval('[...document.querySelectorAll("#glPracticePool option")].some((o) => o.value === "due")');
@@ -693,7 +694,7 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     await cdp.eval('document.querySelector("#glossaryLangEn").click()');
     assert.equal(await cdp.eval('document.querySelector("#glossaryLangEn").classList.contains("active")'), true, "Glossary EN toggle active");
     await cdp.eval('document.querySelector("#glossaryLangEs").click()');
-    logPass("Glossary verified (1123 terms, acronym filter, accent-insensitive search, 35 ports, flashcard/quiz + Leitner SRS, ES/EN)");
+    logPass("Glossary verified (1123 terms, acronym filter, accent-insensitive search, 36 ports, flashcard/quiz + Leitner SRS, ES/EN)");
 
     // 8. Boundary Drill view (#limites)
     await cdp.eval('document.querySelector("#boundaryMenuButton").click()');
@@ -719,7 +720,15 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     assert.ok(bdEntry && Number.isInteger(bdEntry.box) && bdEntry.nextDue, `Expected Leitner box & nextDue in boundary progress, got: ${JSON.stringify(bdEntry)}`);
     const bdSrsBadge = await cdp.eval('document.querySelector(".srs-box-badge")?.textContent || ""');
     assert.ok(bdSrsBadge.includes("Caja"), `Expected Leitner box badge on boundary card, got: ${bdSrsBadge}`);
-    await cdp.eval('(() => { const s = document.querySelector("#bdStatusFilter"); s.value = "due"; s.dispatchEvent(new Event("change", { bubbles: true })); })()');
+    await cdp.eval(`(() => {
+      const p = JSON.parse(localStorage.getItem("secplus_boundary_progress_v1") || "{}");
+      for (const k of Object.keys(p)) p[k].nextDue = new Date(Date.now() - 60000).toISOString();
+      localStorage.setItem("secplus_boundary_progress_v1", JSON.stringify(p));
+      window.BoundaryEngine.refreshStorage();
+      const s = document.querySelector("#bdStatusFilter");
+      s.value = "due";
+      s.dispatchEvent(new Event("change", { bubbles: true }));
+    })()`);
     await cdp.waitFor('Boolean(document.querySelector(".bd-card"))', 5000, "Boundary SRS due filter");
     logPass("Boundary Drill verified (47 boundaries, 338 scenarios, ES/EN preserving pick, contrast feedback, Leitner SRS)");
 
@@ -794,8 +803,14 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
     assert.ok(resumedMockText.includes("Respondidas: 1/90"), `Expected 1/90 answered after reload, got: ${resumedMockText}`);
     assert.ok(resumedMockText.includes("Marcadas: 1"), `Expected 1 flagged after reload, got: ${resumedMockText}`);
 
-    await cdp.eval('document.querySelector("#finishMockExamBtn").click()');
+    // Confirm guard cancels finish when user declines, then proceeds when confirmed
+    await cdp.eval('window.confirm = () => false; document.querySelector("#finishMockExamBtn").click();');
+    assert.equal(await cdp.eval('Boolean(document.querySelector("#finishMockExamBtn"))'), true, "Declining confirm should keep mock exam active");
+    const answeredBeforeFinish = await cdp.eval('Object.values(JSON.parse(localStorage.getItem("secplus_test_progress_v1") || "{}").byDomain || {}).reduce((s, d) => s + (d.answered || 0), 0)');
+    await cdp.eval('window.confirm = () => true; document.querySelector("#finishMockExamBtn").click();');
     await cdp.waitFor('Boolean(document.querySelector(".mock-results .score-box"))', 10000, "Mock exam results");
+    const answeredAfterFinish = await cdp.eval('Object.values(JSON.parse(localStorage.getItem("secplus_test_progress_v1") || "{}").byDomain || {}).reduce((s, d) => s + (d.answered || 0), 0)');
+    assert.equal(answeredAfterFinish - answeredBeforeFinish, 1, `Finishing mock with 1 answered question should record 1 answer, not 90 blanks (delta=${answeredAfterFinish - answeredBeforeFinish})`);
     assert.equal(await cdp.eval('localStorage.getItem("secplus_mock_session_v1")'), null, "Finishing mock exam should clear saved session");
     const mockPbqReview = await cdp.eval('document.querySelectorAll(".mock-pbq-review-list .mock-review-card").length');
     assert.equal(mockPbqReview, 3, `Expected 3 PBQ review cards in mock results, got ${mockPbqReview}`);
@@ -899,7 +914,7 @@ async function runBrowserTests(baseUrl, expectedDomainCounts, expectedTotal) {
 function verifyWwwOutput() {
   const wwwRoot = path.join(projectRoot, "www");
   if (!fs.existsSync(wwwRoot)) {
-    throw new Error("www/ directory missing — run `npm run sync:android` first");
+    execFileSync(process.execPath, [path.join(projectRoot, "scripts/prepare-capacitor-web.js")], { stdio: "pipe" });
   }
   for (const rel of [
     "index.html", "app.js", "srs.js", "pbq.js", "glossary.js", "boundary.js", "mock-exam.js", "progress.js", "styles.css",

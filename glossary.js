@@ -430,12 +430,12 @@
         </section>
 
         <div class="gl-tabs" role="tablist">
-          <button type="button" class="gl-tab${activeTab === "browse" ? " active" : ""}" data-gl-tab="browse" role="tab" aria-selected="${activeTab === "browse"}">${esc(t("Consulta", "Browse"))}</button>
-          <button type="button" class="gl-tab${activeTab === "ports" ? " active" : ""}" data-gl-tab="ports" role="tab" aria-selected="${activeTab === "ports"}">${esc(t("Puertos y protocolos", "Ports & protocols"))}</button>
-          <button type="button" class="gl-tab${activeTab === "practice" ? " active" : ""}" data-gl-tab="practice" role="tab" aria-selected="${activeTab === "practice"}">${esc(t("Flashcard / Quiz rápido", "Flashcard / Quick quiz"))}</button>
+          <button type="button" id="glTabBrowse" class="gl-tab${activeTab === "browse" ? " active" : ""}" data-gl-tab="browse" role="tab" aria-selected="${activeTab === "browse"}" aria-controls="glTabPanel">${esc(t("Consulta", "Browse"))}</button>
+          <button type="button" id="glTabPorts" class="gl-tab${activeTab === "ports" ? " active" : ""}" data-gl-tab="ports" role="tab" aria-selected="${activeTab === "ports"}" aria-controls="glTabPanel">${esc(t("Puertos y protocolos", "Ports & protocols"))}</button>
+          <button type="button" id="glTabPractice" class="gl-tab${activeTab === "practice" ? " active" : ""}" data-gl-tab="practice" role="tab" aria-selected="${activeTab === "practice"}" aria-controls="glTabPanel">${esc(t("Flashcard / Quiz rápido", "Flashcard / Quick quiz"))}</button>
         </div>
 
-        <section class="gl-body">${tabContent}</section>
+        <section id="glTabPanel" class="gl-body" role="tabpanel" aria-labelledby="${activeTab === "ports" ? "glTabPorts" : activeTab === "practice" ? "glTabPractice" : "glTabBrowse"}">${tabContent}</section>
       </div>
     `;
 
@@ -595,8 +595,10 @@
       deps.content.innerHTML = '<div class="loading-state">Cargando glosario y puertos...</div>';
       try {
         await ensureLoaded();
+        if (!isActive) return;
         render();
       } catch (err) {
+        if (!isActive) return;
         deps.content.innerHTML = `<div class="error-state">${esc(err.message)}</div>`;
       }
     },

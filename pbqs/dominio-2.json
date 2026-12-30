@@ -435,19 +435,23 @@
         "lines": [
           {
             "id": "a1",
-            "text": "GET /products?id=1 OR 1=1 -- SQL injection probe in query string"
+            "text": "GET /products?id=1%20OR%201=1-- HTTP/1.1 200",
+            "rationale": "SQL injection probe (tautology OR 1=1 in query string)."
           },
           {
             "id": "a2",
-            "text": "GET /../../../../etc/passwd -- path traversal attempt"
+            "text": "GET /../../../../etc/passwd HTTP/1.1 403",
+            "rationale": "Directory / path traversal attempt targeting /etc/passwd."
           },
           {
             "id": "a3",
-            "text": "POST /comment <script>alert(1)</script> -- reflected XSS payload"
+            "text": "POST /comment?msg=<script>alert(1)</script> HTTP/1.1 200",
+            "rationale": "Reflected/stored XSS script injection payload."
           },
           {
             "id": "a4",
-            "text": "GET /ping?host=8.8.8.8;cat /etc/passwd -- OS command injection"
+            "text": "GET /ping?host=8.8.8.8;cat%20/etc/passwd HTTP/1.1 200",
+            "rationale": "OS command injection chaining cat /etc/passwd via semicolon."
           },
           {
             "id": "a5",
@@ -814,7 +818,8 @@
           },
           {
             "id": "l3",
-            "text": "04:02:10 ALLOW tcp 10.0.0.5:443 -> 203.0.113.99:4444 (beacon every 60s)"
+            "text": "04:02:10 ALLOW tcp 10.0.0.5:49812 -> 203.0.113.99:4444 (64B every 60s)",
+            "rationale": "Periodic outbound C2 beacon to an external non-standard port (4444)."
           },
           {
             "id": "l4",
