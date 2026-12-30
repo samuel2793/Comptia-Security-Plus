@@ -1142,7 +1142,6 @@ function renderDomain(domain, lessons) {
   content.innerHTML = `
     <header class="domain-header">
       <h1>${escapeHtml(domain.number)}: ${escapeHtml(domain.title)}</h1>
-      <p class="domain-meta">${lessons.length} secciones unidas en una sola lectura.</p>
     </header>
     <div class="document">${body}</div>
   `;
