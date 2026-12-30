@@ -815,13 +815,15 @@
 
       .test-selector {
         display: grid;
-        grid-template-columns: minmax(180px, 0.65fr) minmax(0, 1.35fr);
+        grid-template-columns: minmax(200px, 0.7fr) minmax(0, 1.3fr);
+        align-items: start;
         gap: 14px;
         margin-top: 16px;
       }
 
       .field-label {
         display: grid;
+        align-content: start;
         gap: 8px;
         color: var(--muted);
         font-size: 0.82rem;
@@ -831,6 +833,7 @@
 
       .test-domain-select {
         width: min(520px, 100%);
+        height: 46px;
         min-height: 46px;
         border: 1px solid #acc0cb;
         border-radius: 8px;
@@ -848,9 +851,9 @@
 
       .origin-picker {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
         gap: 10px;
-        width: min(520px, 100%);
+        width: 100%;
       }
 
       .origin-toggle {

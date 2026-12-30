@@ -1,4 +1,4 @@
-const CACHE_NAME = "secplus-cache-v4";
+const CACHE_NAME = "secplus-cache-v5";
 const CORE_ASSETS = [
   "./",
   "./index.html",
